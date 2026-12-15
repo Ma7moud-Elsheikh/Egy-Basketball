@@ -12,8 +12,14 @@ type MatchesFiltersProps = {
     competition?: string;
     query?: string;
     venue?: string;
+    gender?: string;
+    scope?: string;
+    age?: string;
+    status?: string;
     competitions: readonly FilterOption[];
     venues: readonly FilterOption[];
+    ageGroups: readonly FilterOption[];
+    statuses: readonly FilterOption[];
 };
 
 // Filter bar. It is a plain GET form: submitting it puts the choices in the URL,
@@ -24,8 +30,14 @@ export function MatchesFilters({
     competition,
     query,
     venue,
+    gender,
+    scope,
+    age,
+    status,
     competitions,
     venues,
+    ageGroups,
+    statuses,
 }: MatchesFiltersProps) {
     return (
         <Form
@@ -50,6 +62,45 @@ export function MatchesFilters({
                 label="بحث بالفريق"
                 placeholder="اسم الفريق"
                 value={query}
+            />
+            <FilterSelect
+                id="matches-filter-age"
+                name="age"
+                label="الفئة"
+                allLabel="كل الفئات"
+                value={age}
+                options={ageGroups}
+            />
+            <FilterSelect
+                id="matches-filter-gender"
+                name="gender"
+                label="النوع"
+                allLabel="رجال وسيدات"
+                value={gender}
+                options={[
+                    { value: "male", label: "رجال / بنين" },
+                    { value: "female", label: "سيدات / بنات" },
+                ]}
+            />
+            <FilterSelect
+                id="matches-filter-scope"
+                name="scope"
+                label="النطاق"
+                allLabel="كل النطاقات"
+                value={scope}
+                options={[
+                    { value: "national", label: "على مستوى الجمهورية" },
+                    { value: "regional", label: "مناطق" },
+                    { value: "international", label: "دولية" },
+                ]}
+            />
+            <FilterSelect
+                id="matches-filter-status"
+                name="status"
+                label="الحالة"
+                allLabel="كل الحالات"
+                value={status}
+                options={statuses}
             />
             {venues.length > 0 ? (
                 <FilterSelect

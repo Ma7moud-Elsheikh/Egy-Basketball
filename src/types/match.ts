@@ -72,6 +72,15 @@ export type Match = {
     updatedAt: ISODateTime;
 };
 
+/** One counted result from a team's point of view, for form displays. */
+export type FormResult = "win" | "loss";
+
+/** Current run of identical results, e.g. three wins in a row. */
+export type ResultStreak = {
+    type: FormResult;
+    count: number;
+};
+
 // One row of a standings table. Computed from counted matches, never stored.
 export type StandingRow = {
     teamId: ID;
@@ -92,6 +101,10 @@ export type StandingRow = {
     leaguePoints: number;
     /** Highlight zone of this rank, from the group's zones. */
     zone: StandingZoneKind | null;
+    /** Last five counted results, oldest first. Empty before the first game. */
+    form: FormResult[];
+    /** Current winning/losing run inside this group. Null before the first game. */
+    streak: ResultStreak | null;
 };
 
 // ---------------------------------------------------------------------------

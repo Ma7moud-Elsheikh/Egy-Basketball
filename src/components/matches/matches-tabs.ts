@@ -23,6 +23,10 @@ export type MatchesQuery = {
     team?: string;
     venue?: string;
     query?: string;
+    gender?: string;
+    scope?: string;
+    age?: string;
+    status?: string;
     page?: number;
 };
 
@@ -35,6 +39,10 @@ export function buildMatchesHref(query: MatchesQuery): string {
     if (query.team) params.set("team", query.team);
     if (query.venue) params.set("venue", query.venue);
     if (query.query) params.set("q", query.query);
+    if (query.gender) params.set("gender", query.gender);
+    if (query.scope) params.set("scope", query.scope);
+    if (query.age) params.set("age", query.age);
+    if (query.status) params.set("status", query.status);
     if (query.page && query.page > 1) params.set("page", String(query.page));
 
     return `${routes.matches}?${params.toString()}`;

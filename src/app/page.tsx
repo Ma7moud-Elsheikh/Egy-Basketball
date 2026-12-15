@@ -4,6 +4,7 @@ import { CompetitionsSection } from "@/components/home/competitions-section";
 import { Hero } from "@/components/home/hero";
 import { LatestNews } from "@/components/home/latest-news";
 import { LiveNow } from "@/components/home/live-now";
+import { PollSection } from "@/components/home/poll-section";
 import { SectionSkeleton } from "@/components/home/section-skeleton";
 import { StandingsSection } from "@/components/home/standings-section";
 import { TodayMatches, TodayMatchesSkeleton } from "@/components/home/today-matches";
@@ -36,6 +37,10 @@ export default function Home() {
 
                 <Suspense fallback={<TodayMatchesSkeleton />}>
                     <TodayMatches />
+                </Suspense>
+
+                <Suspense fallback={null}>
+                    <PollSection />
                 </Suspense>
 
                 {/* In a right-to-left layout the first column sits on the right */}

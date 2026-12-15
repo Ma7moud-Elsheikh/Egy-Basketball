@@ -1,4 +1,5 @@
 import type {
+    ClubFilters,
     CoachFilters,
     CoachProfile,
     ClubView,
@@ -24,6 +25,8 @@ import {
     buildTeamView,
     clubById,
     clubs,
+    governorateById,
+    governorates,
     coachAssignments,
     competitionById,
     groupById,
@@ -231,9 +234,38 @@ export async function getCoachProfile(personId: ID): Promise<CoachProfile | null
 // Clubs
 // ---------------------------------------------------------------------------
 
-/** Lists clubs with their governorate and all their teams, sorted by name. */
-export async function getClubs(): Promise<ClubView[]> {
-    return clubs.map(buildClubView).sort((a, b) => compareNames(a.name, b.name));
+/** Every governorate in the dataset, sorted by name (club/competition filters). */
+export async function getGovernorates() {
+    return [...governorates].sort((a, b) => compareNames(a.name, b.name));
+}
+
+/**
+ * Lists clubs with their governorate and all their teams, sorted by name.
+ * Paginated: the imported dataset has 444 clubs, so list pages must page.
+ * Clubs are never merged here — the 55 identity-merge candidates documented
+ * in docs/migration stay separate records until a human decides.
+ */
+export async function getClubs(
+    filters: ClubFilters = {},
+    page: PageParams = {},
+): Promise<Page<ClubView>> {
+    const items = clubs
+        .filter(
+            (club) =>
+                (!filters.governorateId || club.governorateId === filters.governorateId) &&
+                includesQuery(
+                    filters.query,
+                    club.name,
+                    club.nameEn,
+                    club.city,
+                    club.governorateId ? governorateById.get(club.governorateId)?.name : null,
+                ),
+        )
+        .map(buildClubView)
+        .filter((club) => !filters.withTeams || club.teams.length > 0)
+        .sort((a, b) => compareNames(a.name, b.name));
+
+    return paginate(items, page);
 }
 
 export async function getClubBySlug(slug: string): Promise<ClubView | null> {

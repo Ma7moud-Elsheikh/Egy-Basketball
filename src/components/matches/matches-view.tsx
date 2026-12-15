@@ -8,7 +8,8 @@ import { getCompetitions, getMatches, getVenues } from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { getCairoDateKey, getNow } from "@/lib/time";
-import type { MatchFilters, MatchView } from "@/types";
+import { matchStatusLabels } from "@/lib/labels";
+import type { CompetitionScope, Gender, MatchFilters, MatchStatus, MatchView } from "@/types";
 import { MatchesFilters } from "./matches-filters";
 import { buildMatchesHref, MATCH_TABS, parseTab, type MatchesTab } from "./matches-tabs";
 
@@ -75,6 +76,21 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
     const team = firstParam(params.team);
     const venue = firstParam(params.venue);
     const query = firstParam(params.q);
+    const genderParam = firstParam(params.gender);
+    const gender: Gender | undefined =
+        genderParam === "male" || genderParam === "female" ? genderParam : undefined;
+    const scopeParam = firstParam(params.scope);
+    const scope: CompetitionScope | undefined =
+        scopeParam === "regional" || scopeParam === "national" || scopeParam === "international"
+            ? scopeParam
+            : undefined;
+    const age = firstParam(params.age);
+    const statusParam = firstParam(params.status);
+    const tabStatuses = getTabFilters(tab, "9999-12-31").status;
+    const status: MatchStatus | undefined =
+        statusParam && (!tabStatuses || tabStatuses.includes(statusParam as MatchStatus))
+            ? (statusParam as MatchStatus)
+            : undefined;
     const pageNumber = intParam(firstParam(params.page), 1, 1, 1000);
 
     const today = getCairoDateKey(await getNow());
@@ -83,10 +99,14 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
         getMatches(
             {
                 ...getTabFilters(tab, today),
+                ...(status ? { status: [status] } : {}),
                 competitionId: competition,
                 teamId: team,
                 venueId: venue,
                 query,
+                gender,
+                scope,
+                ageGroupCode: age,
             },
             { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
         ),
@@ -95,7 +115,23 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
     ]);
 
     const groups = groupByDay(page.items);
-    const hasFilters = Boolean(competition || team || venue || query);
+    const hasFilters = Boolean(
+        competition || team || venue || query || gender || scope || age || status,
+    );
+    const ageGroups = [
+        { value: "senior", label: "كبار" },
+        ...[...new Map(
+            competitions
+                .filter((item) => item.ageGroup)
+                .map((item) => [item.ageGroup!.code, item.ageGroup!.label]),
+        ).entries()]
+            .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
+            .map(([value, label]) => ({ value, label })),
+    ];
+    const statusOptions = (tabStatuses ?? (Object.keys(matchStatusLabels) as MatchStatus[])).map(
+        (value) => ({ value, label: matchStatusLabels[value] }),
+    );
+    const filterQuery = { competition, team, venue, query, gender, scope, age, status };
 
     return (
         <>
@@ -106,7 +142,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                     return (
                         <Link
                             key={item.id}
-                            href={buildMatchesHref({ tab: item.id, competition, team, venue, query })}
+                            href={buildMatchesHref({ tab: item.id, ...filterQuery, status: undefined })}
                             aria-current={active ? "page" : undefined}
                             className={`inline-flex min-h-11 items-center rounded-chip px-5 font-medium transition-colors ${
                                 active
@@ -122,13 +158,19 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
 
             <MatchesFilters
                 // A new key resets the fields after every navigation
-                key={`${competition ?? ""}|${query ?? ""}|${venue ?? ""}`}
+                key={`${tab}|${competition ?? ""}|${query ?? ""}|${venue ?? ""}|${gender ?? ""}|${scope ?? ""}|${age ?? ""}|${status ?? ""}`}
                 tab={tab}
                 competition={competition}
                 query={query}
                 venue={venue}
+                gender={gender}
+                scope={scope}
+                age={age}
+                status={status}
                 competitions={competitions.map((item) => ({ value: item.id, label: item.name }))}
                 venues={venuesPage.items.map((item) => ({ value: item.id, label: item.name }))}
+                ageGroups={ageGroups}
+                statuses={statusOptions}
             />
 
             {groups.length === 0 ? (
@@ -177,7 +219,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                 page={pageNumber}
                 hasNext={page.nextCursor !== null}
                 hrefForPage={(target) =>
-                    buildMatchesHref({ tab, competition, team, venue, query, page: target })
+                    buildMatchesHref({ tab, ...filterQuery, page: target })
                 }
                 label="صفحات المباريات"
             />

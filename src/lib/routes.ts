@@ -16,6 +16,11 @@ export const routes = {
     teams: "/teams",
     team: (slug: string) => `/teams/${segment(slug)}`,
 
+    clubs: "/clubs",
+    club: (slug: string) => `/clubs/${segment(slug)}`,
+
+    following: "/following",
+
     players: "/players",
     player: (id: string) => `/players/${segment(id)}`,
 

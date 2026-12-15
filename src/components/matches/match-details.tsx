@@ -1,8 +1,12 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Card } from "@/components/ui/card";
-import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
+import { CardSkeleton, Skeleton } from "@/components/ui/states";
 import { Tabs, type TabItem } from "@/components/ui/tabs";
+import { ShareButton } from "@/components/share/share-button";
 import { getMatchById, getTeamRoster } from "@/lib/data";
+import { formatFullDate, formatMatchTime } from "@/lib/format";
+import { HeadToHeadSection } from "./head-to-head";
 import { LiveRefresh } from "./live-refresh";
 import { MatchInfo } from "./match-info";
 import { MatchLineups } from "./match-lineups";
@@ -44,13 +48,12 @@ export async function MatchDetails({ params }: { params: Promise<{ id: string }>
             ? [{ id: "venue", label: "الملعب", content: <MatchVenue venue={match.venue} /> }]
             : []),
         {
-            id: "stats",
-            label: "الإحصائيات",
+            id: "h2h",
+            label: "المواجهات المباشرة",
             content: (
-                <EmptyState
-                    title="الإحصائيات قريباً"
-                    description="سيتم عرض إحصائيات المباراة هنا في تحديث قادم."
-                />
+                <Suspense fallback={<CardSkeleton lines={4} />}>
+                    <HeadToHeadSection match={match} />
+                </Suspense>
             ),
         },
     ];
@@ -61,6 +64,40 @@ export async function MatchDetails({ params }: { params: Promise<{ id: string }>
             {match.status === "live" ? <LiveRefresh /> : null}
 
             <MatchScoreboard match={match} />
+
+            {match.homeScore !== null && match.awayScore !== null ? (
+                <div className="mt-4 flex justify-center">
+                    <ShareButton
+                        payload={{
+                            kind: "result",
+                            competition: match.competition.name,
+                            homeName: match.homeTeam.name,
+                            awayName: match.awayTeam.name,
+                            homeScore: match.homeScore,
+                            awayScore: match.awayScore,
+                            dateLabel: formatFullDate(match.startsAt),
+                        }}
+                        shareText={`${match.homeTeam.name} ${match.homeScore} - ${match.awayScore} ${match.awayTeam.name} | ${match.competition.name} — Egy Basketball`}
+                    />
+                </div>
+            ) : match.status === "scheduled" ? (
+                <div className="mt-4 flex justify-center">
+                    <ShareButton
+                        payload={{
+                            kind: "upcoming",
+                            competition: match.competition.name,
+                            homeName: match.homeTeam.name,
+                            awayName: match.awayTeam.name,
+                            dateLabel: formatFullDate(match.startsAt),
+                            timeLabel: match.startsAtIsDateOnly
+                                ? undefined
+                                : formatMatchTime(match.startsAt),
+                        }}
+                        shareText={`${match.homeTeam.name} ضد ${match.awayTeam.name} | ${match.competition.name} — Egy Basketball`}
+                    />
+                </div>
+            ) : null}
+
             <Tabs className="mt-8" label="تفاصيل المباراة" tabs={tabs} />
         </>
     );

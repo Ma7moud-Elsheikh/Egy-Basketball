@@ -106,7 +106,7 @@ export async function getCompetitionDetails(
     };
 }
 
-type MutableRow = Omit<StandingView, "rank" | "zone">;
+type MutableRow = Omit<StandingView, "rank" | "zone" | "form" | "streak">;
 
 /** Statuses whose result counts in the standings. Appeal-pending does not. */
 const COUNTED_STATUSES: readonly Match["status"][] = ["finished", "forfeit", "awarded"];
@@ -233,8 +233,37 @@ export async function getStandings(groupId: ID): Promise<StandingView[]> {
         }
     }
 
+    // Form (last five) and streak per team, from counted matches in date order.
+    const chronological = [...counted].sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+    const resultsByTeam = new Map<ID, ("win" | "loss")[]>();
+    for (const match of chronological) {
+        const homeWon = (match.homeScore ?? 0) > (match.awayScore ?? 0);
+        for (const [teamId, won] of [
+            [match.homeTeamId, homeWon],
+            [match.awayTeamId, !homeWon],
+        ] as const) {
+            const list = resultsByTeam.get(teamId) ?? [];
+            list.push(won ? "win" : "loss");
+            resultsByTeam.set(teamId, list);
+        }
+    }
+    const formOf = (teamId: ID) => (resultsByTeam.get(teamId) ?? []).slice(-5);
+    const streakOf = (teamId: ID) => {
+        const results = resultsByTeam.get(teamId) ?? [];
+        if (results.length === 0) return null;
+        const type = results[results.length - 1];
+        let count = 0;
+        for (let i = results.length - 1; i >= 0 && results[i] === type; i -= 1) count += 1;
+        return { type, count };
+    };
+
     return [...rows.values()]
-        .map((row) => ({ ...row, scoreDiff: row.scored - row.conceded }))
+        .map((row) => ({
+            ...row,
+            scoreDiff: row.scored - row.conceded,
+            form: formOf(row.teamId),
+            streak: streakOf(row.teamId),
+        }))
         .sort((a, b) => compareRows(a, b, stage.tieBreakers, counted, rules))
         .map((row, index) => {
             const rank = index + 1;

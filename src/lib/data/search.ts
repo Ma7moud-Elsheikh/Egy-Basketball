@@ -1,6 +1,6 @@
 import { normalizeSearchText } from "@/lib/text";
 import type { SearchResults } from "@/types";
-import { getCoaches, getPlayers, getTeams } from "./teams";
+import { getClubs, getCoaches, getPlayers, getTeams } from "./teams";
 import { getCompetitions } from "./competitions";
 import { getMatches } from "./matches";
 import { getNews } from "./news";
@@ -15,6 +15,7 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
     if (normalizeSearchText(trimmed).length < MIN_QUERY_LENGTH) {
         return {
             query: trimmed,
+            clubs: [],
             teams: [],
             competitions: [],
             players: [],
@@ -28,7 +29,8 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
     const page = { limit: limitPerType };
     const filters = { query: trimmed };
 
-    const [teams, competitions, players, coaches, venues, matches, news] = await Promise.all([
+    const [clubs, teams, competitions, players, coaches, venues, matches, news] = await Promise.all([
+        getClubs(filters, page),
         // Imported teams repeat per competition (same club, many squads):
         // fetch a wider page and de-duplicate by name below, so search does
         // not show six identical cards for one club.
@@ -51,6 +53,7 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
 
     return {
         query: trimmed,
+        clubs: clubs.items,
         teams: uniqueTeams.slice(0, limitPerType),
         competitions,
         players: players.items,

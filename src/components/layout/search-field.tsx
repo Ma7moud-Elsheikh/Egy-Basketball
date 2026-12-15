@@ -1,4 +1,8 @@
+"use client";
+
 import Form from "next/form";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { SearchIcon } from "@/components/ui/icons";
 import { routes } from "@/lib/routes";
 
@@ -9,28 +13,103 @@ type SearchFieldProps = {
     placeholder?: string;
 };
 
-// A search box that sends the visitor to the search page (/search?q=...).
-// It is a plain GET form, so it also works before JavaScript loads.
-// It is shared by the header, the mobile menu and the footer.
+type Suggestion = {
+    kind: "club" | "team" | "competition" | "news";
+    label: string;
+    hint: string;
+    href: string;
+};
+
+/**
+ * Instant search box: grouped suggestions (clubs, teams, competitions,
+ * news) appear while typing, fetched from /api/search. Submitting still
+ * goes to the full search page (/search?q=...), so results stay shareable.
+ */
 export function SearchField({
     id,
     className = "",
-    placeholder = "ابحث عن فريق أو بطولة أو خبر...",
+    placeholder = "ابحث عن نادي أو فريق أو بطولة...",
 }: SearchFieldProps) {
+    const [query, setQuery] = useState("");
+    const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+    const [open, setOpen] = useState(false);
+    const abortRef = useRef<AbortController | null>(null);
+
+    useEffect(() => {
+        const trimmed = query.trim();
+        if (trimmed.length < 2) return;
+        const timer = window.setTimeout(async () => {
+            abortRef.current?.abort();
+            const controller = new AbortController();
+            abortRef.current = controller;
+            try {
+                const response = await fetch(
+                    `/api/search?q=${encodeURIComponent(trimmed)}`,
+                    { signal: controller.signal },
+                );
+                if (!response.ok) return;
+                const data = (await response.json()) as { suggestions?: Suggestion[] };
+                setSuggestions(data.suggestions ?? []);
+                setOpen(true);
+            } catch {
+                // Aborted or offline: suggestions just stay hidden.
+            }
+        }, 250);
+        return () => window.clearTimeout(timer);
+    }, [query]);
+
     return (
-        <Form action={routes.search} role="search" className={`relative ${className}`}>
-            <label htmlFor={id} className="sr-only">
-                بحث في الموقع
-            </label>
-            <SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
-            <input
-                id={id}
-                name="q"
-                type="search"
-                autoComplete="off"
-                placeholder={placeholder}
-                className="h-11 w-full rounded-full border border-white/15 bg-white/10 ps-10 pe-4 text-sm text-ink placeholder:text-ink-muted focus:bg-white/15"
-            />
-        </Form>
+        <div className={`relative ${className}`}>
+            <Form action={routes.search} role="search" className="relative">
+                <label htmlFor={id} className="sr-only">
+                    بحث في الموقع
+                </label>
+                <SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
+                <input
+                    id={id}
+                    name="q"
+                    type="search"
+                    autoComplete="off"
+                    placeholder={placeholder}
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    onFocus={() => suggestions.length > 0 && setOpen(true)}
+                    onBlur={() => window.setTimeout(() => setOpen(false), 150)}
+                    onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
+                    className="h-11 w-full rounded-full border border-white/15 bg-white/10 ps-10 pe-4 text-sm text-ink placeholder:text-ink-muted focus:bg-white/15"
+                />
+            </Form>
+
+            {open && query.trim().length >= 2 && suggestions.length > 0 ? (
+                <ul
+                    aria-label="اقتراحات البحث"
+                    className="absolute inset-x-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-card border border-white/10 bg-navy-800 p-2 shadow-xl"
+                >
+                    {suggestions.map((item) => (
+                        <li key={`${item.kind}-${item.href}`}>
+                            <Link
+                                href={item.href}
+                                onClick={() => setOpen(false)}
+                                className="flex min-h-11 flex-col justify-center rounded-chip px-3 py-2 transition-colors hover:bg-white/10"
+                            >
+                                <span className="truncate font-medium">{item.label}</span>
+                                <span className="truncate text-xs text-ink-muted">
+                                    {item.hint}
+                                </span>
+                            </Link>
+                        </li>
+                    ))}
+                    <li>
+                        <Link
+                            href={`${routes.search}?q=${encodeURIComponent(query.trim())}`}
+                            onClick={() => setOpen(false)}
+                            className="flex min-h-11 items-center rounded-chip px-3 py-2 font-medium text-brand transition-colors hover:bg-white/10"
+                        >
+                            كل نتائج البحث
+                        </Link>
+                    </li>
+                </ul>
+            ) : null}
+        </div>
     );
 }

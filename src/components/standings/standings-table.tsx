@@ -30,6 +30,40 @@ function formatDiff(value: number): string {
 
 const numberCell = "font-score px-2 py-3 text-center text-lg tabular-nums";
 
+/** Last-five form dots, oldest first, with the current streak beside them. */
+function FormCell({ row }: { row: StandingView }) {
+    if (row.form.length === 0) return <span className="text-ink-muted">-</span>;
+    const label = row.form.map((result) => (result === "win" ? "فوز" : "خسارة")).join("، ");
+    return (
+        <span className="inline-flex items-center gap-2">
+            <span className="inline-flex gap-1" role="img" aria-label={`آخر النتائج: ${label}`}>
+                {row.form.map((result, index) => (
+                    <span
+                        key={index}
+                        aria-hidden="true"
+                        className={`flex size-5 items-center justify-center rounded-full text-[11px] font-bold ${
+                            result === "win"
+                                ? "bg-status-scheduled-surface text-status-scheduled"
+                                : "bg-status-live-surface text-status-live"
+                        }`}
+                    >
+                        {result === "win" ? "ف" : "خ"}
+                    </span>
+                ))}
+            </span>
+            {row.streak && row.streak.count >= 2 ? (
+                <span
+                    className={`hidden text-xs font-medium xl:inline ${
+                        row.streak.type === "win" ? "text-status-scheduled" : "text-status-live"
+                    }`}
+                >
+                    {row.streak.type === "win" ? "فاز" : "خسر"} {row.streak.count} على التوالي
+                </span>
+            ) : null}
+        </span>
+    );
+}
+
 export function StandingsTable({
     rows,
     caption,
@@ -60,7 +94,7 @@ export function StandingsTable({
                 </p>
             ) : null}
             <div className="overflow-x-auto">
-                <table className="w-full min-w-[22rem] border-collapse text-start">
+                <table className="w-full min-w-[36rem] border-collapse text-start">
                     <caption className="sr-only">{caption}</caption>
                     <thead className="bg-white/5 text-sm text-ink-muted">
                         <tr>
@@ -84,6 +118,12 @@ export function StandingsTable({
                                 className="hidden px-2 py-3 text-center font-medium sm:table-cell"
                             >
                                 الفارق
+                            </th>
+                            <th
+                                scope="col"
+                                className="px-2 py-3 text-center font-medium"
+                            >
+                                آخر 5
                             </th>
                             <th scope="col" className="px-3 py-3 text-center font-medium">
                                 النقاط
@@ -129,6 +169,9 @@ export function StandingsTable({
                                 <td className={`${numberCell} hidden sm:table-cell`}>
                                     {/* Forced left to right so the plus or minus sign stays in front of the number */}
                                     <span dir="ltr">{formatDiff(row.scoreDiff)}</span>
+                                </td>
+                                <td className="px-2 py-3 text-center">
+                                    <FormCell row={row} />
                                 </td>
                                 <td className={`${numberCell} px-3 font-bold`}>{row.leaguePoints}</td>
                             </tr>

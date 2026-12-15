@@ -12,13 +12,17 @@ type DateParts = { year: number; month: number; day: number };
 const pad2 = (value: number): string => String(value).padStart(2, "0");
 
 /** Reads the calendar date of an instant as seen in Cairo. */
+// One shared formatter: creating Intl.DateTimeFormat per call made listing
+// thousands of matches by day needlessly slow.
+const datePartsFormatter = new Intl.DateTimeFormat("en-US", {
+    timeZone: TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+});
+
 function getCairoDateParts(date: Date): DateParts {
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: TIME_ZONE,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-    }).formatToParts(date);
+    const parts = datePartsFormatter.formatToParts(date);
 
     const read = (type: "year" | "month" | "day"): number =>
         Number(parts.find((part) => part.type === type)?.value);

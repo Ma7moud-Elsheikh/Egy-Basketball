@@ -90,6 +90,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
     const results = await searchAll(query, LIMIT_PER_TYPE);
 
     const total =
+        results.clubs.length +
         results.teams.length +
         results.competitions.length +
         results.players.length +
@@ -118,6 +119,41 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
             <p className="mt-6 text-ink-muted">
                 نتائج البحث عن «<span className="font-medium text-ink">{query}</span>»
             </p>
+
+            {results.clubs.length > 0 ? (
+                <ResultSection
+                    id="search-clubs"
+                    title="الأندية"
+                    viewAllHref={buildHref(routes.clubs, { q: query })}
+                >
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {results.clubs.map((club) => (
+                            <li key={club.id}>
+                                <Link
+                                    href={routes.club(club.slug)}
+                                    className="surface-solid rounded-card flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
+                                >
+                                    <span
+                                        aria-hidden="true"
+                                        className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
+                                    >
+                                        <TrophyIcon className="size-6" />
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="block truncate font-bold">
+                                            {club.name}
+                                        </span>
+                                        <span className="block truncate text-sm text-ink-muted">
+                                            {club.governorate?.name ?? club.city ?? "نادي"} ·{" "}
+                                            {club.teams.length} فريق
+                                        </span>
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </ResultSection>
+            ) : null}
 
             {results.teams.length > 0 ? (
                 <ResultSection

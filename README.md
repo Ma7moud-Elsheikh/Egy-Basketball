@@ -15,6 +15,21 @@ competitions, age groups, genders and governorates.
 > and nothing is deployed yet. The backend (database, authentication, admin
 > dashboard) is a later phase. Read [HANDOVER.md](./HANDOVER.md) before connecting it.
 
+## Phase 3 persuasion features (local demo)
+
+Built on the imported real data: club pages (`/clubs`, `/clubs/[slug]`) aggregating
+every squad, upcoming matches, results and linked news; a match centre filtered by
+competition, age group, gender, scope and status; rich standings with last-five form
+and streaks; following teams/clubs without an account (`/following`, stored in
+localStorage only); instant grouped search (clubs, teams, competitions, news);
+share-as-image cards (result, upcoming, today's matches, standings leader) generated
+in the browser as branded PNGs for the visitor's own WhatsApp/social sharing; derived
+team statistics and head-to-head from recorded results; and a «مين هيكسب؟» fan poll
+on the featured upcoming match. The poll is a **local demo**: one unchangeable vote
+per device in localStorage, closing at match start, with clearly labelled demo
+percentages until the Phase 4 backend/dashboard exists. The client's WhatsApp
+channel is not linked (`whatsappChannelUrl` stays null) until he accepts the project.
+
 ## Tech stack
 
 - Next.js (App Router, Cache Components enabled), React, strict TypeScript

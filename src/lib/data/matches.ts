@@ -34,10 +34,24 @@ export async function getMatches(
         ) {
             return false;
         }
+        if (
+            filters.teamIds &&
+            filters.teamIds.length > 0 &&
+            !filters.teamIds.includes(match.homeTeamId) &&
+            !filters.teamIds.includes(match.awayTeamId)
+        ) {
+            return false;
+        }
 
         const context = groupContextById.get(match.groupId);
         if (filters.competitionId && context?.competition.id !== filters.competitionId) {
             return false;
+        }
+        if (filters.gender && context?.competition.gender !== filters.gender) return false;
+        if (filters.scope && context?.competition.scope !== filters.scope) return false;
+        if (filters.ageGroupCode) {
+            const code = context?.competition.ageGroup?.code ?? "senior";
+            if (code !== filters.ageGroupCode) return false;
         }
         if (filters.seasonId && context?.season.id !== filters.seasonId) return false;
 

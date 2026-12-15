@@ -11,6 +11,8 @@ export const mainNav: readonly NavItem[] = [
     { label: "المباريات", href: routes.matches },
     { label: "البطولات", href: routes.competitions },
     { label: "الفرق", href: routes.teams },
+    { label: "الأندية", href: routes.clubs },
+    { label: "متابعاتي", href: routes.following },
     { label: "اللاعبين", href: routes.players },
     { label: "المدربين", href: routes.coaches },
     { label: "الملاعب", href: routes.venues },

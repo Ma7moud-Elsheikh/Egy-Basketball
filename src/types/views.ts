@@ -1,6 +1,6 @@
 import type { ID } from "./common";
 import type { Competition, Group, Season, Stage } from "./competition";
-import type { Match, StandingRow } from "./match";
+import type { FormResult, Match, ResultStreak, StandingRow } from "./match";
 import type { NewsArticle, NewsCategory } from "./news";
 import type { Club, CoachRole, PlayerPosition, Team } from "./team";
 import type { Governorate, Venue } from "./venue";
@@ -130,8 +130,46 @@ export type CoachProfile = {
     assignments: CoachView[];
 };
 
+// Derived team statistics: every number is computed from counted results
+// (finished / forfeit / awarded) already in the dataset. Nothing is invented.
+export type TeamStats = {
+    teamId: ID;
+    played: number;
+    won: number;
+    lost: number;
+    /** Win percentage, 0-100, rounded to one decimal. Null with no games. */
+    winPercentage: number | null;
+    scored: number;
+    conceded: number;
+    scoreDiff: number;
+    /** Average points scored/conceded per game. Null with no games. */
+    averageScored: number | null;
+    averageConceded: number | null;
+    home: { played: number; won: number; lost: number };
+    away: { played: number; won: number; lost: number };
+    /** Last five counted results across all competitions, oldest first. */
+    form: FormResult[];
+    streak: ResultStreak | null;
+    /** Widest winning margin and the match it came in. Null with no wins. */
+    biggestWin: { margin: number; match: MatchView } | null;
+};
+
+// Head-to-head summary between two teams, from counted results only.
+export type HeadToHead = {
+    teamAId: ID;
+    teamBId: ID;
+    played: number;
+    teamAWins: number;
+    teamBWins: number;
+    teamAPoints: number;
+    teamBPoints: number;
+    /** Most recent meetings first (counted results only). */
+    meetings: MatchView[];
+};
+
 export type SearchResults = {
     query: string;
+    clubs: ClubView[];
     teams: TeamView[];
     competitions: CompetitionView[];
     players: PlayerView[];

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FollowButton } from "@/components/following/follow-button";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { routes } from "@/lib/routes";
 import type { TeamParticipationView, TeamView } from "@/types";
@@ -17,7 +18,24 @@ export function TeamHeader({ team, participations }: TeamHeaderProps) {
 
                 <div className="min-w-0">
                     <h1 className="font-display text-3xl leading-tight sm:text-5xl">{team.name}</h1>
-                    {team.club ? <p className="mt-1 text-ink-muted">{team.club.name}</p> : null}
+                    {team.club ? (
+                        <p className="mt-1 text-ink-muted">
+                            <Link
+                                href={routes.club(team.club.slug)}
+                                className="underline-offset-4 hover:text-brand hover:underline"
+                            >
+                                {team.club.name}
+                            </Link>
+                        </p>
+                    ) : null}
+                    <div className="mt-4 flex justify-center sm:justify-start">
+                        <FollowButton
+                            kind="team"
+                            id={team.id}
+                            name={team.name}
+                            slug={team.slug}
+                        />
+                    </div>
 
                     {participations.length > 0 ? (
                         <ul className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">

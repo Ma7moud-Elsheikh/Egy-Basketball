@@ -15,6 +15,14 @@ export type MatchFilters = {
     groupId?: ID;
     /** Matches where the team plays at home or away. */
     teamId?: ID;
+    /** Matches where any of these teams plays (club page, following page). */
+    teamIds?: readonly ID[];
+    /** Competition gender. */
+    gender?: Gender;
+    /** Competition scope: regional, national or international. */
+    scope?: CompetitionScope;
+    /** Age-group code (e.g. "u18"), or "senior" for competitions without one. */
+    ageGroupCode?: string;
     venueId?: ID;
     /** A single Cairo calendar day, "YYYY-MM-DD". */
     date?: ISODate;
@@ -59,6 +67,13 @@ export type CoachFilters = {
 
 export type VenueFilters = {
     governorateId?: ID;
+    query?: string;
+};
+
+export type ClubFilters = {
+    governorateId?: ID;
+    /** Only clubs that field at least one team. */
+    withTeams?: boolean;
     query?: string;
 };
 

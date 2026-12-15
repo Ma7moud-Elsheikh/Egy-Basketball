@@ -7,6 +7,7 @@ import { TeamHeader } from "./team-header";
 import { TeamMatches } from "./team-matches";
 import { TeamPeople } from "./team-people";
 import { TeamSnapshot } from "./team-snapshot";
+import { TeamStatsSection } from "./team-stats";
 import { TeamStandings } from "./team-standings";
 
 // Content of the team page. It reads the route params, so the page wraps it in <Suspense>.
@@ -36,6 +37,9 @@ export async function TeamPageContent({ params }: { params: Promise<{ slug: stri
                 </Suspense>
                 <Suspense fallback={<SectionSkeleton cards={2} gridClassName="md:grid-cols-2" />}>
                     <TeamMatches teamId={team.id} />
+                </Suspense>
+                <Suspense fallback={<SectionSkeleton />}>
+                    <TeamStatsSection teamId={team.id} />
                 </Suspense>
                 <TeamPeople players={players} coaches={coaches} />
             </div>

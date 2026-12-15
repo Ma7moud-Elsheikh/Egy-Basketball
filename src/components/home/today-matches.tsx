@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { getRecentResults, getTodayMatches } from "@/lib/data";
-import { formatFullDate } from "@/lib/format";
+import { ShareButton } from "@/components/share/share-button";
+import { formatFullDate, formatMatchTime } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { getNow } from "@/lib/time";
 
@@ -33,11 +34,38 @@ export async function TodayMatches() {
                 href={routes.matches}
                 linkLabel="كل المباريات"
             />
-            <p className="mt-1 text-sm text-ink-muted">
-                {showingResults
-                    ? "آخر النتائج المسجلة في البيانات"
-                    : formatFullDate(now.toISOString())}
-            </p>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-ink-muted">
+                    {showingResults
+                        ? "آخر النتائج المسجلة في البيانات"
+                        : formatFullDate(now.toISOString())}
+                </p>
+                {matches.length > 0 ? (
+                    <ShareButton
+                        payload={{
+                            kind: "today",
+                            dateLabel: showingResults
+                                ? "أحدث النتائج"
+                                : formatFullDate(now.toISOString()),
+                            matches: matches.map((match) => ({
+                                homeName: match.homeTeam.name,
+                                awayName: match.awayTeam.name,
+                                label:
+                                    match.homeScore !== null && match.awayScore !== null
+                                        ? `${match.homeScore} - ${match.awayScore}`
+                                        : match.startsAtIsDateOnly
+                                          ? "الوقت غير محدد"
+                                          : formatMatchTime(match.startsAt),
+                            })),
+                        }}
+                        shareText={
+                            showingResults
+                                ? "أحدث نتائج كرة السلة المصرية — Egy Basketball"
+                                : "مباريات اليوم في كرة السلة المصرية — Egy Basketball"
+                        }
+                    />
+                ) : null}
+            </div>
 
             {matches.length === 0 ? (
                 <EmptyState

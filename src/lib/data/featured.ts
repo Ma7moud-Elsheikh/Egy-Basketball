@@ -1,14 +1,17 @@
+import { getNow } from "@/lib/time";
 import type {
     CompetitionDetails,
     CompetitionView,
     FanPoll,
     ID,
     Match,
+    MatchView,
 } from "@/types";
 import { getCompetitionDetails } from "./competitions";
 import { compareNames } from "./query";
 import {
     buildCompetitionView,
+    buildMatchView,
     competitions,
     groupContextById,
     loadMatches,
@@ -27,6 +30,40 @@ export function isFanPollOpen(poll: FanPoll, match: Match, now: Date): boolean {
     if (match.status !== "scheduled") return false;
     const time = now.getTime();
     return time >= Date.parse(poll.opensAt) && time < Date.parse(match.startsAt);
+}
+
+/**
+ * The upcoming match the fan poll «مين هيكسب؟» attaches to: the soonest
+ * scheduled senior national/international match with a real start time
+ * (date-only placeholders never carry a countdown). Falls back to the
+ * soonest scheduled match with a real time, then to any scheduled match,
+ * so the mock data keeps working. Null when nothing is scheduled ahead.
+ *
+ * NOTE: there is no backend yet (Phase 4). The poll UI stores one vote per
+ * device in localStorage and labels itself a local demo; it must not claim
+ * to be a real collective vote.
+ */
+export async function getFeaturedPollMatch(now?: Date): Promise<MatchView | null> {
+    const at = (now ?? (await getNow())).getTime();
+    const upcoming = (await loadMatches())
+        .filter((match) => match.status === "scheduled" && Date.parse(match.startsAt) > at)
+        .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+
+    const rank = (match: Match): number => {
+        const competition = groupContextById.get(match.groupId)?.competition;
+        const seniorHeadline =
+            competition !== undefined &&
+            competition.scope !== "regional" &&
+            competition.ageGroup === null;
+        if (seniorHeadline && !match.startsAtIsDateOnly) return 0;
+        if (!match.startsAtIsDateOnly) return 1;
+        return 2;
+    };
+
+    const [best] = [...upcoming].sort(
+        (a, b) => rank(a) - rank(b) || a.startsAt.localeCompare(b.startsAt),
+    );
+    return best ? buildMatchView(best) : null;
 }
 
 // ---------------------------------------------------------------------------

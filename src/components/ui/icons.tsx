@@ -225,3 +225,32 @@ export function ChatIcon({ className }: IconProps) {
         </Svg>
     );
 }
+
+// Follow star. `filled` renders a solid star for followed teams/clubs.
+export function StarIcon({ className, filled = false }: IconProps & { filled?: boolean }) {
+    return (
+        <svg
+            viewBox="0 0 24 24"
+            fill={filled ? "currentColor" : "none"}
+            stroke="currentColor"
+            strokeWidth={1.8}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            focusable="false"
+            className={className}
+        >
+            <path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" />
+        </svg>
+    );
+}
+
+// Share: arrow leaving a box.
+export function ShareIcon({ className }: IconProps) {
+    return (
+        <Svg viewBox="0 0 24 24" className={className}>
+            <path d="M12 15V4m0 0L8.5 7.5M12 4l3.5 3.5" />
+            <path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6" />
+        </Svg>
+    );
+}

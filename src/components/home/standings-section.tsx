@@ -1,3 +1,4 @@
+import { ShareButton } from "@/components/share/share-button";
 import { StandingsTable } from "@/components/standings/standings-table";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
@@ -47,7 +48,24 @@ export async function StandingsSection() {
                 href={routes.competition(featured.competition.slug)}
                 linkLabel="عرض الترتيب الكامل"
             />
-            <p className="mt-1 text-sm text-ink-muted">{featured.competition.name}</p>
+            <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm text-ink-muted">{featured.competition.name}</p>
+                {standingsByGroup[0]?.length > 0 ? (
+                    <ShareButton
+                        payload={{
+                            kind: "leader",
+                            competition: featured.competition.name,
+                            groupLabel: groups[0].name,
+                            rows: standingsByGroup[0].slice(0, 5).map((row) => ({
+                                rank: row.rank,
+                                teamName: row.team.name,
+                                points: row.leaguePoints,
+                            })),
+                        }}
+                        shareText={`ترتيب ${featured.competition.name} — Egy Basketball`}
+                    />
+                ) : null}
+            </div>
 
             <div className="mt-4">
                 {panels.length === 1 ? (

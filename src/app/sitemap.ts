@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         routes.matches,
         routes.competitions,
         routes.teams,
+        routes.clubs,
         // Player pages stay out of the sitemap until the client approves indexing them.
         // Sections with no data in the selected dataset stay out too.
         ...(siteConfig.seo.indexPlayerPages && availability.hasPlayers
@@ -27,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         routes.privacy,
         routes.terms,
         ...entries.competitions.map((slug) => routes.competition(slug)),
+        ...entries.clubs.map((slug) => routes.club(slug)),
         ...entries.teams.map((slug) => routes.team(slug)),
         ...(siteConfig.seo.indexPlayerPages
             ? entries.players.map((id) => routes.player(id))
