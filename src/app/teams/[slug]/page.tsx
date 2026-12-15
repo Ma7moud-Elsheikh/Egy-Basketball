@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import {
-    CompetitionSkeleton,
-    CompetitionView,
-} from "@/components/competitions/competition-view";
-import { CompetitionStructuredData } from "@/components/seo/page-structured-data";
+import { TeamStructuredData } from "@/components/seo/page-structured-data";
+import { TeamPageContent, TeamPageSkeleton } from "@/components/teams/team-page-content";
 import { ArrowLeftIcon } from "@/components/ui/icons";
-import { getCompetitionBySlug } from "@/lib/data";
-import { getCompetitionFactLabels } from "@/lib/labels";
-import type { SearchParams } from "@/lib/params";
+import { getTeamBySlug } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { buildMetadata, notFoundMetadata } from "@/lib/seo";
 
@@ -20,45 +15,38 @@ export async function generateMetadata({
 }): Promise<Metadata> {
     const { slug } = await params;
 
-    const competition = await getCompetitionBySlug(slug);
-    if (!competition) return notFoundMetadata();
+    const team = await getTeamBySlug(slug);
+    if (!team) return notFoundMetadata();
 
-    const facts = getCompetitionFactLabels(competition).join(" - ");
+    const club = team.club ? ` التابع لـ${team.club.name}` : "";
 
     return buildMetadata({
-        title: competition.name,
-        description: `${competition.name} (${facts}): الترتيب والمباريات والفرق.`,
-        // The season selector (?season=...) is not a separate page, so it shares this canonical link
-        path: routes.competition(competition.slug),
+        title: team.name,
+        description: `${team.name}${club}: المباريات والنتائج والترتيب وقائمة الفريق.`,
+        path: routes.team(team.slug),
     });
 }
 
-// The route params and search params are passed down as promises and read inside <Suspense>,
-// so the back link below can be prerendered while the competition streams in.
-export default function CompetitionPage({
-    params,
-    searchParams,
-}: {
-    params: Promise<{ slug: string }>;
-    searchParams: Promise<SearchParams>;
-}) {
+// The route params are passed down as a promise and read inside <Suspense>,
+// so the back link below can be prerendered while the team streams in.
+export default function TeamPage({ params }: { params: Promise<{ slug: string }> }) {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <Link
-                href={routes.competitions}
+                href={routes.teams}
                 className="mb-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-muted transition-colors hover:text-brand"
             >
                 {/* The "forward" arrow turned around points back in a right-to-left layout */}
                 <ArrowLeftIcon className="size-4 rotate-180" />
-                العودة إلى البطولات
+                العودة إلى الفرق
             </Link>
 
-            <Suspense fallback={<CompetitionSkeleton />}>
-                <CompetitionView params={params} searchParams={searchParams} />
+            <Suspense fallback={<TeamPageSkeleton />}>
+                <TeamPageContent params={params} />
             </Suspense>
 
             <Suspense fallback={null}>
-                <CompetitionStructuredData params={params} />
+                <TeamStructuredData params={params} />
             </Suspense>
         </main>
     );
