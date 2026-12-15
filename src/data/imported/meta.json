@@ -1,0 +1,24 @@
+{
+  "batch": 1,
+  "extractedAt": "2026-12-15T12:43:10.260Z",
+  "source": "https://egybasketball.com",
+  "seasonLabel": "2026/2027",
+  "counts": {
+    "competitions": 9,
+    "groups": 21,
+    "teams": 132,
+    "clubs": 260,
+    "clubIndex": 258,
+    "participations": 104,
+    "matches": 151,
+    "publishedTables": 18,
+    "news": 24
+  },
+  "assumptions": [
+    "Scoring rules 2/1 with forfeit=0 are assumed from the published tables; official rules still need client confirmation.",
+    "Match start times are date-only on the source cards; startsAt uses midnight Africa/Cairo as a placeholder.",
+    "Teams are keyed per competition by normalized Arabic name; alternate source slugs are kept in source-refs.json.",
+    "Published standings are stored verbatim in published-standings.json because extracted match cards cover only recent rounds for some competitions; computed tables are verified against them in verify.mjs.",
+    "No player data and no full news texts were imported in this batch."
+  ]
+}

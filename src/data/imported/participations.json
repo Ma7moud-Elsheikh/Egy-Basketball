@@ -1,0 +1,522 @@
+[
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-el-obour",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-el-obour"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-ittihad-el-shorta",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-ittihad-el-shorta"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-el-shams",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-el-shams"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-nasr-city",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-nasr-city"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-san-marc",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-san-marc"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-el-tersana",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-el-tersana"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-6th-of-october",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-6th-of-october"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-el-tram",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-el-tram"
+  },
+  {
+    "id": "part-group-premier-b-men-1-premier-b-men--t-sr-premier-b-tanta",
+    "groupId": "group-premier-b-men-1",
+    "teamId": "premier-b-men--t-sr-premier-b-tanta"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-misr-lel-tameen",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-misr-lel-tameen"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-raya",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-raya"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-misr-lel-betrol",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-misr-lel-betrol"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-gezirat-el-ward",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-gezirat-el-ward"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-el-dakhleya",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-el-dakhleya"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-el-tayaran",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-el-tayaran"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-banha",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-banha"
+  },
+  {
+    "id": "part-group-premier-b-men-2-premier-b-men--t-sr-premier-b-el-kahraba",
+    "groupId": "group-premier-b-men-2",
+    "teamId": "premier-b-men--t-sr-premier-b-el-kahraba"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--t-wadi-degla",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--t-wadi-degla"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--t-6th-of-october",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--t-6th-of-october"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--club-c204",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--club-c204"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--t-misr-lel-betrol",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--t-misr-lel-betrol"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--t-el-tram",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--t-el-tram"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--t-el-qahera",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--t-el-qahera"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--t-el-ghaba",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--t-el-ghaba"
+  },
+  {
+    "id": "part-group-premier-b-women-1-premier-b-women--club-c209",
+    "groupId": "group-premier-b-women-1",
+    "teamId": "premier-b-women--club-c209"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--t-remo",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--t-remo"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--t-raya",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--t-raya"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--t-al-maadi",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--t-al-maadi"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--t-el-obour",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--t-el-obour"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--club-c213",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--club-c213"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--t-el-tayaran",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--t-el-tayaran"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--club-c143",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--club-c143"
+  },
+  {
+    "id": "part-group-premier-b-women-2-premier-b-women--club-c137",
+    "groupId": "group-premier-b-women-2",
+    "teamId": "premier-b-women--club-c137"
+  },
+  {
+    "id": "part-group-first-men-1-first-men--t-sr-first-men-abu-kebir",
+    "groupId": "group-first-men-1",
+    "teamId": "first-men--t-sr-first-men-abu-kebir"
+  },
+  {
+    "id": "part-group-first-men-1-first-men--t-sr-first-men-baladeyet-el-mahalla",
+    "groupId": "group-first-men-1",
+    "teamId": "first-men--t-sr-first-men-baladeyet-el-mahalla"
+  },
+  {
+    "id": "part-group-first-men-1-first-men--t-sr-first-men-el-ghaba",
+    "groupId": "group-first-men-1",
+    "teamId": "first-men--t-sr-first-men-el-ghaba"
+  },
+  {
+    "id": "part-group-first-men-1-first-men--t-sr-first-men-mit-alwan",
+    "groupId": "group-first-men-1",
+    "teamId": "first-men--t-sr-first-men-mit-alwan"
+  },
+  {
+    "id": "part-group-first-men-1-first-men--t-sr-first-men-kafr-el-sheikh-2",
+    "groupId": "group-first-men-1",
+    "teamId": "first-men--t-sr-first-men-kafr-el-sheikh-2"
+  },
+  {
+    "id": "part-group-first-men-2-first-men--t-sr-first-men-desouk",
+    "groupId": "group-first-men-2",
+    "teamId": "first-men--t-sr-first-men-desouk"
+  },
+  {
+    "id": "part-group-first-men-2-first-men--t-sr-first-men-al-maadi",
+    "groupId": "group-first-men-2",
+    "teamId": "first-men--t-sr-first-men-al-maadi"
+  },
+  {
+    "id": "part-group-first-men-2-first-men--t-sr-first-men-haramain-youth-center",
+    "groupId": "group-first-men-2",
+    "teamId": "first-men--t-sr-first-men-haramain-youth-center"
+  },
+  {
+    "id": "part-group-first-men-2-first-men--t-sr-first-men-horreya-youth-center",
+    "groupId": "group-first-men-2",
+    "teamId": "first-men--t-sr-first-men-horreya-youth-center"
+  },
+  {
+    "id": "part-group-first-men-2-first-men--t-sr-first-men-el-qahera",
+    "groupId": "group-first-men-2",
+    "teamId": "first-men--t-sr-first-men-el-qahera"
+  },
+  {
+    "id": "part-group-first-men-2-first-men--t-sr-first-men-nasr-youth-center",
+    "groupId": "group-first-men-2",
+    "teamId": "first-men--t-sr-first-men-nasr-youth-center"
+  },
+  {
+    "id": "part-group-first-men-3-first-men--t-sr-first-men-heliolido",
+    "groupId": "group-first-men-3",
+    "teamId": "first-men--t-sr-first-men-heliolido"
+  },
+  {
+    "id": "part-group-first-men-3-first-men--t-sr-first-men-remo",
+    "groupId": "group-first-men-3",
+    "teamId": "first-men--t-sr-first-men-remo"
+  },
+  {
+    "id": "part-group-first-men-3-first-men--t-sr-first-men-beni-suef",
+    "groupId": "group-first-men-3",
+    "teamId": "first-men--t-sr-first-men-beni-suef"
+  },
+  {
+    "id": "part-group-first-men-3-first-men--t-sr-first-men-desouk-youth-center",
+    "groupId": "group-first-men-3",
+    "teamId": "first-men--t-sr-first-men-desouk-youth-center"
+  },
+  {
+    "id": "part-group-first-men-3-first-men--t-sr-first-men-sharkia",
+    "groupId": "group-first-men-3",
+    "teamId": "first-men--t-sr-first-men-sharkia"
+  },
+  {
+    "id": "part-group-first-men-3-first-men--t-sr-first-men-ghazl-el-mahalla",
+    "groupId": "group-first-men-3",
+    "teamId": "first-men--t-sr-first-men-ghazl-el-mahalla"
+  },
+  {
+    "id": "part-group-first-men-4-first-men--t-mallawi",
+    "groupId": "group-first-men-4",
+    "teamId": "first-men--t-mallawi"
+  },
+  {
+    "id": "part-group-first-men-4-first-men--t-aswan",
+    "groupId": "group-first-men-4",
+    "teamId": "first-men--t-aswan"
+  },
+  {
+    "id": "part-group-first-men-4-first-men--t-kima",
+    "groupId": "group-first-men-4",
+    "teamId": "first-men--t-kima"
+  },
+  {
+    "id": "part-group-first-men-4-first-men--t-muslimeen-qena",
+    "groupId": "group-first-men-4",
+    "teamId": "first-men--t-muslimeen-qena"
+  },
+  {
+    "id": "part-group-first-men-4-first-men--t-qus-sugar",
+    "groupId": "group-first-men-4",
+    "teamId": "first-men--t-qus-sugar"
+  },
+  {
+    "id": "part-group-first-men-4-first-men--t-assiut-sporting-2",
+    "groupId": "group-first-men-4",
+    "teamId": "first-men--t-assiut-sporting-2"
+  },
+  {
+    "id": "part-group-first-men-4-first-men--t-sohag",
+    "groupId": "group-first-men-4",
+    "teamId": "first-men--t-sohag"
+  },
+  {
+    "id": "part-group-first-women-1-first-women--t-sr-first-women-markaz-shabab-el-gezira",
+    "groupId": "group-first-women-1",
+    "teamId": "first-women--t-sr-first-women-markaz-shabab-el-gezira"
+  },
+  {
+    "id": "part-group-first-women-1-first-women--t-sr-first-women-zayed-united",
+    "groupId": "group-first-women-1",
+    "teamId": "first-women--t-sr-first-women-zayed-united"
+  },
+  {
+    "id": "part-group-first-women-1-first-women--t-sr-first-women-green-hills",
+    "groupId": "group-first-women-1",
+    "teamId": "first-women--t-sr-first-women-green-hills"
+  },
+  {
+    "id": "part-group-first-women-1-first-women--t-sr-first-women-hadayek-el-ahram",
+    "groupId": "group-first-women-1",
+    "teamId": "first-women--t-sr-first-women-hadayek-el-ahram"
+  },
+  {
+    "id": "part-group-first-women-1-first-women--t-sr-first-women-ittihad-el-shorta",
+    "groupId": "group-first-women-1",
+    "teamId": "first-women--t-sr-first-women-ittihad-el-shorta"
+  },
+  {
+    "id": "part-group-first-women-1-first-women--t-sr-first-women-olympic-champion",
+    "groupId": "group-first-women-1",
+    "teamId": "first-women--t-sr-first-women-olympic-champion"
+  },
+  {
+    "id": "part-group-first-women-2-first-women--t-sr-first-women-tagamoa-heights",
+    "groupId": "group-first-women-2",
+    "teamId": "first-women--t-sr-first-women-tagamoa-heights"
+  },
+  {
+    "id": "part-group-first-women-2-first-women--t-sr-first-women-obour-youth-center",
+    "groupId": "group-first-women-2",
+    "teamId": "first-women--t-sr-first-women-obour-youth-center"
+  },
+  {
+    "id": "part-group-first-women-2-first-women--t-sr-first-women-el-nasr",
+    "groupId": "group-first-women-2",
+    "teamId": "first-women--t-sr-first-women-el-nasr"
+  },
+  {
+    "id": "part-group-first-women-2-first-women--t-sr-first-women-heliolido",
+    "groupId": "group-first-women-2",
+    "teamId": "first-women--t-sr-first-women-heliolido"
+  },
+  {
+    "id": "part-group-first-women-2-first-women--t-sr-first-women-katameya-petrosport",
+    "groupId": "group-first-women-2",
+    "teamId": "first-women--t-sr-first-women-katameya-petrosport"
+  },
+  {
+    "id": "part-group-first-women-2-first-women--t-sr-first-women-markaz-shabab-el-tagamoa-el-awal",
+    "groupId": "group-first-women-2",
+    "teamId": "first-women--t-sr-first-women-markaz-shabab-el-tagamoa-el-awal"
+  },
+  {
+    "id": "part-group-first-women-3-first-women--t-sr-first-women-tanta",
+    "groupId": "group-first-women-3",
+    "teamId": "first-women--t-sr-first-women-tanta"
+  },
+  {
+    "id": "part-group-first-women-3-first-women--t-sr-first-women-muslimeen-banha",
+    "groupId": "group-first-women-3",
+    "teamId": "first-women--t-sr-first-women-muslimeen-banha"
+  },
+  {
+    "id": "part-group-first-women-3-first-women--t-sr-first-women-el-hewar",
+    "groupId": "group-first-women-3",
+    "teamId": "first-women--t-sr-first-women-el-hewar"
+  },
+  {
+    "id": "part-group-first-women-3-first-women--t-sr-first-women-baladeyet-el-mahalla",
+    "groupId": "group-first-women-3",
+    "teamId": "first-women--t-sr-first-women-baladeyet-el-mahalla"
+  },
+  {
+    "id": "part-group-first-women-3-first-women--t-sr-first-women-city-club-banha",
+    "groupId": "group-first-women-3",
+    "teamId": "first-women--t-sr-first-women-city-club-banha"
+  },
+  {
+    "id": "part-group-first-women-3-first-women--t-sr-first-women-hay-qebly-youth-center",
+    "groupId": "group-first-women-3",
+    "teamId": "first-women--t-sr-first-women-hay-qebly-youth-center"
+  },
+  {
+    "id": "part-group-first-women-4-first-women--t-sr-first-women-al-ittihad",
+    "groupId": "group-first-women-4",
+    "teamId": "first-women--t-sr-first-women-al-ittihad"
+  },
+  {
+    "id": "part-group-first-women-4-first-women--t-sr-first-women-el-montaser",
+    "groupId": "group-first-women-4",
+    "teamId": "first-women--t-sr-first-women-el-montaser"
+  },
+  {
+    "id": "part-group-first-women-4-first-women--t-sr-first-women-markaz-shabab-al-haramain",
+    "groupId": "group-first-women-4",
+    "teamId": "first-women--t-sr-first-women-markaz-shabab-al-haramain"
+  },
+  {
+    "id": "part-group-first-women-4-first-women--t-sr-first-women-mit-alwan",
+    "groupId": "group-first-women-4",
+    "teamId": "first-women--t-sr-first-women-mit-alwan"
+  },
+  {
+    "id": "part-group-first-women-4-first-women--t-sr-first-women-el-daher",
+    "groupId": "group-first-women-4",
+    "teamId": "first-women--t-sr-first-women-el-daher"
+  },
+  {
+    "id": "part-group-first-women-4-first-women--t-sr-first-women-desouk",
+    "groupId": "group-first-women-4",
+    "teamId": "first-women--t-sr-first-women-desouk"
+  },
+  {
+    "id": "part-group-first-women-5-first-women--t-sr-first-women-el-safwa",
+    "groupId": "group-first-women-5",
+    "teamId": "first-women--t-sr-first-women-el-safwa"
+  },
+  {
+    "id": "part-group-first-women-5-first-women--t-sr-first-women-el-merreikh",
+    "groupId": "group-first-women-5",
+    "teamId": "first-women--t-sr-first-women-el-merreikh"
+  },
+  {
+    "id": "part-group-first-women-5-first-women--t-sr-first-women-capsy",
+    "groupId": "group-first-women-5",
+    "teamId": "first-women--t-sr-first-women-capsy"
+  },
+  {
+    "id": "part-group-first-women-5-first-women--t-sr-first-women-el-mostaqbal",
+    "groupId": "group-first-women-5",
+    "teamId": "first-women--t-sr-first-women-el-mostaqbal"
+  },
+  {
+    "id": "part-group-first-women-5-first-women--t-sr-first-women-suez-select",
+    "groupId": "group-first-women-5",
+    "teamId": "first-women--t-sr-first-women-suez-select"
+  },
+  {
+    "id": "part-group-first-women-5-first-women--t-sr-first-women-ramses",
+    "groupId": "group-first-women-5",
+    "teamId": "first-women--t-sr-first-women-ramses"
+  },
+  {
+    "id": "part-group-first-women-6-first-women--club-assiut-sporting",
+    "groupId": "group-first-women-6",
+    "teamId": "first-women--club-assiut-sporting"
+  },
+  {
+    "id": "part-group-first-women-6-first-women--سيدي-عبد-الرحيم",
+    "groupId": "group-first-women-6",
+    "teamId": "first-women--سيدي-عبد-الرحيم"
+  },
+  {
+    "id": "part-group-first-women-6-first-women--t-sohag",
+    "groupId": "group-first-women-6",
+    "teamId": "first-women--t-sohag"
+  },
+  {
+    "id": "part-group-first-women-6-first-women--t-team-387",
+    "groupId": "group-first-women-6",
+    "teamId": "first-women--t-team-387"
+  },
+  {
+    "id": "part-group-wbla-2026-1-wbla-2026--wbla-team-615",
+    "groupId": "group-wbla-2026-1",
+    "teamId": "wbla-2026--wbla-team-615"
+  },
+  {
+    "id": "part-group-wbla-2026-1-wbla-2026--wbla-team-617",
+    "groupId": "group-wbla-2026-1",
+    "teamId": "wbla-2026--wbla-team-617"
+  },
+  {
+    "id": "part-group-wbla-2026-1-wbla-2026--wbla-team-616",
+    "groupId": "group-wbla-2026-1",
+    "teamId": "wbla-2026--wbla-team-616"
+  },
+  {
+    "id": "part-group-wbla-2026-1-wbla-2026--wbla-team-618",
+    "groupId": "group-wbla-2026-1",
+    "teamId": "wbla-2026--wbla-team-618"
+  },
+  {
+    "id": "part-group-wbla-2026-2-wbla-2026--wbla-team-622",
+    "groupId": "group-wbla-2026-2",
+    "teamId": "wbla-2026--wbla-team-622"
+  },
+  {
+    "id": "part-group-wbla-2026-2-wbla-2026--wbla-team-619",
+    "groupId": "group-wbla-2026-2",
+    "teamId": "wbla-2026--wbla-team-619"
+  },
+  {
+    "id": "part-group-wbla-2026-2-wbla-2026--wbla-team-621",
+    "groupId": "group-wbla-2026-2",
+    "teamId": "wbla-2026--wbla-team-621"
+  },
+  {
+    "id": "part-group-wbla-2026-2-wbla-2026--wbla-team-620",
+    "groupId": "group-wbla-2026-2",
+    "teamId": "wbla-2026--wbla-team-620"
+  },
+  {
+    "id": "part-group-wbla-2026-3-wbla-2026--wbla-team-623",
+    "groupId": "group-wbla-2026-3",
+    "teamId": "wbla-2026--wbla-team-623"
+  },
+  {
+    "id": "part-group-wbla-2026-3-wbla-2026--wbla-team-625",
+    "groupId": "group-wbla-2026-3",
+    "teamId": "wbla-2026--wbla-team-625"
+  },
+  {
+    "id": "part-group-wbla-2026-3-wbla-2026--wbla-team-626",
+    "groupId": "group-wbla-2026-3",
+    "teamId": "wbla-2026--wbla-team-626"
+  },
+  {
+    "id": "part-group-wbla-2026-3-wbla-2026--wbla-team-624",
+    "groupId": "group-wbla-2026-3",
+    "teamId": "wbla-2026--wbla-team-624"
+  }
+]

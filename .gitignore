@@ -43,3 +43,6 @@ next-env.d.ts
 !.env.example
 
 design-source/
+
+# migration raw-page cache (never commit)
+/.migration-cache/

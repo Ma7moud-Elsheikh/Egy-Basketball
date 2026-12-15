@@ -1,0 +1,209 @@
+[
+  {
+    "id": "stage-premier-men-main",
+    "seasonId": "season-premier-men-2026-2027",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-premier-women-main",
+    "seasonId": "season-premier-women-2026-2027",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-premier-b-men-main",
+    "seasonId": "season-premier-b-men-2026-2027",
+    "name": "الدوري",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-premier-b-women-main",
+    "seasonId": "season-premier-b-women-2026-2027",
+    "name": "الدوري",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-first-men-main",
+    "seasonId": "season-first-men-2026-2027",
+    "name": "الدوري",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-first-women-main",
+    "seasonId": "season-first-women-2026-2027",
+    "name": "الدوري",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-men-senior-main",
+    "seasonId": "season-men-senior-2026-2027",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-super-cup-main",
+    "seasonId": "season-super-cup-2026-2027",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  },
+  {
+    "id": "stage-wbla-2026-main",
+    "seasonId": "season-wbla-2026-2026-2027",
+    "name": "الدوري",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null
+  }
+]

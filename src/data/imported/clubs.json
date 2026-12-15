@@ -1,0 +1,2602 @@
+[
+  {
+    "id": "club-c204",
+    "slug": "club-c204",
+    "name": "أصحاب الجياد",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c209",
+    "slug": "club-c209",
+    "name": "القناة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c213",
+    "slug": "club-c213",
+    "name": "مركز شباب سموحة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c143",
+    "slug": "club-c143",
+    "name": "الرواد",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c137",
+    "slug": "club-c137",
+    "name": "الشيخ زايد",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c126",
+    "slug": "club-c126",
+    "name": "صيد الدقي",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c128",
+    "slug": "club-c128",
+    "name": "نيو جيزة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-tersana",
+    "slug": "club-el-tersana",
+    "name": "الترسانة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-assiut-sporting",
+    "slug": "club-assiut-sporting",
+    "name": "أسيوط الرياضي",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-petrojet",
+    "slug": "club-petrojet",
+    "name": "بتروجيت",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-talaea-el-gaish-club",
+    "slug": "club-talaea-el-gaish-club",
+    "name": "طلائع الجيش",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-6th-of-october",
+    "slug": "club-6th-of-october",
+    "name": "6 أكتوبر الجيزة 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-abu-kebir",
+    "slug": "club-abu-kebir",
+    "name": "أبو كبير الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-aswan",
+    "slug": "club-aswan",
+    "name": "أسوان غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c154",
+    "slug": "club-c154",
+    "name": "ألعاب دمنهور البحيرة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-police-union-club",
+    "slug": "club-police-union-club",
+    "name": "اتحاد الشرطة القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-olympi",
+    "slug": "club-alex-olympi",
+    "name": "الأوليمبي الإسكندرية 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-ittihad-alexandria",
+    "slug": "club-ittihad-alexandria",
+    "name": "الاتحاد السكندري الإسكندرية 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c1",
+    "slug": "club-c1",
+    "name": "الاهلي القاهرة 7 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-olympic-champion",
+    "slug": "club-olympic-champion",
+    "name": "البطل الأولمبي الجيزة 6 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c138",
+    "slug": "club-c138",
+    "name": "البنك الأهلي الجيزة 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c56",
+    "slug": "club-c56",
+    "name": "التجمع هايتس القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-tram",
+    "slug": "club-alex-tram",
+    "name": "الترام الإسكندرية 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c6",
+    "slug": "club-c6",
+    "name": "الجزيرة القاهرة 7 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-giyad",
+    "slug": "club-alex-el-giyad",
+    "name": "الجياد الإسكندرية 6 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-hewar",
+    "slug": "club-el-hewar",
+    "name": "الحوار الدقهلية ودمياط 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-dakhleya",
+    "slug": "club-el-dakhleya",
+    "name": "الداخلية القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c127",
+    "slug": "club-c127",
+    "name": "الزمالك الجيزة 9 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-zohour-club",
+    "slug": "club-zohour-club",
+    "name": "الزهور القاهرة 6 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-railways-club",
+    "slug": "club-railways-club",
+    "name": "السكة الحديد القاهرة 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-sharkia",
+    "slug": "club-sharkia",
+    "name": "الشرقيه الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-shams",
+    "slug": "club-el-shams",
+    "name": "الشمس القاهرة 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-safwa",
+    "slug": "club-el-safwa",
+    "name": "الصفوة الشرقية 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-seid",
+    "slug": "club-alex-el-seid",
+    "name": "الصيد الإسكندرية 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-aviation-club",
+    "slug": "club-aviation-club",
+    "name": "الطيران القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c106",
+    "slug": "club-c106",
+    "name": "العبور القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-ghaba-club",
+    "slug": "club-el-ghaba-club",
+    "name": "الغابة القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-hurghada",
+    "slug": "club-hurghada",
+    "name": "الغردقة قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c13",
+    "slug": "club-c13",
+    "name": "القاهرة القاهرة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c60",
+    "slug": "club-c60",
+    "name": "الكهرباء القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-merreikh",
+    "slug": "club-el-merreikh",
+    "name": "المريخ بورسعيد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-mostaqbal",
+    "slug": "club-el-mostaqbal",
+    "name": "المستقبل بورسعيد 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-al-maadi",
+    "slug": "club-al-maadi",
+    "name": "المعادي القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-montasser",
+    "slug": "club-alex-el-montasser",
+    "name": "المنتصر الإسكندرية 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c264",
+    "slug": "club-c264",
+    "name": "الموهوبين أسيوط أسيوط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c12",
+    "slug": "club-c12",
+    "name": "النصر القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c9",
+    "slug": "club-c9",
+    "name": "بتروسبورت القاهرة 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-baladeyet-el-mahalla",
+    "slug": "club-baladeyet-el-mahalla",
+    "name": "بلدية المحلة الغربية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-banha",
+    "slug": "club-banha",
+    "name": "بنها غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-beni-suef",
+    "slug": "club-beni-suef",
+    "name": "بني سويف غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-green-hills",
+    "slug": "club-green-hills",
+    "name": "جرين هيلز القاهرة 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-gezirat-el-ward",
+    "slug": "club-gezirat-el-ward",
+    "name": "جزيرة الورد الدقهلية ودمياط 9 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-hadayek-el-ahram",
+    "slug": "club-hadayek-el-ahram",
+    "name": "حدائق الأهرام الجيزة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-raya",
+    "slug": "club-alex-raya",
+    "name": "راية الإسكندرية 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-ramses",
+    "slug": "club-ramses",
+    "name": "رمسيس بورسعيد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-remo",
+    "slug": "club-remo",
+    "name": "ريمو الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-zayed-united",
+    "slug": "club-zayed-united",
+    "name": "زايد يونايتد الجيزة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-sporting",
+    "slug": "club-alex-sporting",
+    "name": "سبورتنج الإسكندرية 8 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-qus-sugar",
+    "slug": "club-qus-sugar",
+    "name": "سكر قوص قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-smouha",
+    "slug": "club-alex-smouha",
+    "name": "سموحة الإسكندرية 7 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-sohag",
+    "slug": "club-sohag",
+    "name": "سوهاج غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-city-club-banha",
+    "slug": "club-city-club-banha",
+    "name": "سيتي كلوب بنها القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-tanta",
+    "slug": "club-tanta",
+    "name": "طنطا الغربية 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-ghazl-el-mahalla",
+    "slug": "club-ghazl-el-mahalla",
+    "name": "غزل المحلة الغربية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-qarun",
+    "slug": "club-qarun",
+    "name": "قارون غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-capsy",
+    "slug": "club-capsy",
+    "name": "كابسي بورسعيد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-kafr-el-sheikh-2",
+    "slug": "club-kafr-el-sheikh-2",
+    "name": "كفرالشيخ كفرالشيخ 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-kima",
+    "slug": "club-kima",
+    "name": "كيما غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c3",
+    "slug": "club-c3",
+    "name": "مدينة نصر القاهرة 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-first-tagamoa-youth-center",
+    "slug": "club-first-tagamoa-youth-center",
+    "name": "مركز شباب التجمع الأول القاهرة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c342",
+    "slug": "club-c342",
+    "name": "مركز شباب التنمية بالمنصورة الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c341",
+    "slug": "club-c341",
+    "name": "مركز شباب التوفيق الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-gezira-youth-center",
+    "slug": "club-gezira-youth-center",
+    "name": "مركز شباب الجزيرة الجيزة 8 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-m-sh-el-haramein",
+    "slug": "club-alex-m-sh-el-haramein",
+    "name": "مركز شباب الحرمين الإسكندرية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-horreya-youth-center",
+    "slug": "club-horreya-youth-center",
+    "name": "مركز شباب الحرية البحيرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-m-sh-el-obour",
+    "slug": "club-alex-m-sh-el-obour",
+    "name": "مركز شباب العبور غير محدد 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-nasr-youth-center",
+    "slug": "club-nasr-youth-center",
+    "name": "مركز شباب النصر البحيرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-hay-qebly-youth-center",
+    "slug": "club-hay-qebly-youth-center",
+    "name": "مركز شباب حي قبلي غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-desouk-youth-center",
+    "slug": "club-desouk-youth-center",
+    "name": "مركز شباب دسوق كفرالشيخ 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-m-sh-smouha",
+    "slug": "club-alex-m-sh-smouha",
+    "name": "مركز شباب سموحة الإسكندرية 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c265",
+    "slug": "club-c265",
+    "name": "مركز شباب قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c223",
+    "slug": "club-c223",
+    "name": "مسلمين أرمنت قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-muslimeen-banha",
+    "slug": "club-muslimeen-banha",
+    "name": "مسلمين بنها غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-muslimeen-qena",
+    "slug": "club-muslimeen-qena",
+    "name": "مسلمين قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-misr-petroleum-club",
+    "slug": "club-misr-petroleum-club",
+    "name": "مصر للبترول القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-misr-insurance-club",
+    "slug": "club-misr-insurance-club",
+    "name": "مصر للتامين القاهرة 6 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-mallawi",
+    "slug": "club-mallawi",
+    "name": "ملوي غير محدد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-suez-select",
+    "slug": "club-suez-select",
+    "name": "منتخب السويس السويس والإسماعيلية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-mit-alwan",
+    "slug": "club-mit-alwan",
+    "name": "ميت علوان كفرالشيخ 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c252",
+    "slug": "club-c252",
+    "name": "نادي دسوق كفرالشيخ 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c325",
+    "slug": "club-c325",
+    "name": "نادي دمياط الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-heliopolis-club",
+    "slug": "club-heliopolis-club",
+    "name": "هليوبوليس القاهرة 6 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-heliolido-club",
+    "slug": "club-heliolido-club",
+    "name": "هليوليدو القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-wadi-degla",
+    "slug": "club-alex-wadi-degla",
+    "name": "وادي دجلة الجيزة 7 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c235",
+    "slug": "club-c235",
+    "name": "التوفيقية للتنس غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c232",
+    "slug": "club-c232",
+    "name": "الجونة غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c236",
+    "slug": "club-c236",
+    "name": "الصيد المصري غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c227",
+    "slug": "club-c227",
+    "name": "المصري غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c238",
+    "slug": "club-c238",
+    "name": "المعادي الرياضي واليخت غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c229",
+    "slug": "club-c229",
+    "name": "المنيا غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c237",
+    "slug": "club-c237",
+    "name": "اليخت المصري غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c243",
+    "slug": "club-c243",
+    "name": "بتروجت غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c242",
+    "slug": "club-c242",
+    "name": "بترول أسيوط غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c234",
+    "slug": "club-c234",
+    "name": "حرس الحدود غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c241",
+    "slug": "club-c241",
+    "name": "سيراميكا كليوباترا غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c239",
+    "slug": "club-c239",
+    "name": "قضاة مصر غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c231",
+    "slug": "club-c231",
+    "name": "مصر للمقاصة غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c219",
+    "slug": "club-c219",
+    "name": "نادي الجمهورية بشبين الكوم غير محدد 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c374",
+    "slug": "club-c374",
+    "name": "منتخب أنجولا منتخب وطني",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c372",
+    "slug": "club-c372",
+    "name": "منتخب أوغندا منتخب وطني",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c368",
+    "slug": "club-c368",
+    "name": "منتخب زامبيا منتخب وطني",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c373",
+    "slug": "club-c373",
+    "name": "منتخب كينيا منتخب وطني",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c369",
+    "slug": "club-c369",
+    "name": "منتخب مالي منتخب وطني",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c367",
+    "slug": "club-c367",
+    "name": "منتخب مصر منتخب وطني",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c61",
+    "slug": "club-c61",
+    "name": "15 مايو القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c357",
+    "slug": "club-c357",
+    "name": "APR إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c132",
+    "slug": "club-c132",
+    "name": "أبو الهول الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c257",
+    "slug": "club-c257",
+    "name": "أكاديمية زون كفرالشيخ 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c322",
+    "slug": "club-c322",
+    "name": "أكاديمية فيبا ستارز الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c248",
+    "slug": "club-c248",
+    "name": "أكتوبر الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c358",
+    "slug": "club-c358",
+    "name": "أول أغسطس إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c360",
+    "slug": "club-c360",
+    "name": "إم إف إم كوينز إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c244",
+    "slug": "club-c244",
+    "name": "إنبي القاهرة 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c259",
+    "slug": "club-c259",
+    "name": "اتحاد دسوق كفرالشيخ 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c83",
+    "slug": "club-c83",
+    "name": "اكاديمية GMG القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c287",
+    "slug": "club-c287",
+    "name": "الأكاديمية العربية أولمبياد الجامعات المصرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c275",
+    "slug": "club-c275",
+    "name": "الألومنيوم قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c288",
+    "slug": "club-c288",
+    "name": "الأمريكية أولمبياد الجامعات المصرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-anfoushi",
+    "slug": "club-alex-anfoushi",
+    "name": "الأنفوشي الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c245",
+    "slug": "club-c245",
+    "name": "الأهلي القاهرة 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c284",
+    "slug": "club-c284",
+    "name": "الإسكندرية أولمبياد الجامعات المصرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c228",
+    "slug": "club-c228",
+    "name": "الإسماعيلي السويس والإسماعيلية 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c174",
+    "slug": "club-c174",
+    "name": "الإعلاميين الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c145",
+    "slug": "club-c145",
+    "name": "الابراهيمية الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-military-production-club",
+    "slug": "club-military-production-club",
+    "name": "الانتاج الحربي القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c147",
+    "slug": "club-c147",
+    "name": "التجديف بورسعيد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c290",
+    "slug": "club-c290",
+    "name": "التعليم العالي أولمبياد الجامعات المصرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c157",
+    "slug": "club-c157",
+    "name": "التوفيقية الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-gehad",
+    "slug": "club-alex-el-gehad",
+    "name": "الجهاد الإسكندرية 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-gaish",
+    "slug": "club-alex-el-gaish",
+    "name": "الجيش الإسكندرية 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c247",
+    "slug": "club-c247",
+    "name": "الخمائل الجيزة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c279",
+    "slug": "club-c279",
+    "name": "الرياضات البحرية قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-zohour",
+    "slug": "club-zohour",
+    "name": "الزهور التجمع القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c150",
+    "slug": "club-c150",
+    "name": "الشبان بورسعيد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-shubban-muslimeen",
+    "slug": "club-alex-shubban-muslimeen",
+    "name": "الشبان المسلمين الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-ymca",
+    "slug": "club-ymca",
+    "name": "الشبان المسيحية القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c159",
+    "slug": "club-c159",
+    "name": "الشرقية للدخان الجيزة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c350",
+    "slug": "club-c350",
+    "name": "الصندوق الوطني الكونغولي CNSS إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c285",
+    "slug": "club-c285",
+    "name": "الصينية أولمبياد الجامعات المصرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-el-daher-2",
+    "slug": "club-el-daher-2",
+    "name": "الظاهر القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c346",
+    "slug": "club-c346",
+    "name": "العبد الغربية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-fath",
+    "slug": "club-alex-el-fath",
+    "name": "الفتح الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c57",
+    "slug": "club-c57",
+    "name": "القاهرة الجديدة القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c278",
+    "slug": "club-c278",
+    "name": "المدينة المنورة قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-muslimeen",
+    "slug": "club-alex-el-muslimeen",
+    "name": "المسلمين الإسكندرية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-maseehiya",
+    "slug": "club-alex-el-maseehiya",
+    "name": "المسيحية الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c171",
+    "slug": "club-c171",
+    "name": "المشروع القومي بورسعيد 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c176",
+    "slug": "club-c176",
+    "name": "المشروع القومي للبطل الاولمبي الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c31",
+    "slug": "club-c31",
+    "name": "المصرية الاتصالات القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c22",
+    "slug": "club-c22",
+    "name": "المصرية للاتصالات القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-arab-contractors-club",
+    "slug": "club-arab-contractors-club",
+    "name": "المقاولون العرب القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c49",
+    "slug": "club-c49",
+    "name": "المقطم القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c225",
+    "slug": "club-c225",
+    "name": "الموهوبين الغربية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-nubi-el-aam",
+    "slug": "club-alex-el-nubi-el-aam",
+    "name": "النوبي العام الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c63",
+    "slug": "club-c63",
+    "name": "النيل القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-el-yakhet",
+    "slug": "club-alex-el-yakhet",
+    "name": "اليخت الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c78",
+    "slug": "club-c78",
+    "name": "ايروسبورت القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c250",
+    "slug": "club-c250",
+    "name": "بالم هيلز الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c352",
+    "slug": "club-c352",
+    "name": "بريف هارتس Bravehearts إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-platinum-club",
+    "slug": "club-platinum-club",
+    "name": "بلاتينيوم القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c166",
+    "slug": "club-c166",
+    "name": "بلبيس الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c168",
+    "slug": "club-c168",
+    "name": "بيجاسوس الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c233",
+    "slug": "club-c233",
+    "name": "بيراميدز القاهرة 0 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c100",
+    "slug": "club-c100",
+    "name": "تاجان القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-tarbeya-riyadia",
+    "slug": "club-alex-tarbeya-riyadia",
+    "name": "تربية رياضية الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c334",
+    "slug": "club-c334",
+    "name": "ترسانة السويس البحرية السويس والإسماعيلية 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c253",
+    "slug": "club-c253",
+    "name": "تنمية شبابية دسوق كفرالشيخ 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-thomas-el-nubi",
+    "slug": "club-alex-thomas-el-nubi",
+    "name": "توماس النوبي الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c327",
+    "slug": "club-c327",
+    "name": "جامعة المنصورة الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-golf-city",
+    "slug": "club-golf-city",
+    "name": "جولف سيتي القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c58",
+    "slug": "club-c58",
+    "name": "حلوان القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c32",
+    "slug": "club-c32",
+    "name": "دجلة المعادي القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-degla-palms",
+    "slug": "club-degla-palms",
+    "name": "دجلة النخيل القاهرة 7 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c351",
+    "slug": "club-c351",
+    "name": "رابطة الأصدقاء لكرة السلة FBA إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c54",
+    "slug": "club-c54",
+    "name": "رويال القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c27",
+    "slug": "club-c27",
+    "name": "ريباوند القاهرة 5 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c356",
+    "slug": "club-c356",
+    "name": "ريج REG إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-rio",
+    "slug": "club-alex-rio",
+    "name": "ريو الإسكندرية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c91",
+    "slug": "club-c91",
+    "name": "زد القاهرة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-zed",
+    "slug": "club-zed",
+    "name": "زد أبيض القاهرة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-saint-mark",
+    "slug": "club-alex-saint-mark",
+    "name": "سان مارك الإسكندرية 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c318",
+    "slug": "club-c318",
+    "name": "ستاد المنصورة الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c173",
+    "slug": "club-c173",
+    "name": "سكر الحوامدية الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-sodic",
+    "slug": "club-sodic",
+    "name": "سوديك الجيزة 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c348",
+    "slug": "club-c348",
+    "name": "سيتي طنطا الغربية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c62",
+    "slug": "club-c62",
+    "name": "سيتي كلوب القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-city-club-shorouk",
+    "slug": "club-city-club-shorouk",
+    "name": "سيتي كلوب الشروق القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-city-club-beni-suef",
+    "slug": "club-city-club-beni-suef",
+    "name": "سيتي كلوب بني سويف القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c270",
+    "slug": "club-c270",
+    "name": "ش م أرمنت قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c281",
+    "slug": "club-c281",
+    "name": "ش م الغردقة قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c269",
+    "slug": "club-c269",
+    "name": "ش م قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c324",
+    "slug": "club-c324",
+    "name": "شباب بلقاس الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c155",
+    "slug": "club-c155",
+    "name": "صيد أكتوبر الجيزة 4 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-sayd-el-katameya-2",
+    "slug": "club-sayd-el-katameya-2",
+    "name": "صيد القطامية القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-toukh",
+    "slug": "club-toukh",
+    "name": "طوخ القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c142",
+    "slug": "club-c142",
+    "name": "ع بجامعة الزقازيق الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c289",
+    "slug": "club-c289",
+    "name": "عين شمس أولمبياد الجامعات المصرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c175",
+    "slug": "club-c175",
+    "name": "غار حراء الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c332",
+    "slug": "club-c332",
+    "name": "غزل السويس السويس والإسماعيلية 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c359",
+    "slug": "club-c359",
+    "name": "فاب FAP إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c354",
+    "slug": "club-c354",
+    "name": "فاير بول FireBall إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c317",
+    "slug": "club-c317",
+    "name": "فيبا ستارز الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c353",
+    "slug": "club-c353",
+    "name": "فيروفياريو دي مابوتو إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c343",
+    "slug": "club-c343",
+    "name": "كفر الزيات الغربية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-code",
+    "slug": "club-code",
+    "name": "كود القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c226",
+    "slug": "club-c226",
+    "name": "ماتريكس الغربية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c59",
+    "slug": "club-c59",
+    "name": "مدينتي القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c335",
+    "slug": "club-c335",
+    "name": "مركز المدينة للتنمية الشبابية السويس والإسماعيلية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c153",
+    "slug": "club-c153",
+    "name": "مركز شباب أبو حمص البحيرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c164",
+    "slug": "club-c164",
+    "name": "مركز شباب أبو كبير الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c271",
+    "slug": "club-c271",
+    "name": "مركز شباب الأقصر قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-m-sh-anfoushi",
+    "slug": "club-alex-m-sh-anfoushi",
+    "name": "مركز شباب الأنفوشي الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c333",
+    "slug": "club-c333",
+    "name": "مركز شباب السلام بالسويس السويس والإسماعيلية 2 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-m-sh-el-shalalat",
+    "slug": "club-alex-m-sh-el-shalalat",
+    "name": "مركز شباب الشلالات الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-markaz-shabab-el-shamarka",
+    "slug": "club-markaz-shabab-el-shamarka",
+    "name": "مركز شباب الشمارقة القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-markaz-shabab-el-qahera-el-gedida",
+    "slug": "club-markaz-shabab-el-qahera-el-gedida",
+    "name": "مركز شباب القاهرة الجديدة القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-m-sh-el-maamoura",
+    "slug": "club-alex-m-sh-el-maamoura",
+    "name": "مركز شباب المعمورة الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c140",
+    "slug": "club-c140",
+    "name": "مركز شباب بحري الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c165",
+    "slug": "club-c165",
+    "name": "مركز شباب ت فاقوس الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c169",
+    "slug": "club-c169",
+    "name": "مركز شباب ت ناصر الشرقية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c321",
+    "slug": "club-c321",
+    "name": "مركز شباب دمياط الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c167",
+    "slug": "club-c167",
+    "name": "مركز شباب رشيد البحيرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c323",
+    "slug": "club-c323",
+    "name": "مركز شباب ستاد المنصورة الدقهلية ودمياط 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c277",
+    "slug": "club-c277",
+    "name": "مركز شباب سيدي عبد الرحيم قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c272",
+    "slug": "club-c272",
+    "name": "مركز شباب محافظة قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-markaz-shabab-manshiet-el-tahrir",
+    "slug": "club-markaz-shabab-manshiet-el-tahrir",
+    "name": "مركز شباب منشية التحرير القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c50",
+    "slug": "club-c50",
+    "name": "مركز شبابالتجمع الاول القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c29",
+    "slug": "club-c29",
+    "name": "مركز شبابالجزيرة القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c77",
+    "slug": "club-c77",
+    "name": "مركز شبابصقر قريش القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c79",
+    "slug": "club-c79",
+    "name": "مركز شبابمنشية التحرير القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c224",
+    "slug": "club-c224",
+    "name": "مسلمين أسيوط أسيوط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c262",
+    "slug": "club-c262",
+    "name": "مسيحية أسيوط أسيوط 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c286",
+    "slug": "club-c286",
+    "name": "مصر الدولية أولمبياد الجامعات المصرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c249",
+    "slug": "club-c249",
+    "name": "مصر للتأمين أكتوبر الجيزة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c320",
+    "slug": "club-c320",
+    "name": "منية النصر الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c274",
+    "slug": "club-c274",
+    "name": "موهوبين البحر الأحمر قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c319",
+    "slug": "club-c319",
+    "name": "ميت غمر الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c129",
+    "slug": "club-c129",
+    "name": "مينا سبورتنج الجيزة 6 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c282",
+    "slug": "club-c282",
+    "name": "نادي الغردقة الرياضي قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c326",
+    "slug": "club-c326",
+    "name": "نادي المنصورة الدقهلية ودمياط 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c139",
+    "slug": "club-c139",
+    "name": "نادي النادي الجيزة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c258",
+    "slug": "club-c258",
+    "name": "نادي بيلا كفرالشيخ 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c251",
+    "slug": "club-c251",
+    "name": "نادي سيتي كفرالشيخ 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c280",
+    "slug": "club-c280",
+    "name": "نادي شدوان قنا والأقصر والبحر الأحمر 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-alex-nogoum-el-nasr",
+    "slug": "club-alex-nogoum-el-nasr",
+    "name": "نجوم النصر الإسكندرية 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c51",
+    "slug": "club-c51",
+    "name": "هليوبوليس الشروق القاهرة 3 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c107",
+    "slug": "club-c107",
+    "name": "هليوبوليس ب القاهرة 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c355",
+    "slug": "club-c355",
+    "name": "هيئة الموانئ الكيني KPA إفريقيا 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c331",
+    "slug": "club-c331",
+    "name": "هيئة قناة السويس السويس والإسماعيلية 6 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
+    "id": "club-c347",
+    "slug": "club-c347",
+    "name": "٢٣ يوليو الغربية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  }
+]

@@ -1,0 +1,1609 @@
+[
+  {
+    "competitionSlug": "premier-b-men",
+    "sourcePath": "/p/c-premier-b-men.html",
+    "heading": "الممتاز (ب) رجال — المجموعة الأولى",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "العبور",
+        "teamHref": "t-sr-premier-b-el-obour.html",
+        "played": 11,
+        "won": 8,
+        "lost": 3,
+        "scored": 769,
+        "conceded": 643,
+        "diff": 126,
+        "points": 19
+      },
+      {
+        "rank": 2,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "t-sr-premier-b-ittihad-el-shorta.html",
+        "played": 11,
+        "won": 8,
+        "lost": 3,
+        "scored": 743,
+        "conceded": 649,
+        "diff": 94,
+        "points": 19
+      },
+      {
+        "rank": 3,
+        "teamName": "الشمس",
+        "teamHref": "t-sr-premier-b-el-shams.html",
+        "played": 10,
+        "won": 8,
+        "lost": 2,
+        "scored": 740,
+        "conceded": 589,
+        "diff": 151,
+        "points": 18
+      },
+      {
+        "rank": 4,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-sr-premier-b-nasr-city.html",
+        "played": 11,
+        "won": 7,
+        "lost": 4,
+        "scored": 736,
+        "conceded": 704,
+        "diff": 32,
+        "points": 18
+      },
+      {
+        "rank": 5,
+        "teamName": "سان مارك",
+        "teamHref": "t-sr-premier-b-san-marc.html",
+        "played": 10,
+        "won": 6,
+        "lost": 4,
+        "scored": 645,
+        "conceded": 634,
+        "diff": 11,
+        "points": 16
+      },
+      {
+        "rank": 6,
+        "teamName": "الترسانة",
+        "teamHref": "t-sr-premier-b-el-tersana.html",
+        "played": 11,
+        "won": 5,
+        "lost": 6,
+        "scored": 672,
+        "conceded": 701,
+        "diff": -29,
+        "points": 16
+      },
+      {
+        "rank": 7,
+        "teamName": "6 أكتوبر",
+        "teamHref": "t-sr-premier-b-6th-of-october.html",
+        "played": 10,
+        "won": 3,
+        "lost": 7,
+        "scored": 569,
+        "conceded": 618,
+        "diff": -49,
+        "points": 13
+      },
+      {
+        "rank": 8,
+        "teamName": "الترام",
+        "teamHref": "t-sr-premier-b-el-tram.html",
+        "played": 11,
+        "won": 2,
+        "lost": 9,
+        "scored": 625,
+        "conceded": 758,
+        "diff": -133,
+        "points": 13
+      },
+      {
+        "rank": 9,
+        "teamName": "طنطا",
+        "teamHref": "t-sr-premier-b-tanta.html",
+        "played": 11,
+        "won": 1,
+        "lost": 10,
+        "scored": 571,
+        "conceded": 774,
+        "diff": -203,
+        "points": 12
+      }
+    ]
+  },
+  {
+    "competitionSlug": "premier-b-men",
+    "sourcePath": "/p/c-premier-b-men.html",
+    "heading": "الممتاز (ب) رجال — المجموعة الثانية",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "مصر للتأمين",
+        "teamHref": "t-sr-premier-b-misr-lel-tameen.html",
+        "played": 12,
+        "won": 12,
+        "lost": 0,
+        "scored": 856,
+        "conceded": 640,
+        "diff": 216,
+        "points": 24
+      },
+      {
+        "rank": 2,
+        "teamName": "السكة الحديد",
+        "teamHref": "t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid.html",
+        "played": 12,
+        "won": 9,
+        "lost": 3,
+        "scored": 755,
+        "conceded": 700,
+        "diff": 55,
+        "points": 21
+      },
+      {
+        "rank": 3,
+        "teamName": "راية",
+        "teamHref": "t-sr-premier-b-raya.html",
+        "played": 11,
+        "won": 8,
+        "lost": 3,
+        "scored": 642,
+        "conceded": 562,
+        "diff": 80,
+        "points": 19
+      },
+      {
+        "rank": 4,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-sr-premier-b-misr-lel-betrol.html",
+        "played": 12,
+        "won": 7,
+        "lost": 5,
+        "scored": 736,
+        "conceded": 709,
+        "diff": 27,
+        "points": 19
+      },
+      {
+        "rank": 5,
+        "teamName": "جزيرة الورد",
+        "teamHref": "t-sr-premier-b-gezirat-el-ward.html",
+        "played": 12,
+        "won": 5,
+        "lost": 7,
+        "scored": 732,
+        "conceded": 739,
+        "diff": -7,
+        "points": 17
+      },
+      {
+        "rank": 6,
+        "teamName": "الداخلية",
+        "teamHref": "t-sr-premier-b-el-dakhleya.html",
+        "played": 11,
+        "won": 5,
+        "lost": 6,
+        "scored": 650,
+        "conceded": 688,
+        "diff": -38,
+        "points": 16
+      },
+      {
+        "rank": 7,
+        "teamName": "الطيران",
+        "teamHref": "t-sr-premier-b-el-tayaran.html",
+        "played": 11,
+        "won": 4,
+        "lost": 7,
+        "scored": 626,
+        "conceded": 652,
+        "diff": -26,
+        "points": 15
+      },
+      {
+        "rank": 8,
+        "teamName": "بنها",
+        "teamHref": "t-sr-premier-b-banha.html",
+        "played": 11,
+        "won": 2,
+        "lost": 9,
+        "scored": 712,
+        "conceded": 812,
+        "diff": -100,
+        "points": 13
+      },
+      {
+        "rank": 9,
+        "teamName": "الكهرباء",
+        "teamHref": "t-sr-premier-b-el-kahraba.html",
+        "played": 12,
+        "won": 0,
+        "lost": 12,
+        "scored": 612,
+        "conceded": 819,
+        "diff": -207,
+        "points": 12
+      }
+    ]
+  },
+  {
+    "competitionSlug": "premier-b-women",
+    "sourcePath": "/p/c-premier-b-women.html",
+    "heading": "الممتاز (ب) سيدات — المجموعة الأولى (بعد الأسبوع 9)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "وادي دجلة",
+        "teamHref": "t-wadi-degla.html",
+        "played": 9,
+        "won": 9,
+        "lost": 0,
+        "scored": 578,
+        "conceded": 318,
+        "diff": 260,
+        "points": 18
+      },
+      {
+        "rank": 2,
+        "teamName": "6 أكتوبر",
+        "teamHref": "t-6th-of-october.html",
+        "played": 9,
+        "won": 7,
+        "lost": 2,
+        "scored": 580,
+        "conceded": 444,
+        "diff": 136,
+        "points": 16
+      },
+      {
+        "rank": 3,
+        "teamName": "أصحاب الجياد",
+        "teamHref": "club-c204.html",
+        "played": 8,
+        "won": 5,
+        "lost": 3,
+        "scored": 413,
+        "conceded": 444,
+        "diff": -31,
+        "points": 13
+      },
+      {
+        "rank": 4,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-misr-lel-betrol.html",
+        "played": 9,
+        "won": 4,
+        "lost": 5,
+        "scored": 477,
+        "conceded": 428,
+        "diff": 49,
+        "points": 12
+      },
+      {
+        "rank": 5,
+        "teamName": "الترام",
+        "teamHref": "t-el-tram.html",
+        "played": 8,
+        "won": 4,
+        "lost": 4,
+        "scored": 311,
+        "conceded": 345,
+        "diff": -34,
+        "points": 12
+      },
+      {
+        "rank": 6,
+        "teamName": "القاهرة",
+        "teamHref": "t-el-qahera.html",
+        "played": 8,
+        "won": 3,
+        "lost": 5,
+        "scored": 243,
+        "conceded": 280,
+        "diff": -37,
+        "points": 11
+      },
+      {
+        "rank": 7,
+        "teamName": "الغابة",
+        "teamHref": "t-el-ghaba.html",
+        "played": 8,
+        "won": 2,
+        "lost": 6,
+        "scored": 361,
+        "conceded": 430,
+        "diff": -69,
+        "points": 10
+      },
+      {
+        "rank": 8,
+        "teamName": "القناة",
+        "teamHref": "club-c209.html",
+        "played": 9,
+        "won": 0,
+        "lost": 9,
+        "scored": 345,
+        "conceded": 619,
+        "diff": -274,
+        "points": 9
+      }
+    ]
+  },
+  {
+    "competitionSlug": "premier-b-women",
+    "sourcePath": "/p/c-premier-b-women.html",
+    "heading": "الممتاز (ب) سيدات — المجموعة الثانية (بعد الأسبوع 9)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "ريمو",
+        "teamHref": "t-remo.html",
+        "played": 9,
+        "won": 7,
+        "lost": 2,
+        "scored": 509,
+        "conceded": 377,
+        "diff": 132,
+        "points": 16
+      },
+      {
+        "rank": 2,
+        "teamName": "راية",
+        "teamHref": "t-raya.html",
+        "played": 9,
+        "won": 7,
+        "lost": 2,
+        "scored": 482,
+        "conceded": 379,
+        "diff": 103,
+        "points": 16
+      },
+      {
+        "rank": 3,
+        "teamName": "المعادي",
+        "teamHref": "t-al-maadi.html",
+        "played": 9,
+        "won": 6,
+        "lost": 3,
+        "scored": 378,
+        "conceded": 308,
+        "diff": 70,
+        "points": 15
+      },
+      {
+        "rank": 4,
+        "teamName": "العبور",
+        "teamHref": "t-el-obour.html",
+        "played": 9,
+        "won": 6,
+        "lost": 3,
+        "scored": 366,
+        "conceded": 348,
+        "diff": 18,
+        "points": 14
+      },
+      {
+        "rank": 5,
+        "teamName": "مركز شباب سموحة",
+        "teamHref": "club-c213.html",
+        "played": 9,
+        "won": 4,
+        "lost": 5,
+        "scored": 421,
+        "conceded": 421,
+        "diff": 0,
+        "points": 13
+      },
+      {
+        "rank": 6,
+        "teamName": "الطيران",
+        "teamHref": "t-el-tayaran.html",
+        "played": 9,
+        "won": 4,
+        "lost": 5,
+        "scored": 416,
+        "conceded": 505,
+        "diff": -89,
+        "points": 13
+      },
+      {
+        "rank": 7,
+        "teamName": "الرواد",
+        "teamHref": "club-c143.html",
+        "played": 9,
+        "won": 1,
+        "lost": 8,
+        "scored": 406,
+        "conceded": 488,
+        "diff": -82,
+        "points": 10
+      },
+      {
+        "rank": 8,
+        "teamName": "الشيخ زايد",
+        "teamHref": "club-c137.html",
+        "played": 9,
+        "won": 1,
+        "lost": 8,
+        "scored": 364,
+        "conceded": 516,
+        "diff": -152,
+        "points": 10
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-men",
+    "sourcePath": "/p/c-first-men.html",
+    "heading": "الدرجة الأولى رجال — المجموعة الأولى (حتى 26-11-2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "ابو كبير",
+        "teamHref": "t-sr-first-men-abu-kebir.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "scored": 305,
+        "conceded": 235,
+        "diff": 70,
+        "points": 9
+      },
+      {
+        "rank": 2,
+        "teamName": "بلدية المحلة",
+        "teamHref": "t-sr-first-men-baladeyet-el-mahalla.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "scored": 318,
+        "conceded": 310,
+        "diff": 8,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "الغابة",
+        "teamHref": "t-sr-first-men-el-ghaba.html",
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "scored": 286,
+        "conceded": 227,
+        "diff": 59,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "ميت علوان",
+        "teamHref": "t-sr-first-men-mit-alwan.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "scored": 244,
+        "conceded": 288,
+        "diff": -44,
+        "points": 6
+      },
+      {
+        "rank": 5,
+        "teamName": "كفرالشيخ",
+        "teamHref": "t-sr-first-men-kafr-el-sheikh-2.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "scored": 173,
+        "conceded": 266,
+        "diff": -93,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-men",
+    "sourcePath": "/p/c-first-men.html",
+    "heading": "الدرجة الأولى رجال — المجموعة الثانية (حتى 28-11-2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "دسوق",
+        "teamHref": "t-sr-first-men-desouk.html",
+        "played": 6,
+        "won": 6,
+        "lost": 0,
+        "scored": 417,
+        "conceded": 303,
+        "diff": 114,
+        "points": 12
+      },
+      {
+        "rank": 2,
+        "teamName": "المعادي",
+        "teamHref": "t-sr-first-men-al-maadi.html",
+        "played": 6,
+        "won": 5,
+        "lost": 1,
+        "scored": 346,
+        "conceded": 289,
+        "diff": 57,
+        "points": 11
+      },
+      {
+        "rank": 3,
+        "teamName": "مركز شباب الحرمين",
+        "teamHref": "t-sr-first-men-haramain-youth-center.html",
+        "played": 6,
+        "won": 4,
+        "lost": 2,
+        "scored": 383,
+        "conceded": 342,
+        "diff": 41,
+        "points": 10
+      },
+      {
+        "rank": 4,
+        "teamName": "مركز شباب الحرية",
+        "teamHref": "t-sr-first-men-horreya-youth-center.html",
+        "played": 6,
+        "won": 2,
+        "lost": 4,
+        "scored": 311,
+        "conceded": 375,
+        "diff": -64,
+        "points": 8
+      },
+      {
+        "rank": 5,
+        "teamName": "القاهرة",
+        "teamHref": "t-sr-first-men-el-qahera.html",
+        "played": 6,
+        "won": 1,
+        "lost": 5,
+        "scored": 284,
+        "conceded": 349,
+        "diff": -65,
+        "points": 7
+      },
+      {
+        "rank": 6,
+        "teamName": "مركز شباب النصر",
+        "teamHref": "t-sr-first-men-nasr-youth-center.html",
+        "played": 6,
+        "won": 0,
+        "lost": 6,
+        "scored": 333,
+        "conceded": 416,
+        "diff": -83,
+        "points": 6
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-men",
+    "sourcePath": "/p/c-first-men.html",
+    "heading": "الدرجة الأولى رجال — المجموعة الثالثة (حتى 28-11-2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "هليوليدو",
+        "teamHref": "t-sr-first-men-heliolido.html",
+        "played": 6,
+        "won": 5,
+        "lost": 1,
+        "scored": 337,
+        "conceded": 268,
+        "diff": 69,
+        "points": 11
+      },
+      {
+        "rank": 2,
+        "teamName": "ريمو",
+        "teamHref": "t-sr-first-men-remo.html",
+        "played": 6,
+        "won": 4,
+        "lost": 2,
+        "scored": 393,
+        "conceded": 351,
+        "diff": 42,
+        "points": 10
+      },
+      {
+        "rank": 3,
+        "teamName": "بني سويف",
+        "teamHref": "t-sr-first-men-beni-suef.html",
+        "played": 6,
+        "won": 3,
+        "lost": 3,
+        "scored": 356,
+        "conceded": 307,
+        "diff": 49,
+        "points": 9
+      },
+      {
+        "rank": 4,
+        "teamName": "مركز شباب دسوق",
+        "teamHref": "t-sr-first-men-desouk-youth-center.html",
+        "played": 6,
+        "won": 3,
+        "lost": 3,
+        "scored": 318,
+        "conceded": 342,
+        "diff": -24,
+        "points": 9
+      },
+      {
+        "rank": 5,
+        "teamName": "الشرقية",
+        "teamHref": "t-sr-first-men-sharkia.html",
+        "played": 6,
+        "won": 3,
+        "lost": 3,
+        "scored": 363,
+        "conceded": 410,
+        "diff": -47,
+        "points": 9
+      },
+      {
+        "rank": 6,
+        "teamName": "غزل المحلة",
+        "teamHref": "t-sr-first-men-ghazl-el-mahalla.html",
+        "played": 6,
+        "won": 0,
+        "lost": 6,
+        "scored": 266,
+        "conceded": 355,
+        "diff": -89,
+        "points": 6
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-men",
+    "sourcePath": "/p/c-first-men.html",
+    "heading": "الدرجة الأولى رجال — المجموعة الرابعة (حتى 26-11-2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "ملوي",
+        "teamHref": "t-mallawi.html",
+        "played": 8,
+        "won": 7,
+        "lost": 1,
+        "scored": 551,
+        "conceded": 443,
+        "diff": 108,
+        "points": 15
+      },
+      {
+        "rank": 2,
+        "teamName": "أسوان",
+        "teamHref": "t-aswan.html",
+        "played": 8,
+        "won": 6,
+        "lost": 2,
+        "scored": 530,
+        "conceded": 481,
+        "diff": 49,
+        "points": 14
+      },
+      {
+        "rank": 3,
+        "teamName": "كيما",
+        "teamHref": "t-kima.html",
+        "played": 8,
+        "won": 5,
+        "lost": 3,
+        "scored": 512,
+        "conceded": 491,
+        "diff": 21,
+        "points": 13
+      },
+      {
+        "rank": 4,
+        "teamName": "مسلمين قنا",
+        "teamHref": "t-muslimeen-qena.html",
+        "played": 8,
+        "won": 4,
+        "lost": 4,
+        "scored": 526,
+        "conceded": 506,
+        "diff": 20,
+        "points": 12
+      },
+      {
+        "rank": 5,
+        "teamName": "سكر قوص",
+        "teamHref": "t-qus-sugar.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "scored": 363,
+        "conceded": 474,
+        "diff": -111,
+        "points": 9
+      },
+      {
+        "rank": 6,
+        "teamName": "اسيوط الرياضي",
+        "teamHref": "t-assiut-sporting-2.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "scored": 464,
+        "conceded": 472,
+        "diff": -8,
+        "points": 9
+      },
+      {
+        "rank": 7,
+        "teamName": "سوهاج",
+        "teamHref": "t-sohag.html",
+        "played": 8,
+        "won": 1,
+        "lost": 7,
+        "scored": 498,
+        "conceded": 539,
+        "diff": -41,
+        "points": 9
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-women",
+    "sourcePath": "/p/c-first-women.html",
+    "heading": "الدرجة الأولى سيدات — المجموعة الأولى (آخر تحديث: 8 ديسمبر 2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "مركز شباب الجزيرة",
+        "teamHref": "t-sr-first-women-markaz-shabab-el-gezira.html",
+        "played": 7,
+        "won": 6,
+        "lost": 1,
+        "scored": 346,
+        "conceded": 205,
+        "diff": 141,
+        "points": 13
+      },
+      {
+        "rank": 2,
+        "teamName": "زايد يونايتد",
+        "teamHref": "t-sr-first-women-zayed-united.html",
+        "played": 7,
+        "won": 5,
+        "lost": 2,
+        "scored": 332,
+        "conceded": 209,
+        "diff": 113,
+        "points": 12
+      },
+      {
+        "rank": 3,
+        "teamName": "جرين هيلز",
+        "teamHref": "t-sr-first-women-green-hills.html",
+        "played": 7,
+        "won": 5,
+        "lost": 2,
+        "scored": 320,
+        "conceded": 242,
+        "diff": 78,
+        "points": 12
+      },
+      {
+        "rank": 4,
+        "teamName": "حدائق الأهرام",
+        "teamHref": "t-sr-first-women-hadayek-el-ahram.html",
+        "played": 6,
+        "won": 3,
+        "lost": 3,
+        "scored": 234,
+        "conceded": 219,
+        "diff": 15,
+        "points": 9
+      },
+      {
+        "rank": 5,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "t-sr-first-women-ittihad-el-shorta.html",
+        "played": 7,
+        "won": 1,
+        "lost": 6,
+        "scored": 179,
+        "conceded": 347,
+        "diff": -168,
+        "points": 8
+      },
+      {
+        "rank": 6,
+        "teamName": "البطل الأولمبي",
+        "teamHref": "t-sr-first-women-olympic-champion.html",
+        "played": 6,
+        "won": 0,
+        "lost": 6,
+        "scored": 96,
+        "conceded": 282,
+        "diff": -186,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-women",
+    "sourcePath": "/p/c-first-women.html",
+    "heading": "الدرجة الأولى سيدات — المجموعة الثانية (آخر تحديث: 8 ديسمبر 2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "التجمع هايتس",
+        "teamHref": "t-sr-first-women-tagamoa-heights.html",
+        "played": 7,
+        "won": 5,
+        "lost": 2,
+        "scored": 301,
+        "conceded": 237,
+        "diff": 64,
+        "points": 12
+      },
+      {
+        "rank": 2,
+        "teamName": "مركز شباب العبور",
+        "teamHref": "t-sr-first-women-obour-youth-center.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "scored": 273,
+        "conceded": 255,
+        "diff": 18,
+        "points": 11
+      },
+      {
+        "rank": 3,
+        "teamName": "النصر",
+        "teamHref": "t-sr-first-women-el-nasr.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "scored": 233,
+        "conceded": 217,
+        "diff": 16,
+        "points": 11
+      },
+      {
+        "rank": 4,
+        "teamName": "هليوليدو",
+        "teamHref": "t-sr-first-women-heliolido.html",
+        "played": 6,
+        "won": 4,
+        "lost": 2,
+        "scored": 226,
+        "conceded": 181,
+        "diff": 45,
+        "points": 10
+      },
+      {
+        "rank": 5,
+        "teamName": "القطامية بتروسبورت",
+        "teamHref": "t-sr-first-women-katameya-petrosport.html",
+        "played": 6,
+        "won": 3,
+        "lost": 3,
+        "scored": 201,
+        "conceded": 180,
+        "diff": 21,
+        "points": 9
+      },
+      {
+        "rank": 6,
+        "teamName": "مركز شباب التجمع الأول",
+        "teamHref": "t-sr-first-women-markaz-shabab-el-tagamoa-el-awal.html",
+        "played": 7,
+        "won": 0,
+        "lost": 7,
+        "scored": 169,
+        "conceded": 336,
+        "diff": -167,
+        "points": 7
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-women",
+    "sourcePath": "/p/c-first-women.html",
+    "heading": "الدرجة الأولى سيدات — المجموعة الثالثة (آخر تحديث: 8 ديسمبر 2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "طنطا",
+        "teamHref": "t-sr-first-women-tanta.html",
+        "played": 7,
+        "won": 6,
+        "lost": 1,
+        "scored": 346,
+        "conceded": 197,
+        "diff": 149,
+        "points": 13
+      },
+      {
+        "rank": 2,
+        "teamName": "مسلمين بنها",
+        "teamHref": "t-sr-first-women-muslimeen-banha.html",
+        "played": 7,
+        "won": 6,
+        "lost": 1,
+        "scored": 369,
+        "conceded": 246,
+        "diff": 123,
+        "points": 13
+      },
+      {
+        "rank": 3,
+        "teamName": "الحوار",
+        "teamHref": "t-sr-first-women-el-hewar.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "scored": 358,
+        "conceded": 324,
+        "diff": 34,
+        "points": 11
+      },
+      {
+        "rank": 4,
+        "teamName": "بلدية المحلة",
+        "teamHref": "t-sr-first-women-baladeyet-el-mahalla.html",
+        "played": 7,
+        "won": 3,
+        "lost": 4,
+        "scored": 238,
+        "conceded": 246,
+        "diff": -8,
+        "points": 10
+      },
+      {
+        "rank": 5,
+        "teamName": "سيتي كلوب بنها",
+        "teamHref": "t-sr-first-women-city-club-banha.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "scored": 306,
+        "conceded": 385,
+        "diff": -79,
+        "points": 9
+      },
+      {
+        "rank": 6,
+        "teamName": "مركز شباب حي قبلي",
+        "teamHref": "t-sr-first-women-hay-qebly-youth-center.html",
+        "played": 7,
+        "won": 0,
+        "lost": 7,
+        "scored": 148,
+        "conceded": 371,
+        "diff": -223,
+        "points": 6
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-women",
+    "sourcePath": "/p/c-first-women.html",
+    "heading": "الدرجة الأولى سيدات — المجموعة الرابعة (آخر تحديث: 8 ديسمبر 2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاتحاد",
+        "teamHref": "t-sr-first-women-al-ittihad.html",
+        "played": 6,
+        "won": 6,
+        "lost": 0,
+        "scored": 300,
+        "conceded": 70,
+        "diff": 230,
+        "points": 12
+      },
+      {
+        "rank": 2,
+        "teamName": "المنتصر",
+        "teamHref": "t-sr-first-women-el-montaser.html",
+        "played": 6,
+        "won": 5,
+        "lost": 1,
+        "scored": 202,
+        "conceded": 94,
+        "diff": 151,
+        "points": 11
+      },
+      {
+        "rank": 3,
+        "teamName": "مركز شباب الحرمين",
+        "teamHref": "t-sr-first-women-markaz-shabab-al-haramain.html",
+        "played": 6,
+        "won": 3,
+        "lost": 3,
+        "scored": 305,
+        "conceded": 194,
+        "diff": 111,
+        "points": 9
+      },
+      {
+        "rank": 4,
+        "teamName": "ميت علوان",
+        "teamHref": "t-sr-first-women-mit-alwan.html",
+        "played": 6,
+        "won": 2,
+        "lost": 4,
+        "scored": 221,
+        "conceded": 191,
+        "diff": 30,
+        "points": 8
+      },
+      {
+        "rank": 5,
+        "teamName": "الظاهر",
+        "teamHref": "t-sr-first-women-el-daher.html",
+        "played": 6,
+        "won": 1,
+        "lost": 5,
+        "scored": 39,
+        "conceded": 246,
+        "diff": -207,
+        "points": 5
+      },
+      {
+        "rank": 6,
+        "teamName": "دسوق",
+        "teamHref": "t-sr-first-women-desouk.html",
+        "played": 6,
+        "won": 0,
+        "lost": 6,
+        "scored": 27,
+        "conceded": 221,
+        "diff": -194,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-women",
+    "sourcePath": "/p/c-first-women.html",
+    "heading": "الدرجة الأولى سيدات — المجموعة الخامسة (آخر تحديث: 8 ديسمبر 2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الصفوة",
+        "teamHref": "t-sr-first-women-el-safwa.html",
+        "played": 7,
+        "won": 7,
+        "lost": 0,
+        "scored": 402,
+        "conceded": 224,
+        "diff": 178,
+        "points": 14
+      },
+      {
+        "rank": 2,
+        "teamName": "المريخ",
+        "teamHref": "t-sr-first-women-el-merreikh.html",
+        "played": 7,
+        "won": 5,
+        "lost": 2,
+        "scored": 368,
+        "conceded": 339,
+        "diff": 29,
+        "points": 12
+      },
+      {
+        "rank": 3,
+        "teamName": "كابسي",
+        "teamHref": "t-sr-first-women-capsy.html",
+        "played": 6,
+        "won": 4,
+        "lost": 2,
+        "scored": 257,
+        "conceded": 242,
+        "diff": 15,
+        "points": 10
+      },
+      {
+        "rank": 4,
+        "teamName": "المستقبل",
+        "teamHref": "t-sr-first-women-el-mostaqbal.html",
+        "played": 7,
+        "won": 3,
+        "lost": 4,
+        "scored": 261,
+        "conceded": 286,
+        "diff": -25,
+        "points": 10
+      },
+      {
+        "rank": 5,
+        "teamName": "منتخب السويس",
+        "teamHref": "t-sr-first-women-suez-select.html",
+        "played": 6,
+        "won": 1,
+        "lost": 5,
+        "scored": 265,
+        "conceded": 324,
+        "diff": -59,
+        "points": 7
+      },
+      {
+        "rank": 6,
+        "teamName": "رمسيس",
+        "teamHref": "t-sr-first-women-ramses.html",
+        "played": 7,
+        "won": 0,
+        "lost": 7,
+        "scored": 197,
+        "conceded": 345,
+        "diff": -148,
+        "points": 7
+      }
+    ]
+  },
+  {
+    "competitionSlug": "first-women",
+    "sourcePath": "/p/c-first-women.html",
+    "heading": "الدرجة الأولى سيدات — المجموعة السادسة (آخر تحديث: 8 ديسمبر 2026)",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "أسيوط الرياضي",
+        "teamHref": "club-assiut-sporting.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "scored": 201,
+        "conceded": 130,
+        "diff": 71,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "سيدي عبد الرحيم",
+        "teamHref": null,
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "scored": 216,
+        "conceded": 177,
+        "diff": 39,
+        "points": 8
+      },
+      {
+        "rank": 3,
+        "teamName": "سوهاج",
+        "teamHref": "t-sohag.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "scored": 205,
+        "conceded": 117,
+        "diff": 88,
+        "points": 7
+      },
+      {
+        "rank": 4,
+        "teamName": "الغردقة",
+        "teamHref": "t-team-387.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "scored": 170,
+        "conceded": 255,
+        "diff": -85,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "wbla-2026",
+    "sourcePath": "/p/wbla-2026-standings.html",
+    "heading": "المجموعة A",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب لع",
+      "فاز ف",
+      "خسر خ",
+      "له",
+      "عليه",
+      "الفارق فرق",
+      "النقاط ن"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الأهلي (Al Ahly Sporting Club)",
+        "teamHref": "wbla-team-615.html",
+        "played": 2,
+        "won": 2,
+        "lost": 0,
+        "scored": 178,
+        "conceded": 132,
+        "diff": 46,
+        "points": 4
+      },
+      {
+        "rank": 2,
+        "teamName": "فريندز (FBA)",
+        "teamHref": "wbla-team-617.html",
+        "played": 2,
+        "won": 1,
+        "lost": 1,
+        "scored": 88,
+        "conceded": 85,
+        "diff": 3,
+        "points": 3
+      },
+      {
+        "rank": 3,
+        "teamName": "C.N.S.S. (سي إن إس إس)",
+        "teamHref": "wbla-team-616.html",
+        "played": 1,
+        "won": 0,
+        "lost": 1,
+        "scored": 64,
+        "conceded": 93,
+        "diff": -29,
+        "points": 1
+      },
+      {
+        "rank": 4,
+        "teamName": "BRAVEHEARTS Basketball Club (بريف هارتس)",
+        "teamHref": "wbla-team-618.html",
+        "played": 1,
+        "won": 0,
+        "lost": 1,
+        "scored": 0,
+        "conceded": 20,
+        "diff": -20,
+        "points": 0
+      }
+    ]
+  },
+  {
+    "competitionSlug": "wbla-2026",
+    "sourcePath": "/p/wbla-2026-standings.html",
+    "heading": "المجموعة B",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب لع",
+      "فاز ف",
+      "خسر خ",
+      "له",
+      "عليه",
+      "الفارق فرق",
+      "النقاط ن"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "REG Women BBC (رواندا للطاقة)",
+        "teamHref": "wbla-team-622.html",
+        "played": 2,
+        "won": 2,
+        "lost": 0,
+        "scored": 200,
+        "conceded": 94,
+        "diff": 106,
+        "points": 4
+      },
+      {
+        "rank": 2,
+        "teamName": "Ferroviario Maputo (فيروفياريو مابوتو)",
+        "teamHref": "wbla-team-619.html",
+        "played": 2,
+        "won": 2,
+        "lost": 0,
+        "scored": 172,
+        "conceded": 122,
+        "diff": 50,
+        "points": 4
+      },
+      {
+        "rank": 3,
+        "teamName": "الموانئ الكينية (KPA)",
+        "teamHref": "wbla-team-621.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "scored": 125,
+        "conceded": 186,
+        "diff": -61,
+        "points": 2
+      },
+      {
+        "rank": 4,
+        "teamName": "Fireball (فاير بول)",
+        "teamHref": "wbla-team-620.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "scored": 91,
+        "conceded": 186,
+        "diff": -95,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "wbla-2026",
+    "sourcePath": "/p/wbla-2026-standings.html",
+    "heading": "المجموعة C",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب لع",
+      "فاز ف",
+      "خسر خ",
+      "له",
+      "عليه",
+      "الفارق فرق",
+      "النقاط ن"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجيش الرواندي (APR)",
+        "teamHref": "wbla-team-623.html",
+        "played": 2,
+        "won": 2,
+        "lost": 0,
+        "scored": 159,
+        "conceded": 126,
+        "diff": 33,
+        "points": 4
+      },
+      {
+        "rank": 2,
+        "teamName": "القوات المسلحة (FAP)",
+        "teamHref": "wbla-team-625.html",
+        "played": 2,
+        "won": 1,
+        "lost": 1,
+        "scored": 144,
+        "conceded": 121,
+        "diff": 23,
+        "points": 3
+      },
+      {
+        "rank": 3,
+        "teamName": "MFM Queens Basketball (إم إف إم كوينز)",
+        "teamHref": "wbla-team-626.html",
+        "played": 2,
+        "won": 1,
+        "lost": 1,
+        "scored": 103,
+        "conceded": 136,
+        "diff": -33,
+        "points": 3
+      },
+      {
+        "rank": 4,
+        "teamName": "بريميرو (Primeiro)",
+        "teamHref": "wbla-team-624.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "scored": 118,
+        "conceded": 141,
+        "diff": -23,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "wbla-2026",
+    "sourcePath": "/p/wbla-2026-standings.html",
+    "heading": "ترتيب أصحاب المركز الثالث",
+    "header": [
+      "#",
+      "الفريق",
+      "المجموعة",
+      "لعب",
+      "فاز",
+      "خسر",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "MFM Queens Basketball (إم إف إم كوينز)",
+        "teamHref": "wbla-team-626.html",
+        "played": 2,
+        "won": 1,
+        "lost": 1,
+        "scored": null,
+        "conceded": null,
+        "diff": -33,
+        "points": 3
+      },
+      {
+        "rank": 2,
+        "teamName": "الموانئ الكينية (KPA)",
+        "teamHref": "wbla-team-621.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "scored": null,
+        "conceded": null,
+        "diff": -61,
+        "points": 2
+      },
+      {
+        "rank": 3,
+        "teamName": "C.N.S.S. (سي إن إس إس)",
+        "teamHref": "wbla-team-616.html",
+        "played": 1,
+        "won": 0,
+        "lost": 1,
+        "scored": null,
+        "conceded": null,
+        "diff": -29,
+        "points": 1
+      }
+    ]
+  }
+]

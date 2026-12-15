@@ -1,0 +1,3629 @@
+[
+  {
+    "sourcePath": "/p/standings.html",
+    "title": "ترتيب الدوري المصري لكرة السلة ٢٠٢٦/٢٠٢٧ — الممتاز ب والمرتبط والدرجة الأولى | Egy Basketball",
+    "tables": [
+      {
+        "heading": "الممتاز (ب) رجال — المجموعة الأولى",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "العبور",
+            "teamHref": "t-sr-premier-b-el-obour.html",
+            "played": 11,
+            "won": 8,
+            "lost": 3,
+            "scored": 769,
+            "conceded": 643,
+            "diff": 126,
+            "points": 19
+          },
+          {
+            "rank": 2,
+            "teamName": "اتحاد الشرطة",
+            "teamHref": "t-sr-premier-b-ittihad-el-shorta.html",
+            "played": 11,
+            "won": 8,
+            "lost": 3,
+            "scored": 743,
+            "conceded": 649,
+            "diff": 94,
+            "points": 19
+          },
+          {
+            "rank": 3,
+            "teamName": "الشمس",
+            "teamHref": "t-sr-premier-b-el-shams.html",
+            "played": 10,
+            "won": 8,
+            "lost": 2,
+            "scored": 740,
+            "conceded": 589,
+            "diff": 151,
+            "points": 18
+          },
+          {
+            "rank": 4,
+            "teamName": "مدينة نصر",
+            "teamHref": "t-sr-premier-b-nasr-city.html",
+            "played": 11,
+            "won": 7,
+            "lost": 4,
+            "scored": 736,
+            "conceded": 704,
+            "diff": 32,
+            "points": 18
+          },
+          {
+            "rank": 5,
+            "teamName": "سان مارك",
+            "teamHref": "t-sr-premier-b-san-marc.html",
+            "played": 10,
+            "won": 6,
+            "lost": 4,
+            "scored": 645,
+            "conceded": 634,
+            "diff": 11,
+            "points": 16
+          },
+          {
+            "rank": 6,
+            "teamName": "الترسانة",
+            "teamHref": "t-sr-premier-b-el-tersana.html",
+            "played": 11,
+            "won": 5,
+            "lost": 6,
+            "scored": 672,
+            "conceded": 701,
+            "diff": -29,
+            "points": 16
+          },
+          {
+            "rank": 7,
+            "teamName": "6 أكتوبر",
+            "teamHref": "t-sr-premier-b-6th-of-october.html",
+            "played": 10,
+            "won": 3,
+            "lost": 7,
+            "scored": 569,
+            "conceded": 618,
+            "diff": -49,
+            "points": 13
+          },
+          {
+            "rank": 8,
+            "teamName": "الترام",
+            "teamHref": "t-sr-premier-b-el-tram.html",
+            "played": 11,
+            "won": 2,
+            "lost": 9,
+            "scored": 625,
+            "conceded": 758,
+            "diff": -133,
+            "points": 13
+          },
+          {
+            "rank": 9,
+            "teamName": "طنطا",
+            "teamHref": "t-sr-premier-b-tanta.html",
+            "played": 11,
+            "won": 1,
+            "lost": 10,
+            "scored": 571,
+            "conceded": 774,
+            "diff": -203,
+            "points": 12
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) رجال — المجموعة الثانية",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "مصر للتأمين",
+            "teamHref": "t-sr-premier-b-misr-lel-tameen.html",
+            "played": 12,
+            "won": 12,
+            "lost": 0,
+            "scored": 856,
+            "conceded": 640,
+            "diff": 216,
+            "points": 24
+          },
+          {
+            "rank": 2,
+            "teamName": "السكة الحديد",
+            "teamHref": "t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid.html",
+            "played": 12,
+            "won": 9,
+            "lost": 3,
+            "scored": 755,
+            "conceded": 700,
+            "diff": 55,
+            "points": 21
+          },
+          {
+            "rank": 3,
+            "teamName": "راية",
+            "teamHref": "t-sr-premier-b-raya.html",
+            "played": 11,
+            "won": 8,
+            "lost": 3,
+            "scored": 642,
+            "conceded": 562,
+            "diff": 80,
+            "points": 19
+          },
+          {
+            "rank": 4,
+            "teamName": "مصر للبترول",
+            "teamHref": "t-sr-premier-b-misr-lel-betrol.html",
+            "played": 12,
+            "won": 7,
+            "lost": 5,
+            "scored": 736,
+            "conceded": 709,
+            "diff": 27,
+            "points": 19
+          },
+          {
+            "rank": 5,
+            "teamName": "جزيرة الورد",
+            "teamHref": "t-sr-premier-b-gezirat-el-ward.html",
+            "played": 12,
+            "won": 5,
+            "lost": 7,
+            "scored": 732,
+            "conceded": 739,
+            "diff": -7,
+            "points": 17
+          },
+          {
+            "rank": 6,
+            "teamName": "الداخلية",
+            "teamHref": "t-sr-premier-b-el-dakhleya.html",
+            "played": 11,
+            "won": 5,
+            "lost": 6,
+            "scored": 650,
+            "conceded": 688,
+            "diff": -38,
+            "points": 16
+          },
+          {
+            "rank": 7,
+            "teamName": "الطيران",
+            "teamHref": "t-sr-premier-b-el-tayaran.html",
+            "played": 11,
+            "won": 4,
+            "lost": 7,
+            "scored": 626,
+            "conceded": 652,
+            "diff": -26,
+            "points": 15
+          },
+          {
+            "rank": 8,
+            "teamName": "بنها",
+            "teamHref": "t-sr-premier-b-banha.html",
+            "played": 11,
+            "won": 2,
+            "lost": 9,
+            "scored": 712,
+            "conceded": 812,
+            "diff": -100,
+            "points": 13
+          },
+          {
+            "rank": 9,
+            "teamName": "الكهرباء",
+            "teamHref": "t-sr-premier-b-el-kahraba.html",
+            "played": 12,
+            "won": 0,
+            "lost": 12,
+            "scored": 612,
+            "conceded": 819,
+            "diff": -207,
+            "points": 12
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) سيدات — المجموعة الأولى (بعد الأسبوع 9)",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "وادي دجلة",
+            "teamHref": "club-alex-wadi-degla.html",
+            "played": 9,
+            "won": 9,
+            "lost": 0,
+            "scored": 578,
+            "conceded": 318,
+            "diff": 260,
+            "points": 18
+          },
+          {
+            "rank": 2,
+            "teamName": "6 أكتوبر",
+            "teamHref": "t-6th-of-october.html",
+            "played": 9,
+            "won": 7,
+            "lost": 2,
+            "scored": 580,
+            "conceded": 444,
+            "diff": 136,
+            "points": 16
+          },
+          {
+            "rank": 3,
+            "teamName": "أصحاب الجياد",
+            "teamHref": "club-c204.html",
+            "played": 8,
+            "won": 5,
+            "lost": 3,
+            "scored": 413,
+            "conceded": 444,
+            "diff": -31,
+            "points": 13
+          },
+          {
+            "rank": 4,
+            "teamName": "مصر للبترول",
+            "teamHref": "t-misr-lel-betrol.html",
+            "played": 9,
+            "won": 4,
+            "lost": 5,
+            "scored": 477,
+            "conceded": 428,
+            "diff": 49,
+            "points": 12
+          },
+          {
+            "rank": 5,
+            "teamName": "الترام",
+            "teamHref": "t-el-tram.html",
+            "played": 8,
+            "won": 4,
+            "lost": 4,
+            "scored": 311,
+            "conceded": 345,
+            "diff": -34,
+            "points": 12
+          },
+          {
+            "rank": 6,
+            "teamName": "القاهرة",
+            "teamHref": null,
+            "played": 8,
+            "won": 3,
+            "lost": 5,
+            "scored": 243,
+            "conceded": 280,
+            "diff": -37,
+            "points": 11
+          },
+          {
+            "rank": 7,
+            "teamName": "الغابة",
+            "teamHref": "t-el-ghaba.html",
+            "played": 8,
+            "won": 2,
+            "lost": 6,
+            "scored": 361,
+            "conceded": 430,
+            "diff": -69,
+            "points": 10
+          },
+          {
+            "rank": 8,
+            "teamName": "القناة",
+            "teamHref": "club-c209.html",
+            "played": 9,
+            "won": 0,
+            "lost": 9,
+            "scored": 345,
+            "conceded": 619,
+            "diff": -274,
+            "points": 9
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) سيدات — المجموعة الثانية (بعد الأسبوع 9)",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "ريمو",
+            "teamHref": "t-remo.html",
+            "played": 9,
+            "won": 7,
+            "lost": 2,
+            "scored": 509,
+            "conceded": 377,
+            "diff": 132,
+            "points": 16
+          },
+          {
+            "rank": 2,
+            "teamName": "راية",
+            "teamHref": "club-alex-raya.html",
+            "played": 9,
+            "won": 7,
+            "lost": 2,
+            "scored": 482,
+            "conceded": 379,
+            "diff": 103,
+            "points": 16
+          },
+          {
+            "rank": 3,
+            "teamName": "المعادي",
+            "teamHref": "t-al-maadi.html",
+            "played": 9,
+            "won": 6,
+            "lost": 3,
+            "scored": 378,
+            "conceded": 308,
+            "diff": 70,
+            "points": 15
+          },
+          {
+            "rank": 4,
+            "teamName": "العبور",
+            "teamHref": "t-el-obour.html",
+            "played": 9,
+            "won": 6,
+            "lost": 3,
+            "scored": 366,
+            "conceded": 348,
+            "diff": 18,
+            "points": 14
+          },
+          {
+            "rank": 5,
+            "teamName": "مركز شباب سموحة",
+            "teamHref": "club-c213.html",
+            "played": 9,
+            "won": 4,
+            "lost": 5,
+            "scored": 421,
+            "conceded": 421,
+            "diff": 0,
+            "points": 13
+          },
+          {
+            "rank": 6,
+            "teamName": "الطيران",
+            "teamHref": "t-el-tayaran.html",
+            "played": 9,
+            "won": 4,
+            "lost": 5,
+            "scored": 416,
+            "conceded": 505,
+            "diff": -89,
+            "points": 13
+          },
+          {
+            "rank": 7,
+            "teamName": "الرواد",
+            "teamHref": "club-c143.html",
+            "played": 9,
+            "won": 1,
+            "lost": 8,
+            "scored": 406,
+            "conceded": 488,
+            "diff": -82,
+            "points": 10
+          },
+          {
+            "rank": 8,
+            "teamName": "الشيخ زايد",
+            "teamHref": "club-c137.html",
+            "played": 9,
+            "won": 1,
+            "lost": 8,
+            "scored": 364,
+            "conceded": 516,
+            "diff": -152,
+            "points": 10
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى رجال — المجموعة الأولى (حتى 13-12-2026)",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "ابو كبير",
+            "teamHref": "club-c144.html",
+            "played": 7,
+            "won": 6,
+            "lost": 1,
+            "scored": 419,
+            "conceded": 311,
+            "diff": 108,
+            "points": 13
+          },
+          {
+            "rank": 2,
+            "teamName": "بلدية المحلة",
+            "teamHref": "club-c179.html",
+            "played": 6,
+            "won": 5,
+            "lost": 1,
+            "scored": 388,
+            "conceded": 354,
+            "diff": 34,
+            "points": 11
+          },
+          {
+            "rank": 3,
+            "teamName": "الغابة",
+            "teamHref": "club-c48.html",
+            "played": 7,
+            "won": 4,
+            "lost": 3,
+            "scored": 421,
+            "conceded": 358,
+            "diff": 63,
+            "points": 11
+          },
+          {
+            "rank": 4,
+            "teamName": "ميت علوان",
+            "teamHref": "club-c181.html",
+            "played": 6,
+            "won": 1,
+            "lost": 5,
+            "scored": 274,
+            "conceded": 349,
+            "diff": -75,
+            "points": 7
+          },
+          {
+            "rank": 5,
+            "teamName": "كفرالشيخ",
+            "teamHref": null,
+            "played": 6,
+            "won": 0,
+            "lost": 6,
+            "scored": 295,
+            "conceded": 425,
+            "diff": -130,
+            "points": 6
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى رجال — المجموعة الثانية (حتى 13-12-2026)",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "المعادي",
+            "teamHref": "club-c19.html",
+            "played": 7,
+            "won": 6,
+            "lost": 1,
+            "scored": 410,
+            "conceded": 342,
+            "diff": 68,
+            "points": 13
+          },
+          {
+            "rank": 2,
+            "teamName": "دسوق",
+            "teamHref": "club-c252.html",
+            "played": 6,
+            "won": 6,
+            "lost": 0,
+            "scored": 417,
+            "conceded": 303,
+            "diff": 114,
+            "points": 12
+          },
+          {
+            "rank": 3,
+            "teamName": "م ش الحرمين",
+            "teamHref": null,
+            "played": 6,
+            "won": 4,
+            "lost": 2,
+            "scored": 383,
+            "conceded": 342,
+            "diff": 41,
+            "points": 10
+          },
+          {
+            "rank": 4,
+            "teamName": "م ش الحرية",
+            "teamHref": null,
+            "played": 7,
+            "won": 2,
+            "lost": 5,
+            "scored": 353,
+            "conceded": 427,
+            "diff": -74,
+            "points": 9
+          },
+          {
+            "rank": 5,
+            "teamName": "القاهرة",
+            "teamHref": null,
+            "played": 7,
+            "won": 2,
+            "lost": 5,
+            "scored": 336,
+            "conceded": 391,
+            "diff": -55,
+            "points": 9
+          },
+          {
+            "rank": 6,
+            "teamName": "م ش النصر",
+            "teamHref": null,
+            "played": 7,
+            "won": 0,
+            "lost": 7,
+            "scored": 386,
+            "conceded": 480,
+            "diff": -94,
+            "points": 7
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى رجال — المجموعة الثالثة (حتى 13-12-2026)",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "هليوليدو",
+            "teamHref": "club-c30.html",
+            "played": 8,
+            "won": 7,
+            "lost": 1,
+            "scored": 486,
+            "conceded": 373,
+            "diff": 113,
+            "points": 15
+          },
+          {
+            "rank": 2,
+            "teamName": "الشرقية",
+            "teamHref": null,
+            "played": 8,
+            "won": 5,
+            "lost": 3,
+            "scored": 477,
+            "conceded": 517,
+            "diff": -40,
+            "points": 13
+          },
+          {
+            "rank": 3,
+            "teamName": "بني سويف",
+            "teamHref": "club-c190.html",
+            "played": 8,
+            "won": 4,
+            "lost": 4,
+            "scored": 480,
+            "conceded": 430,
+            "diff": 50,
+            "points": 12
+          },
+          {
+            "rank": 4,
+            "teamName": "ريمو",
+            "teamHref": "club-c161.html",
+            "played": 7,
+            "won": 4,
+            "lost": 3,
+            "scored": 451,
+            "conceded": 411,
+            "diff": 40,
+            "points": 11
+          },
+          {
+            "rank": 5,
+            "teamName": "م ش دسوق",
+            "teamHref": null,
+            "played": 7,
+            "won": 3,
+            "lost": 4,
+            "scored": 376,
+            "conceded": 403,
+            "diff": -27,
+            "points": 10
+          },
+          {
+            "rank": 6,
+            "teamName": "غزل المحلة",
+            "teamHref": "club-c194.html",
+            "played": 8,
+            "won": 0,
+            "lost": 8,
+            "scored": 356,
+            "conceded": 492,
+            "diff": -136,
+            "points": 8
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى رجال — المجموعة الرابعة (حتى 13-12-2026)",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "له",
+          "عليه",
+          "الفارق",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "ملوي",
+            "teamHref": "club-c195.html",
+            "played": 9,
+            "won": 8,
+            "lost": 1,
+            "scored": 611,
+            "conceded": 487,
+            "diff": 124,
+            "points": 17
+          },
+          {
+            "rank": 2,
+            "teamName": "كيما",
+            "teamHref": "club-c197.html",
+            "played": 10,
+            "won": 7,
+            "lost": 3,
+            "scored": 653,
+            "conceded": 609,
+            "diff": 44,
+            "points": 17
+          },
+          {
+            "rank": 3,
+            "teamName": "أسوان",
+            "teamHref": "club-c196.html",
+            "played": 10,
+            "won": 7,
+            "lost": 3,
+            "scored": 644,
+            "conceded": 590,
+            "diff": 54,
+            "points": 17
+          },
+          {
+            "rank": 4,
+            "teamName": "مسلمين قنا",
+            "teamHref": "club-c198.html",
+            "played": 9,
+            "won": 5,
+            "lost": 4,
+            "scored": 598,
+            "conceded": 567,
+            "diff": 31,
+            "points": 14
+          },
+          {
+            "rank": 5,
+            "teamName": "اسيوط الرياضي",
+            "teamHref": "club-c200.html",
+            "played": 9,
+            "won": 3,
+            "lost": 6,
+            "scored": 583,
+            "conceded": 600,
+            "diff": -17,
+            "points": 12
+          },
+          {
+            "rank": 6,
+            "teamName": "سكر قوص",
+            "teamHref": "club-c199.html",
+            "played": 9,
+            "won": 2,
+            "lost": 7,
+            "scored": 471,
+            "conceded": 596,
+            "diff": -125,
+            "points": 11
+          },
+          {
+            "rank": 7,
+            "teamName": "سوهاج",
+            "teamHref": "club-c201.html",
+            "played": 10,
+            "won": 1,
+            "lost": 9,
+            "scored": 596,
+            "conceded": 669,
+            "diff": -73,
+            "points": 11
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 14 سنة — الدور قبل النهائي — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "الاتحاد السكندري أ",
+            "teamHref": "t-alex-ittihad-u14-boys-a.html",
+            "played": 8,
+            "won": 8,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 16
+          },
+          {
+            "rank": 2,
+            "teamName": "سموحة أ",
+            "teamHref": "t-alex-smouha-u14-boys-a.html",
+            "played": 8,
+            "won": 8,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 16
+          },
+          {
+            "rank": 3,
+            "teamName": "الأوليمبي أ",
+            "teamHref": "t-alex-olympi-u14-boys-a.html",
+            "played": 8,
+            "won": 6,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 14
+          },
+          {
+            "rank": 4,
+            "teamName": "سبورتنج أ",
+            "teamHref": "t-alex-sporting-u14-boys-a.html",
+            "played": 8,
+            "won": 3,
+            "lost": 5,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 11
+          },
+          {
+            "rank": 5,
+            "teamName": "الجياد أ",
+            "teamHref": "t-alex-el-giyad-u14-boys-a.html",
+            "played": 8,
+            "won": 3,
+            "lost": 5,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 11
+          },
+          {
+            "rank": 6,
+            "teamName": "النوبي العام",
+            "teamHref": "t-alex-el-nubi-el-aam-u14-boys.html",
+            "played": 8,
+            "won": 2,
+            "lost": 6,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 10
+          },
+          {
+            "rank": 7,
+            "teamName": "المنتصر أ",
+            "teamHref": "t-alex-el-montasser-u14-boys-a.html",
+            "played": 8,
+            "won": 1,
+            "lost": 7,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 9
+          },
+          {
+            "rank": 8,
+            "teamName": "وادي دجلة",
+            "teamHref": "t-alex-wadi-degla-u14-boys.html",
+            "played": 8,
+            "won": 1,
+            "lost": 7,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 9
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئات تحت 14 سنة — الدور قبل النهائي - الجولة الثانية — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "سموحة أ",
+            "teamHref": "t-alex-smouha-u14-girls-a.html",
+            "played": 6,
+            "won": 6,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 2,
+            "teamName": "سبورتنج أ",
+            "teamHref": "t-alex-sporting-u14-girls-a.html",
+            "played": 6,
+            "won": 6,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 3,
+            "teamName": "الجيش أ",
+            "teamHref": "t-alex-el-gaish-u14-girls-a.html",
+            "played": 6,
+            "won": 6,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 4,
+            "teamName": "النوبي العام",
+            "teamHref": "t-alex-el-nubi-el-aam-u14-girls.html",
+            "played": 6,
+            "won": 4,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 10
+          },
+          {
+            "rank": 5,
+            "teamName": "الاتحاد السكندري أ",
+            "teamHref": "t-alex-ittihad-u14-girls-a.html",
+            "played": 6,
+            "won": 2,
+            "lost": 4,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 8
+          },
+          {
+            "rank": 6,
+            "teamName": "المنتصر أ",
+            "teamHref": "t-alex-el-montasser-u14-girls-a.html",
+            "played": 6,
+            "won": 0,
+            "lost": 6,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 7,
+            "teamName": "نجوم النصر أ",
+            "teamHref": "t-alex-nogoum-el-nasr-u14-girls-a.html",
+            "played": 6,
+            "won": 0,
+            "lost": 6,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 8,
+            "teamName": "الجياد أ",
+            "teamHref": "t-alex-el-giyad-u14-girls-a.html",
+            "played": 6,
+            "won": 0,
+            "lost": 6,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 16 سنة — الدور التمهيدي الثاني — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "سموحة أ",
+            "teamHref": "t-alex-smouha-u16-boys-a.html",
+            "played": 3,
+            "won": 3,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 2,
+            "teamName": "الجيش",
+            "teamHref": "t-alex-el-gaish-u16-boys.html",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          },
+          {
+            "rank": 3,
+            "teamName": "الترام",
+            "teamHref": "t-alex-tram-u16-boys.html",
+            "played": 3,
+            "won": 1,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          },
+          {
+            "rank": 4,
+            "teamName": "الأوليمبي ب",
+            "teamHref": "t-alex-olympi-u16-boys-b.html",
+            "played": 3,
+            "won": 0,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 16 سنة — الدور التمهيدي الثاني — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "الاتحاد السكندري أ",
+            "teamHref": "t-alex-ittihad-u16-boys-a.html",
+            "played": 3,
+            "won": 3,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 2,
+            "teamName": "وادي دجلة",
+            "teamHref": "t-alex-wadi-degla-u16-boys.html",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          },
+          {
+            "rank": 3,
+            "teamName": "سبورتنج ب",
+            "teamHref": "t-alex-sporting-u16-boys-b.html",
+            "played": 3,
+            "won": 1,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          },
+          {
+            "rank": 4,
+            "teamName": "الاتحاد السكندري ب",
+            "teamHref": "t-alex-ittihad-u16-boys-b.html",
+            "played": 3,
+            "won": 0,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 16 سنة — الدور التمهيدي الثاني — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "سبورتنج أ",
+            "teamHref": "t-alex-sporting-u16-boys-a.html",
+            "played": 3,
+            "won": 3,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 2,
+            "teamName": "الأوليمبي أ",
+            "teamHref": "t-alex-olympi-u16-boys-a.html",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          },
+          {
+            "rank": 3,
+            "teamName": "النوبي العام",
+            "teamHref": "t-alex-el-nubi-el-aam-u16-boys.html",
+            "played": 3,
+            "won": 1,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          },
+          {
+            "rank": 4,
+            "teamName": "سموحة ب",
+            "teamHref": "t-alex-smouha-u16-boys-b.html",
+            "played": 3,
+            "won": 0,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 16 سنة — الدور التمهيدي الثاني — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "الجياد أ",
+            "teamHref": "t-alex-el-giyad-u16-boys-a.html",
+            "played": 3,
+            "won": 3,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 2,
+            "teamName": "سان مارك أ",
+            "teamHref": "t-alex-saint-mark-u16-boys-a.html",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          },
+          {
+            "rank": 3,
+            "teamName": "المنتصر أ",
+            "teamHref": "t-alex-el-montasser-u16-boys-a.html",
+            "played": 3,
+            "won": 1,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          },
+          {
+            "rank": 4,
+            "teamName": "مركز شباب الحرمين",
+            "teamHref": "t-alex-m-sh-el-haramein-u16-boys.html",
+            "played": 3,
+            "won": 0,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئات تحت 16 سنة — الدور قبل النهائي - الجولة الأولى — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "سموحة أ",
+            "teamHref": "t-alex-smouha-u16-girls-a.html",
+            "played": 5,
+            "won": 5,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 10
+          },
+          {
+            "rank": 2,
+            "teamName": "الاتحاد السكندري أ",
+            "teamHref": "t-alex-ittihad-u16-girls-a.html",
+            "played": 5,
+            "won": 4,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 9
+          },
+          {
+            "rank": 3,
+            "teamName": "النوبي العام",
+            "teamHref": "t-alex-el-nubi-el-aam-u16-girls.html",
+            "played": 5,
+            "won": 1,
+            "lost": 4,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 4,
+            "teamName": "الاتحاد السكندري ب",
+            "teamHref": "t-alex-ittihad-u16-girls-b.html",
+            "played": 5,
+            "won": 0,
+            "lost": 5,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئات تحت 16 سنة — الدور قبل النهائي - الجولة الأولى — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "الأوليمبي أ",
+            "teamHref": "t-alex-olympi-u16-girls-a.html",
+            "played": 6,
+            "won": 6,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 2,
+            "teamName": "سبورتنج أ",
+            "teamHref": "t-alex-sporting-u16-girls-a.html",
+            "played": 6,
+            "won": 4,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 10
+          },
+          {
+            "rank": 3,
+            "teamName": "الجيش أ",
+            "teamHref": "t-alex-el-gaish-u16-girls-a.html",
+            "played": 6,
+            "won": 2,
+            "lost": 4,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 8
+          },
+          {
+            "rank": 4,
+            "teamName": "سبورتنج ب",
+            "teamHref": "t-alex-sporting-u16-girls-b.html",
+            "played": 6,
+            "won": 0,
+            "lost": 6,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 18 سنة — الدورة المجمعة الثانية — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "الاتحاد السكندري",
+            "teamHref": "t-alex-ittihad-u18-boys.html",
+            "played": 3,
+            "won": 3,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 2,
+            "teamName": "سبورتنج أ",
+            "teamHref": "t-alex-sporting-u18-boys-a.html",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          },
+          {
+            "rank": 3,
+            "teamName": "سموحة",
+            "teamHref": "t-alex-smouha-u18-boys.html",
+            "played": 3,
+            "won": 1,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          },
+          {
+            "rank": 4,
+            "teamName": "الجياد أ",
+            "teamHref": "t-alex-el-giyad-u18-boys-a.html",
+            "played": 3,
+            "won": 0,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئات تحت 18 سنة — الدور قبل النهائي - الجولة الثانية — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "سموحة",
+            "teamHref": "t-alex-smouha-u18-girls.html",
+            "played": 8,
+            "won": 8,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 16
+          },
+          {
+            "rank": 2,
+            "teamName": "الأوليمبي",
+            "teamHref": "t-alex-olympi-u18-girls.html",
+            "played": 8,
+            "won": 6,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 14
+          },
+          {
+            "rank": 3,
+            "teamName": "الاتحاد السكندري أ",
+            "teamHref": "t-alex-ittihad-u18-girls-a.html",
+            "played": 8,
+            "won": 6,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 14
+          },
+          {
+            "rank": 4,
+            "teamName": "سبورتنج",
+            "teamHref": "t-alex-sporting-u18-girls.html",
+            "played": 8,
+            "won": 4,
+            "lost": 4,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 5,
+            "teamName": "المنتصر",
+            "teamHref": "t-alex-el-montasser-u18-girls.html",
+            "played": 8,
+            "won": 4,
+            "lost": 4,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 6,
+            "teamName": "الجيش",
+            "teamHref": "t-alex-el-gaish-u18-girls.html",
+            "played": 8,
+            "won": 4,
+            "lost": 4,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 7,
+            "teamName": "الترام",
+            "teamHref": "t-alex-tram-u18-girls.html",
+            "played": 8,
+            "won": 0,
+            "lost": 8,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 8
+          },
+          {
+            "rank": 8,
+            "teamName": "الاتحاد السكندري ب",
+            "teamHref": "t-alex-ittihad-u18-girls-b.html",
+            "played": 8,
+            "won": 0,
+            "lost": 8,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية شباب تحت 20 سنة — الدور التمهيدي الثاني — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "الاتحاد السكندري",
+            "teamHref": "t-alex-ittihad-u20-boys.html",
+            "played": 10,
+            "won": 10,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 20
+          },
+          {
+            "rank": 2,
+            "teamName": "سموحة",
+            "teamHref": "t-alex-smouha-u20-boys.html",
+            "played": 10,
+            "won": 10,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 20
+          },
+          {
+            "rank": 3,
+            "teamName": "سبورتنج",
+            "teamHref": "t-alex-sporting-u20-boys.html",
+            "played": 10,
+            "won": 7,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 17
+          },
+          {
+            "rank": 4,
+            "teamName": "الأوليمبي",
+            "teamHref": "t-alex-olympi-u20-boys.html",
+            "played": 10,
+            "won": 5,
+            "lost": 5,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 15
+          },
+          {
+            "rank": 5,
+            "teamName": "سان مارك",
+            "teamHref": "t-alex-saint-mark-u20-boys.html",
+            "played": 10,
+            "won": 5,
+            "lost": 5,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 15
+          },
+          {
+            "rank": 6,
+            "teamName": "الجياد",
+            "teamHref": "t-alex-el-giyad-u20-boys.html",
+            "played": 10,
+            "won": 5,
+            "lost": 5,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 15
+          },
+          {
+            "rank": 7,
+            "teamName": "الترام",
+            "teamHref": "t-alex-tram-u20-boys.html",
+            "played": 10,
+            "won": 3,
+            "lost": 7,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 13
+          },
+          {
+            "rank": 8,
+            "teamName": "مركز شباب الحرمين",
+            "teamHref": "t-alex-m-sh-el-haramein-u20-boys.html",
+            "played": 10,
+            "won": 3,
+            "lost": 7,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 13
+          },
+          {
+            "rank": 9,
+            "teamName": "الصيد",
+            "teamHref": "t-alex-el-seid-u20-boys.html",
+            "played": 10,
+            "won": 2,
+            "lost": 8,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
+          },
+          {
+            "rank": 10,
+            "teamName": "المسيحية",
+            "teamHref": "t-alex-el-maseehiya-u20-boys.html",
+            "played": 10,
+            "won": 0,
+            "lost": 10,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية شابات تحت 20 سنة — الدورة المجمعة الثانية — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "سبورتنج",
+            "teamHref": "t-alex-sporting-u20-girls.html",
+            "played": 3,
+            "won": 3,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 2,
+            "teamName": "سموحة",
+            "teamHref": "t-alex-smouha-u20-girls.html",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          },
+          {
+            "rank": 3,
+            "teamName": "الأوليمبي",
+            "teamHref": "t-alex-olympi-u20-girls.html",
+            "played": 3,
+            "won": 1,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          },
+          {
+            "rank": 4,
+            "teamName": "الاتحاد السكندري",
+            "teamHref": "t-alex-ittihad-u20-girls.html",
+            "played": 3,
+            "won": 0,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 3
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية الدرجة الأولى رجال — الدور التمهيدي الأول — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "سان مارك",
+            "teamHref": "club-c43.html",
+            "played": 3,
+            "won": 3,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 6
+          },
+          {
+            "rank": 2,
+            "teamName": "مركز شباب الحرمين",
+            "teamHref": "club-c37.html",
+            "played": 3,
+            "won": 2,
+            "lost": 1,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 5
+          },
+          {
+            "rank": 3,
+            "teamName": "الترام",
+            "teamHref": "club-c41.html",
+            "played": 2,
+            "won": 0,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 0
+          },
+          {
+            "rank": 4,
+            "teamName": "المنتصر",
+            "teamHref": "club-c44.html",
+            "played": 2,
+            "won": 0,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 0
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية الدرجة الأولى سيدات — الدور التمهيدي الأول — صفحة المسابقة",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "مركز شباب الحرمين",
+            "teamHref": "club-c37.html",
+            "played": 2,
+            "won": 2,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 4
+          },
+          {
+            "rank": 2,
+            "teamName": "المنتصر",
+            "teamHref": "club-c44.html",
+            "played": 1,
+            "won": 1,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 2
+          },
+          {
+            "rank": 3,
+            "teamName": "راية",
+            "teamHref": "club-c85.html",
+            "played": 1,
+            "won": 1,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 2
+          },
+          {
+            "rank": 4,
+            "teamName": "الجياد",
+            "teamHref": "club-c45.html",
+            "played": 0,
+            "won": 0,
+            "lost": 0,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 0
+          },
+          {
+            "rank": 5,
+            "teamName": "الترام",
+            "teamHref": "club-c41.html",
+            "played": 2,
+            "won": 0,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 0
+          },
+          {
+            "rank": 6,
+            "teamName": "الاتحاد السكندري",
+            "teamHref": "club-c35.html",
+            "played": 2,
+            "won": 0,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 0
+          }
+        ]
+      }
+    ],
+    "resultTables": [],
+    "cards": []
+  },
+  {
+    "sourcePath": "/p/results.html",
+    "title": "نتائج دوري المرتبط لكرة السلة والممتاز ب والدرجة الأولى",
+    "tables": [],
+    "resultTables": [
+      {
+        "heading": "دوري المرتبط | الجمعة 27 نوفمبر 2026 | رجال | النهائي (مباراة الإياب)",
+        "date": "2026-11-27",
+        "rows": [
+          {
+            "home": "الاتحاد السكندري",
+            "away": "الأهلي",
+            "homeScore": 96,
+            "awayScore": 84,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الجمعة 27 نوفمبر 2026 | 16 سنة ناشئين | دوري المرتبط (مباراة الإياب)",
+        "date": "2026-11-27",
+        "rows": [
+          {
+            "home": "الاتحاد السكندري",
+            "away": "الأهلي",
+            "homeScore": 56,
+            "awayScore": 73,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | الخميس 26 نوفمبر 2026 | سيدات | نصف النهائي (الإياب)",
+        "date": "2026-11-26",
+        "rows": [
+          {
+            "home": "الأهلي",
+            "away": "هليوبوليس",
+            "homeScore": 73,
+            "awayScore": 64,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | الخميس 26 نوفمبر 2026 | سيدات | نصف النهائي (الإياب)",
+        "date": "2026-11-26",
+        "rows": [
+          {
+            "home": "الأهلي",
+            "away": "هليوبوليس",
+            "homeScore": 65,
+            "awayScore": 49,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | الخميس 26 نوفمبر 2026 | رجال | مباراة تحديد المركزين الثالث والرابع (الإياب)",
+        "date": "2026-11-26",
+        "rows": [
+          {
+            "home": "سموحة",
+            "away": "الجزيرة",
+            "homeScore": 61,
+            "awayScore": 64,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الخميس 26 نوفمبر 2026 | 16 سنة ناشئين | دوري المرتبط | تحديد المركز الثالث (الإياب)",
+        "date": "2026-11-26",
+        "rows": [
+          {
+            "home": "الجزيرة",
+            "away": "سموحة",
+            "homeScore": 83,
+            "awayScore": 77,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | الأربعاء 25 نوفمبر 2026 | رجال | النهائي (مباراة الذهاب)",
+        "date": "2026-11-25",
+        "rows": [
+          {
+            "home": "الاتحاد السكندري",
+            "away": "الأهلي",
+            "homeScore": 69,
+            "awayScore": 63,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الأربعاء 25 نوفمبر 2026 | 16 سنة ناشئين | دوري المرتبط",
+        "date": "2026-11-25",
+        "rows": [
+          {
+            "home": "الأهلي",
+            "away": "الاتحاد السكندري",
+            "homeScore": 76,
+            "awayScore": 74,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | الثلاثاء 24 نوفمبر 2026 | رجال | مباراة تحديد المركزين الثالث والرابع (الذهاب)",
+        "date": "2026-11-24",
+        "rows": [
+          {
+            "home": "سموحة",
+            "away": "الجزيرة",
+            "homeScore": 52,
+            "awayScore": 67,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | الثلاثاء 24 نوفمبر 2026 | سيدات | نصف النهائي (الذهاب)",
+        "date": "2026-11-24",
+        "rows": [
+          {
+            "home": "سبورتنج",
+            "away": "سموحة",
+            "homeScore": 78,
+            "awayScore": 60,
+            "note": null
+          },
+          {
+            "home": "الأهلي",
+            "away": "هليوبوليس",
+            "homeScore": 51,
+            "awayScore": 68,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | الثلاثاء 24 نوفمبر 2026 | سيدات | نصف النهائي (الذهاب)",
+        "date": "2026-11-24",
+        "rows": [
+          {
+            "home": "سموحة",
+            "away": "سبورتنج",
+            "homeScore": 61,
+            "awayScore": 50,
+            "note": null
+          },
+          {
+            "home": "الأهلي",
+            "away": "هليوبوليس",
+            "homeScore": 69,
+            "awayScore": 40,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "دوري المرتبط | 17 إلى 20 نوفمبر 2026 | رجال | الدور نصف النهائي (ذهاب وإياب)",
+        "date": "2026-11-20",
+        "rows": [
+          {
+            "home": "الثلاثاء 17/11",
+            "away": "الأهلي",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الذهاب"
+          },
+          {
+            "home": "الأربعاء 18/11",
+            "away": "الاتحاد السكندري",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الذهاب"
+          },
+          {
+            "home": "الخميس 19/11",
+            "away": "سموحة",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الإياب"
+          },
+          {
+            "home": "الجمعة 20/11",
+            "away": "الجزيرة",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الإياب"
+          }
+        ]
+      },
+      {
+        "heading": "الأربعاء 25 نوفمبر 2026 | 20 سنة شابات | الدور قبل النهائي",
+        "date": "2026-11-25",
+        "rows": [
+          {
+            "home": "6:00 م",
+            "away": "51 - 34",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأهلي"
+          },
+          {
+            "home": "7:30 م",
+            "away": "30 - 51",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "مصرللبترول"
+          },
+          {
+            "home": "6:00 م",
+            "away": "35 - 33",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الشمس"
+          },
+          {
+            "home": "7:30 م",
+            "away": "68 - 23",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجزيرة"
+          }
+        ]
+      },
+      {
+        "heading": "الأربعاء 25 نوفمبر 2026 | 16 سنة ناشئين | الدور التمهيدي، دوري السوبر",
+        "date": "2026-11-25",
+        "rows": [
+          {
+            "home": "5:00 م",
+            "away": "49 - 63",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "مصرللتأمين"
+          },
+          {
+            "home": "6:30 م",
+            "away": "58 - 59",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الطيران"
+          },
+          {
+            "home": "8:00 م",
+            "away": "31 - 57",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "النصر"
+          }
+        ]
+      },
+      {
+        "heading": "الأربعاء 25 نوفمبر 2026 | 16 سنة ناشئين | الدور التمهيدي، دوري النخبة",
+        "date": "2026-11-25",
+        "rows": [
+          {
+            "home": "5:00 م",
+            "away": "14 - 41",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "السكةالحديد(ب)"
+          },
+          {
+            "home": "6:30 م",
+            "away": "25 - 39",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "ريباوند"
+          },
+          {
+            "home": "8:00 م",
+            "away": "41 - 28",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "التجمعهايتس"
+          }
+        ]
+      },
+      {
+        "heading": "الثلاثاء 24 نوفمبر 2026 | 14 سنة ناشئات | دور ربع النهائي، دوري النخبة",
+        "date": "2026-11-24",
+        "rows": [
+          {
+            "home": "6:00 م",
+            "away": "41 - 11",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "النصر"
+          },
+          {
+            "home": "7:30 م",
+            "away": "39 - 19",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "دجلةالنخيل"
+          },
+          {
+            "home": "6:00 م",
+            "away": "24 - 28",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "دجلةاللوتس"
+          },
+          {
+            "home": "7:30 م",
+            "away": "52 - 47",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "بتروجيت"
+          }
+        ]
+      },
+      {
+        "heading": "الأحد 22 نوفمبر 2026 | 20 سنة شابات | الدور قبل النهائي",
+        "date": "2026-11-22",
+        "rows": [
+          {
+            "home": "6:00 م",
+            "away": "49 - 56",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجزيرة"
+          },
+          {
+            "home": "7:30 م",
+            "away": "41 - 26",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "واديدجلة"
+          },
+          {
+            "home": "6:00 م",
+            "away": "69 - 56",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "هليوبوليس"
+          },
+          {
+            "home": "7:30 م",
+            "away": "81 - 64",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأهلي"
+          }
+        ]
+      },
+      {
+        "heading": "الأربعاء 18 نوفمبر 2026 | 16 سنة ناشئين | الدور التمهيدي، دوري السوبر",
+        "date": "2026-11-18",
+        "rows": [
+          {
+            "home": "5:00 م",
+            "away": "41 - 21",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "بتروجيت(ب)"
+          },
+          {
+            "home": "6:30 م",
+            "away": "39 - 33",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "جرينهيلز"
+          },
+          {
+            "home": "8:00 م",
+            "away": "36 - 24",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "دجلةالنخيل"
+          }
+        ]
+      },
+      {
+        "heading": "الأربعاء 4 نوفمبر 2026 | 16 سنة ناشئين | الدور التمهيدي، دوري السوبر",
+        "date": "2026-11-04",
+        "rows": [
+          {
+            "home": "5:00 م",
+            "away": "60 - 57",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "جرينهيلز"
+          },
+          {
+            "home": "6:30 م",
+            "away": "41 - 27",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "دجلةالنخيل"
+          },
+          {
+            "home": "8:00 م",
+            "away": "18 - 32",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "مدينةنصر"
+          }
+        ]
+      },
+      {
+        "heading": "الأربعاء 28 أكتوبر 2026 | 16 سنة ناشئين | الدور التمهيدي، دوري السوبر",
+        "date": "2026-10-28",
+        "rows": [
+          {
+            "home": "5:00 م",
+            "away": "31 - 47",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "بتروجيت(ب)"
+          },
+          {
+            "home": "6:30 م",
+            "away": "33 - 28",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الغابة"
+          },
+          {
+            "home": "8:00 م",
+            "away": "فوز ممنوح لجرين هيلز (انقطاع الكهرباء)، النتيجة غير مسجلة",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "جرينهيلز"
+          }
+        ]
+      },
+      {
+        "heading": "الجمعة 4 ديسمبر 2026 | الممتاز ب رجال | الدور التمهيدي الثاني - إياب الجولة 2",
+        "date": "2026-12-04",
+        "rows": [
+          {
+            "home": "41",
+            "away": "الشمس",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "42",
+            "away": "مدينة نصر",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "43",
+            "away": "العبور",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "44",
+            "away": "6 أكتوبر",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "41",
+            "away": "مصر للتأمين",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          },
+          {
+            "home": "42",
+            "away": "السكة الحديد",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          },
+          {
+            "home": "43",
+            "away": "راية",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          },
+          {
+            "home": "44",
+            "away": "الطيران",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          }
+        ]
+      },
+      {
+        "heading": "الجمعة 27 نوفمبر 2026 | الممتاز ب رجال | الدور التمهيدي الثاني - إياب الجولة 1",
+        "date": "2026-11-27",
+        "rows": [
+          {
+            "home": "37",
+            "away": "اتحاد الشرطة",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "38",
+            "away": "سان مارك",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "39",
+            "away": "الترام",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "40",
+            "away": "الترسانة",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأولى"
+          },
+          {
+            "home": "37",
+            "away": "الكهرباء",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          },
+          {
+            "home": "38",
+            "away": "بنها",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          },
+          {
+            "home": "39",
+            "away": "مصر للبترول",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          },
+          {
+            "home": "40",
+            "away": "جزيرة الورد",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الثانية"
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) سيدات | السبت 5/12/2026 | الأسبوع 9 (إياب) | المجموعة الأولى",
+        "date": "2026-12-05",
+        "rows": [
+          {
+            "home": "وادي دجلة",
+            "away": "القناة",
+            "homeScore": 70,
+            "awayScore": 25,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) سيدات | السبت 5/12/2026 | الأسبوع 9 (إياب) | المجموعة الثانية",
+        "date": "2026-12-05",
+        "rows": [
+          {
+            "home": "الطيران",
+            "away": "الرواد",
+            "homeScore": 46,
+            "awayScore": 32,
+            "note": null
+          },
+          {
+            "home": "ريمو",
+            "away": "الشيخ زايد",
+            "homeScore": 59,
+            "awayScore": 31,
+            "note": null
+          },
+          {
+            "home": "راية",
+            "away": "مركز شباب سموحة",
+            "homeScore": 46,
+            "awayScore": 41,
+            "note": null
+          },
+          {
+            "home": "العبور",
+            "away": "المعادي",
+            "homeScore": 0,
+            "awayScore": 20,
+            "note": "(انسحابالعبوربقرارالحكم،الاعتراضمعلّق)"
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) سيدات | الجمعة 4/12/2026 | الأسبوع 9 (إياب) | المجموعة الأولى",
+        "date": "2026-12-04",
+        "rows": [
+          {
+            "home": "6 أكتوبر",
+            "away": "مصر للبترول",
+            "homeScore": 67,
+            "awayScore": 68,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) سيدات | السبت 28/11/2026 | الأسبوع 8 (إياب) | المجموعة الأولى",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "أصحاب الجياد",
+            "away": "وادي دجلة",
+            "homeScore": 49,
+            "awayScore": 77,
+            "note": null
+          },
+          {
+            "home": "القناة",
+            "away": "6 أكتوبر",
+            "homeScore": 41,
+            "awayScore": 90,
+            "note": null
+          },
+          {
+            "home": "القاهرة",
+            "away": "الترام",
+            "homeScore": 24,
+            "awayScore": 25,
+            "note": null
+          },
+          {
+            "home": "مصر للبترول",
+            "away": "الغابة",
+            "homeScore": 78,
+            "awayScore": 45,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الممتاز (ب) سيدات | السبت 28/11/2026 | الأسبوع 8 (إياب) | المجموعة الثانية",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "ريمو",
+            "away": "الطيران",
+            "homeScore": 86,
+            "awayScore": 55,
+            "note": null
+          },
+          {
+            "home": "الرواد",
+            "away": "راية",
+            "homeScore": 49,
+            "awayScore": 66,
+            "note": null
+          },
+          {
+            "home": "الشيخ زايد",
+            "away": "المعادي",
+            "homeScore": 28,
+            "awayScore": 71,
+            "note": null
+          },
+          {
+            "home": "مركز شباب سموحة",
+            "away": "العبور",
+            "homeScore": 33,
+            "awayScore": 46,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الخميس 26 نوفمبر 2026 | الدرجة الأولى رجال | نتائج المباريات",
+        "date": "2026-11-26",
+        "rows": [
+          {
+            "home": "الغابة",
+            "away": "ميت علوان",
+            "homeScore": 66,
+            "awayScore": 39,
+            "note": null
+          },
+          {
+            "home": "ابو كبير",
+            "away": "بلدية المحلة",
+            "homeScore": 59,
+            "awayScore": 60,
+            "note": null
+          },
+          {
+            "home": "القاهرة",
+            "away": "المعادي",
+            "homeScore": 43,
+            "awayScore": 50,
+            "note": null
+          },
+          {
+            "home": "مركز شباب الحرمين",
+            "away": "مركز شباب الحرية",
+            "homeScore": 62,
+            "awayScore": 51,
+            "note": null
+          },
+          {
+            "home": "غزل المحلة",
+            "away": "مركز شباب دسوق",
+            "homeScore": 49,
+            "awayScore": 52,
+            "note": null
+          },
+          {
+            "home": "الشرقية",
+            "away": "بني سويف",
+            "homeScore": 59,
+            "awayScore": 58,
+            "note": null
+          },
+          {
+            "home": "سوهاج",
+            "away": "اسيوط الرياضي",
+            "homeScore": 72,
+            "awayScore": 77,
+            "note": null
+          },
+          {
+            "home": "ملوي",
+            "away": "كيما",
+            "homeScore": 82,
+            "awayScore": 59,
+            "note": null
+          },
+          {
+            "home": "أسوان",
+            "away": "مسلمين قنا",
+            "homeScore": 57,
+            "awayScore": 53,
+            "note": null
+          },
+          {
+            "home": "مركز شباب النصر",
+            "away": "دسوق",
+            "homeScore": 57,
+            "awayScore": 84,
+            "note": "مؤجلمن/"
+          },
+          {
+            "home": "ريمو",
+            "away": "هليوليدو",
+            "homeScore": 72,
+            "awayScore": 63,
+            "note": "مؤجلمن/"
+          }
+        ]
+      },
+      {
+        "heading": "12 نوفمبر 2026 | الدرجة الأولى رجال | نتائج المباريات",
+        "date": "2026-11-12",
+        "rows": [
+          {
+            "home": "بلدية المحلة",
+            "away": "الغابة",
+            "homeScore": 50,
+            "awayScore": 46,
+            "note": null
+          },
+          {
+            "home": "كفر الشيخ",
+            "away": "ميت علوان",
+            "homeScore": 40,
+            "awayScore": 53,
+            "note": null
+          },
+          {
+            "home": "مركز شباب النصر",
+            "away": "مركز شباب الحرية",
+            "homeScore": 51,
+            "awayScore": 63,
+            "note": null
+          },
+          {
+            "home": "مركز شباب الحرمين",
+            "away": "القاهرة",
+            "homeScore": 59,
+            "awayScore": 39,
+            "note": null
+          },
+          {
+            "home": "دسوق",
+            "away": "المعادي",
+            "homeScore": 60,
+            "awayScore": 52,
+            "note": null
+          },
+          {
+            "home": "غزل المحلة",
+            "away": "بني سويف",
+            "homeScore": 30,
+            "awayScore": 46,
+            "note": null
+          },
+          {
+            "home": "الشرقية",
+            "away": "ريمو",
+            "homeScore": 81,
+            "awayScore": 78,
+            "note": null
+          },
+          {
+            "home": "مركز شباب دسوق",
+            "away": "هليوليدو",
+            "homeScore": 32,
+            "awayScore": 57,
+            "note": null
+          },
+          {
+            "home": "أسوان",
+            "away": "أسيوط الرياضي",
+            "homeScore": 89,
+            "awayScore": 74,
+            "note": null
+          },
+          {
+            "home": "ملوي",
+            "away": "مسلمين قنا",
+            "homeScore": 64,
+            "awayScore": 57,
+            "note": null
+          },
+          {
+            "home": "سكر قوص",
+            "away": "سوهاج",
+            "homeScore": 71,
+            "awayScore": 61,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى سيدات | السبت 28/11/2026 | الجولة السادسة | المجموعة الأولى",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "زايد يونايتد",
+            "away": "حدائق الأهرام",
+            "homeScore": 51,
+            "awayScore": 27,
+            "note": null
+          },
+          {
+            "home": "جرين هيلز",
+            "away": "اتحاد الشرطة",
+            "homeScore": 53,
+            "awayScore": 18,
+            "note": null
+          },
+          {
+            "home": "مركز شباب الجزيرة",
+            "away": "البطل الأولمبي",
+            "homeScore": 20,
+            "awayScore": 0,
+            "note": "(فوزبالانسحاب)"
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى سيدات | السبت 28/11/2026 | الجولة السادسة | المجموعة الثانية",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "التجمع هايتس",
+            "away": "مركز شباب العبور",
+            "homeScore": 37,
+            "awayScore": 25,
+            "note": null
+          },
+          {
+            "home": "هليوليدو",
+            "away": "مركز شباب التجمع الأول",
+            "homeScore": 41,
+            "awayScore": 24,
+            "note": null
+          },
+          {
+            "home": "القطامية بتروسبورت",
+            "away": "النصر",
+            "homeScore": 36,
+            "awayScore": 27,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى سيدات | السبت 28/11/2026 | الجولة السادسة | المجموعة الثالثة",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "الحوار",
+            "away": "سيتي كلوب بنها",
+            "homeScore": 73,
+            "awayScore": 50,
+            "note": null
+          },
+          {
+            "home": "طنطا",
+            "away": "بلدية المحلة",
+            "homeScore": 44,
+            "awayScore": 41,
+            "note": null
+          },
+          {
+            "home": "مسلمين بنها",
+            "away": "مركز شباب حي قبلي",
+            "homeScore": 41,
+            "awayScore": 12,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى سيدات | السبت 28/11/2026 | الجولة السادسة | المجموعة الرابعة",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "المنتصر",
+            "away": "مركز شباب الحرمين",
+            "homeScore": 59,
+            "awayScore": 57,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى سيدات | السبت 28/11/2026 | الجولة السادسة | المجموعة الخامسة",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "كابسي",
+            "away": "رمسيس",
+            "homeScore": 41,
+            "awayScore": 25,
+            "note": null
+          },
+          {
+            "home": "المريخ",
+            "away": "المستقبل",
+            "homeScore": 54,
+            "awayScore": 35,
+            "note": null
+          },
+          {
+            "home": "الصفوة",
+            "away": "منتخب السويس",
+            "homeScore": 67,
+            "awayScore": 59,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "الدرجة الأولى سيدات | السبت 28/11/2026 | الجولة السادسة | المجموعة السادسة",
+        "date": "2026-11-28",
+        "rows": [
+          {
+            "home": "سيدي عبد الرحيم",
+            "away": "الغردقة",
+            "homeScore": 60,
+            "awayScore": 43,
+            "note": null
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 14 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-11-22",
+            "away": "38 - 34",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "المنتصرأ"
+          },
+          {
+            "home": "2026-11-22",
+            "away": "65 - 47",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأوليمبيأ"
+          },
+          {
+            "home": "2026-11-22",
+            "away": "22 - 59",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجيادأ"
+          },
+          {
+            "home": "2026-11-22",
+            "away": "31 - 69",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنجأ"
+          },
+          {
+            "home": "2026-11-18",
+            "away": "41 - 50",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "واديدجلة"
+          },
+          {
+            "home": "2026-11-18",
+            "away": "48 - 33",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "النوبيالعام"
+          },
+          {
+            "home": "2026-11-18",
+            "away": "67 - 54",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندريأ"
+          },
+          {
+            "home": "2026-11-18",
+            "away": "48 - 27",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحةأ"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئات تحت 14 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-12-07",
+            "away": "20 - 38",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجيادأ"
+          },
+          {
+            "home": "2026-12-07",
+            "away": "22 - 34",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "نجومالنصرأ"
+          },
+          {
+            "home": "2026-12-07",
+            "away": "48 - 17",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحةأ"
+          },
+          {
+            "home": "2026-12-03",
+            "away": "28 - 16",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "مركزشبابسموحةأ"
+          },
+          {
+            "home": "2026-11-30",
+            "away": "31 - 24",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "المنتصرأ"
+          },
+          {
+            "home": "2026-11-30",
+            "away": "46 - 54",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندريأ"
+          },
+          {
+            "home": "2026-11-30",
+            "away": "32 - 58",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجيادأ"
+          },
+          {
+            "home": "2026-11-30",
+            "away": "64 - 21",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحةأ"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 16 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-12-14",
+            "away": "20 - 55",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "النوبيالعام"
+          },
+          {
+            "home": "2026-12-13",
+            "away": "65 - 31",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندريأ"
+          },
+          {
+            "home": "2026-12-07",
+            "away": "42 - 36",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "واديدجلة"
+          },
+          {
+            "home": "2026-11-30",
+            "away": "40 - 27",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "المنتصرأ"
+          },
+          {
+            "home": "2026-11-30",
+            "away": "32 - 30",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنجب"
+          },
+          {
+            "home": "2026-11-26",
+            "away": "39 - 18",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندريب"
+          },
+          {
+            "home": "2026-11-23",
+            "away": "37 - 57",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الترام"
+          },
+          {
+            "home": "2026-11-23",
+            "away": "25 - 39",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "واديدجلة"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئات تحت 16 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-12-03",
+            "away": "64 - 60",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأوليمبيأ"
+          },
+          {
+            "home": "2026-12-01",
+            "away": "45 - 26",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأوليمبيأ"
+          },
+          {
+            "home": "2026-12-01",
+            "away": "36 - 19",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنجأ"
+          },
+          {
+            "home": "2026-12-01",
+            "away": "34 - 17",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندريأ"
+          },
+          {
+            "home": "2026-12-01",
+            "away": "50 - 21",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحةأ"
+          },
+          {
+            "home": "2026-12-01",
+            "away": "30 - 27",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحةج"
+          },
+          {
+            "home": "2026-12-01",
+            "away": "38 - 23",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الترامب"
+          },
+          {
+            "home": "2026-12-01",
+            "away": "27 - 9",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "توماسالنوبي"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئين تحت 18 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-12-11",
+            "away": "71 - 82",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-12-11",
+            "away": "44 - 68",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجيادأ"
+          },
+          {
+            "home": "2026-12-05",
+            "away": "89 - 87",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندري"
+          },
+          {
+            "home": "2026-12-05",
+            "away": "91 - 63",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنجأ"
+          },
+          {
+            "home": "2026-12-05",
+            "away": "56 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجيادأ"
+          },
+          {
+            "home": "2026-12-04",
+            "away": "43 - 79",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الجيادأ"
+          },
+          {
+            "home": "2026-12-04",
+            "away": "81 - 76",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنجأ"
+          },
+          {
+            "home": "2026-12-04",
+            "away": "81 - 76",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنجب"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية ناشئات تحت 18 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-12-20",
+            "away": "42 - 63",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنج"
+          },
+          {
+            "home": "2026-12-07",
+            "away": "84 - 45",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-12-07",
+            "away": "60 - 63",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندريأ"
+          },
+          {
+            "home": "2026-12-06",
+            "away": "71 - 89",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندريأ"
+          },
+          {
+            "home": "2026-12-06",
+            "away": "58 - 65",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنج"
+          },
+          {
+            "home": "2026-12-05",
+            "away": "49 - 51",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأوليمبي"
+          },
+          {
+            "home": "2026-12-05",
+            "away": "80 - 43",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-11-30",
+            "away": "55 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "اليخت"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية شباب تحت 20 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-12-08",
+            "away": "82 - 77",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "أصحابالجياد"
+          },
+          {
+            "home": "2026-12-08",
+            "away": "83 - 45",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-12-07",
+            "away": "90 - 82",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندري"
+          },
+          {
+            "home": "2026-12-07",
+            "away": "84 - 85",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-11-21",
+            "away": "20 - 0",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-11-21",
+            "away": "70 - 56",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنج"
+          },
+          {
+            "home": "2026-11-21",
+            "away": "50 - 63",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الترام"
+          },
+          {
+            "home": "2026-11-21",
+            "away": "35 - 60",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الصيد"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية شابات تحت 20 سنة — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-12-11",
+            "away": "80 - 81",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-12-11",
+            "away": "70 - 47",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأوليمبي"
+          },
+          {
+            "home": "2026-12-10",
+            "away": "93 - 62",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنج"
+          },
+          {
+            "home": "2026-12-10",
+            "away": "90 - 28",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سموحة"
+          },
+          {
+            "home": "2026-12-09",
+            "away": "57 - 76",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الأوليمبي"
+          },
+          {
+            "home": "2026-12-09",
+            "away": "39 - 108",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندري"
+          },
+          {
+            "home": "2026-12-03",
+            "away": "64 - 79",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سبورتنج"
+          },
+          {
+            "home": "2026-12-03",
+            "away": "59 - 79",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندري"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية الدرجة الأولى رجال — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-10-04",
+            "away": "0 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الترام"
+          },
+          {
+            "home": "2026-10-04",
+            "away": "0 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "المنتصر"
+          },
+          {
+            "home": "2026-10-02",
+            "away": "0 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الترام"
+          },
+          {
+            "home": "2026-10-02",
+            "away": "0 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "المنتصر"
+          },
+          {
+            "home": "2026-09-30",
+            "away": "50 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "سانمارك"
+          }
+        ]
+      },
+      {
+        "heading": "بطولة الإسكندرية الدرجة الأولى سيدات — صفحة المسابقة",
+        "date": null,
+        "rows": [
+          {
+            "home": "2026-10-03",
+            "away": "0 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندري"
+          },
+          {
+            "home": "2026-10-03",
+            "away": "20 - 0",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "راية"
+          },
+          {
+            "home": "2026-09-29",
+            "away": "0 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الترام"
+          },
+          {
+            "home": "2026-09-29",
+            "away": "0 - 20",
+            "homeScore": null,
+            "awayScore": null,
+            "note": "الاتحادالسكندري"
+          }
+        ]
+      }
+    ],
+    "cards": []
+  },
+  {
+    "sourcePath": "/",
+    "title": "Egy Basketball | نتائج وترتيب ومواعيد مباريات كرة السلة في مصر",
+    "tables": [
+      {
+        "heading": "الترتيب الترتيب الكامل",
+        "header": [
+          "#",
+          "الفريق",
+          "لعب",
+          "فوز",
+          "خسارة",
+          "النقاط"
+        ],
+        "rows": [
+          {
+            "rank": 1,
+            "teamName": "اتحاد الشرطة",
+            "teamHref": "p/t-ittihad-el-shorta.html",
+            "played": 9,
+            "won": 7,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 16
+          },
+          {
+            "rank": 2,
+            "teamName": "العبور",
+            "teamHref": "p/t-el-obour.html",
+            "played": 9,
+            "won": 6,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 15
+          },
+          {
+            "rank": 3,
+            "teamName": "مدينة نصر",
+            "teamHref": "p/t-nasr-city.html",
+            "played": 9,
+            "won": 6,
+            "lost": 3,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 15
+          },
+          {
+            "rank": 4,
+            "teamName": "الشمس",
+            "teamHref": "p/t-el-shams.html",
+            "played": 8,
+            "won": 6,
+            "lost": 2,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 14
+          },
+          {
+            "rank": 5,
+            "teamName": "سان مارك",
+            "teamHref": "p/t-san-marc.html",
+            "played": 9,
+            "won": 5,
+            "lost": 4,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 14
+          },
+          {
+            "rank": 6,
+            "teamName": "الترسانة",
+            "teamHref": "p/t-el-tersana.html",
+            "played": 9,
+            "won": 4,
+            "lost": 5,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 13
+          }
+        ]
+      }
+    ],
+    "resultTables": [],
+    "cards": [
+      {
+        "label": "منطقة القاهرة ناشئات تحت 18 سنة — نهائيات بطولة منطقة القاهرة — ١٨ سنة ناشئات | الأحد 13 ديسمبر 2026",
+        "date": "2026-12-13",
+        "home": "الشمس",
+        "away": "الزهور",
+        "homeScore": 60,
+        "awayScore": 51
+      },
+      {
+        "label": "منطقة القاهرة ناشئات تحت 14 سنة — نهائي بطولة النخبة — منطقة القاهرة | الأحد 13 ديسمبر 2026",
+        "date": "2026-12-13",
+        "home": "الغابة",
+        "away": "بتروجيت",
+        "homeScore": 52,
+        "awayScore": 45
+      },
+      {
+        "label": "منطقة القاهرة ناشئات تحت 18 سنة — نهائيات بطولة منطقة القاهرة — ١٨ سنة ناشئات | الأحد 13 ديسمبر 2026",
+        "date": "2026-12-13",
+        "home": "مدينة نصر",
+        "away": "مصر للتامين",
+        "homeScore": 77,
+        "awayScore": 46
+      },
+      {
+        "label": "بطولة الإسكندرية شباب تحت 20 سنة — الدورة المجمعة الثانية | الاثنين 14 ديسمبر 2026",
+        "date": "2026-12-14",
+        "home": "الأوليمبي",
+        "away": "الجياد",
+        "homeScore": 61,
+        "awayScore": 89
+      },
+      {
+        "label": "منطقة القاهرة ناشئين تحت 18 سنة — نهائيات دوري السوبر | الاثنين 14 ديسمبر 2026",
+        "date": "2026-12-14",
+        "home": "مصر للتامين",
+        "away": "وادي دجلة المعادي",
+        "homeScore": 84,
+        "awayScore": 89
+      },
+      {
+        "label": "بطولة الإسكندرية شباب تحت 20 سنة — الدورة المجمعة الثانية | الاثنين 14 ديسمبر 2026",
+        "date": "2026-12-14",
+        "home": "سموحة",
+        "away": "الاتحاد السكندري",
+        "homeScore": 74,
+        "awayScore": 104
+      }
+    ]
+  }
+]

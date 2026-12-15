@@ -1,0 +1,110 @@
+[
+  {
+    "id": "comp-premier-men",
+    "slug": "premier-men",
+    "name": "دوري المرتبط رجال 2026/2027 — النتائج والترتيب",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-premier-women",
+    "slug": "premier-women",
+    "name": "دوري المرتبط سيدات",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-premier-b-men",
+    "slug": "premier-b-men",
+    "name": "الدوري الممتاز ب رجال",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-premier-b-women",
+    "slug": "premier-b-women",
+    "name": "الدوري الممتاز ب سيدات",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-first-men",
+    "slug": "first-men",
+    "name": "الدرجة الأولى رجال",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-first-women",
+    "slug": "first-women",
+    "name": "الدرجة الأولى سيدات",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-men-senior",
+    "slug": "men-senior",
+    "name": "منطقة القاهرة الممتاز رجال",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-super-cup",
+    "slug": "super-cup",
+    "name": "كأس السوبر المصري لكرة السلة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-wbla-2026",
+    "slug": "wbla-2026",
+    "name": "ترتيب مجموعات بطولة إفريقيا للأندية لكرة السلة سيدات 2026",
+    "nameEn": "Women's Basketball League Africa 2026",
+    "gender": "female",
+    "scope": "international",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  }
+]

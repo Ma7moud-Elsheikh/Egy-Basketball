@@ -1,0 +1,74 @@
+[
+  {
+    "id": "season-premier-men-2026-2027",
+    "competitionId": "comp-premier-men",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-premier-women-2026-2027",
+    "competitionId": "comp-premier-women",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-premier-b-men-2026-2027",
+    "competitionId": "comp-premier-b-men",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-premier-b-women-2026-2027",
+    "competitionId": "comp-premier-b-women",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-first-men-2026-2027",
+    "competitionId": "comp-first-men",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-first-women-2026-2027",
+    "competitionId": "comp-first-women",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-men-senior-2026-2027",
+    "competitionId": "comp-men-senior",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-super-cup-2026-2027",
+    "competitionId": "comp-super-cup",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-wbla-2026-2026-2027",
+    "competitionId": "comp-wbla-2026",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  }
+]

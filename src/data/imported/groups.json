@@ -1,0 +1,199 @@
+[
+  {
+    "id": "group-premier-men-main",
+    "stageId": "stage-premier-men-main",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على صفحة البطولة وقت الاستخراج."
+    ]
+  },
+  {
+    "id": "group-premier-women-main",
+    "stageId": "stage-premier-women-main",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على صفحة البطولة وقت الاستخراج."
+    ]
+  },
+  {
+    "id": "group-premier-b-men-1",
+    "stageId": "stage-premier-b-men-main",
+    "name": "الممتاز (ب) رجال — المجموعة الأولى",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-premier-b-men-2",
+    "stageId": "stage-premier-b-men-main",
+    "name": "الممتاز (ب) رجال — المجموعة الثانية",
+    "order": 2,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-premier-b-women-1",
+    "stageId": "stage-premier-b-women-main",
+    "name": "الممتاز (ب) سيدات — المجموعة الأولى (بعد الأسبوع 9)",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-premier-b-women-2",
+    "stageId": "stage-premier-b-women-main",
+    "name": "الممتاز (ب) سيدات — المجموعة الثانية (بعد الأسبوع 9)",
+    "order": 2,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-men-1",
+    "stageId": "stage-first-men-main",
+    "name": "الدرجة الأولى رجال — المجموعة الأولى (حتى 26-11-2026)",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-men-2",
+    "stageId": "stage-first-men-main",
+    "name": "الدرجة الأولى رجال — المجموعة الثانية (حتى 28-11-2026)",
+    "order": 2,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-men-3",
+    "stageId": "stage-first-men-main",
+    "name": "الدرجة الأولى رجال — المجموعة الثالثة (حتى 28-11-2026)",
+    "order": 3,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-men-4",
+    "stageId": "stage-first-men-main",
+    "name": "الدرجة الأولى رجال — المجموعة الرابعة (حتى 26-11-2026)",
+    "order": 4,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-women-1",
+    "stageId": "stage-first-women-main",
+    "name": "الدرجة الأولى سيدات — المجموعة الأولى (آخر تحديث: 8 ديسمبر 2026)",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-women-2",
+    "stageId": "stage-first-women-main",
+    "name": "الدرجة الأولى سيدات — المجموعة الثانية (آخر تحديث: 8 ديسمبر 2026)",
+    "order": 2,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-women-3",
+    "stageId": "stage-first-women-main",
+    "name": "الدرجة الأولى سيدات — المجموعة الثالثة (آخر تحديث: 8 ديسمبر 2026)",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": []
+  },
+  {
+    "id": "group-first-women-4",
+    "stageId": "stage-first-women-main",
+    "name": "الدرجة الأولى سيدات — المجموعة الرابعة (آخر تحديث: 8 ديسمبر 2026)",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": []
+  },
+  {
+    "id": "group-first-women-5",
+    "stageId": "stage-first-women-main",
+    "name": "الدرجة الأولى سيدات — المجموعة الخامسة (آخر تحديث: 8 ديسمبر 2026)",
+    "order": 5,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-first-women-6",
+    "stageId": "stage-first-women-main",
+    "name": "الدرجة الأولى سيدات — المجموعة السادسة (آخر تحديث: 8 ديسمبر 2026)",
+    "order": 6,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-men-senior-main",
+    "stageId": "stage-men-senior-main",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على صفحة البطولة وقت الاستخراج."
+    ]
+  },
+  {
+    "id": "group-super-cup-main",
+    "stageId": "stage-super-cup-main",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على صفحة البطولة وقت الاستخراج."
+    ]
+  },
+  {
+    "id": "group-wbla-2026-1",
+    "stageId": "stage-wbla-2026-main",
+    "name": "المجموعة A",
+    "order": 1,
+    "zones": [],
+    "isProvisional": true,
+    "notes": []
+  },
+  {
+    "id": "group-wbla-2026-2",
+    "stageId": "stage-wbla-2026-main",
+    "name": "المجموعة B",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": []
+  },
+  {
+    "id": "group-wbla-2026-3",
+    "stageId": "stage-wbla-2026-main",
+    "name": "المجموعة C",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": []
+  }
+]

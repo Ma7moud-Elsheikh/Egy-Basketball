@@ -1,0 +1,1292 @@
+[
+  {
+    "slug": "club-6th-of-october",
+    "name": "6 أكتوبر الجيزة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-6th-of-october.html"
+  },
+  {
+    "slug": "club-abu-kebir",
+    "name": "أبو كبير الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-abu-kebir.html"
+  },
+  {
+    "slug": "club-aswan",
+    "name": "أسوان غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-aswan.html"
+  },
+  {
+    "slug": "club-c154",
+    "name": "ألعاب دمنهور البحيرة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c154.html"
+  },
+  {
+    "slug": "club-police-union-club",
+    "name": "اتحاد الشرطة القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-police-union-club.html"
+  },
+  {
+    "slug": "club-assiut-sporting",
+    "name": "اسيوط الرياضي أسيوط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-assiut-sporting.html"
+  },
+  {
+    "slug": "club-alex-olympi",
+    "name": "الأوليمبي الإسكندرية 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-olympi.html"
+  },
+  {
+    "slug": "club-ittihad-alexandria",
+    "name": "الاتحاد السكندري الإسكندرية 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-ittihad-alexandria.html"
+  },
+  {
+    "slug": "club-c1",
+    "name": "الاهلي القاهرة 7 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c1.html"
+  },
+  {
+    "slug": "club-olympic-champion",
+    "name": "البطل الأولمبي الجيزة 6 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-olympic-champion.html"
+  },
+  {
+    "slug": "club-c138",
+    "name": "البنك الأهلي الجيزة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c138.html"
+  },
+  {
+    "slug": "club-c56",
+    "name": "التجمع هايتس القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c56.html"
+  },
+  {
+    "slug": "club-alex-tram",
+    "name": "الترام الإسكندرية 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-tram.html"
+  },
+  {
+    "slug": "club-el-tersana",
+    "name": "الترسانة الجيزة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-tersana.html"
+  },
+  {
+    "slug": "club-c6",
+    "name": "الجزيرة القاهرة 7 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c6.html"
+  },
+  {
+    "slug": "club-alex-el-giyad",
+    "name": "الجياد الإسكندرية 6 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-giyad.html"
+  },
+  {
+    "slug": "club-el-hewar",
+    "name": "الحوار الدقهلية ودمياط 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-hewar.html"
+  },
+  {
+    "slug": "club-el-dakhleya",
+    "name": "الداخلية القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-dakhleya.html"
+  },
+  {
+    "slug": "club-c143",
+    "name": "الرواد الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c143.html"
+  },
+  {
+    "slug": "club-c127",
+    "name": "الزمالك الجيزة 9 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c127.html"
+  },
+  {
+    "slug": "club-zohour-club",
+    "name": "الزهور القاهرة 6 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-zohour-club.html"
+  },
+  {
+    "slug": "club-railways-club",
+    "name": "السكة الحديد القاهرة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-railways-club.html"
+  },
+  {
+    "slug": "club-sharkia",
+    "name": "الشرقيه الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-sharkia.html"
+  },
+  {
+    "slug": "club-el-shams",
+    "name": "الشمس القاهرة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-shams.html"
+  },
+  {
+    "slug": "club-c137",
+    "name": "الشيخ زايد الجيزة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c137.html"
+  },
+  {
+    "slug": "club-el-safwa",
+    "name": "الصفوة الشرقية 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-safwa.html"
+  },
+  {
+    "slug": "club-alex-el-seid",
+    "name": "الصيد الإسكندرية 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-seid.html"
+  },
+  {
+    "slug": "club-aviation-club",
+    "name": "الطيران القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-aviation-club.html"
+  },
+  {
+    "slug": "club-c106",
+    "name": "العبور القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c106.html"
+  },
+  {
+    "slug": "club-el-ghaba-club",
+    "name": "الغابة القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-ghaba-club.html"
+  },
+  {
+    "slug": "club-hurghada",
+    "name": "الغردقة قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-hurghada.html"
+  },
+  {
+    "slug": "club-c13",
+    "name": "القاهرة القاهرة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c13.html"
+  },
+  {
+    "slug": "club-c209",
+    "name": "القناة السويس والإسماعيلية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c209.html"
+  },
+  {
+    "slug": "club-c60",
+    "name": "الكهرباء القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c60.html"
+  },
+  {
+    "slug": "club-el-merreikh",
+    "name": "المريخ بورسعيد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-merreikh.html"
+  },
+  {
+    "slug": "club-el-mostaqbal",
+    "name": "المستقبل بورسعيد 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-mostaqbal.html"
+  },
+  {
+    "slug": "club-al-maadi",
+    "name": "المعادي القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-al-maadi.html"
+  },
+  {
+    "slug": "club-alex-el-montasser",
+    "name": "المنتصر الإسكندرية 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-montasser.html"
+  },
+  {
+    "slug": "club-c264",
+    "name": "الموهوبين أسيوط أسيوط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c264.html"
+  },
+  {
+    "slug": "club-c12",
+    "name": "النصر القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c12.html"
+  },
+  {
+    "slug": "club-c9",
+    "name": "بتروسبورت القاهرة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c9.html"
+  },
+  {
+    "slug": "club-baladeyet-el-mahalla",
+    "name": "بلدية المحلة الغربية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-baladeyet-el-mahalla.html"
+  },
+  {
+    "slug": "club-banha",
+    "name": "بنها غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-banha.html"
+  },
+  {
+    "slug": "club-beni-suef",
+    "name": "بني سويف غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-beni-suef.html"
+  },
+  {
+    "slug": "club-green-hills",
+    "name": "جرين هيلز القاهرة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-green-hills.html"
+  },
+  {
+    "slug": "club-gezirat-el-ward",
+    "name": "جزيرة الورد الدقهلية ودمياط 9 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-gezirat-el-ward.html"
+  },
+  {
+    "slug": "club-hadayek-el-ahram",
+    "name": "حدائق الأهرام الجيزة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-hadayek-el-ahram.html"
+  },
+  {
+    "slug": "club-alex-raya",
+    "name": "راية الإسكندرية 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-raya.html"
+  },
+  {
+    "slug": "club-ramses",
+    "name": "رمسيس بورسعيد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-ramses.html"
+  },
+  {
+    "slug": "club-remo",
+    "name": "ريمو الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-remo.html"
+  },
+  {
+    "slug": "club-zayed-united",
+    "name": "زايد يونايتد الجيزة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-zayed-united.html"
+  },
+  {
+    "slug": "club-alex-sporting",
+    "name": "سبورتنج الإسكندرية 8 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-sporting.html"
+  },
+  {
+    "slug": "club-qus-sugar",
+    "name": "سكر قوص قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-qus-sugar.html"
+  },
+  {
+    "slug": "club-alex-smouha",
+    "name": "سموحة الإسكندرية 7 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-smouha.html"
+  },
+  {
+    "slug": "club-sohag",
+    "name": "سوهاج غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-sohag.html"
+  },
+  {
+    "slug": "club-city-club-banha",
+    "name": "سيتي كلوب بنها القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-city-club-banha.html"
+  },
+  {
+    "slug": "club-tanta",
+    "name": "طنطا الغربية 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-tanta.html"
+  },
+  {
+    "slug": "club-ghazl-el-mahalla",
+    "name": "غزل المحلة الغربية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-ghazl-el-mahalla.html"
+  },
+  {
+    "slug": "club-qarun",
+    "name": "قارون غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-qarun.html"
+  },
+  {
+    "slug": "club-capsy",
+    "name": "كابسي بورسعيد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-capsy.html"
+  },
+  {
+    "slug": "club-kafr-el-sheikh-2",
+    "name": "كفرالشيخ كفرالشيخ 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-kafr-el-sheikh-2.html"
+  },
+  {
+    "slug": "club-kima",
+    "name": "كيما غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-kima.html"
+  },
+  {
+    "slug": "club-c3",
+    "name": "مدينة نصر القاهرة 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c3.html"
+  },
+  {
+    "slug": "club-first-tagamoa-youth-center",
+    "name": "مركز شباب التجمع الأول القاهرة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-first-tagamoa-youth-center.html"
+  },
+  {
+    "slug": "club-c342",
+    "name": "مركز شباب التنمية بالمنصورة الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c342.html"
+  },
+  {
+    "slug": "club-c341",
+    "name": "مركز شباب التوفيق الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c341.html"
+  },
+  {
+    "slug": "club-gezira-youth-center",
+    "name": "مركز شباب الجزيرة الجيزة 8 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-gezira-youth-center.html"
+  },
+  {
+    "slug": "club-alex-m-sh-el-haramein",
+    "name": "مركز شباب الحرمين الإسكندرية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-m-sh-el-haramein.html"
+  },
+  {
+    "slug": "club-horreya-youth-center",
+    "name": "مركز شباب الحرية البحيرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-horreya-youth-center.html"
+  },
+  {
+    "slug": "club-alex-m-sh-el-obour",
+    "name": "مركز شباب العبور غير محدد 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-m-sh-el-obour.html"
+  },
+  {
+    "slug": "club-nasr-youth-center",
+    "name": "مركز شباب النصر البحيرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-nasr-youth-center.html"
+  },
+  {
+    "slug": "club-hay-qebly-youth-center",
+    "name": "مركز شباب حي قبلي غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-hay-qebly-youth-center.html"
+  },
+  {
+    "slug": "club-desouk-youth-center",
+    "name": "مركز شباب دسوق كفرالشيخ 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-desouk-youth-center.html"
+  },
+  {
+    "slug": "club-alex-m-sh-smouha",
+    "name": "مركز شباب سموحة الإسكندرية 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-m-sh-smouha.html"
+  },
+  {
+    "slug": "club-c265",
+    "name": "مركز شباب قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c265.html"
+  },
+  {
+    "slug": "club-c223",
+    "name": "مسلمين أرمنت قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c223.html"
+  },
+  {
+    "slug": "club-muslimeen-banha",
+    "name": "مسلمين بنها غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-muslimeen-banha.html"
+  },
+  {
+    "slug": "club-muslimeen-qena",
+    "name": "مسلمين قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-muslimeen-qena.html"
+  },
+  {
+    "slug": "club-misr-petroleum-club",
+    "name": "مصر للبترول القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-misr-petroleum-club.html"
+  },
+  {
+    "slug": "club-misr-insurance-club",
+    "name": "مصر للتامين القاهرة 6 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-misr-insurance-club.html"
+  },
+  {
+    "slug": "club-mallawi",
+    "name": "ملوي غير محدد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-mallawi.html"
+  },
+  {
+    "slug": "club-suez-select",
+    "name": "منتخب السويس السويس والإسماعيلية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-suez-select.html"
+  },
+  {
+    "slug": "club-mit-alwan",
+    "name": "ميت علوان كفرالشيخ 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-mit-alwan.html"
+  },
+  {
+    "slug": "club-c252",
+    "name": "نادي دسوق كفرالشيخ 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c252.html"
+  },
+  {
+    "slug": "club-c325",
+    "name": "نادي دمياط الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c325.html"
+  },
+  {
+    "slug": "club-c128",
+    "name": "نيو جيزة الجيزة 10 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c128.html"
+  },
+  {
+    "slug": "club-heliopolis-club",
+    "name": "هليوبوليس القاهرة 6 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-heliopolis-club.html"
+  },
+  {
+    "slug": "club-heliolido-club",
+    "name": "هليوليدو القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-heliolido-club.html"
+  },
+  {
+    "slug": "club-alex-wadi-degla",
+    "name": "وادي دجلة الجيزة 7 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-wadi-degla.html"
+  },
+  {
+    "slug": "club-c235",
+    "name": "التوفيقية للتنس غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c235.html"
+  },
+  {
+    "slug": "club-c232",
+    "name": "الجونة غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c232.html"
+  },
+  {
+    "slug": "club-c236",
+    "name": "الصيد المصري غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c236.html"
+  },
+  {
+    "slug": "club-c227",
+    "name": "المصري غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c227.html"
+  },
+  {
+    "slug": "club-c238",
+    "name": "المعادي الرياضي واليخت غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c238.html"
+  },
+  {
+    "slug": "club-c229",
+    "name": "المنيا غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c229.html"
+  },
+  {
+    "slug": "club-c237",
+    "name": "اليخت المصري غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c237.html"
+  },
+  {
+    "slug": "club-c243",
+    "name": "بتروجت غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c243.html"
+  },
+  {
+    "slug": "club-c242",
+    "name": "بترول أسيوط غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c242.html"
+  },
+  {
+    "slug": "club-c234",
+    "name": "حرس الحدود غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c234.html"
+  },
+  {
+    "slug": "club-c241",
+    "name": "سيراميكا كليوباترا غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c241.html"
+  },
+  {
+    "slug": "club-c239",
+    "name": "قضاة مصر غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c239.html"
+  },
+  {
+    "slug": "club-c231",
+    "name": "مصر للمقاصة غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c231.html"
+  },
+  {
+    "slug": "club-c219",
+    "name": "نادي الجمهورية بشبين الكوم غير محدد 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c219.html"
+  },
+  {
+    "slug": "club-c374",
+    "name": "منتخب أنجولا منتخب وطني",
+    "sourceUrl": "https://egybasketball.com/p/club-c374.html"
+  },
+  {
+    "slug": "club-c372",
+    "name": "منتخب أوغندا منتخب وطني",
+    "sourceUrl": "https://egybasketball.com/p/club-c372.html"
+  },
+  {
+    "slug": "club-c368",
+    "name": "منتخب زامبيا منتخب وطني",
+    "sourceUrl": "https://egybasketball.com/p/club-c368.html"
+  },
+  {
+    "slug": "club-c373",
+    "name": "منتخب كينيا منتخب وطني",
+    "sourceUrl": "https://egybasketball.com/p/club-c373.html"
+  },
+  {
+    "slug": "club-c369",
+    "name": "منتخب مالي منتخب وطني",
+    "sourceUrl": "https://egybasketball.com/p/club-c369.html"
+  },
+  {
+    "slug": "club-c367",
+    "name": "منتخب مصر منتخب وطني",
+    "sourceUrl": "https://egybasketball.com/p/club-c367.html"
+  },
+  {
+    "slug": "club-c61",
+    "name": "15 مايو القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c61.html"
+  },
+  {
+    "slug": "club-c357",
+    "name": "APR إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c357.html"
+  },
+  {
+    "slug": "club-c132",
+    "name": "أبو الهول الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c132.html"
+  },
+  {
+    "slug": "club-c257",
+    "name": "أكاديمية زون كفرالشيخ 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c257.html"
+  },
+  {
+    "slug": "club-c322",
+    "name": "أكاديمية فيبا ستارز الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c322.html"
+  },
+  {
+    "slug": "club-c248",
+    "name": "أكتوبر الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c248.html"
+  },
+  {
+    "slug": "club-c358",
+    "name": "أول أغسطس إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c358.html"
+  },
+  {
+    "slug": "club-c360",
+    "name": "إم إف إم كوينز إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c360.html"
+  },
+  {
+    "slug": "club-c244",
+    "name": "إنبي القاهرة 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c244.html"
+  },
+  {
+    "slug": "club-c259",
+    "name": "اتحاد دسوق كفرالشيخ 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c259.html"
+  },
+  {
+    "slug": "club-c83",
+    "name": "اكاديمية GMG القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c83.html"
+  },
+  {
+    "slug": "club-c287",
+    "name": "الأكاديمية العربية أولمبياد الجامعات المصرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c287.html"
+  },
+  {
+    "slug": "club-c275",
+    "name": "الألومنيوم قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c275.html"
+  },
+  {
+    "slug": "club-c288",
+    "name": "الأمريكية أولمبياد الجامعات المصرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c288.html"
+  },
+  {
+    "slug": "club-alex-anfoushi",
+    "name": "الأنفوشي الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-anfoushi.html"
+  },
+  {
+    "slug": "club-c245",
+    "name": "الأهلي القاهرة 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c245.html"
+  },
+  {
+    "slug": "club-c284",
+    "name": "الإسكندرية أولمبياد الجامعات المصرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c284.html"
+  },
+  {
+    "slug": "club-c228",
+    "name": "الإسماعيلي السويس والإسماعيلية 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c228.html"
+  },
+  {
+    "slug": "club-c174",
+    "name": "الإعلاميين الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c174.html"
+  },
+  {
+    "slug": "club-c145",
+    "name": "الابراهيمية الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c145.html"
+  },
+  {
+    "slug": "club-military-production-club",
+    "name": "الانتاج الحربي القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-military-production-club.html"
+  },
+  {
+    "slug": "club-c147",
+    "name": "التجديف بورسعيد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c147.html"
+  },
+  {
+    "slug": "club-c290",
+    "name": "التعليم العالي أولمبياد الجامعات المصرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c290.html"
+  },
+  {
+    "slug": "club-c157",
+    "name": "التوفيقية الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c157.html"
+  },
+  {
+    "slug": "club-alex-el-gehad",
+    "name": "الجهاد الإسكندرية 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-gehad.html"
+  },
+  {
+    "slug": "club-alex-el-gaish",
+    "name": "الجيش الإسكندرية 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-gaish.html"
+  },
+  {
+    "slug": "club-c247",
+    "name": "الخمائل الجيزة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c247.html"
+  },
+  {
+    "slug": "club-c279",
+    "name": "الرياضات البحرية قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c279.html"
+  },
+  {
+    "slug": "club-zohour",
+    "name": "الزهور التجمع القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-zohour.html"
+  },
+  {
+    "slug": "club-c150",
+    "name": "الشبان بورسعيد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c150.html"
+  },
+  {
+    "slug": "club-alex-shubban-muslimeen",
+    "name": "الشبان المسلمين الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-shubban-muslimeen.html"
+  },
+  {
+    "slug": "club-ymca",
+    "name": "الشبان المسيحية القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-ymca.html"
+  },
+  {
+    "slug": "club-c159",
+    "name": "الشرقية للدخان الجيزة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c159.html"
+  },
+  {
+    "slug": "club-c350",
+    "name": "الصندوق الوطني الكونغولي CNSS إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c350.html"
+  },
+  {
+    "slug": "club-c285",
+    "name": "الصينية أولمبياد الجامعات المصرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c285.html"
+  },
+  {
+    "slug": "club-el-daher-2",
+    "name": "الظاهر القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-el-daher-2.html"
+  },
+  {
+    "slug": "club-c346",
+    "name": "العبد الغربية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c346.html"
+  },
+  {
+    "slug": "club-alex-el-fath",
+    "name": "الفتح الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-fath.html"
+  },
+  {
+    "slug": "club-c57",
+    "name": "القاهرة الجديدة القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c57.html"
+  },
+  {
+    "slug": "club-c278",
+    "name": "المدينة المنورة قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c278.html"
+  },
+  {
+    "slug": "club-alex-el-muslimeen",
+    "name": "المسلمين الإسكندرية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-muslimeen.html"
+  },
+  {
+    "slug": "club-alex-el-maseehiya",
+    "name": "المسيحية الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-maseehiya.html"
+  },
+  {
+    "slug": "club-c171",
+    "name": "المشروع القومي بورسعيد 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c171.html"
+  },
+  {
+    "slug": "club-c176",
+    "name": "المشروع القومي للبطل الاولمبي الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c176.html"
+  },
+  {
+    "slug": "club-c31",
+    "name": "المصرية الاتصالات القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c31.html"
+  },
+  {
+    "slug": "club-c22",
+    "name": "المصرية للاتصالات القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c22.html"
+  },
+  {
+    "slug": "club-arab-contractors-club",
+    "name": "المقاولون العرب القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-arab-contractors-club.html"
+  },
+  {
+    "slug": "club-c49",
+    "name": "المقطم القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c49.html"
+  },
+  {
+    "slug": "club-c225",
+    "name": "الموهوبين الغربية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c225.html"
+  },
+  {
+    "slug": "club-alex-el-nubi-el-aam",
+    "name": "النوبي العام الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-nubi-el-aam.html"
+  },
+  {
+    "slug": "club-c63",
+    "name": "النيل القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c63.html"
+  },
+  {
+    "slug": "club-alex-el-yakhet",
+    "name": "اليخت الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-el-yakhet.html"
+  },
+  {
+    "slug": "club-c78",
+    "name": "ايروسبورت القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c78.html"
+  },
+  {
+    "slug": "club-c250",
+    "name": "بالم هيلز الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c250.html"
+  },
+  {
+    "slug": "club-petrojet",
+    "name": "بتروجيت القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-petrojet.html"
+  },
+  {
+    "slug": "club-c352",
+    "name": "بريف هارتس Bravehearts إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c352.html"
+  },
+  {
+    "slug": "club-platinum-club",
+    "name": "بلاتينيوم القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-platinum-club.html"
+  },
+  {
+    "slug": "club-c166",
+    "name": "بلبيس الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c166.html"
+  },
+  {
+    "slug": "club-c168",
+    "name": "بيجاسوس الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c168.html"
+  },
+  {
+    "slug": "club-c233",
+    "name": "بيراميدز القاهرة 0 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c233.html"
+  },
+  {
+    "slug": "club-c100",
+    "name": "تاجان القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c100.html"
+  },
+  {
+    "slug": "club-alex-tarbeya-riyadia",
+    "name": "تربية رياضية الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-tarbeya-riyadia.html"
+  },
+  {
+    "slug": "club-c334",
+    "name": "ترسانة السويس البحرية السويس والإسماعيلية 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c334.html"
+  },
+  {
+    "slug": "club-c253",
+    "name": "تنمية شبابية دسوق كفرالشيخ 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c253.html"
+  },
+  {
+    "slug": "club-alex-thomas-el-nubi",
+    "name": "توماس النوبي الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-thomas-el-nubi.html"
+  },
+  {
+    "slug": "club-c327",
+    "name": "جامعة المنصورة الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c327.html"
+  },
+  {
+    "slug": "club-golf-city",
+    "name": "جولف سيتي القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-golf-city.html"
+  },
+  {
+    "slug": "club-c58",
+    "name": "حلوان القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c58.html"
+  },
+  {
+    "slug": "club-c32",
+    "name": "دجلة المعادي القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c32.html"
+  },
+  {
+    "slug": "club-degla-palms",
+    "name": "دجلة النخيل القاهرة 7 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-degla-palms.html"
+  },
+  {
+    "slug": "club-c351",
+    "name": "رابطة الأصدقاء لكرة السلة FBA إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c351.html"
+  },
+  {
+    "slug": "club-c54",
+    "name": "رويال القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c54.html"
+  },
+  {
+    "slug": "club-c27",
+    "name": "ريباوند القاهرة 5 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c27.html"
+  },
+  {
+    "slug": "club-c356",
+    "name": "ريج REG إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c356.html"
+  },
+  {
+    "slug": "club-alex-rio",
+    "name": "ريو الإسكندرية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-rio.html"
+  },
+  {
+    "slug": "club-c91",
+    "name": "زد القاهرة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c91.html"
+  },
+  {
+    "slug": "club-zed",
+    "name": "زد أبيض القاهرة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-zed.html"
+  },
+  {
+    "slug": "club-alex-saint-mark",
+    "name": "سان مارك الإسكندرية 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-saint-mark.html"
+  },
+  {
+    "slug": "club-c318",
+    "name": "ستاد المنصورة الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c318.html"
+  },
+  {
+    "slug": "club-c173",
+    "name": "سكر الحوامدية الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c173.html"
+  },
+  {
+    "slug": "club-sodic",
+    "name": "سوديك الجيزة 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-sodic.html"
+  },
+  {
+    "slug": "club-c348",
+    "name": "سيتي طنطا الغربية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c348.html"
+  },
+  {
+    "slug": "club-c62",
+    "name": "سيتي كلوب القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c62.html"
+  },
+  {
+    "slug": "club-city-club-shorouk",
+    "name": "سيتي كلوب الشروق القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-city-club-shorouk.html"
+  },
+  {
+    "slug": "club-city-club-beni-suef",
+    "name": "سيتي كلوب بني سويف القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-city-club-beni-suef.html"
+  },
+  {
+    "slug": "club-c270",
+    "name": "ش م أرمنت قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c270.html"
+  },
+  {
+    "slug": "club-c281",
+    "name": "ش م الغردقة قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c281.html"
+  },
+  {
+    "slug": "club-c269",
+    "name": "ش م قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c269.html"
+  },
+  {
+    "slug": "club-c324",
+    "name": "شباب بلقاس الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c324.html"
+  },
+  {
+    "slug": "club-c155",
+    "name": "صيد أكتوبر الجيزة 4 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c155.html"
+  },
+  {
+    "slug": "club-c126",
+    "name": "صيد الدقي الجيزة 7 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c126.html"
+  },
+  {
+    "slug": "club-sayd-el-katameya-2",
+    "name": "صيد القطامية القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-sayd-el-katameya-2.html"
+  },
+  {
+    "slug": "club-talaea-el-gaish-club",
+    "name": "طلائع الجيش القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-talaea-el-gaish-club.html"
+  },
+  {
+    "slug": "club-toukh",
+    "name": "طوخ القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-toukh.html"
+  },
+  {
+    "slug": "club-c142",
+    "name": "ع بجامعة الزقازيق الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c142.html"
+  },
+  {
+    "slug": "club-c289",
+    "name": "عين شمس أولمبياد الجامعات المصرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c289.html"
+  },
+  {
+    "slug": "club-c175",
+    "name": "غار حراء الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c175.html"
+  },
+  {
+    "slug": "club-c332",
+    "name": "غزل السويس السويس والإسماعيلية 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c332.html"
+  },
+  {
+    "slug": "club-c359",
+    "name": "فاب FAP إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c359.html"
+  },
+  {
+    "slug": "club-c354",
+    "name": "فاير بول FireBall إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c354.html"
+  },
+  {
+    "slug": "club-c317",
+    "name": "فيبا ستارز الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c317.html"
+  },
+  {
+    "slug": "club-c353",
+    "name": "فيروفياريو دي مابوتو إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c353.html"
+  },
+  {
+    "slug": "club-c343",
+    "name": "كفر الزيات الغربية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c343.html"
+  },
+  {
+    "slug": "club-code",
+    "name": "كود القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-code.html"
+  },
+  {
+    "slug": "club-c226",
+    "name": "ماتريكس الغربية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c226.html"
+  },
+  {
+    "slug": "club-c59",
+    "name": "مدينتي القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c59.html"
+  },
+  {
+    "slug": "club-c335",
+    "name": "مركز المدينة للتنمية الشبابية السويس والإسماعيلية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c335.html"
+  },
+  {
+    "slug": "club-c153",
+    "name": "مركز شباب أبو حمص البحيرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c153.html"
+  },
+  {
+    "slug": "club-c164",
+    "name": "مركز شباب أبو كبير الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c164.html"
+  },
+  {
+    "slug": "club-c271",
+    "name": "مركز شباب الأقصر قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c271.html"
+  },
+  {
+    "slug": "club-alex-m-sh-anfoushi",
+    "name": "مركز شباب الأنفوشي الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-m-sh-anfoushi.html"
+  },
+  {
+    "slug": "club-c333",
+    "name": "مركز شباب السلام بالسويس السويس والإسماعيلية 2 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c333.html"
+  },
+  {
+    "slug": "club-alex-m-sh-el-shalalat",
+    "name": "مركز شباب الشلالات الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-m-sh-el-shalalat.html"
+  },
+  {
+    "slug": "club-markaz-shabab-el-shamarka",
+    "name": "مركز شباب الشمارقة القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-markaz-shabab-el-shamarka.html"
+  },
+  {
+    "slug": "club-markaz-shabab-el-qahera-el-gedida",
+    "name": "مركز شباب القاهرة الجديدة القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-markaz-shabab-el-qahera-el-gedida.html"
+  },
+  {
+    "slug": "club-alex-m-sh-el-maamoura",
+    "name": "مركز شباب المعمورة الإسكندرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-m-sh-el-maamoura.html"
+  },
+  {
+    "slug": "club-c140",
+    "name": "مركز شباب بحري الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c140.html"
+  },
+  {
+    "slug": "club-c165",
+    "name": "مركز شباب ت فاقوس الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c165.html"
+  },
+  {
+    "slug": "club-c169",
+    "name": "مركز شباب ت ناصر الشرقية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c169.html"
+  },
+  {
+    "slug": "club-c321",
+    "name": "مركز شباب دمياط الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c321.html"
+  },
+  {
+    "slug": "club-c167",
+    "name": "مركز شباب رشيد البحيرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c167.html"
+  },
+  {
+    "slug": "club-c323",
+    "name": "مركز شباب ستاد المنصورة الدقهلية ودمياط 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c323.html"
+  },
+  {
+    "slug": "club-c277",
+    "name": "مركز شباب سيدي عبد الرحيم قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c277.html"
+  },
+  {
+    "slug": "club-c272",
+    "name": "مركز شباب محافظة قنا قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c272.html"
+  },
+  {
+    "slug": "club-markaz-shabab-manshiet-el-tahrir",
+    "name": "مركز شباب منشية التحرير القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-markaz-shabab-manshiet-el-tahrir.html"
+  },
+  {
+    "slug": "club-c50",
+    "name": "مركز شبابالتجمع الاول القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c50.html"
+  },
+  {
+    "slug": "club-c29",
+    "name": "مركز شبابالجزيرة القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c29.html"
+  },
+  {
+    "slug": "club-c77",
+    "name": "مركز شبابصقر قريش القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c77.html"
+  },
+  {
+    "slug": "club-c79",
+    "name": "مركز شبابمنشية التحرير القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c79.html"
+  },
+  {
+    "slug": "club-c224",
+    "name": "مسلمين أسيوط أسيوط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c224.html"
+  },
+  {
+    "slug": "club-c262",
+    "name": "مسيحية أسيوط أسيوط 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c262.html"
+  },
+  {
+    "slug": "club-c286",
+    "name": "مصر الدولية أولمبياد الجامعات المصرية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c286.html"
+  },
+  {
+    "slug": "club-c249",
+    "name": "مصر للتأمين أكتوبر الجيزة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c249.html"
+  },
+  {
+    "slug": "club-c320",
+    "name": "منية النصر الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c320.html"
+  },
+  {
+    "slug": "club-c274",
+    "name": "موهوبين البحر الأحمر قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c274.html"
+  },
+  {
+    "slug": "club-c319",
+    "name": "ميت غمر الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c319.html"
+  },
+  {
+    "slug": "club-c129",
+    "name": "مينا سبورتنج الجيزة 6 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c129.html"
+  },
+  {
+    "slug": "club-c282",
+    "name": "نادي الغردقة الرياضي قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c282.html"
+  },
+  {
+    "slug": "club-c326",
+    "name": "نادي المنصورة الدقهلية ودمياط 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c326.html"
+  },
+  {
+    "slug": "club-c139",
+    "name": "نادي النادي الجيزة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c139.html"
+  },
+  {
+    "slug": "club-c258",
+    "name": "نادي بيلا كفرالشيخ 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c258.html"
+  },
+  {
+    "slug": "club-c251",
+    "name": "نادي سيتي كفرالشيخ 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c251.html"
+  },
+  {
+    "slug": "club-c280",
+    "name": "نادي شدوان قنا والأقصر والبحر الأحمر 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c280.html"
+  },
+  {
+    "slug": "club-alex-nogoum-el-nasr",
+    "name": "نجوم النصر الإسكندرية 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-alex-nogoum-el-nasr.html"
+  },
+  {
+    "slug": "club-c51",
+    "name": "هليوبوليس الشروق القاهرة 3 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c51.html"
+  },
+  {
+    "slug": "club-c107",
+    "name": "هليوبوليس ب القاهرة 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c107.html"
+  },
+  {
+    "slug": "club-c355",
+    "name": "هيئة الموانئ الكيني KPA إفريقيا 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c355.html"
+  },
+  {
+    "slug": "club-c331",
+    "name": "هيئة قناة السويس السويس والإسماعيلية 6 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c331.html"
+  },
+  {
+    "slug": "club-c347",
+    "name": "٢٣ يوليو الغربية 1 فريق",
+    "sourceUrl": "https://egybasketball.com/p/club-c347.html"
+  }
+]
