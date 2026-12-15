@@ -34,7 +34,11 @@ export function MatchInfo({ match }: { match: MatchView }) {
                 <Row label="المجموعة">{match.group.name}</Row>
                 {match.round !== null ? <Row label="الجولة">{match.round}</Row> : null}
                 <Row label="التاريخ">{formatFullDate(match.startsAt)}</Row>
-                <Row label="الوقت">{formatMatchTime(match.startsAt)}</Row>
+                <Row label="الوقت">
+                    {match.startsAtIsDateOnly
+                        ? "غير محدد"
+                        : formatMatchTime(match.startsAt)}
+                </Row>
                 <Row label="الملعب">
                     {match.venue ? (
                         <Link
@@ -44,9 +48,22 @@ export function MatchInfo({ match }: { match: MatchView }) {
                             {match.venue.name}
                         </Link>
                     ) : (
-                        "غير محدد"
+                        (match.venueName ?? "غير محدد")
                     )}
                 </Row>
+                {match.sourceUrl ? (
+                    <Row label="المصدر">
+                        <a
+                            href={match.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline-offset-4 hover:text-brand hover:underline"
+                        >
+                            {match.sourceName ?? "المصدر الأصلي"}
+                            <span className="sr-only"> (يفتح في تبويب جديد)</span>
+                        </a>
+                    </Row>
+                ) : null}
                 <Row label="الحالة">
                     <StatusBadge status={match.status} />
                 </Row>

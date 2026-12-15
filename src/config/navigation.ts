@@ -19,6 +19,30 @@ export const mainNav: readonly NavItem[] = [
 // Browse links: the main links plus the news page. Used by the footer and the mobile menu.
 export const footerNav: readonly NavItem[] = [...mainNav, { label: "الأخبار", href: routes.news }];
 
+type NavAvailability = {
+    hasPlayers: boolean;
+    hasCoaches: boolean;
+    hasVenues: boolean;
+};
+
+/**
+ * Hides sections that have no data in the selected dataset (players, coaches
+ * and venues are empty in the imported data), so navigation never leads to
+ * an empty page. The pages themselves stay reachable by URL and explain the
+ * empty state gracefully.
+ */
+export function filterNavByAvailability(
+    items: readonly NavItem[],
+    availability: NavAvailability,
+): NavItem[] {
+    return items.filter((item) => {
+        if (item.href === routes.players) return availability.hasPlayers;
+        if (item.href === routes.coaches) return availability.hasCoaches;
+        if (item.href === routes.venues) return availability.hasVenues;
+        return true;
+    });
+}
+
 // Information pages, shown in the footer.
 export const aboutNav: readonly NavItem[] = [
     { label: "من نحن", href: routes.about },

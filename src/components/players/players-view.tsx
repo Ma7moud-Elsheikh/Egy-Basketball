@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/states";
-import { getPlayers, getTeams } from "@/lib/data";
+import { getDataAvailability, getPlayers, getTeams } from "@/lib/data";
 import { positionLabels } from "@/lib/labels";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
@@ -16,6 +16,18 @@ const MAX_LIMIT = 96;
 // Content of the players page. It reads the URL, so the page wraps it in <Suspense>.
 // PRIVACY: getPlayers only returns public players, so hidden ones can never show up here.
 export async function PlayersView({ searchParams }: { searchParams: Promise<SearchParams> }) {
+    // No player data in the imported dataset: explain, do not show filters
+    // over an empty list (and never mix in mock players).
+    if (!getDataAvailability().hasPlayers) {
+        return (
+            <EmptyState
+                className="mt-8"
+                title="بيانات اللاعبين غير متاحة بعد"
+                description="لم يتم استيراد بيانات اللاعبين في هذه النسخة. ستظهر هنا فور توفرها واعتماد نشرها."
+            />
+        );
+    }
+
     const params = await searchParams;
 
     const query = firstParam(params.q);

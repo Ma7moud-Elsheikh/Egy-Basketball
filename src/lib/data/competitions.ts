@@ -17,21 +17,23 @@ import {
     competitions,
     groupById,
     groups,
-    loadMatches,
+    governorateById,
+    groupsByStageId,
+    loadMatchesByGroupId,
     must,
-    participations,
-    seasons,
+    participationsByGroupId,
+    seasonsByCompetitionId,
     stageById,
-    stages,
+    stagesBySeasonId,
     teamById,
 } from "./store";
 
-/** Lists competitions, sorted by name. */
+/** Lists competitions, sorted by name. Pass `limit` for previews (home, search). */
 export async function getCompetitions(
     filters: CompetitionFilters = {},
+    limit?: number,
 ): Promise<CompetitionView[]> {
-    return competitions
-        .map(buildCompetitionView)
+    const items = competitions
         .filter(
             (competition) =>
                 (!filters.scope || competition.scope === filters.scope) &&
@@ -43,10 +45,14 @@ export async function getCompetitions(
                     competition.name,
                     competition.nameEn,
                     competition.ageGroup?.label,
-                    competition.governorate?.name,
+                    competition.governorateId
+                        ? governorateById.get(competition.governorateId)?.name
+                        : null,
                 ),
         )
         .sort((a, b) => compareNames(a.name, b.name));
+
+    return (limit === undefined ? items : items.slice(0, limit)).map(buildCompetitionView);
 }
 
 export async function getCompetitionBySlug(slug: string): Promise<CompetitionView | null> {
@@ -62,9 +68,9 @@ export async function getCompetitionDetails(
     const competition = competitions.find((item) => item.slug === slug);
     if (!competition) return null;
 
-    const competitionSeasons = seasons
-        .filter((season) => season.competitionId === competition.id)
-        .sort((a, b) => b.label.localeCompare(a.label));
+    const competitionSeasons = [...(seasonsByCompetitionId.get(competition.id) ?? [])].sort(
+        (a, b) => b.label.localeCompare(a.label),
+    );
 
     const selected =
         competitionSeasons.find((season) => season.id === seasonId) ??
@@ -73,19 +79,16 @@ export async function getCompetitionDetails(
         null;
 
     const stageViews: StageView[] = selected
-        ? stages
-              .filter((stage) => stage.seasonId === selected.id)
+        ? [...(stagesBySeasonId.get(selected.id) ?? [])]
               .sort((a, b) => a.order - b.order)
               .map((stage) => ({
                   ...stage,
-                  groups: groups
-                      .filter((group) => group.stageId === stage.id)
+                  groups: [...(groupsByStageId.get(stage.id) ?? [])]
                       .sort((a, b) => a.order - b.order)
                       .map(
                           (group): GroupView => ({
                               ...group,
-                              teams: participations
-                                  .filter((participation) => participation.groupId === group.id)
+                              teams: (participationsByGroupId.get(group.id) ?? [])
                                   .map((participation) =>
                                       must(teamById, participation.teamId, "team"),
                                   )
@@ -184,8 +187,7 @@ export async function getStandings(groupId: ID): Promise<StandingView[]> {
     const rules = stage.scoringRules;
 
     const rows = new Map<ID, MutableRow>();
-    for (const participation of participations) {
-        if (participation.groupId !== groupId) continue;
+    for (const participation of participationsByGroupId.get(groupId) ?? []) {
         rows.set(participation.teamId, {
             teamId: participation.teamId,
             team: must(teamById, participation.teamId, "team"),
@@ -202,8 +204,8 @@ export async function getStandings(groupId: ID): Promise<StandingView[]> {
     }
 
     const counted: Match[] = [];
-    for (const match of await loadMatches()) {
-        if (match.groupId !== groupId) continue;
+    const groupMatches = (await loadMatchesByGroupId()).get(groupId) ?? [];
+    for (const match of groupMatches) {
         const home = rows.get(match.homeTeamId);
         const away = rows.get(match.awayTeamId);
         if (!home || !away) continue;

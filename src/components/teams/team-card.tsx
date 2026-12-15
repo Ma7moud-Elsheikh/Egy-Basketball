@@ -19,8 +19,12 @@ export function TeamCard({ team, className = "" }: TeamCardProps) {
             <TeamLogo team={team} className="size-12" />
             <span className="min-w-0">
                 <span className="block truncate font-bold">{team.name}</span>
-                {team.club ? (
-                    <span className="block truncate text-sm text-ink-muted">{team.club.name}</span>
+                {team.club || team.squadLabel ? (
+                    <span className="block truncate text-sm text-ink-muted">
+                        {[team.club?.name, team.squadLabel ? `فريق ${team.squadLabel}` : null]
+                            .filter(Boolean)
+                            .join(" · ")}
+                    </span>
                 ) : null}
             </span>
         </Link>

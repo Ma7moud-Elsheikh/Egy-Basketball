@@ -2,13 +2,9 @@ import Link from "next/link";
 import { MatchCard } from "@/components/matches/match-card";
 import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import {
-    getCompetitions,
-    getMatches,
-    getTeams,
-    getVenues,
-} from "@/lib/data";
+import { getCompetitions, getMatches, getVenues } from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { getCairoDateKey, getNow } from "@/lib/time";
@@ -17,8 +13,6 @@ import { MatchesFilters } from "./matches-filters";
 import { buildMatchesHref, MATCH_TABS, parseTab, type MatchesTab } from "./matches-tabs";
 
 const PAGE_SIZE = 12;
-// The data layer never returns more than 100 items per request.
-const MAX_LIMIT = 96;
 
 /** Query that defines each tab. `today` is a Cairo calendar day, "YYYY-MM-DD". */
 function getTabFilters(tab: MatchesTab, today: string): MatchFilters {
@@ -80,28 +74,28 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
     const competition = firstParam(params.competition);
     const team = firstParam(params.team);
     const venue = firstParam(params.venue);
-    const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
+    const query = firstParam(params.q);
+    const pageNumber = intParam(firstParam(params.page), 1, 1, 1000);
 
     const today = getCairoDateKey(await getNow());
 
-    const [page, competitions, teamsPage, venuesPage] = await Promise.all([
+    const [page, competitions, venuesPage] = await Promise.all([
         getMatches(
             {
                 ...getTabFilters(tab, today),
                 competitionId: competition,
                 teamId: team,
                 venueId: venue,
+                query,
             },
-            { limit },
+            { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
         ),
         getCompetitions(),
-        getTeams({}, { limit: 100 }),
         getVenues({}, { limit: 100 }),
     ]);
 
     const groups = groupByDay(page.items);
-    const hasFilters = Boolean(competition || team || venue);
-    const canLoadMore = page.nextCursor !== null && limit < MAX_LIMIT;
+    const hasFilters = Boolean(competition || team || venue || query);
 
     return (
         <>
@@ -112,7 +106,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                     return (
                         <Link
                             key={item.id}
-                            href={buildMatchesHref({ tab: item.id, competition, team, venue })}
+                            href={buildMatchesHref({ tab: item.id, competition, team, venue, query })}
                             aria-current={active ? "page" : undefined}
                             className={`inline-flex min-h-11 items-center rounded-chip px-5 font-medium transition-colors ${
                                 active
@@ -127,14 +121,13 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
             </nav>
 
             <MatchesFilters
-                // A new key resets the selects after every navigation
-                key={`${competition ?? ""}|${team ?? ""}|${venue ?? ""}`}
+                // A new key resets the fields after every navigation
+                key={`${competition ?? ""}|${query ?? ""}|${venue ?? ""}`}
                 tab={tab}
                 competition={competition}
-                team={team}
+                query={query}
                 venue={venue}
                 competitions={competitions.map((item) => ({ value: item.id, label: item.name }))}
-                teams={teamsPage.items.map((item) => ({ value: item.id, label: item.name }))}
                 venues={venuesPage.items.map((item) => ({ value: item.id, label: item.name }))}
             />
 
@@ -180,23 +173,14 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                 </div>
             )}
 
-            {canLoadMore ? (
-                <div className="mt-10 flex justify-center">
-                    <Button
-                        href={buildMatchesHref({
-                            tab,
-                            competition,
-                            team,
-                            venue,
-                            limit: Math.min(limit + PAGE_SIZE, MAX_LIMIT),
-                        })}
-                        variant="secondary"
-                        scroll={false}
-                    >
-                        عرض المزيد
-                    </Button>
-                </div>
-            ) : null}
+            <PaginationNav
+                page={pageNumber}
+                hasNext={page.nextCursor !== null}
+                hrefForPage={(target) =>
+                    buildMatchesHref({ tab, competition, team, venue, query, page: target })
+                }
+                label="صفحات المباريات"
+            />
         </>
     );
 }

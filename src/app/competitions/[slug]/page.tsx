@@ -7,11 +7,19 @@ import {
 } from "@/components/competitions/competition-view";
 import { CompetitionStructuredData } from "@/components/seo/page-structured-data";
 import { ArrowLeftIcon } from "@/components/ui/icons";
-import { getCompetitionBySlug } from "@/lib/data";
+import { getCompetitionBySlug, getCompetitions } from "@/lib/data";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import type { SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildMetadata, notFoundMetadata } from "@/lib/seo";
+
+// Generation strategy at imported-data volume: every competition page is
+// prerendered (146 pages), while team (1,783) and match (5,293) pages render
+// on demand. News prerenders only the latest articles (see news/[slug]).
+export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
+    const competitions = await getCompetitions();
+    return competitions.map((competition) => ({ slug: competition.slug }));
+}
 
 export async function generateMetadata({
     params,

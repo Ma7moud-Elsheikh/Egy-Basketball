@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
-import { footerNav, mainNav } from "@/config/navigation";
+import type { NavItem } from "@/config/navigation";
 import { routes } from "@/lib/routes";
 import { SearchField } from "./search-field";
 
@@ -14,8 +14,15 @@ function isActive(pathname: string, href: string): boolean {
 }
 
 // Desktop links, the search box, and the mobile menu (button and panel).
-// Rendered as a fragment so the header controls the layout.
-export function MainNav() {
+// Rendered as a fragment so the header controls the layout. The items come
+// from the server header, already filtered by data availability.
+export function MainNav({
+    items,
+    mobileItems,
+}: {
+    items: readonly NavItem[];
+    mobileItems: readonly NavItem[];
+}) {
     const pathname = usePathname();
 
     // The menu counts as open only for the page where it was opened.
@@ -40,7 +47,7 @@ export function MainNav() {
     return (
         <>
             <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 lg:flex">
-                {mainNav.map((item) => {
+                {items.map((item) => {
                     const active = isActive(pathname, item.href);
                     return (
                         <Link
@@ -100,7 +107,7 @@ export function MainNav() {
 
                     <nav aria-label="القائمة الرئيسية للموبايل">
                         <ul className="mx-auto flex max-w-7xl flex-col gap-1 p-4">
-                            {footerNav.map((item) => {
+                            {mobileItems.map((item) => {
                                 const active = isActive(pathname, item.href);
                                 return (
                                     <li key={item.href}>

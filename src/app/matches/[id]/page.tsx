@@ -23,7 +23,9 @@ export async function generateMetadata({
     const description =
         match.status === "finished" && match.homeScore !== null && match.awayScore !== null
             ? `النتيجة النهائية: ${match.homeTeam.name} ${match.homeScore} - ${match.awayScore} ${match.awayTeam.name} في ${match.competition.name}.`
-            : `${teams} في ${match.competition.name}، ${formatFullDate(match.startsAt)} الساعة ${formatMatchTime(match.startsAt)}.`;
+            : match.startsAtIsDateOnly
+              ? `${teams} في ${match.competition.name}، ${formatFullDate(match.startsAt)}.`
+              : `${teams} في ${match.competition.name}، ${formatFullDate(match.startsAt)} الساعة ${formatMatchTime(match.startsAt)}.`;
 
     return buildMetadata({ title: teams, description, path: routes.match(match.id) });
 }

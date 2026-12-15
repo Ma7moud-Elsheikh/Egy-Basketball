@@ -17,7 +17,7 @@ function RosterCard({ roster }: { roster: TeamRoster }) {
             </h3>
 
             {roster.players.length === 0 ? (
-                <p className="px-5 py-6 text-ink-muted">لم يتم الإعلان عن اللاعبات بعد.</p>
+                <p className="px-5 py-6 text-ink-muted">لم يتم الإعلان عن اللاعبين بعد.</p>
             ) : (
                 <ul>
                     {roster.players.map((player) => (
@@ -49,8 +49,8 @@ export function MatchLineups({ home, away }: { home: TeamRoster; away: TeamRoste
     if (home.players.length === 0 && away.players.length === 0) {
         return (
             <EmptyState
-                title="لم يتم الإعلان عن اللاعبات بعد"
-                description="ستظهر أسماء اللاعبات هنا فور الإعلان عنها."
+                title="لم يتم الإعلان عن اللاعبين بعد"
+                description="ستظهر أسماء اللاعبين هنا فور الإعلان عنها."
             />
         );
     }

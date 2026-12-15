@@ -8,20 +8,17 @@ export async function getNews(
     filters: NewsFilters = {},
     page: PageParams = {},
 ): Promise<Page<NewsView>> {
-    const items = (await loadNews())
-        .filter(
-            (article) =>
-                (!filters.categoryId || article.categoryId === filters.categoryId) &&
-                (!filters.competitionId || article.competitionId === filters.competitionId) &&
-                (!filters.clubId || article.clubId === filters.clubId) &&
-                (!filters.teamId || article.teamId === filters.teamId),
-        )
-        .map(buildNewsView)
-        .filter((article) =>
+    const items = (await loadNews()).filter(
+        (article) =>
+            (!filters.categoryId || article.categoryId === filters.categoryId) &&
+            (!filters.competitionId || article.competitionId === filters.competitionId) &&
+            (!filters.clubId || article.clubId === filters.clubId) &&
+            (!filters.teamId || article.teamId === filters.teamId) &&
             includesQuery(filters.query, article.title, article.excerpt, article.body),
-        );
+    );
 
-    return paginate(items, page);
+    const result = paginate(items, page);
+    return { items: result.items.map(buildNewsView), nextCursor: result.nextCursor };
 }
 
 /** The newest articles, for cards on the home page. */

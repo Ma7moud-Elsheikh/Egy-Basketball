@@ -4,9 +4,16 @@ import { Suspense } from "react";
 import { ArticleContent, ArticleSkeleton } from "@/components/news/article-content";
 import { ArticleStructuredData } from "@/components/seo/page-structured-data";
 import { ArrowLeftIcon } from "@/components/ui/icons";
-import { getArticleBySlug } from "@/lib/data";
+import { getArticleBySlug, getLatestNews } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { buildMetadata, notFoundMetadata } from "@/lib/seo";
+
+// Only the latest articles are prerendered; older ones render on demand
+// (dynamicParams stays at its default, true).
+export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
+    const articles = await getLatestNews(30);
+    return articles.map((article) => ({ slug: article.slug }));
+}
 
 export async function generateMetadata({
     params,

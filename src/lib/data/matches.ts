@@ -2,24 +2,30 @@ import { getCairoDateKey, getNow } from "@/lib/time";
 import type { MatchFilters, MatchView, Page, PageParams } from "@/types";
 import { paginate } from "./paginate";
 import { includesQuery } from "./query";
-import { buildMatchView, loadMatches } from "./store";
+import {
+    buildMatchView,
+    groupContextById,
+    loadMatches,
+    teamById,
+    venueById,
+} from "./store";
 
-/** Lists matches. Sorted by start time, oldest first unless `order` is "desc". */
+/**
+ * Lists matches. Sorted by start time, oldest first unless `order` is "desc".
+ * Filtering happens on the raw rows and views are built only for the returned
+ * page, so listing stays fast with thousands of imported matches.
+ */
 export async function getMatches(
     filters: MatchFilters = {},
     page: PageParams = {},
 ): Promise<Page<MatchView>> {
-    const all = (await loadMatches()).map(buildMatchView);
+    const all = await loadMatches();
 
     const filtered = all.filter((match) => {
-        const dayKey = getCairoDateKey(match.startsAt);
-
         if (filters.status && filters.status.length > 0 && !filters.status.includes(match.status)) {
             return false;
         }
-        if (filters.competitionId && match.competition.id !== filters.competitionId) return false;
-        if (filters.seasonId && match.season.id !== filters.seasonId) return false;
-        if (filters.groupId && match.group.id !== filters.groupId) return false;
+        if (filters.groupId && match.groupId !== filters.groupId) return false;
         if (filters.venueId && match.venueId !== filters.venueId) return false;
         if (
             filters.teamId &&
@@ -28,22 +34,33 @@ export async function getMatches(
         ) {
             return false;
         }
-        if (filters.date && dayKey !== filters.date) return false;
-        if (filters.from && dayKey < filters.from) return false;
-        if (filters.to && dayKey > filters.to) return false;
+
+        const context = groupContextById.get(match.groupId);
+        if (filters.competitionId && context?.competition.id !== filters.competitionId) {
+            return false;
+        }
+        if (filters.seasonId && context?.season.id !== filters.seasonId) return false;
+
+        if (filters.date || filters.from || filters.to) {
+            const dayKey = getCairoDateKey(match.startsAt);
+            if (filters.date && dayKey !== filters.date) return false;
+            if (filters.from && dayKey < filters.from) return false;
+            if (filters.to && dayKey > filters.to) return false;
+        }
 
         return includesQuery(
             filters.query,
-            match.homeTeam.name,
-            match.awayTeam.name,
-            match.competition.name,
-            match.venue?.name,
+            teamById.get(match.homeTeamId)?.name,
+            teamById.get(match.awayTeamId)?.name,
+            context?.competition.name,
+            match.venueId ? venueById.get(match.venueId)?.name : match.venueName,
         );
     });
 
     if (filters.order === "desc") filtered.reverse();
 
-    return paginate(filtered, page);
+    const result = paginate(filtered, page);
+    return { items: result.items.map(buildMatchView), nextCursor: result.nextCursor };
 }
 
 /** One match with everything needed to render its page, or null when it does not exist. */
@@ -52,10 +69,10 @@ export async function getMatchById(id: string): Promise<MatchView | null> {
     return match ? buildMatchView(match) : null;
 }
 
-/** Every match scheduled for today (Cairo day), in any status. */
-export async function getTodayMatches(): Promise<MatchView[]> {
+/** Matches scheduled for today (Cairo day), in any status, soonest first. */
+export async function getTodayMatches(limit = 100): Promise<MatchView[]> {
     const today = getCairoDateKey(await getNow());
-    return (await getMatches({ date: today }, { limit: 100 })).items;
+    return (await getMatches({ date: today }, { limit })).items;
 }
 
 /** Matches being played right now. */

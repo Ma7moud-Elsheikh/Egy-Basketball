@@ -3,12 +3,17 @@
 Everything basketball in Egypt, in one place: tournaments, match schedules and results,
 live scores, venues with maps, teams, players and coaches.
 
-The site is **Arabic only** (right to left). It starts with the Cairo U18 Girls season 2026/2027,
-and the data model is built to grow to other age groups, genders, competitions, seasons and governorates.
+The site is **Arabic only** (right to left) and covers Egyptian basketball across
+competitions, age groups, genders and governorates.
 
-> **Status:** this repository is the **frontend**. It runs on **fake mock data** (JSON files).
-> The backend (database, authentication, admin dashboard) is built separately.
-> Read [HANDOVER.md](./HANDOVER.md) before connecting a backend.
+> **Status:** local demo. By default the site reads the **real data imported from the
+> client's public site** (`src/data/imported/`: 146 competitions, 1,783 teams,
+> 5,293 matches, 171 news items). The small fake fixtures in `src/data/mock/` stay
+> available with `DATA_SOURCE=mock` (the unit tests use them). The two datasets are
+> never mixed. Players, coaches and venue records were not imported, so those
+> sections hide in imported mode instead of showing mock data. Indexing stays off
+> and nothing is deployed yet. The backend (database, authentication, admin
+> dashboard) is a later phase. Read [HANDOVER.md](./HANDOVER.md) before connecting it.
 
 ## Tech stack
 
@@ -27,8 +32,8 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. No environment variables are needed for development
-(see "Environment variables" below for production).
+Open http://localhost:3000. No environment variables are needed: the imported real
+data is the default. For the fake fixtures instead, run `DATA_SOURCE=mock npm run dev`.
 
 ## Scripts
 
@@ -57,11 +62,12 @@ src/
                 coaches, venues, news, search, faq, legal, seo, standings, motion, ui
   config/       site.ts (name, URL, contact, SEO switches), navigation.ts
   content/      Text content kept outside components (the FAQ)
-  data/mock/    Fake JSON data (see its README.md)
+  data/imported/ Real data extracted from the client's site (see its README.md)
+  data/mock/    Fake JSON fixtures, used by tests and DATA_SOURCE=mock
   lib/          Data layer (lib/data), SEO, structured data, dates, Arabic search,
                 formatting, labels, contact, URL helpers
   types/        The data contract (entities, filters, view types)
-scripts/        validate-mock-data.mjs, prepare-images.mjs
+scripts/        validate-mock-data.mjs, prepare-images.mjs, migration/ (extractor)
 ```
 
 Pages: home, matches, match details, competitions, competition details, teams, team details,
@@ -70,14 +76,17 @@ about, contact, FAQ, privacy policy, terms, 404 and error pages.
 
 ## Documentation
 
-- [HANDOVER.md](./HANDOVER.md): the contract, rules, privacy requirements, how to replace the
-  mock data, deployment, and open questions for the client.
-- [src/data/mock/README.md](./src/data/mock/README.md): how the mock data works.
+- [HANDOVER.md](./HANDOVER.md): the contract, rules, privacy requirements, data sources,
+  generation strategy, deployment, and open questions for the client.
+- [src/data/imported/README.md](./src/data/imported/README.md): the imported real data.
+- [src/data/mock/README.md](./src/data/mock/README.md): how the mock fixtures work.
+- [docs/migration/](./docs/migration/): inventory, discrepancies and completion plan.
 
 ## Environment variables
 
 | Name | Purpose |
 | --- | --- |
+| `DATA_SOURCE` | `imported` (default) reads the real extracted data in `src/data/imported/`; `mock` reads the fake fixtures in `src/data/mock/`. Server-only; restart after changing it. |
 | `NEXT_PUBLIC_SITE_URL` | Public URL of the site (no trailing slash). Used for canonical links, the sitemap and share previews. On Vercel it can be left empty. |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `true` lets search engines index the site. Anything else (the default) blocks all crawlers and adds `noindex` to every page. Turn it on only at the real launch. |
 
@@ -89,4 +98,7 @@ Never put secrets in `NEXT_PUBLIC_*` variables: they are sent to the browser.
 - Use logical CSS properties (`start`, `end`, `ps-`, `me-`) instead of left and right, because the layout is right to left.
 - A `.grid` without explicit columns gets one shrinkable column (a base rule in `src/app/globals.css`),
   so long text can never push a layout wider than a phone screen.
-- Pages import data only from `@/lib/data`, never from the mock files.
+- Pages import data only from `@/lib/data`, never from the data files directly.
+- Generation at imported volume: competition pages (146) and the latest 30 news
+  articles are prerendered; team (1,783) and match (5,293) pages render on demand.
+  Long lists paginate by page, never render thousands of cards.

@@ -9,8 +9,8 @@ import { SearchIcon, TrophyIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { VenueCard } from "@/components/venues/venue-card";
-import { searchAll } from "@/lib/data";
-import { genderLabels, getAgeGroupLabel } from "@/lib/labels";
+import { getDataAvailability, searchAll } from "@/lib/data";
+import { getAgeGroupLabel, getGenderLabel } from "@/lib/labels";
 import { firstParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { normalizeSearchText } from "@/lib/text";
@@ -62,8 +62,12 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                 <EmptyState
                     className="mt-8"
                     icon={<SearchIcon className="size-7" />}
-                    title="ابدأ البحث"
-                    description="اكتب اسم فريق أو لاعب أو مدرب أو بطولة أو ملعب أو خبر."
+                                        title="ابدأ البحث"
+                    description={
+                        getDataAvailability().hasPlayers
+                            ? "اكتب اسم فريق أو لاعب أو مدرب أو بطولة أو ملعب أو خبر."
+                            : "اكتب اسم فريق أو بطولة أو خبر."
+                    }
                 />
             </>
         );
@@ -152,7 +156,10 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                                         </span>
                                         <span className="block truncate text-sm text-ink-muted">
                                             {getAgeGroupLabel(competition.ageGroup)} ·{" "}
-                                            {genderLabels[competition.gender]}
+                                            {getGenderLabel(
+                                                competition.gender,
+                                                competition.ageGroup,
+                                            )}
                                         </span>
                                     </span>
                                 </Link>

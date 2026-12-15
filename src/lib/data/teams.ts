@@ -29,6 +29,7 @@ import {
     groupById,
     must,
     participations,
+    participationsByTeamId,
     publicRoster,
     seasonById,
     stageById,
@@ -49,9 +50,9 @@ function getParticipationContext(participation: TeamParticipation) {
 
 /** The season shown by default for a team: its current season, else its newest one. */
 function getDefaultSeasonId(teamId: ID): ID | null {
-    const teamSeasons = participations
-        .filter((participation) => participation.teamId === teamId)
-        .map((participation) => getParticipationContext(participation).season);
+    const teamSeasons = (participationsByTeamId.get(teamId) ?? []).map(
+        (participation) => getParticipationContext(participation).season,
+    );
 
     if (teamSeasons.length === 0) return null;
 
@@ -98,15 +99,19 @@ export async function getTeams(
             (team: Team) =>
                 (allowedTeamIds === null || allowedTeamIds.has(team.id)) &&
                 (!filters.clubId || team.clubId === filters.clubId) &&
-                (!filters.country || team.country === filters.country),
-        )
-        .map(buildTeamView)
-        .filter((team) =>
-            includesQuery(filters.query, team.name, team.nameEn, team.shortName, team.club?.name),
+                (!filters.country || team.country === filters.country) &&
+                includesQuery(
+                    filters.query,
+                    team.name,
+                    team.nameEn,
+                    team.shortName,
+                    team.clubId ? clubById.get(team.clubId)?.name : null,
+                ),
         )
         .sort((a, b) => compareNames(a.name, b.name));
 
-    return paginate(items, page);
+    const result = paginate(items, page);
+    return { items: result.items.map(buildTeamView), nextCursor: result.nextCursor };
 }
 
 export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
@@ -116,8 +121,7 @@ export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
 
 /** Every competition entry of a team (a team can play in several competitions and seasons). */
 export async function getTeamParticipations(teamId: ID): Promise<TeamParticipationView[]> {
-    return participations
-        .filter((participation) => participation.teamId === teamId)
+    return (participationsByTeamId.get(teamId) ?? [])
         .map((participation): TeamParticipationView => {
             const { competition, season, stage, group } = getParticipationContext(participation);
             return { id: participation.id, competition, season, stage, group };

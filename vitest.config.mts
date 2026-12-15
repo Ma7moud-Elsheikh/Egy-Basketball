@@ -9,5 +9,8 @@ export default defineConfig({
     test: {
         environment: "node",
         include: ["src/**/*.test.ts"],
+        // The site defaults to the imported real data; the unit tests assert
+        // against the small mock fixtures unless a test opts into imported.
+        env: { DATA_SOURCE: "mock" },
     },
 });

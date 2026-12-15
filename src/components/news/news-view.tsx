@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { getNews, getNewsCategories } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
@@ -10,8 +11,6 @@ import { NewsCard } from "./news-card";
 import { NewsFilters } from "./news-filters";
 
 const PAGE_SIZE = 9;
-// The data layer never returns more than 100 items per request.
-const MAX_LIMIT = 90;
 
 function chipClasses(active: boolean): string {
     return `inline-flex min-h-11 items-center rounded-chip px-5 font-medium transition-colors ${
@@ -24,16 +23,18 @@ export async function NewsView({ searchParams }: { searchParams: Promise<SearchP
     const params = await searchParams;
 
     const query = firstParam(params.q);
-    const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
+    const pageNumber = intParam(firstParam(params.page), 1, 1, 1000);
 
     const categories = await getNewsCategories();
     // The category comes from the URL as a slug. An unknown slug is ignored.
     const category = categories.find((item) => item.slug === firstParam(params.category));
 
-    const page = await getNews({ categoryId: category?.id, query }, { limit });
+    const page = await getNews(
+        { categoryId: category?.id, query },
+        { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
+    );
 
     const hasFilters = Boolean(query || category);
-    const canLoadMore = page.nextCursor !== null && limit < MAX_LIMIT;
 
     return (
         <>
@@ -93,21 +94,18 @@ export async function NewsView({ searchParams }: { searchParams: Promise<SearchP
                 </Stagger>
             )}
 
-            {canLoadMore ? (
-                <div className="mt-10 flex justify-center">
-                    <Button
-                        href={buildHref(routes.news, {
-                            category: category?.slug,
-                            q: query,
-                            limit: Math.min(limit + PAGE_SIZE, MAX_LIMIT),
-                        })}
-                        variant="secondary"
-                        scroll={false}
-                    >
-                        عرض المزيد
-                    </Button>
-                </div>
-            ) : null}
+            <PaginationNav
+                page={pageNumber}
+                hasNext={page.nextCursor !== null}
+                hrefForPage={(target) =>
+                    buildHref(routes.news, {
+                        category: category?.slug,
+                        q: query,
+                        page: target > 1 ? target : undefined,
+                    })
+                }
+                label="صفحات الأخبار"
+            />
         </>
     );
 }

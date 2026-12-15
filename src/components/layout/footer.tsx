@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { contactIcons } from "@/components/ui/contact-icons";
-import { aboutNav, footerNav, legalNav, type NavItem } from "@/config/navigation";
+import {
+    aboutNav,
+    filterNavByAvailability,
+    footerNav,
+    legalNav,
+    type NavItem,
+} from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { getContactMethods } from "@/lib/contact";
+import { getDataAvailability } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { Logo } from "./logo";
 import { SearchField } from "./search-field";
@@ -41,6 +48,7 @@ function LinkColumn({ title, links, twoColumns = false }: { title: string; links
 
 export function Footer() {
     const contactMethods = getContactMethods();
+    const browseNav = filterNavByAvailability(footerNav, getDataAvailability());
 
     return (
         <footer className="mt-16 border-t border-white/10 bg-navy-950/85">
@@ -61,7 +69,7 @@ export function Footer() {
 
                 <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:col-span-8 lg:grid-cols-8">
                     <div className="lg:col-span-3">
-                        <LinkColumn title="تصفّح" links={footerNav} twoColumns />
+                        <LinkColumn title="تصفّح" links={browseNav} twoColumns />
                     </div>
 
                     <div className="lg:col-span-2">

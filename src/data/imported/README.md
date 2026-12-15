@@ -1,8 +1,16 @@
 # Imported data — Phase 2, batches 1–3 + news
 
 Real data extracted from the client's public site (egybasketball.com) into
-the Phase-1 model. This does **not** replace `src/data/mock/` yet and is not
-wired into the UI.
+the Phase-1 model. This is now the site's **default data source**
+(`DATA_SOURCE=imported`, the default; `DATA_SOURCE=mock` switches back to the
+fake fixtures in `src/data/mock/` for tests/design). The adapter in
+`src/lib/data/adapter.ts` maps it to the UI contract without modifying these
+files: duplicated team slugs fall back to team ids, SEO wording is trimmed
+from competition names, extractor notes become visitor-facing provisional
+table notes, midnight starts are flagged date-only, venue names stay display
+text (no venue records), and news images stay references only (not
+re-hosted or hot-linked; articles link to the original). Players, coaches
+and venues were not imported, so those sections hide in imported mode.
 
 Regenerate (polite, cached; `--refresh` bypasses the local cache):
 

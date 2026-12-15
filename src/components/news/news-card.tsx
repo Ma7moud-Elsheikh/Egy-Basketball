@@ -55,7 +55,7 @@ export function NewsCard({ article, className = "" }: NewsCardProps) {
                     {article.category.name}
                 </span>
                 <h3 className="line-clamp-2 font-bold">{article.title}</h3>
-                <p className="text-sm text-ink-muted">
+                <p className="truncate text-sm text-ink-muted">
                     {formatShortDate(article.publishedAt)}
                     {article.sourceName ? ` · المصدر: ${article.sourceName}` : ""}
                 </p>

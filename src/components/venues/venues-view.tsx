@@ -1,7 +1,7 @@
 import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getVenues } from "@/lib/data";
+import { getDataAvailability, getVenues } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildHref } from "@/lib/url";
@@ -14,6 +14,18 @@ const MAX_LIMIT = 96;
 
 // Content of the venues page. It reads the URL, so the page wraps it in <Suspense>.
 export async function VenuesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
+    // Imported matches keep their published venue name as text, but there are
+    // no venue records (address/map) to list yet.
+    if (!getDataAvailability().hasVenues) {
+        return (
+            <EmptyState
+                className="mt-8"
+                title="بيانات الملاعب غير متاحة بعد"
+                description="يظهر اسم الملعب مع كل مباراة كما هو منشور، وستظهر صفحات الملاعب وخرائطها فور توفر بياناتها."
+            />
+        );
+    }
+
     const params = await searchParams;
 
     const query = firstParam(params.q);

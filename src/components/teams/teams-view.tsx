@@ -1,5 +1,6 @@
 import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { getCompetitions, getTeams } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
@@ -8,15 +9,13 @@ import { TeamCard } from "./team-card";
 import { TeamsFilters } from "./teams-filters";
 
 const PAGE_SIZE = 24;
-// The data layer never returns more than 100 items per request.
-const MAX_LIMIT = 96;
 
 /** Builds a /teams link that keeps the search and the competition filter. */
-function buildTeamsHref(query?: string, competition?: string, limit?: number): string {
+function buildTeamsHref(query?: string, competition?: string, page?: number): string {
     const params = new URLSearchParams();
     if (query) params.set("q", query);
     if (competition) params.set("competition", competition);
-    if (limit) params.set("limit", String(limit));
+    if (page && page > 1) params.set("page", String(page));
 
     const search = params.toString();
     return search ? `${routes.teams}?${search}` : routes.teams;
@@ -28,15 +27,17 @@ export async function TeamsView({ searchParams }: { searchParams: Promise<Search
 
     const query = firstParam(params.q);
     const competition = firstParam(params.competition);
-    const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
+    const pageNumber = intParam(firstParam(params.page), 1, 1, 1000);
 
     const [page, competitions] = await Promise.all([
-        getTeams({ query, competitionId: competition }, { limit }),
+        getTeams(
+            { query, competitionId: competition },
+            { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
+        ),
         getCompetitions(),
     ]);
 
     const hasFilters = Boolean(query || competition);
-    const canLoadMore = page.nextCursor !== null && limit < MAX_LIMIT;
 
     return (
         <>
@@ -78,17 +79,12 @@ export async function TeamsView({ searchParams }: { searchParams: Promise<Search
                 </Stagger>
             )}
 
-            {canLoadMore ? (
-                <div className="mt-10 flex justify-center">
-                    <Button
-                        href={buildTeamsHref(query, competition, Math.min(limit + PAGE_SIZE, MAX_LIMIT))}
-                        variant="secondary"
-                        scroll={false}
-                    >
-                        عرض المزيد
-                    </Button>
-                </div>
-            ) : null}
+            <PaginationNav
+                page={pageNumber}
+                hasNext={page.nextCursor !== null}
+                hrefForPage={(target) => buildTeamsHref(query, competition, target)}
+                label="صفحات الفرق"
+            />
         </>
     );
 }

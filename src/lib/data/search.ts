@@ -29,8 +29,11 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
     const filters = { query: trimmed };
 
     const [teams, competitions, players, coaches, venues, matches, news] = await Promise.all([
-        getTeams(filters, page),
-        getCompetitions(filters),
+        // Imported teams repeat per competition (same club, many squads):
+        // fetch a wider page and de-duplicate by name below, so search does
+        // not show six identical cards for one club.
+        getTeams(filters, { limit: 100 }),
+        getCompetitions(filters, limitPerType),
         getPlayers(filters, page),
         getCoaches(filters, page),
         getVenues(filters, page),
@@ -38,10 +41,18 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
         getNews(filters, page),
     ]);
 
+    const seenTeamNames = new Set<string>();
+    const uniqueTeams = teams.items.filter((team) => {
+        const key = normalizeSearchText(team.name);
+        if (seenTeamNames.has(key)) return false;
+        seenTeamNames.add(key);
+        return true;
+    });
+
     return {
         query: trimmed,
-        teams: teams.items,
-        competitions: competitions.slice(0, limitPerType),
+        teams: uniqueTeams.slice(0, limitPerType),
+        competitions,
         players: players.items,
         coaches: coaches.items,
         venues: venues.items,

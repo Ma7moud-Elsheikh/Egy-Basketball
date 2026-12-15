@@ -36,10 +36,21 @@ export type Match = {
     awayTeamId: ID;
     venueId: ID | null;
     /**
+     * Venue name as published, when no venue record exists (imported data).
+     * Display only: it never creates a venue page. Null when venueId is set
+     * or when no venue name is known.
+     */
+    venueName: string | null;
+    /**
      * Scheduled start. A postponed match keeps its original time here and
      * puts the new time in `postponedTo`; the reason goes in `statusNote`.
      */
     startsAt: ISODateTime;
+    /**
+     * True when only the calendar day is known and the time part of
+     * `startsAt` is a placeholder (midnight). The UI must not show a time.
+     */
+    startsAtIsDateOnly: boolean;
     status: MatchStatus;
     /** Short public note such as the reason for a postponement or a decision. */
     statusNote: string | null;

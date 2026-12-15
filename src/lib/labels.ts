@@ -90,6 +90,15 @@ export const genderLabels: Record<Gender, string> = {
     male: "بنين",
 };
 
+/** Gender label in context: seniors are رجال/سيدات, youth are بنين/بنات. */
+export function getGenderLabel(
+    gender: Gender,
+    ageGroup: { label: string } | null,
+): string {
+    if (ageGroup) return genderLabels[gender];
+    return gender === "male" ? "رجال" : "سيدات";
+}
+
 export const courtTypeLabels: Record<CourtType, string> = {
     indoor: "صالة مغلقة",
     outdoor: "ملعب مفتوح",
@@ -114,7 +123,7 @@ export function getCompetitionFactLabels(competition: {
 }): string[] {
     return [
         getAgeGroupLabel(competition.ageGroup),
-        genderLabels[competition.gender],
+        getGenderLabel(competition.gender, competition.ageGroup),
         competition.governorate?.name ?? competitionScopeLabels[competition.scope],
     ];
 }

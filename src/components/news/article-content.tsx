@@ -4,7 +4,7 @@ import { buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Skeleton } from "@/components/ui/states";
-import { getArticleBySlug, getLatestNews } from "@/lib/data";
+import { getArticleBySlug, getLatestNews, getNews } from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { buildHref, getSafeExternalUrl } from "@/lib/url";
 import { routes } from "@/lib/routes";
@@ -29,7 +29,21 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
               .filter(Boolean)
         : [];
 
-    const related = (await getLatestNews(4)).filter((item) => item.id !== article.id).slice(0, 3);
+    // Related news from the same category first, then the latest overall.
+    const sameCategory = (
+        await getNews({ categoryId: article.categoryId }, { limit: 4 })
+    ).items.filter((item) => item.id !== article.id);
+    const related =
+        sameCategory.length >= 3
+            ? sameCategory.slice(0, 3)
+            : [
+                  ...sameCategory,
+                  ...(await getLatestNews(4)).filter(
+                      (item) =>
+                          item.id !== article.id &&
+                          !sameCategory.some((relatedItem) => relatedItem.id === item.id),
+                  ),
+              ].slice(0, 3);
 
     return (
         <>
@@ -69,8 +83,13 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                     <Card variant="solid" className="mt-8 flex flex-col gap-4 p-5">
                         <p className="text-ink-muted">
                             {paragraphs.length === 0
-                                ? "هذا الخبر منشور في مصدره الأصلي. يمكنك قراءته كاملاً من هناك."
+                                ? "هذا ملخص الخبر كما هو منشور. النص الكامل متاح في مصدره الأصلي عند العميل."
                                 : "المصدر الأصلي لهذا الخبر:"}
+                            {article.sourceName ? (
+                                <span className="mt-1 block text-sm">
+                                    المصدر: {article.sourceName}
+                                </span>
+                            ) : null}
                         </p>
                         <div>
                             <a
@@ -79,7 +98,7 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                                 rel="noopener noreferrer"
                                 className={buttonClasses("primary")}
                             >
-                                قراءة الخبر على {article.sourceName ?? "المصدر"}
+                                قراءة الخبر كاملاً في المصدر الأصلي
                                 <span className="sr-only"> (يفتح في تبويب جديد)</span>
                             </a>
                         </div>

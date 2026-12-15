@@ -21,19 +21,28 @@ export async function MatchDetails({ params }: { params: Promise<{ id: string }>
         getTeamRoster(match.awayTeamId, match.season.id),
     ]);
 
+    const hasPlayers = homePlayers.length > 0 || awayPlayers.length > 0;
     const tabs: TabItem[] = [
         { id: "summary", label: "ملخص", content: <MatchInfo match={match} /> },
-        {
-            id: "players",
-            label: "اللاعبات",
-            content: (
-                <MatchLineups
-                    home={{ team: match.homeTeam, players: homePlayers }}
-                    away={{ team: match.awayTeam, players: awayPlayers }}
-                />
-            ),
-        },
-        { id: "venue", label: "الملعب", content: <MatchVenue venue={match.venue} /> },
+        // No player data in the imported dataset: the tab hides instead of
+        // showing an empty roster for every match.
+        ...(hasPlayers
+            ? [
+                  {
+                      id: "players",
+                      label: "اللاعبون",
+                      content: (
+                          <MatchLineups
+                              home={{ team: match.homeTeam, players: homePlayers }}
+                              away={{ team: match.awayTeam, players: awayPlayers }}
+                          />
+                      ),
+                  },
+              ]
+            : []),
+        ...(match.venue
+            ? [{ id: "venue", label: "الملعب", content: <MatchVenue venue={match.venue} /> }]
+            : []),
         {
             id: "stats",
             label: "الإحصائيات",

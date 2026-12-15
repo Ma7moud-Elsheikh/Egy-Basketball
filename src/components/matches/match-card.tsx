@@ -65,6 +65,22 @@ function CenterBlock({ match, showDate }: { match: MatchView; showDate: boolean 
     }
 
     if (match.status === "scheduled") {
+        // Date-only matches have no published kick-off time: never show the
+        // placeholder midnight as if it were a real time.
+        if (match.startsAtIsDateOnly) {
+            return (
+                <div className="flex flex-col items-center gap-1">
+                    <p className="font-score text-xl font-bold text-ink-muted sm:text-2xl">VS</p>
+                    {showDate ? (
+                        <p className="text-sm text-ink-muted">
+                            {formatDayMonth(match.startsAt)}
+                        </p>
+                    ) : (
+                        <p className="text-sm text-ink-muted">الوقت غير محدد</p>
+                    )}
+                </div>
+            );
+        }
         return (
             <div className="flex flex-col items-center gap-1">
                 <p className="font-score text-2xl font-bold sm:text-3xl">
@@ -125,7 +141,9 @@ export function MatchCard({
 
             <div className="flex min-w-0 items-center gap-1.5 border-t border-white/10 pt-3 text-sm text-ink-soft">
                 <PinIcon className="size-4 shrink-0 text-brand" />
-                <span className="truncate">{match.venue?.name ?? "الملعب غير محدد"}</span>
+                <span className="truncate">
+                    {match.venue?.name ?? match.venueName ?? "الملعب غير محدد"}
+                </span>
             </div>
         </Card>
     );

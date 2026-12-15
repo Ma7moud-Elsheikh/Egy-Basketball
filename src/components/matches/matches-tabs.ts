@@ -22,7 +22,8 @@ export type MatchesQuery = {
     competition?: string;
     team?: string;
     venue?: string;
-    limit?: number;
+    query?: string;
+    page?: number;
 };
 
 /** Builds a /matches link that keeps the active tab and filters. */
@@ -33,7 +34,8 @@ export function buildMatchesHref(query: MatchesQuery): string {
     if (query.competition) params.set("competition", query.competition);
     if (query.team) params.set("team", query.team);
     if (query.venue) params.set("venue", query.venue);
-    if (query.limit) params.set("limit", String(query.limit));
+    if (query.query) params.set("q", query.query);
+    if (query.page && query.page > 1) params.set("page", String(query.page));
 
     return `${routes.matches}?${params.toString()}`;
 }

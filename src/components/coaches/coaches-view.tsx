@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/states";
-import { getCoaches, getTeams } from "@/lib/data";
+import { getCoaches, getDataAvailability, getTeams } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildHref } from "@/lib/url";
@@ -13,6 +13,16 @@ const MAX_LIMIT = 96;
 
 // Content of the coaches page. It reads the URL, so the page wraps it in <Suspense>.
 export async function CoachesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
+    if (!getDataAvailability().hasCoaches) {
+        return (
+            <EmptyState
+                className="mt-8"
+                title="بيانات المدربين غير متاحة بعد"
+                description="لم يتم استيراد بيانات الأجهزة الفنية في هذه النسخة. ستظهر هنا فور توفرها."
+            />
+        );
+    }
+
     const params = await searchParams;
 
     const query = firstParam(params.q);

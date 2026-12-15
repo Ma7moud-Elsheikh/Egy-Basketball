@@ -3,23 +3,46 @@ import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getTodayMatches } from "@/lib/data";
+import { getRecentResults, getTodayMatches } from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { getNow } from "@/lib/time";
 
+const HOME_MATCH_LIMIT = 6;
+
+// Today's matches from the actual data dates. A busy day can have dozens of
+// matches, so the home page shows the first few and links to the full list.
+// When today has no matches (for example between rounds, or when viewing
+// the demo after the data snapshot), the latest recorded results take the
+// section instead of an empty box.
 export async function TodayMatches() {
-    const [matches, now] = await Promise.all([getTodayMatches(), getNow()]);
+    const [todayMatches, now] = await Promise.all([
+        getTodayMatches(HOME_MATCH_LIMIT),
+        getNow(),
+    ]);
+    const showingResults = todayMatches.length === 0;
+    const matches = showingResults
+        ? await getRecentResults(HOME_MATCH_LIMIT)
+        : todayMatches;
 
     return (
         <section aria-labelledby="today-matches-title" className="mt-12">
-            <SectionHeading id="today-matches-title" title="مباريات اليوم" href={routes.matches} />
-            <p className="mt-1 text-sm text-ink-muted">{formatFullDate(now.toISOString())}</p>
+            <SectionHeading
+                id="today-matches-title"
+                title={showingResults ? "أحدث النتائج" : "مباريات اليوم"}
+                href={routes.matches}
+                linkLabel="كل المباريات"
+            />
+            <p className="mt-1 text-sm text-ink-muted">
+                {showingResults
+                    ? "آخر النتائج المسجلة في البيانات"
+                    : formatFullDate(now.toISOString())}
+            </p>
 
             {matches.length === 0 ? (
                 <EmptyState
                     className="mt-4"
-                    title="لا توجد مباريات اليوم"
+                    title="لا توجد مباريات حالياً"
                     description="يمكنك متابعة المباريات القادمة من صفحة المباريات."
                     action={
                         <Button href={routes.matches} variant="secondary">
@@ -30,8 +53,11 @@ export async function TodayMatches() {
             ) : (
                 <Stagger className="mt-4 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {matches.map((match) => (
-                        // The date is the same for every card here, so it is hidden
-                        <MatchCard key={match.id} match={match} showDate={false} />
+                        <MatchCard
+                            key={match.id}
+                            match={match}
+                            showDate={showingResults}
+                        />
                     ))}
                 </Stagger>
             )}

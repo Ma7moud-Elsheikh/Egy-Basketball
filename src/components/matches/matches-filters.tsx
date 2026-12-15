@@ -1,5 +1,6 @@
 import Form from "next/form";
 import { Button } from "@/components/ui/button";
+import { FilterSearch } from "@/components/ui/filter-search";
 import { FilterSelect, type FilterOption } from "@/components/ui/filter-select";
 import { routes } from "@/lib/routes";
 import type { MatchesTab } from "./matches-tabs";
@@ -9,10 +10,9 @@ export type { FilterOption };
 type MatchesFiltersProps = {
     tab: MatchesTab;
     competition?: string;
-    team?: string;
+    query?: string;
     venue?: string;
     competitions: readonly FilterOption[];
-    teams: readonly FilterOption[];
     venues: readonly FilterOption[];
 };
 
@@ -22,10 +22,9 @@ type MatchesFiltersProps = {
 export function MatchesFilters({
     tab,
     competition,
-    team,
+    query,
     venue,
     competitions,
-    teams,
     venues,
 }: MatchesFiltersProps) {
     return (
@@ -44,22 +43,24 @@ export function MatchesFilters({
                 value={competition}
                 options={competitions}
             />
-            <FilterSelect
-                id="matches-filter-team"
-                name="team"
-                label="الفريق"
-                allLabel="كل الفرق"
-                value={team}
-                options={teams}
+            {/* A text search, not a select: the imported data has 1,783 teams. */}
+            <FilterSearch
+                id="matches-filter-query"
+                name="q"
+                label="بحث بالفريق"
+                placeholder="اسم الفريق"
+                value={query}
             />
-            <FilterSelect
-                id="matches-filter-venue"
-                name="venue"
-                label="الملعب"
-                allLabel="كل الملاعب"
-                value={venue}
-                options={venues}
-            />
+            {venues.length > 0 ? (
+                <FilterSelect
+                    id="matches-filter-venue"
+                    name="venue"
+                    label="الملعب"
+                    allLabel="كل الملاعب"
+                    value={venue}
+                    options={venues}
+                />
+            ) : null}
 
             <div className="flex flex-wrap items-center gap-2">
                 <Button type="submit">تطبيق</Button>

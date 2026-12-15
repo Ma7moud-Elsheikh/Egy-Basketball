@@ -15,7 +15,7 @@ type SearchFieldProps = {
 export function SearchField({
     id,
     className = "",
-    placeholder = "ابحث عن فريق أو لاعب أو مباراة...",
+    placeholder = "ابحث عن فريق أو بطولة أو خبر...",
 }: SearchFieldProps) {
     return (
         <Form action={routes.search} role="search" className={`relative ${className}`}>

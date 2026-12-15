@@ -54,7 +54,7 @@ function ScoreCenter({ match }: { match: MatchView }) {
         );
     }
 
-    if (match.status === "scheduled") {
+    if (match.status === "scheduled" && !match.startsAtIsDateOnly) {
         return (
             <p className="font-score text-4xl font-bold sm:text-6xl">
                 {formatMatchTime(match.startsAt)}
@@ -100,11 +100,14 @@ export function MatchScoreboard({ match }: { match: MatchView }) {
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-4 text-sm text-ink-soft">
                 <span>
-                    {formatFullDate(match.startsAt)} · {formatMatchTime(match.startsAt)}
+                    {formatFullDate(match.startsAt)}
+                    {match.startsAtIsDateOnly
+                        ? " · الوقت غير محدد"
+                        : ` · ${formatMatchTime(match.startsAt)}`}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                     <PinIcon className="size-4 shrink-0 text-brand" />
-                    {match.venue?.name ?? "الملعب غير محدد"}
+                    {match.venue?.name ?? match.venueName ?? "الملعب غير محدد"}
                 </span>
             </div>
 
