@@ -108,10 +108,13 @@ export function firstHeading(html) {
 
 /** All links in a fragment: [{ href, text }]. */
 export function linksIn(html) {
-    return [...html.matchAll(/<a[^>]+href="([^"]+)"[^>]*>(.*?)<\/a>/gs)].map((match) => ({
-        href: decodeEntities(match[1]),
-        text: stripTags(match[2]),
-    }));
+    return [...html.matchAll(/<a([^>]+)>(.*?)<\/a>/gs)]
+        .map((match) => ({
+            href: decodeEntities(match[1].match(/href="([^"]+)"/)?.[1] ?? ""),
+            className: match[1].match(/class="([^"]*)"/)?.[1] ?? "",
+            text: stripTags(match[2]),
+        }))
+        .filter((link) => link.href);
 }
 
 function parseTable(tableHtml) {
@@ -134,22 +137,32 @@ export function standingsTables(html) {
     const tokenPattern = /<h([23])[^>]*>(.*?)<\/h\1>|<table[^>]*>.*?<\/table>/gs;
     const tables = [];
     let heading = "";
+    let headingHref = null;
     for (const token of html.matchAll(tokenPattern)) {
         if (token[2] !== undefined) {
             heading = stripTags(token[2]);
+            headingHref = linksIn(token[2])[0]?.href ?? null;
             continue;
         }
         const rows = parseTable(token[0]);
         if (rows.length < 2) continue;
         const header = rows[0].map((cell) => cell.text).join(" ");
-        if (!header.includes("الفريق") || !header.includes("النقاط")) continue;
+        // Stage pages use نقاط and no له/عليه columns; competition pages النقاط.
+        if (!header.includes("الفريق") || !(header.includes("النقاط") || /(^| )نقاط( |$)/.test(header))) continue;
         tables.push({
+            index: token.index,
             heading,
+            headingHref,
             header: rows[0].map((cell) => cell.text),
-            rows: rows.slice(1).map((row) => ({
-                cells: row.map((cell) => cell.text),
-                teamLink: row.find((cell) => cell.links.length > 0)?.links[0] ?? null,
-            })),
+            rows: rows.slice(1).map((row) => {
+                const links = row.flatMap((cell) => cell.links);
+                return {
+                    cells: row.map((cell) => cell.text.replace(/\s*النادي\s*$/, "").trim()),
+                    // The extra <a class="clb">النادي</a> is the club page, not the team.
+                    teamLink: links.find((link) => !link.className.split(" ").includes("clb")) ?? null,
+                    clubLink: links.find((link) => link.className.split(" ").includes("clb")) ?? null,
+                };
+            }),
         });
     }
     return tables;
@@ -181,13 +194,17 @@ export function parseArabicDate(text) {
  */
 export function matchCards(html) {
     const cards = [];
-    const starts = [...html.matchAll(/<div class="mc ([^"]*)"(?:\s+data-mu="([^"]+)")?>/g)];
+    const starts = [...html.matchAll(/<div class="mc(?: ([^"]*))?"(?:\s+data-mu="([^"]+)")?>/g)];
     for (let index = 0; index < starts.length; index += 1) {
         const start = starts[index].index;
         const end = index + 1 < starts.length ? starts[index + 1].index : start + 4000;
         const fragment = html.slice(start, Math.min(end, start + 4000));
-        const label = stripTags(fragment.match(/<small>(.*?)<\/small>/s)?.[1] ?? "");
+        const smalls = [...fragment.matchAll(/<small>(.*?)<\/small>/gs)].map((m) => m[1]);
+        const label = stripTags(smalls[0] ?? "");
         const statusText = stripTags(fragment.match(/<span class="fin">(.*?)<\/span>/s)?.[1] ?? "");
+        const noteText = stripTags(smalls[1] ?? "");
+        const timeText = noteText.match(/(\d{1,2}:\d{2}\s*[صم])/)?.[1] ?? null;
+        const venueText = noteText.match(/📍\s*([^|]+)/)?.[1]?.replace(/الموقع على الخريطة/g, "").trim() || null;
 
         let home = null;
         let away = null;
@@ -203,14 +220,20 @@ export function matchCards(html) {
             awayScore = Number(inline[4]);
             away = { href: inline[5], name: stripTags(inline[6]) };
         } else {
-            const sides = [...fragment.matchAll(/<span class="tb[^"]*">(.*?)<b class="sv">(\d+)<\/b><\/span>/gs)];
+            const sides = [
+                ...fragment.matchAll(
+                    /<span class="tb[^"]*">(.*?)<b class="sv">(\d+)<\/b>(?:<i class="wchk">[^<]*<\/i>)?<\/span>/gs,
+                ),
+            ];
             if (sides.length >= 2) {
                 const side = (match) => {
-                    const link = linksIn(match[1])[0];
+                    const links = linksIn(match[1]);
+                    const link = links.find((l) => !l.className.split(" ").includes("clb"));
+                    const club = links.find((l) => l.className.split(" ").includes("clb"));
                     return {
                         team: link
-                            ? { href: link.href, name: link.text }
-                            : { href: null, name: stripTags(match[1]) },
+                            ? { href: link.href, name: link.text, clubHref: club?.href ?? null }
+                            : { href: null, name: stripTags(match[1]).replace(/\s*النادي\s*$/, ""), clubHref: club?.href ?? null },
                         score: Number(match[2]),
                     };
                 };
@@ -223,20 +246,41 @@ export function matchCards(html) {
             } else {
                 // Scheduled card without scores: two team links in the .vs block.
                 const vs = fragment.match(/<div class="vs">(.*?)<\/div>/s)?.[1] ?? "";
-                const teamLinks = linksIn(vs).filter((link) => /(^|\/)(t-|club-)/.test(link.href));
-                if (teamLinks.length >= 2) {
-                    home = { href: teamLinks[0].href, name: teamLinks[0].text };
-                    away = { href: teamLinks[1].href, name: teamLinks[1].text };
+                // Each side is a span.tl, with a link or (rarely) plain text.
+                const sideSpans = [...vs.matchAll(/<span class="tl">(.*?)<\/span>/gs)].map((m) => m[1]);
+                const sides2 = sideSpans
+                    .map((span) => {
+                        const link = linksIn(span).find((l) => !l.className.split(" ").includes("clb"));
+                        return link
+                            ? { href: link.href, name: link.text, clubHref: null }
+                            : { href: null, name: stripTags(span), clubHref: null };
+                    })
+                    .filter((side) => side.name);
+                if (sides2.length >= 2) {
+                    home = sides2[0];
+                    away = sides2[1];
+                } else {
+                    const teamLinks = linksIn(vs).filter(
+                        (link) => /(^|\/)(t-|club-)/.test(link.href) && !link.className.split(" ").includes("clb"),
+                    );
+                    if (teamLinks.length >= 2) {
+                        home = { href: teamLinks[0].href, name: teamLinks[0].text, clubHref: null };
+                        away = { href: teamLinks[1].href, name: teamLinks[1].text, clubHref: null };
+                    }
                 }
             }
         }
 
         if (!home?.name || !away?.name) continue;
         cards.push({
+            index: start,
             label,
             date: parseArabicDate(label),
             statusText,
-            cardClass: starts[index][1],
+            cardClass: starts[index][1] ?? "",
+            noteText,
+            timeText,
+            venueText,
             matchHref: starts[index][2] ?? null,
             home,
             away,

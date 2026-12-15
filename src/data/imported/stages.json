@@ -205,5 +205,6245 @@
       "name"
     ],
     "linkedStageId": null
+  },
+  {
+    "id": "stage-st-1",
+    "seasonId": "season-src-fb61ac81",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-1.html"
+  },
+  {
+    "id": "stage-st-2",
+    "seasonId": "season-src-fb61ac81",
+    "name": "ملحق التمهيدي",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-2.html"
+  },
+  {
+    "id": "stage-st-3",
+    "seasonId": "season-src-fb61ac81",
+    "name": "تمهيدي السوبر",
+    "type": "group_stage",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-3.html"
+  },
+  {
+    "id": "stage-st-4",
+    "seasonId": "season-src-fb61ac81",
+    "name": "تمهيدي النخبة",
+    "type": "group_stage",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-4.html"
+  },
+  {
+    "id": "stage-st-5",
+    "seasonId": "season-src-fb61ac81",
+    "name": "قبل نهائي السوبر",
+    "type": "knockout",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-5.html"
+  },
+  {
+    "id": "stage-st-6",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-6.html"
+  },
+  {
+    "id": "stage-st-7",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "مباريات الكروس (التمهيدي الأول)",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-7.html"
+  },
+  {
+    "id": "stage-st-8",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "الدور التمهيدي الثاني",
+    "type": "group_stage",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-8.html"
+  },
+  {
+    "id": "stage-st-9",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "تحديد المراكز من 13 إلى 16",
+    "type": "placement",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-9.html"
+  },
+  {
+    "id": "stage-st-10",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "تحديد المراكز من 17 إلى 20",
+    "type": "placement",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-10.html"
+  },
+  {
+    "id": "stage-st-11",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "تحديد المراكز من 9 إلى 12",
+    "type": "placement",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-11.html"
+  },
+  {
+    "id": "stage-st-12",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-12.html"
+  },
+  {
+    "id": "stage-st-13",
+    "seasonId": "season-src-6adb812b",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-13.html"
+  },
+  {
+    "id": "stage-st-14",
+    "seasonId": "season-src-6adb812b",
+    "name": "ربع نهائي النخبة",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-14.html"
+  },
+  {
+    "id": "stage-st-15",
+    "seasonId": "season-src-6adb812b",
+    "name": "ملحق التمهيدي",
+    "type": "league",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-15.html"
+  },
+  {
+    "id": "stage-st-16",
+    "seasonId": "season-src-6adb812b",
+    "name": "تمهيدي السوبر",
+    "type": "group_stage",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-16.html"
+  },
+  {
+    "id": "stage-st-17",
+    "seasonId": "season-src-6adb812b",
+    "name": "تمهيدي النخبة",
+    "type": "group_stage",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-17.html"
+  },
+  {
+    "id": "stage-st-18",
+    "seasonId": "season-src-6adb812b",
+    "name": "قبل نهائي السوبر",
+    "type": "knockout",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-18.html"
+  },
+  {
+    "id": "stage-st-19",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-19.html"
+  },
+  {
+    "id": "stage-st-20",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "مباريات الكروس (التمهيدي الأول)",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-20.html"
+  },
+  {
+    "id": "stage-st-21",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "الدور التمهيدي الثاني",
+    "type": "group_stage",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-21.html"
+  },
+  {
+    "id": "stage-st-22",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "تحديد المراكز من 17 إلى 24",
+    "type": "placement",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-22.html"
+  },
+  {
+    "id": "stage-st-23",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "مباريات الكروس (التمهيدي الثاني)",
+    "type": "league",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-23.html"
+  },
+  {
+    "id": "stage-st-24",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "تحديد المراكز من 25 إلى 28",
+    "type": "placement",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-24.html"
+  },
+  {
+    "id": "stage-st-25",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "الدور قبل النهائي - الجولة الأولى",
+    "type": "knockout",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-25.html"
+  },
+  {
+    "id": "stage-st-26",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "الدور قبل النهائي - الجولة الثانية",
+    "type": "knockout",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-26.html"
+  },
+  {
+    "id": "stage-st-27",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "تحديد المراكز من 9 إلى 12",
+    "type": "placement",
+    "order": 9,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-27.html"
+  },
+  {
+    "id": "stage-st-28",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "تحديد المراكز من 13 إلى 16",
+    "type": "placement",
+    "order": 10,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-28.html"
+  },
+  {
+    "id": "stage-st-29",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "الدور قبل النهائي الجولة الثاني",
+    "type": "knockout",
+    "order": 11,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-29.html"
+  },
+  {
+    "id": "stage-st-30",
+    "seasonId": "season-src-846fb6f3",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-30.html"
+  },
+  {
+    "id": "stage-st-31",
+    "seasonId": "season-src-846fb6f3",
+    "name": "ملحق التمهيدي",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-31.html"
+  },
+  {
+    "id": "stage-st-32",
+    "seasonId": "season-src-846fb6f3",
+    "name": "دوري النخبة",
+    "type": "group_stage",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-32.html"
+  },
+  {
+    "id": "stage-st-33",
+    "seasonId": "season-src-846fb6f3",
+    "name": "دوري السوبر",
+    "type": "group_stage",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-33.html"
+  },
+  {
+    "id": "stage-st-34",
+    "seasonId": "season-src-846fb6f3",
+    "name": "الدور الثاني",
+    "type": "group_stage",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-34.html"
+  },
+  {
+    "id": "stage-st-35",
+    "seasonId": "season-src-42b64ec3",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-35.html"
+  },
+  {
+    "id": "stage-st-36",
+    "seasonId": "season-src-42b64ec3",
+    "name": "مباريات الكروس (التمهيدي الأول)",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-36.html"
+  },
+  {
+    "id": "stage-st-37",
+    "seasonId": "season-src-42b64ec3",
+    "name": "تحديد المراكز من 17 إلى 24",
+    "type": "placement",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-37.html"
+  },
+  {
+    "id": "stage-st-38",
+    "seasonId": "season-src-42b64ec3",
+    "name": "تحديد المراكز من 25 إلى 30",
+    "type": "placement",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-38.html"
+  },
+  {
+    "id": "stage-st-39",
+    "seasonId": "season-src-42b64ec3",
+    "name": "الدور التمهيدي الثاني",
+    "type": "group_stage",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-39.html"
+  },
+  {
+    "id": "stage-st-40",
+    "seasonId": "season-src-42b64ec3",
+    "name": "مباريات الكروس (التمهيدي الثاني)",
+    "type": "league",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-40.html"
+  },
+  {
+    "id": "stage-st-41",
+    "seasonId": "season-src-42b64ec3",
+    "name": "تحديد المراكز من 13 إلى 16",
+    "type": "placement",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-41.html"
+  },
+  {
+    "id": "stage-st-42",
+    "seasonId": "season-src-42b64ec3",
+    "name": "تحديد المراكز من 9 إلى 12",
+    "type": "placement",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-42.html"
+  },
+  {
+    "id": "stage-st-43",
+    "seasonId": "season-src-42b64ec3",
+    "name": "المباريات القادمة",
+    "type": "league",
+    "order": 9,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-43.html"
+  },
+  {
+    "id": "stage-st-44",
+    "seasonId": "season-src-374fd234",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-44.html"
+  },
+  {
+    "id": "stage-st-45",
+    "seasonId": "season-src-374fd234",
+    "name": "ملحق الدور التمهيدي",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-45.html"
+  },
+  {
+    "id": "stage-st-46",
+    "seasonId": "season-src-374fd234",
+    "name": "دوري النخبة",
+    "type": "group_stage",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-46.html"
+  },
+  {
+    "id": "stage-st-47",
+    "seasonId": "season-src-374fd234",
+    "name": "دوري السوبر",
+    "type": "group_stage",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-47.html"
+  },
+  {
+    "id": "stage-st-48",
+    "seasonId": "season-src-93c59cac",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-48.html"
+  },
+  {
+    "id": "stage-st-49",
+    "seasonId": "season-src-93c59cac",
+    "name": "مباريات الكروس (التمهيدي الأول)",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-49.html"
+  },
+  {
+    "id": "stage-st-50",
+    "seasonId": "season-src-93c59cac",
+    "name": "المباريات القادمة",
+    "type": "league",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-50.html"
+  },
+  {
+    "id": "stage-st-51",
+    "seasonId": "season-src-93c59cac",
+    "name": "الدور التمهيدي الثاني",
+    "type": "group_stage",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-51.html"
+  },
+  {
+    "id": "stage-st-52",
+    "seasonId": "season-src-93c59cac",
+    "name": "تحديد المراكز من 17 إلى 24",
+    "type": "placement",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-52.html"
+  },
+  {
+    "id": "stage-st-53",
+    "seasonId": "season-src-93c59cac",
+    "name": "تحديد المراكز من 33 إلى 38",
+    "type": "placement",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-53.html"
+  },
+  {
+    "id": "stage-st-54",
+    "seasonId": "season-src-93c59cac",
+    "name": "تحديد المراكز من 25 إلى 32",
+    "type": "placement",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-54.html"
+  },
+  {
+    "id": "stage-st-55",
+    "seasonId": "season-src-93c59cac",
+    "name": "مباريات الكروس (التمهيدي الثاني)",
+    "type": "league",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-55.html"
+  },
+  {
+    "id": "stage-st-56",
+    "seasonId": "season-src-93c59cac",
+    "name": "الدور قبل النهائي - الجولة الأولى",
+    "type": "knockout",
+    "order": 9,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-56.html"
+  },
+  {
+    "id": "stage-st-59",
+    "seasonId": "season-src-3f20bbc2",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-59.html"
+  },
+  {
+    "id": "stage-st-60",
+    "seasonId": "season-src-3f20bbc2",
+    "name": "الدور الثاني",
+    "type": "group_stage",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-60.html"
+  },
+  {
+    "id": "stage-st-61",
+    "seasonId": "season-src-3f20bbc2",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-61.html"
+  },
+  {
+    "id": "stage-st-63",
+    "seasonId": "season-src-7ea57efc",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-63.html"
+  },
+  {
+    "id": "stage-st-64",
+    "seasonId": "season-src-7ea57efc",
+    "name": "مباريات الكروس (التمهيدي الأول)",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-64.html"
+  },
+  {
+    "id": "stage-st-65",
+    "seasonId": "season-src-7ea57efc",
+    "name": "الدور التمهيدي الثاني",
+    "type": "group_stage",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-65.html"
+  },
+  {
+    "id": "stage-st-66",
+    "seasonId": "season-src-7ea57efc",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-66.html"
+  },
+  {
+    "id": "stage-st-67",
+    "seasonId": "season-src-7ea57efc",
+    "name": "تحديد المراكز من 17 إلى 19",
+    "type": "placement",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-67.html"
+  },
+  {
+    "id": "stage-st-68",
+    "seasonId": "season-src-7ea57efc",
+    "name": "تحديد المراكز من 9 إلى 12",
+    "type": "placement",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-68.html"
+  },
+  {
+    "id": "stage-st-69",
+    "seasonId": "season-src-7ea57efc",
+    "name": "تحديد المراكز من 13 إلى 16",
+    "type": "placement",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-69.html"
+  },
+  {
+    "id": "stage-st-70",
+    "seasonId": "season-src-2225873d",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-70.html"
+  },
+  {
+    "id": "stage-st-71",
+    "seasonId": "season-src-2225873d",
+    "name": "الدور الثاني",
+    "type": "group_stage",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-71.html"
+  },
+  {
+    "id": "stage-st-72",
+    "seasonId": "season-src-2225873d",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-72.html"
+  },
+  {
+    "id": "stage-st-74",
+    "seasonId": "season-src-15091629",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-74.html"
+  },
+  {
+    "id": "stage-st-75",
+    "seasonId": "season-src-15091629",
+    "name": "الدور التمهيدي الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-75.html"
+  },
+  {
+    "id": "stage-st-76",
+    "seasonId": "season-src-15091629",
+    "name": "الدور قبل النهائي - الجولة الأولى",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-76.html"
+  },
+  {
+    "id": "stage-st-77",
+    "seasonId": "season-src-15091629",
+    "name": "الدور قبل النهائي - الجولة الثانية",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-77.html"
+  },
+  {
+    "id": "stage-st-78",
+    "seasonId": "season-src-15091629",
+    "name": "تحديد المراكز من 13 إلى 16",
+    "type": "placement",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-78.html"
+  },
+  {
+    "id": "stage-st-79",
+    "seasonId": "season-src-15091629",
+    "name": "تحديد المراكز من 17 إلى 19",
+    "type": "placement",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-79.html"
+  },
+  {
+    "id": "stage-st-80",
+    "seasonId": "season-src-15091629",
+    "name": "تحديد المراكز من 9 إلى 12",
+    "type": "placement",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-80.html"
+  },
+  {
+    "id": "stage-st-81",
+    "seasonId": "season-src-15091629",
+    "name": "المباريات القادمة",
+    "type": "league",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-81.html"
+  },
+  {
+    "id": "stage-st-82",
+    "seasonId": "season-src-de30c49e",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-82.html"
+  },
+  {
+    "id": "stage-st-83",
+    "seasonId": "season-src-de30c49e",
+    "name": "الدور الثاني",
+    "type": "group_stage",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-83.html"
+  },
+  {
+    "id": "stage-st-84",
+    "seasonId": "season-src-de30c49e",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-84.html"
+  },
+  {
+    "id": "stage-st-85",
+    "seasonId": "season-src-de30c49e",
+    "name": "المباريات القادمة",
+    "type": "league",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-85.html"
+  },
+  {
+    "id": "stage-st-86",
+    "seasonId": "season-src-c9358391",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-86.html"
+  },
+  {
+    "id": "stage-st-87",
+    "seasonId": "season-src-c9358391",
+    "name": "الدور التمهيدي الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-87.html"
+  },
+  {
+    "id": "stage-st-88",
+    "seasonId": "season-src-7bee0319",
+    "name": "الدور الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-88.html"
+  },
+  {
+    "id": "stage-st-89",
+    "seasonId": "season-src-7bee0319",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-89.html"
+  },
+  {
+    "id": "stage-st-90",
+    "seasonId": "season-src-7bee0319",
+    "name": "المباريات القادمة",
+    "type": "league",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-90.html"
+  },
+  {
+    "id": "stage-st-91",
+    "seasonId": "season-src-7bee0319",
+    "name": "الدور الثاني",
+    "type": "group_stage",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-91.html"
+  },
+  {
+    "id": "stage-st-92",
+    "seasonId": "season-src-30deb565",
+    "name": "الدور التمهيدي الأول",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-92.html"
+  },
+  {
+    "id": "stage-st-93",
+    "seasonId": "season-src-30deb565",
+    "name": "الدور التمهيدي الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-93.html"
+  },
+  {
+    "id": "stage-st-95",
+    "seasonId": "season-src-30deb565",
+    "name": "الدور النهائي - الدورة المجمعة الأولى",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-95.html"
+  },
+  {
+    "id": "stage-st-96",
+    "seasonId": "season-src-44cbde10",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-96.html"
+  },
+  {
+    "id": "stage-st-97",
+    "seasonId": "season-src-2cf564af",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-97.html"
+  },
+  {
+    "id": "stage-st-98",
+    "seasonId": "season-src-5a25895d",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-98.html"
+  },
+  {
+    "id": "stage-st-99",
+    "seasonId": "season-src-764dc4f6",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-99.html"
+  },
+  {
+    "id": "stage-st-100",
+    "seasonId": "season-src-bd8ed3ac",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-100.html"
+  },
+  {
+    "id": "stage-st-101",
+    "seasonId": "season-src-f633df6e",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-101.html"
+  },
+  {
+    "id": "stage-st-102",
+    "seasonId": "season-src-f633df6e",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-102.html"
+  },
+  {
+    "id": "stage-st-103",
+    "seasonId": "season-src-629323de",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-103.html"
+  },
+  {
+    "id": "stage-st-104",
+    "seasonId": "season-src-374041b2",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-104.html"
+  },
+  {
+    "id": "stage-st-105",
+    "seasonId": "season-src-008047f3",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-105.html"
+  },
+  {
+    "id": "stage-st-106",
+    "seasonId": "season-src-00d956e5",
+    "name": "الدور التمهيدي",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-106.html"
+  },
+  {
+    "id": "stage-st-107",
+    "seasonId": "season-src-897ba44a",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-107.html"
+  },
+  {
+    "id": "stage-st-108",
+    "seasonId": "season-src-c45e0804",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-108.html"
+  },
+  {
+    "id": "stage-st-109",
+    "seasonId": "season-src-c45e0804",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-109.html"
+  },
+  {
+    "id": "stage-st-110",
+    "seasonId": "season-src-33e37ec7",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-110.html"
+  },
+  {
+    "id": "stage-st-111",
+    "seasonId": "season-src-57194dd8",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-111.html"
+  },
+  {
+    "id": "stage-st-112",
+    "seasonId": "season-src-57194dd8",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-112.html"
+  },
+  {
+    "id": "stage-st-113",
+    "seasonId": "season-src-ec3c1f1d",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-113.html"
+  },
+  {
+    "id": "stage-st-114",
+    "seasonId": "season-src-e060dd89",
+    "name": "الدور التمهيدي",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-114.html"
+  },
+  {
+    "id": "stage-st-115",
+    "seasonId": "season-src-8b90ab25",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-115.html"
+  },
+  {
+    "id": "stage-st-116",
+    "seasonId": "season-src-e44ad296",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-116.html"
+  },
+  {
+    "id": "stage-st-117",
+    "seasonId": "season-src-0e463860",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-117.html"
+  },
+  {
+    "id": "stage-st-118",
+    "seasonId": "season-src-97bc61f8",
+    "name": "الدور التمهيدي",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-118.html"
+  },
+  {
+    "id": "stage-st-120",
+    "seasonId": "season-first-men-2026-2027",
+    "name": "بعد اللقطة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-120.html"
+  },
+  {
+    "id": "stage-st-122",
+    "seasonId": "season-premier-b-women-2026-2027",
+    "name": "الإياب",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-122.html"
+  },
+  {
+    "id": "stage-st-123",
+    "seasonId": "season-premier-men-2026-2027",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-123.html"
+  },
+  {
+    "id": "stage-st-124",
+    "seasonId": "season-src-da5fbadf",
+    "name": "ذهاب وإياب",
+    "type": "two_legged",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-124.html"
+  },
+  {
+    "id": "stage-st-125",
+    "seasonId": "season-src-f82f7279",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-125.html"
+  },
+  {
+    "id": "stage-st-126",
+    "seasonId": "season-super-cup-2026-2027",
+    "name": "كأس السوبر",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-126.html"
+  },
+  {
+    "id": "stage-st-127",
+    "seasonId": "season-src-29d9d86d",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-127.html"
+  },
+  {
+    "id": "stage-st-130",
+    "seasonId": "season-src-c73785ad",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-130.html"
+  },
+  {
+    "id": "stage-st-131",
+    "seasonId": "season-src-e096e7bc",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-131.html"
+  },
+  {
+    "id": "stage-st-132",
+    "seasonId": "season-src-13e7e17f",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-132.html"
+  },
+  {
+    "id": "stage-st-133",
+    "seasonId": "season-src-0676918a",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-133.html"
+  },
+  {
+    "id": "stage-st-134",
+    "seasonId": "season-src-8e5d56bf",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-134.html"
+  },
+  {
+    "id": "stage-st-135",
+    "seasonId": "season-src-917a9160",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-135.html"
+  },
+  {
+    "id": "stage-st-136",
+    "seasonId": "season-src-9bf05653",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-136.html"
+  },
+  {
+    "id": "stage-st-137",
+    "seasonId": "season-src-9ca22fb8",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-137.html"
+  },
+  {
+    "id": "stage-st-138",
+    "seasonId": "season-src-b07f41e1",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-138.html"
+  },
+  {
+    "id": "stage-st-139",
+    "seasonId": "season-src-41363913",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-139.html"
+  },
+  {
+    "id": "stage-st-140",
+    "seasonId": "season-src-3314c5b3",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-140.html"
+  },
+  {
+    "id": "stage-st-141",
+    "seasonId": "season-src-ae7c5c8b",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-141.html"
+  },
+  {
+    "id": "stage-st-142",
+    "seasonId": "season-src-c91213a2",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-142.html"
+  },
+  {
+    "id": "stage-st-143",
+    "seasonId": "season-src-c4bc45a1",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-143.html"
+  },
+  {
+    "id": "stage-st-144",
+    "seasonId": "season-src-a66d5ea9",
+    "name": "الدوري",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-144.html"
+  },
+  {
+    "id": "stage-st-145",
+    "seasonId": "season-src-808007a9",
+    "name": "الدوري",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-145.html"
+  },
+  {
+    "id": "stage-st-146",
+    "seasonId": "season-src-067c41e7",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-146.html"
+  },
+  {
+    "id": "stage-st-147",
+    "seasonId": "season-src-5721845f",
+    "name": "الدورة المجمعة الأولى (الأدوار التمهيدية)",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-147.html"
+  },
+  {
+    "id": "stage-st-148",
+    "seasonId": "season-src-e692bbd1",
+    "name": "دور الـ16",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-148.html"
+  },
+  {
+    "id": "stage-st-149",
+    "seasonId": "season-src-e692bbd1",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-149.html"
+  },
+  {
+    "id": "stage-st-150",
+    "seasonId": "season-src-e692bbd1",
+    "name": "نصف النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-150.html"
+  },
+  {
+    "id": "stage-st-151",
+    "seasonId": "season-src-e692bbd1",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-151.html"
+  },
+  {
+    "id": "stage-st-152",
+    "seasonId": "season-src-ced52032",
+    "name": "دور الـ16",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-152.html"
+  },
+  {
+    "id": "stage-st-153",
+    "seasonId": "season-src-ced52032",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-153.html"
+  },
+  {
+    "id": "stage-st-154",
+    "seasonId": "season-src-ced52032",
+    "name": "نصف النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-154.html"
+  },
+  {
+    "id": "stage-st-155",
+    "seasonId": "season-src-ced52032",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-155.html"
+  },
+  {
+    "id": "stage-st-156",
+    "seasonId": "season-src-16e92eaf",
+    "name": "دور الـ16",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-156.html"
+  },
+  {
+    "id": "stage-st-157",
+    "seasonId": "season-src-16e92eaf",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-157.html"
+  },
+  {
+    "id": "stage-st-158",
+    "seasonId": "season-src-16e92eaf",
+    "name": "نصف النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-158.html"
+  },
+  {
+    "id": "stage-st-159",
+    "seasonId": "season-src-16e92eaf",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-159.html"
+  },
+  {
+    "id": "stage-st-160",
+    "seasonId": "season-src-551a425c",
+    "name": "دور الـ16",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-160.html"
+  },
+  {
+    "id": "stage-st-161",
+    "seasonId": "season-src-551a425c",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-161.html"
+  },
+  {
+    "id": "stage-st-162",
+    "seasonId": "season-src-551a425c",
+    "name": "نصف النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-162.html"
+  },
+  {
+    "id": "stage-st-163",
+    "seasonId": "season-src-551a425c",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-163.html"
+  },
+  {
+    "id": "stage-st-164",
+    "seasonId": "season-src-904bf7b4",
+    "name": "دور الـ16",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-164.html"
+  },
+  {
+    "id": "stage-st-165",
+    "seasonId": "season-src-904bf7b4",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-165.html"
+  },
+  {
+    "id": "stage-st-166",
+    "seasonId": "season-src-904bf7b4",
+    "name": "نصف النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-166.html"
+  },
+  {
+    "id": "stage-st-167",
+    "seasonId": "season-src-904bf7b4",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-167.html"
+  },
+  {
+    "id": "stage-st-168",
+    "seasonId": "season-premier-women-2026-2027",
+    "name": "الدور الثاني (مجموعات ذهاب وإياب)",
+    "type": "two_legged",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-168.html"
+  },
+  {
+    "id": "stage-st-169",
+    "seasonId": "season-src-4126370b",
+    "name": "الدور الثاني (مجموعات ذهاب وإياب)",
+    "type": "two_legged",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-169.html"
+  },
+  {
+    "id": "stage-st-170",
+    "seasonId": "season-premier-women-2026-2027",
+    "name": "نصف النهائي (ذهاب وإياب)",
+    "type": "two_legged",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-170.html"
+  },
+  {
+    "id": "stage-st-171",
+    "seasonId": "season-src-4126370b",
+    "name": "نصف النهائي (ذهاب وإياب)",
+    "type": "two_legged",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-171.html"
+  },
+  {
+    "id": "stage-st-172",
+    "seasonId": "season-premier-women-2026-2027",
+    "name": "نصف نهائي تحديد المراكز 9-12 (ذهاب وإياب)",
+    "type": "two_legged",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-172.html"
+  },
+  {
+    "id": "stage-st-173",
+    "seasonId": "season-src-4126370b",
+    "name": "نصف نهائي تحديد المراكز 9-12 (ذهاب وإياب)",
+    "type": "two_legged",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-173.html"
+  },
+  {
+    "id": "stage-st-174",
+    "seasonId": "season-premier-men-2026-2027",
+    "name": "تحديد المراكز",
+    "type": "placement",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-174.html"
+  },
+  {
+    "id": "stage-st-175",
+    "seasonId": "season-src-da5fbadf",
+    "name": "تحديد المراكز",
+    "type": "placement",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-175.html"
+  },
+  {
+    "id": "stage-st-176",
+    "seasonId": "season-src-99e4e998",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-176.html"
+  },
+  {
+    "id": "stage-st-177",
+    "seasonId": "season-src-535594cc",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-177.html"
+  },
+  {
+    "id": "stage-st-178",
+    "seasonId": "season-src-a48783d4",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-178.html"
+  },
+  {
+    "id": "stage-st-179",
+    "seasonId": "season-src-a48783d4",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-179.html"
+  },
+  {
+    "id": "stage-st-180",
+    "seasonId": "season-src-a48783d4",
+    "name": "قبل النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-180.html"
+  },
+  {
+    "id": "stage-st-181",
+    "seasonId": "season-src-a48783d4",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-181.html"
+  },
+  {
+    "id": "stage-st-182",
+    "seasonId": "season-src-9a90e648",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-182.html"
+  },
+  {
+    "id": "stage-st-183",
+    "seasonId": "season-src-9a90e648",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-183.html"
+  },
+  {
+    "id": "stage-st-184",
+    "seasonId": "season-src-9a90e648",
+    "name": "قبل النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-184.html"
+  },
+  {
+    "id": "stage-st-185",
+    "seasonId": "season-src-9a90e648",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-185.html"
+  },
+  {
+    "id": "stage-st-186",
+    "seasonId": "season-src-17ddce99",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-186.html"
+  },
+  {
+    "id": "stage-st-187",
+    "seasonId": "season-src-17ddce99",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-187.html"
+  },
+  {
+    "id": "stage-st-188",
+    "seasonId": "season-src-17ddce99",
+    "name": "قبل النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-188.html"
+  },
+  {
+    "id": "stage-st-189",
+    "seasonId": "season-src-17ddce99",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-189.html"
+  },
+  {
+    "id": "stage-st-190",
+    "seasonId": "season-src-261847fe",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-190.html"
+  },
+  {
+    "id": "stage-st-191",
+    "seasonId": "season-src-261847fe",
+    "name": "دور الـ8",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-191.html"
+  },
+  {
+    "id": "stage-st-192",
+    "seasonId": "season-src-261847fe",
+    "name": "دور الـ4",
+    "type": "league",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-192.html"
+  },
+  {
+    "id": "stage-st-193",
+    "seasonId": "season-src-261847fe",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-193.html"
+  },
+  {
+    "id": "stage-st-194",
+    "seasonId": "season-src-613aa3f7",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-194.html"
+  },
+  {
+    "id": "stage-st-195",
+    "seasonId": "season-src-613aa3f7",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-195.html"
+  },
+  {
+    "id": "stage-st-196",
+    "seasonId": "season-src-613aa3f7",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-196.html"
+  },
+  {
+    "id": "stage-st-197",
+    "seasonId": "season-src-d4ed410b",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-197.html"
+  },
+  {
+    "id": "stage-st-198",
+    "seasonId": "season-src-d4ed410b",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-198.html"
+  },
+  {
+    "id": "stage-st-199",
+    "seasonId": "season-src-76e473ea",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-199.html"
+  },
+  {
+    "id": "stage-st-200",
+    "seasonId": "season-src-76e473ea",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-200.html"
+  },
+  {
+    "id": "stage-st-201",
+    "seasonId": "season-src-76e473ea",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-201.html"
+  },
+  {
+    "id": "stage-st-202",
+    "seasonId": "season-src-8527f1ca",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-202.html"
+  },
+  {
+    "id": "stage-st-203",
+    "seasonId": "season-src-8527f1ca",
+    "name": "الدور الثاني",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-203.html"
+  },
+  {
+    "id": "stage-st-204",
+    "seasonId": "season-src-8527f1ca",
+    "name": "النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-204.html"
+  },
+  {
+    "id": "stage-st-205",
+    "seasonId": "season-src-88241e59",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-205.html"
+  },
+  {
+    "id": "stage-st-206",
+    "seasonId": "season-src-8c48cc29",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-206.html"
+  },
+  {
+    "id": "stage-st-207",
+    "seasonId": "season-src-407b008a",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-207.html"
+  },
+  {
+    "id": "stage-st-208",
+    "seasonId": "season-src-6031d988",
+    "name": "الدور التمهيدي - الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-208.html"
+  },
+  {
+    "id": "stage-st-209",
+    "seasonId": "season-src-75d86518",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-209.html"
+  },
+  {
+    "id": "stage-st-210",
+    "seasonId": "season-src-3567fd02",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-210.html"
+  },
+  {
+    "id": "stage-st-211",
+    "seasonId": "season-src-9b087729",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-211.html"
+  },
+  {
+    "id": "stage-st-212",
+    "seasonId": "season-src-4d25e5e7",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-212.html"
+  },
+  {
+    "id": "stage-st-214",
+    "seasonId": "season-src-75d86518",
+    "name": "مباراة افتتاحية",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-214.html"
+  },
+  {
+    "id": "stage-st-215",
+    "seasonId": "season-src-4d25e5e7",
+    "name": "مباراة افتتاحية",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-215.html"
+  },
+  {
+    "id": "stage-st-217",
+    "seasonId": "season-src-c060cca7",
+    "name": "الدور التمهيدي",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-217.html"
+  },
+  {
+    "id": "stage-st-218",
+    "seasonId": "season-src-fb61ac81",
+    "name": "الدورة المجمعة الأولى",
+    "type": "league",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-218.html"
+  },
+  {
+    "id": "stage-st-219",
+    "seasonId": "season-src-6adb812b",
+    "name": "مرحلة تحديد المراكز (السوبر)",
+    "type": "placement",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-219.html"
+  },
+  {
+    "id": "stage-st-220",
+    "seasonId": "season-src-cc0c6c6f",
+    "name": "الدور التمهيدي الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-220.html"
+  },
+  {
+    "id": "stage-st-221",
+    "seasonId": "season-src-be311714",
+    "name": "الدور التمهيدي الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-221.html"
+  },
+  {
+    "id": "stage-st-222",
+    "seasonId": "season-src-d404599e",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-222.html"
+  },
+  {
+    "id": "stage-st-223",
+    "seasonId": "season-src-7ea57efc",
+    "name": "الدور النهائي - الدورة المجمعة الأولى",
+    "type": "knockout",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-223.html"
+  },
+  {
+    "id": "stage-st-224",
+    "seasonId": "season-src-374041b2",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-224.html"
+  },
+  {
+    "id": "stage-st-225",
+    "seasonId": "season-src-a37d00db",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-225.html"
+  },
+  {
+    "id": "stage-st-226",
+    "seasonId": "season-src-374fd234",
+    "name": "ربع نهائي النخبة",
+    "type": "knockout",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-226.html"
+  },
+  {
+    "id": "stage-st-227",
+    "seasonId": "season-src-846fb6f3",
+    "name": "قبل نهائي النخبة",
+    "type": "knockout",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-227.html"
+  },
+  {
+    "id": "stage-st-228",
+    "seasonId": "season-src-374fd234",
+    "name": "الدور الثاني من دوري السوبر تحت 16 سنة",
+    "type": "league",
+    "order": 6,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-228.html"
+  },
+  {
+    "id": "stage-st-229",
+    "seasonId": "season-premier-men-2026-2027",
+    "name": "نصف النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-229.html"
+  },
+  {
+    "id": "stage-st-230",
+    "seasonId": "season-src-c45e0804",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-230.html"
+  },
+  {
+    "id": "stage-st-231",
+    "seasonId": "season-src-00d956e5",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-231.html"
+  },
+  {
+    "id": "stage-st-232",
+    "seasonId": "season-src-e060dd89",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-232.html"
+  },
+  {
+    "id": "stage-st-234",
+    "seasonId": "season-src-f633df6e",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-234.html"
+  },
+  {
+    "id": "stage-st-235",
+    "seasonId": "season-src-c9358391",
+    "name": "النهائيات",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-235.html"
+  },
+  {
+    "id": "stage-st-236",
+    "seasonId": "season-src-15091629",
+    "name": "النهائيات",
+    "type": "knockout",
+    "order": 9,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-236.html"
+  },
+  {
+    "id": "stage-st-237",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "مراكز من 9 إلي 12",
+    "type": "league",
+    "order": 12,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-237.html"
+  },
+  {
+    "id": "stage-st-238",
+    "seasonId": "season-src-bf0fec2b",
+    "name": "مراكز من 13 إلي 16",
+    "type": "league",
+    "order": 13,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-238.html"
+  },
+  {
+    "id": "stage-st-239",
+    "seasonId": "season-wbla-2026-2026-2027",
+    "name": "دور المجموعات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-239.html"
+  },
+  {
+    "id": "stage-st-240",
+    "seasonId": "season-src-8a5c7d69",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-240.html"
+  },
+  {
+    "id": "stage-st-241",
+    "seasonId": "season-src-8a7a59da",
+    "name": "مباريات",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-241.html"
+  },
+  {
+    "id": "stage-st-242",
+    "seasonId": "season-src-e024d07e",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-242.html"
+  },
+  {
+    "id": "stage-st-243",
+    "seasonId": "season-src-30deb565",
+    "name": "الدورة المجمعة الثانية",
+    "type": "league",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-243.html"
+  },
+  {
+    "id": "stage-st-244",
+    "seasonId": "season-first-women-2026-2027",
+    "name": "الدور الأول",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-244.html"
+  },
+  {
+    "id": "stage-st-245",
+    "seasonId": "season-src-47e61054",
+    "name": "نصف النهائي (ذهاب وإياب)",
+    "type": "two_legged",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-245.html"
+  },
+  {
+    "id": "stage-st-246",
+    "seasonId": "season-premier-b-men-2026-2027",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-246.html"
+  },
+  {
+    "id": "stage-st-247",
+    "seasonId": "season-src-e024d07e",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-247.html"
+  },
+  {
+    "id": "stage-st-248",
+    "seasonId": "season-src-ffc74131",
+    "name": "ربع النهائي",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-248.html"
+  },
+  {
+    "id": "stage-st-249",
+    "seasonId": "season-src-519ab2e4",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-249.html"
+  },
+  {
+    "id": "stage-st-250",
+    "seasonId": "season-src-8b3f4d13",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-250.html"
+  },
+  {
+    "id": "stage-st-251",
+    "seasonId": "season-src-1a27e14b",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-251.html"
+  },
+  {
+    "id": "stage-st-252",
+    "seasonId": "season-src-3f20bbc2",
+    "name": "نهائيات دوري السوبر",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-252.html"
+  },
+  {
+    "id": "stage-st-253",
+    "seasonId": "season-src-e16ab6de",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-253.html"
+  },
+  {
+    "id": "stage-st-254",
+    "seasonId": "season-src-1dac3cda",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-254.html"
+  },
+  {
+    "id": "stage-st-255",
+    "seasonId": "season-src-a6f14a09",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-255.html"
+  },
+  {
+    "id": "stage-st-256",
+    "seasonId": "season-src-5a893461",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-256.html"
+  },
+  {
+    "id": "stage-st-257",
+    "seasonId": "season-src-477f81d6",
+    "name": "الدوري",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-257.html"
+  },
+  {
+    "id": "stage-st-258",
+    "seasonId": "season-src-2225873d",
+    "name": "نهائيات بطولة منطقة القاهرة — ١٨ سنة ناشئات",
+    "type": "knockout",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-258.html"
+  },
+  {
+    "id": "stage-st-259",
+    "seasonId": "season-src-de30c49e",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-259.html"
+  },
+  {
+    "id": "stage-st-260",
+    "seasonId": "season-src-a37d00db",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-260.html"
+  },
+  {
+    "id": "stage-st-261",
+    "seasonId": "season-men-senior-2026-2027",
+    "name": "نهائي دوري السوبر",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-261.html"
+  },
+  {
+    "id": "stage-st-263",
+    "seasonId": "season-src-680ed7fe",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-263.html"
+  },
+  {
+    "id": "stage-st-264",
+    "seasonId": "season-src-baf1a2df",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-264.html"
+  },
+  {
+    "id": "stage-st-265",
+    "seasonId": "season-premier-men-2026-2027",
+    "name": "دور الثمانية",
+    "type": "league",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-265.html"
+  },
+  {
+    "id": "stage-st-268",
+    "seasonId": "season-src-fb61ac81",
+    "name": "الدورة المجمعة الثانية",
+    "type": "group_stage",
+    "order": 7,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-268.html"
+  },
+  {
+    "id": "stage-st-269",
+    "seasonId": "season-src-7ea57efc",
+    "name": "الدورة المجمعة الثانية",
+    "type": "league",
+    "order": 9,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-269.html"
+  },
+  {
+    "id": "stage-st-270",
+    "seasonId": "season-src-fb61ac81",
+    "name": "نهائي دوري النخبة — ناشئين ١٤ سنة",
+    "type": "knockout",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-270.html"
+  },
+  {
+    "id": "stage-st-271",
+    "seasonId": "season-src-374041b2",
+    "name": "الدور النهائي",
+    "type": "knockout",
+    "order": 3,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-271.html"
+  },
+  {
+    "id": "stage-st-272",
+    "seasonId": "season-src-42b64ec3",
+    "name": "الدور قبل النهائي",
+    "type": "knockout",
+    "order": 10,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-272.html"
+  },
+  {
+    "id": "stage-st-273",
+    "seasonId": "season-src-c9358391",
+    "name": "الدورة المجمعة الثانية",
+    "type": "league",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-273.html"
+  },
+  {
+    "id": "stage-st-274",
+    "seasonId": "season-src-6adb812b",
+    "name": "نهائي بطولة النخبة — منطقة القاهرة",
+    "type": "knockout",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-274.html"
+  },
+  {
+    "id": "stage-st-275",
+    "seasonId": "season-src-6adb812b",
+    "name": "نهائيات السوبر — ١٤ سنة ناشئات",
+    "type": "knockout",
+    "order": 9,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-275.html"
   }
 ]

@@ -16,6 +16,8 @@ const matches = read("matches.json");
 const teams = read("teams.json");
 const groups = read("groups.json");
 const participations = read("participations.json");
+const sourceRefs = read("source-refs.json");
+const stageExtracts = (() => { try { return read("stage-extracts.json"); } catch { return { stages: [], unparsed: [] }; } })();
 const teamName = new Map(teams.map((team) => [team.id, team.name]));
 
 const findings = [];
@@ -54,7 +56,8 @@ for (const table of published) {
     if (!isCrossGroup && sumWon !== sumLost) {
         add("اتساق داخلي", `${label}: مجموع الفوز ${sumWon} ≠ مجموع الخسارة ${sumLost}`);
     }
-    if (!isCrossGroup && sumScored !== sumConceded) {
+    const hasScores = table.rows.some((row) => row.scored !== null);
+    if (!isCrossGroup && hasScores && sumScored !== sumConceded) {
         add("اتساق داخلي", `${label}: مجموع «له» ${sumScored} ≠ مجموع «عليه» ${sumConceded}`);
     }
     // Rank order should be non-increasing in points.
@@ -112,12 +115,14 @@ for (const group of groups) {
     );
     const table = published.find(
         (candidate) =>
-            group.name === candidate.heading ||
-            (group.id.includes(candidate.competitionSlug) && candidate.heading === group.name),
+            candidate.groupId === group.id ||
+            (!candidate.groupId &&
+                (group.name === candidate.heading ||
+                    (group.id.includes(candidate.competitionSlug) && candidate.heading === group.name))),
     );
     const publishedPlayed = table ? table.rows.reduce((sum, row) => sum + (row.played ?? 0), 0) / 2 : null;
     coverage.push({
-        group: group.name,
+        group: table?.heading ?? group.name,
         teams: groupTeams.length,
         extractedFinished: finished.length,
         publishedMatches: publishedPlayed,
@@ -125,7 +130,13 @@ for (const group of groups) {
     if (publishedPlayed !== null && finished.length < publishedPlayed) {
         add(
             "تغطية مباريات ناقصة",
-            `${group.name}: الجدول المنشور مبني على ${publishedPlayed} مباراة، والمستخرج من كروت الصفحات ${finished.length} مباراة منتهية فقط — الحساب الكامل من المباريات غير ممكن بعد لهذه المجموعة`,
+            `${table.heading}: الجدول المنشور مبني على ${publishedPlayed} مباراة، والمستخرج ${finished.length} مباراة منتهية فقط — الحساب الكامل من المباريات غير ممكن بعد لهذه المجموعة`,
+        );
+    }
+    if (publishedPlayed !== null && finished.length > publishedPlayed) {
+        add(
+            "تغطية مباريات ناقصة",
+            `${table.heading}: المستخرج ${finished.length} مباراة منتهية، أكثر من ${publishedPlayed} في الجدول المنشور — الجدول المنشور أقدم من آخر النتائج على صفحات المراحل`,
         );
     }
     if (publishedPlayed !== null && finished.length === publishedPlayed) {
@@ -159,11 +170,12 @@ for (const group of groups) {
             if (!entry) continue;
             const [, value] = entry;
             for (const field of ["played", "won", "lost", "scored", "conceded", "points"]) {
+                if (row[field] === null) continue; // stage tables publish no له/عليه
                 if (value[field] !== row[field]) {
                     groupMismatches += 1;
                     add(
                         "محسوب مقابل منشور",
-                        `${group.name}: ${row.teamName} — ${field} محسوب ${value[field]} مقابل منشور ${row[field]}`,
+                        `${table.heading}: ${row.teamName} — ${field} محسوب ${value[field]} مقابل منشور ${row[field]}`,
                     );
                 }
             }
@@ -171,7 +183,7 @@ for (const group of groups) {
         if (groupMismatches === 0) {
             add(
                 "محسوب مقابل منشور",
-                `${group.name}: تطابق كامل — الجدول المحسوب من ${finished.length} مباراة مستخرجة يطابق الجدول المنشور رقمًا برقم`,
+                `${table.heading}: تطابق كامل — الجدول المحسوب من ${finished.length} مباراة مستخرجة يطابق الجدول المنشور رقمًا برقم`,
             );
         }
     }
@@ -202,6 +214,16 @@ add(
         : "نتيجة السوبر (الأهلي × الزمالك) غير موجودة في كروت الصفحات المستخرجة في هذه الدفعة؛ التعارض المعروف مسبقًا (76-100 في الهيدر مقابل 77-100 في الأخبار) يحتاج استخراج صفحة المباراة/الخبر للتأكيد الرقمي",
 );
 
+for (const conflict of sourceRefs.matchConflicts ?? []) {
+    add(
+        "تعارض نتيجة مباراة بين الصفحات",
+        `${conflict.key} في ${conflict.sourcePath}: ${conflict.stageCard.home} ${conflict.stageCard.homeScore}-${conflict.stageCard.awayScore} ${conflict.stageCard.away} مقابل المسجل سابقًا ${conflict.existing.home} ${conflict.existing.homeScore}-${conflict.existing.awayScore} ${conflict.existing.away} (${conflict.existing.sourceUrl})`,
+    );
+}
+for (const page of stageExtracts.unparsed ?? []) {
+    add("صفحات مراحل غير مستخرجة", `${page.path} — ${page.title}: ${page.reason}`);
+}
+
 const sections = [...new Set(findings.map((finding) => finding.section))];
 const body = sections
     .map((section) => {
@@ -209,22 +231,27 @@ const body = sections
         return `## ${section} (${items.length})\n\n${items.map((item) => `- ${item.text}`).join("\n")}`;
     })
     .join("\n\n");
-const coverageRows = coverage
+const withTable = coverage.filter((row) => row.publishedMatches !== null);
+const fullyVerified = withTable.filter((row) => row.extractedFinished === row.publishedMatches);
+const coverageRows = withTable
+    .filter((row) => row.extractedFinished !== row.publishedMatches)
     .map(
         (row) =>
-            `| ${row.group} | ${row.teams} | ${row.extractedFinished} | ${row.publishedMatches ?? "غير منشور"} |`,
+            `| ${row.group} | ${row.teams} | ${row.extractedFinished} | ${row.publishedMatches} |`,
     )
     .join("\n");
 
 writeText(
     join(REPORTS_DIR, "DISCREPANCIES.md"),
-    `# تقرير التحقق الرقمي والتباينات — دفعة 1
+    `# تقرير التحقق الرقمي والتباينات — مرحلة 2 (دفعة 1 + صفحات المراحل)
 
 تاريخ التحقق: ${new Date().toISOString().slice(0, 10)}
 جداول منشورة مفحوصة داخليًا: ${tablesChecked} — جداول قورنت بين صفحة البطولة وصفحة الترتيب العامة: ${crossChecked}.
+صفحات مراحل مستخرجة: ${stageExtracts.stages?.length ?? 0} — غير مستخرجة: ${stageExtracts.unparsed?.length ?? 0}.
+مجموعات لها جدول منشور: ${withTable.length} — تغطية مباريات كاملة قابلة للمقارنة الرقمية: ${fullyVerified.length} — ناقصة/زائدة التغطية: ${withTable.length - fullyVerified.length}.
 القاعدة: أي اختلاف يتوثق هنا، ولا تُعدَّل داتا العميل من عندنا.
 
-## تغطية المباريات المستخرجة مقابل الجداول المنشورة
+## مجموعات لم تكتمل تغطيتها الرقمية بعد
 
 | المجموعة | فرق | مباريات منتهية مستخرجة | مباريات الجدول المنشور |
 | --- | ---: | ---: | ---: |
@@ -235,6 +262,7 @@ ${body}
 );
 
 console.log(`Tables checked: ${tablesChecked}, cross-page compared: ${crossChecked}`);
+console.log(`Groups with published table: ${withTable.length}, fully covered: ${fullyVerified.length}`);
 console.log(`Findings: ${findings.length}`);
 for (const section of sections) {
     console.log(`- ${section}: ${findings.filter((f) => f.section === section).length}`);

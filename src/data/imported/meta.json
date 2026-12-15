@@ -1,17 +1,19 @@
 {
-  "batch": 1,
-  "extractedAt": "2026-12-15T12:43:10.260Z",
+  "batch": 2,
+  "extractedAt": "2026-12-15T13:32:03.487Z",
   "source": "https://egybasketball.com",
   "seasonLabel": "2026/2027",
   "counts": {
-    "competitions": 9,
-    "groups": 21,
-    "teams": 132,
-    "clubs": 260,
+    "competitions": 110,
+    "seasons": 110,
+    "stages": 269,
+    "groups": 419,
+    "teams": 1587,
+    "clubs": 338,
     "clubIndex": 258,
-    "participations": 104,
-    "matches": 151,
-    "publishedTables": 18,
+    "participations": 2624,
+    "matches": 4863,
+    "publishedTables": 271,
     "news": 24
   },
   "assumptions": [
@@ -19,6 +21,22 @@
     "Match start times are date-only on the source cards; startsAt uses midnight Africa/Cairo as a placeholder.",
     "Teams are keyed per competition by normalized Arabic name; alternate source slugs are kept in source-refs.json.",
     "Published standings are stored verbatim in published-standings.json because extracted match cards cover only recent rounds for some competitions; computed tables are verified against them in verify.mjs.",
-    "No player data and no full news texts were imported in this batch."
-  ]
+    "No player data and no full news texts were imported in this batch.",
+    "Batch 2: stage-page competitions are keyed by normalized Arabic name; gender/age/scope/governorate are inferred from the competition name.",
+    "Batch 2: a 20-0 score or an explicit انسحاب note is recorded as forfeit; استئناف/تظلم as appeal_pending; اعتبار/قرار as awarded; مؤجل as postponed.",
+    "Batch 2: senior league/group matches between teams of the same batch-1 group are merged into that group; other stages keep their own groups."
+  ],
+  "batch2": {
+    "stagePages": 262,
+    "stagesExtracted": 260,
+    "unparsedPages": 2,
+    "addedMatches": 4712,
+    "duplicateMatches": 139,
+    "filledMatches": 3,
+    "matchConflicts": 5,
+    "requests": {
+      "network": 2,
+      "cache": 262
+    }
+  }
 }

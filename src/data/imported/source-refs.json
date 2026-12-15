@@ -1,62 +1,1912 @@
 {
   "teamAliases": {
     "first-men--t-sr-first-men-el-ghaba": [
-      "t-el-ghaba"
+      "t-el-ghaba",
+      "club-c48"
     ],
     "first-men--t-sr-first-men-mit-alwan": [
-      "t-mit-alwan"
+      "t-mit-alwan",
+      "club-c181"
     ],
     "first-men--t-sr-first-men-abu-kebir": [
-      "t-abu-kebir"
+      "t-abu-kebir",
+      "club-c144"
     ],
     "first-men--t-sr-first-men-baladeyet-el-mahalla": [
-      "t-baladeyet-el-mahalla"
+      "t-baladeyet-el-mahalla",
+      "club-c179"
     ],
     "first-men--t-sr-first-men-el-qahera": [
       "t-el-qahera"
     ],
     "first-men--t-sr-first-men-al-maadi": [
-      "t-al-maadi"
+      "t-al-maadi",
+      "club-c19"
     ],
     "first-men--t-sr-first-men-haramain-youth-center": [
-      "t-haramain-youth-center"
+      "t-haramain-youth-center",
+      "club-c37"
     ],
     "first-men--t-sr-first-men-horreya-youth-center": [
-      "t-horreya-youth-center"
+      "t-horreya-youth-center",
+      "club-c152"
     ],
     "first-men--t-sr-first-men-ghazl-el-mahalla": [
-      "t-ghazl-el-mahalla"
+      "t-ghazl-el-mahalla",
+      "club-c194"
     ],
     "first-men--t-sr-first-men-desouk-youth-center": [
-      "t-desouk-youth-center"
+      "t-desouk-youth-center",
+      "club-c191"
     ],
     "first-men--t-sr-first-men-sharkia": [
       "t-sharkia"
     ],
     "first-men--t-sr-first-men-beni-suef": [
-      "t-beni-suef"
+      "t-beni-suef",
+      "club-c190"
     ],
     "first-men--t-sr-first-men-kafr-el-sheikh-2": [
       "t-kafr-el-sheikh-2"
     ],
     "first-men--t-sr-first-men-nasr-youth-center": [
-      "t-nasr-youth-center"
+      "t-nasr-youth-center",
+      "club-c172"
     ],
     "first-men--t-sr-first-men-desouk": [
-      "t-desouk"
+      "t-desouk",
+      "club-c252"
     ],
     "first-men--t-sr-first-men-remo": [
-      "t-remo"
+      "t-remo",
+      "club-c161"
     ],
     "first-men--t-sr-first-men-heliolido": [
-      "t-heliolido"
+      "t-heliolido",
+      "club-c30"
     ],
     "first-women--سيدي-عبد-الرحيم": [
       "t-sidi-abdel-rahim"
     ],
     "first-women--t-team-387": [
-      "t-hurghada"
+      "t-hurghada",
+      "club-c268"
+    ],
+    "src-bba2605e--club-police-union-club": [
+      "t-ittihad-el-shorta-u14-boys"
+    ],
+    "src-bba2605e--club-el-dakhleya": [
+      "t-el-dakhleya-u14-boys"
+    ],
+    "src-bba2605e--club-arab-contractors-club": [
+      "t-arab-contractors-u14-boys"
+    ],
+    "src-bba2605e--379a88d2": [
+      "club-c101",
+      "club-c29"
+    ],
+    "src-bba2605e--t-tm-00002": [
+      "club-c2"
+    ],
+    "src-bba2605e--t-misr-lel-betrol": [
+      "club-c17"
+    ],
+    "src-bba2605e--t-tm-00007": [
+      "club-c7"
+    ],
+    "src-bba2605e--t-tm-00022": [
+      "club-c22"
+    ],
+    "src-bba2605e--t-el-tayaran": [
+      "club-c8"
+    ],
+    "src-bba2605e--t-tm-00012": [
+      "club-c12"
+    ],
+    "src-bba2605e--t-tm-00018": [
+      "club-c18"
+    ],
+    "src-bba2605e--t-tm-00026": [
+      "club-c26"
+    ],
+    "src-bba2605e--t-tm-00003": [
+      "club-c3"
+    ],
+    "src-bba2605e--club-c31": [
+      "t-telecom-egypt-2-u14-boys"
+    ],
+    "src-bba2605e--club-c32": [
+      "t-degla-maadi-u14-boys"
+    ],
+    "src-6471b482--club-alex-sporting": [
+      "t-alex-sporting-u14-boys-a",
+      "t-alex-sporting-u14-boys-b"
+    ],
+    "src-6471b482--club-alex-el-gaish": [
+      "t-alex-el-gaish-u14-boys-a"
+    ],
+    "src-6471b482--club-ittihad-alexandria": [
+      "t-alex-ittihad-u14-boys-b",
+      "t-alex-ittihad-u14-boys-c",
+      "t-alex-ittihad-u14-boys-a"
+    ],
+    "src-6471b482--club-alex-el-nubi-el-aam": [
+      "t-alex-el-nubi-el-aam-u14-boys"
+    ],
+    "src-6471b482--t-tm-00037": [
+      "t-alex-m-sh-el-haramein-u14-boys"
+    ],
+    "src-6471b482--club-alex-smouha": [
+      "t-alex-smouha-u14-boys-c",
+      "t-alex-smouha-u14-boys-a",
+      "t-alex-smouha-u14-boys-b"
+    ],
+    "src-6471b482--club-alex-olympi": [
+      "t-alex-olympi-u14-boys-a"
+    ],
+    "src-6471b482--t-el-tram": [
+      "t-alex-tram-u14-boys"
+    ],
+    "src-6471b482--club-alex-el-yakhet": [
+      "t-alex-el-yakhet-u14-boys"
+    ],
+    "src-6471b482--club-alex-wadi-degla": [
+      "t-alex-wadi-degla-u14-boys"
+    ],
+    "src-6471b482--club-alex-el-montasser": [
+      "t-alex-el-montasser-u14-boys-b",
+      "t-alex-el-montasser-u14-boys-a"
+    ],
+    "src-6471b482--club-alex-saint-mark": [
+      "t-alex-saint-mark-u14-boys-a"
+    ],
+    "src-6471b482--club-alex-el-giyad": [
+      "t-alex-el-giyad-u14-boys-b",
+      "t-alex-el-giyad-u14-boys-a"
+    ],
+    "src-6471b482--club-alex-nogoum-el-nasr": [
+      "t-alex-nogoum-el-nasr-u14-boys"
+    ],
+    "src-9ab7295a--4e503ce4": [
+      "t-markaz-shabab-el-tagamoa-el-awal-u14-girls"
+    ],
+    "src-9ab7295a--club-police-union-club": [
+      "t-ittihad-el-shorta-u14-girls"
+    ],
+    "src-9ab7295a--t-tm-00062": [
+      "club-sodic",
+      "club-c156"
+    ],
+    "src-9ab7295a--club-arab-contractors-club": [
+      "t-arab-contractors-u14-girls-a",
+      "t-arab-contractors-u14-girls-b"
+    ],
+    "src-9ab7295a--379a88d2": [
+      "club-c101",
+      "club-c29"
+    ],
+    "src-9ab7295a--club-c62": [
+      "t-city-club-u14-girls"
+    ],
+    "src-9ab7295a--t-tm-00012": [
+      "club-c12"
+    ],
+    "src-9ab7295a--t-tm-00010": [
+      "club-c10"
+    ],
+    "src-9ab7295a--t-tm-00014": [
+      "club-c14"
+    ],
+    "src-9ab7295a--t-heliolido": [
+      "club-c30"
+    ],
+    "src-9ab7295a--t-tm-00028": [
+      "club-c28"
+    ],
+    "src-9ab7295a--t-tm-00027": [
+      "club-c27"
+    ],
+    "src-9ab7295a--t-tm-00025": [
+      "club-c25"
+    ],
+    "src-9ab7295a--t-tm-00054": [
+      "club-c47"
+    ],
+    "src-9ab7295a--t-misr-lel-betrol": [
+      "club-c17"
+    ],
+    "src-9ab7295a--club-green-hills": [
+      "club-c7"
+    ],
+    "src-9ab7295a--t-tm-00009": [
+      "club-c9"
+    ],
+    "src-9ab7295a--t-tm-00005": [
+      "club-c5"
+    ],
+    "src-9ab7295a--t-tm-00070": [
+      "club-c61"
+    ],
+    "src-9ab7295a--t-tm-00002": [
+      "club-c2"
+    ],
+    "src-9ab7295a--t-tm-00024": [
+      "club-c24"
+    ],
+    "src-9ab7295a--t-tm-00058": [
+      "club-c51"
+    ],
+    "src-9ab7295a--t-tm-00074": [
+      "club-c63"
+    ],
+    "src-9ab7295a--t-tm-00006": [
+      "club-c6"
+    ],
+    "src-9ab7295a--t-tm-00001": [
+      "club-c1"
+    ],
+    "src-9ab7295a--club-c32": [
+      "t-degla-maadi-u14-girls"
+    ],
+    "src-9ab7295a--t-tm-00026": [
+      "club-c26"
+    ],
+    "src-9ab7295a--t-tm-00016": [
+      "club-c16"
+    ],
+    "src-9ab7295a--t-tm-00011": [
+      "club-c11"
+    ],
+    "src-9ab7295a--t-tm-00003": [
+      "club-c3"
+    ],
+    "src-2e3c1856--club-ittihad-alexandria": [
+      "t-alex-ittihad-u14-girls-a",
+      "t-alex-ittihad-u14-girls-b"
+    ],
+    "src-2e3c1856--club-alex-smouha": [
+      "t-alex-smouha-u14-girls-b",
+      "t-alex-smouha-u14-girls-a",
+      "t-alex-smouha-u14-girls-c"
+    ],
+    "src-2e3c1856--t-el-tram": [
+      "t-alex-tram-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-m-sh-el-maamoura": [
+      "t-alex-m-sh-el-maamoura-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-nogoum-el-nasr": [
+      "t-alex-nogoum-el-nasr-u14-girls-a",
+      "t-alex-nogoum-el-nasr-u14-girls-b"
+    ],
+    "src-2e3c1856--club-alex-el-montasser": [
+      "t-alex-el-montasser-u14-girls-c",
+      "t-alex-el-montasser-u14-girls-b",
+      "t-alex-el-montasser-u14-girls-a"
+    ],
+    "src-2e3c1856--club-alex-sporting": [
+      "t-alex-sporting-u14-girls-a",
+      "t-alex-sporting-u14-girls-b"
+    ],
+    "src-2e3c1856--club-alex-rio": [
+      "t-alex-rio-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-el-gaish": [
+      "t-alex-el-gaish-u14-girls-a"
+    ],
+    "src-2e3c1856--club-alex-m-sh-anfoushi": [
+      "t-alex-m-sh-anfoushi-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-tarbeya-riyadia": [
+      "t-alex-tarbeya-riyadia-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-el-nubi-el-aam": [
+      "t-alex-el-nubi-el-aam-u14-girls"
+    ],
+    "src-2e3c1856--t-tm-00037": [
+      "t-alex-m-sh-el-haramein-u14-girls"
+    ],
+    "src-2e3c1856--t-team-630": [
+      "t-alex-m-sh-el-obour-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-m-sh-smouha": [
+      "t-alex-m-sh-smouha-u14-girls-b",
+      "t-alex-m-sh-smouha-u14-girls-a"
+    ],
+    "src-2e3c1856--club-alex-olympi": [
+      "t-alex-olympi-u14-girls-a"
+    ],
+    "src-2e3c1856--club-alex-el-gehad": [
+      "t-alex-el-gehad-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-wadi-degla": [
+      "t-alex-wadi-degla-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-el-fath": [
+      "t-alex-el-fath-u14-girls"
+    ],
+    "src-2e3c1856--club-alex-el-giyad": [
+      "t-alex-el-giyad-u14-girls-a"
+    ],
+    "src-9fc0b774--club-police-union-club": [
+      "t-ittihad-el-shorta-u16-boys"
+    ],
+    "src-9fc0b774--club-arab-contractors-club": [
+      "t-arab-contractors-u16-boys"
+    ],
+    "src-9fc0b774--379a88d2": [
+      "club-c101",
+      "club-c29"
+    ],
+    "src-9fc0b774--club-el-shams": [
+      "club-c16"
+    ],
+    "src-9fc0b774--t-misr-lel-betrol": [
+      "club-c17"
+    ],
+    "src-9fc0b774--t-el-tayaran": [
+      "club-c8"
+    ],
+    "src-9fc0b774--t-tm-00091": [
+      "club-c25"
+    ],
+    "src-9fc0b774--t-tm-00098": [
+      "club-c26"
+    ],
+    "src-9fc0b774--t-tm-00005": [
+      "club-c5"
+    ],
+    "src-9fc0b774--club-green-hills": [
+      "club-c7"
+    ],
+    "src-9fc0b774--t-al-maadi": [
+      "club-c19"
+    ],
+    "src-9fc0b774--t-tm-00018": [
+      "club-c18"
+    ],
+    "src-9fc0b774--t-tm-00069": [
+      "club-c60"
+    ],
+    "src-9fc0b774--t-heliolido": [
+      "club-c30"
+    ],
+    "src-4351cadf--club-alex-smouha": [
+      "t-alex-smouha-u16-boys-a",
+      "t-alex-smouha-u16-boys-b",
+      "t-alex-smouha-u16-boys-c",
+      "club-c36"
+    ],
+    "src-4351cadf--club-alex-el-seid": [
+      "t-alex-el-seid-u16-boys"
+    ],
+    "src-4351cadf--club-alex-sporting": [
+      "t-alex-sporting-u16-boys-c",
+      "t-alex-sporting-u16-boys-a",
+      "t-alex-sporting-u16-boys-b"
+    ],
+    "src-4351cadf--club-alex-olympi": [
+      "t-alex-olympi-u16-boys-b",
+      "t-alex-olympi-u16-boys-a",
+      "club-c39"
+    ],
+    "src-4351cadf--club-ittihad-alexandria": [
+      "t-alex-ittihad-u16-boys-a",
+      "t-alex-ittihad-u16-boys-b"
+    ],
+    "src-4351cadf--club-alex-el-giyad": [
+      "t-alex-el-giyad-u16-boys-a",
+      "t-alex-el-giyad-u16-boys-b",
+      "t-alex-el-giyad-u16-boys-c"
+    ],
+    "src-4351cadf--club-alex-tram": [
+      "t-alex-tram-u16-boys-b"
+    ],
+    "src-4351cadf--club-alex-el-nubi-el-aam": [
+      "t-alex-el-nubi-el-aam-u16-boys"
+    ],
+    "src-4351cadf--club-alex-saint-mark": [
+      "t-alex-saint-mark-u16-boys-b",
+      "t-alex-saint-mark-u16-boys-a",
+      "t-alex-saint-mark-u16-boys-c"
+    ],
+    "src-4351cadf--club-alex-el-maseehiya": [
+      "t-alex-el-maseehiya-u16-boys"
+    ],
+    "src-4351cadf--club-alex-wadi-degla": [
+      "t-alex-wadi-degla-u16-boys"
+    ],
+    "src-4351cadf--club-alex-el-gaish": [
+      "t-alex-el-gaish-u16-boys-b",
+      "t-alex-el-gaish-u16-boys"
+    ],
+    "src-4351cadf--club-alex-el-montasser": [
+      "t-alex-el-montasser-u16-boys-a",
+      "t-alex-el-montasser-u16-boys-b",
+      "t-alex-el-montasser-u16-boys-c"
+    ],
+    "src-4351cadf--club-alex-el-muslimeen": [
+      "t-alex-el-muslimeen-u16-boys-a"
+    ],
+    "src-4351cadf--club-alex-thomas-el-nubi": [
+      "t-alex-thomas-el-nubi-u16-boys"
+    ],
+    "src-4351cadf--t-el-tram": [
+      "t-alex-tram-u16-boys"
+    ],
+    "src-4351cadf--club-alex-m-sh-anfoushi": [
+      "t-alex-m-sh-anfoushi-u16-boys"
+    ],
+    "src-4351cadf--club-alex-el-yakhet": [
+      "t-alex-el-yakhet-u16-boys"
+    ],
+    "src-4351cadf--t-tm-00037": [
+      "t-alex-m-sh-el-haramein-u16-boys"
+    ],
+    "src-98e59f52--club-c77": [
+      "t-markaz-shabab-saqr-quraish-u16-girls"
+    ],
+    "src-98e59f52--club-arab-contractors-club": [
+      "t-arab-contractors-u16-girls-a",
+      "t-arab-contractors-u16-girls-b"
+    ],
+    "src-98e59f52--club-c62": [
+      "t-city-club-u16-girls"
+    ],
+    "src-98e59f52--club-police-union-club": [
+      "t-ittihad-el-shorta-u16-girls"
+    ],
+    "src-98e59f52--club-c50": [
+      "t-markaz-shabab-el-tagamoa-el-awal-u16-girls-b",
+      "t-markaz-shabab-el-tagamoa-el-awal-u16-girls-a"
+    ],
+    "src-98e59f52--club-c78": [
+      "t-aerosport-u16-girls"
+    ],
+    "src-98e59f52--379a88d2": [
+      "club-c101",
+      "club-c29"
+    ],
+    "src-98e59f52--t-misr-lel-betrol": [
+      "club-c17"
+    ],
+    "src-98e59f52--club-al-maadi": [
+      "club-c19"
+    ],
+    "src-98e59f52--club-aviation-club": [
+      "club-c8"
+    ],
+    "src-98e59f52--t-tm-00014": [
+      "club-c14"
+    ],
+    "src-98e59f52--club-green-hills": [
+      "club-c7"
+    ],
+    "src-98e59f52--t-tm-00018": [
+      "club-c18"
+    ],
+    "src-98e59f52--t-tm-00021": [
+      "club-c21"
+    ],
+    "src-98e59f52--t-tm-00058": [
+      "club-c51"
+    ],
+    "src-98e59f52--t-tm-00098": [
+      "club-c26"
+    ],
+    "src-98e59f52--t-tm-00096": [
+      "club-c6"
+    ],
+    "src-98e59f52--t-tm-00066": [
+      "club-c58"
+    ],
+    "src-98e59f52--club-el-shams": [
+      "club-c16"
+    ],
+    "src-98e59f52--t-tm-00002": [
+      "club-c2"
+    ],
+    "src-98e59f52--club-el-ghaba-club": [
+      "club-c48"
+    ],
+    "src-7d371487--club-alex-rio": [
+      "t-alex-rio-u16-girls",
+      "t-alex-rio-u16-girls-b"
+    ],
+    "src-7d371487--club-alex-smouha": [
+      "t-alex-smouha-u16-girls-a",
+      "t-alex-smouha-u16-girls-c",
+      "t-alex-smouha-u16-girls-b",
+      "club-c36"
+    ],
+    "src-7d371487--club-alex-nogoum-el-nasr": [
+      "t-alex-nogoum-el-nasr-u16-girls-b",
+      "t-alex-nogoum-el-nasr-u16-girls-a"
+    ],
+    "src-7d371487--club-alex-m-sh-anfoushi": [
+      "t-alex-m-sh-anfoushi-u16-girls"
+    ],
+    "src-7d371487--club-alex-el-giyad": [
+      "t-alex-el-giyad-u16-girls-a",
+      "t-alex-el-giyad-u16-girls-b"
+    ],
+    "src-7d371487--club-alex-el-montasser": [
+      "t-alex-el-montasser-u16-girls-c",
+      "t-alex-el-montasser-u16-girls-a",
+      "t-alex-el-montasser-u16-girls-b"
+    ],
+    "src-7d371487--club-alex-sporting": [
+      "t-alex-sporting-u16-girls-a",
+      "t-alex-sporting-u16-girls-c",
+      "t-alex-sporting-u16-girls-b",
+      "club-c33"
+    ],
+    "src-7d371487--club-alex-m-sh-el-shalalat": [
+      "t-alex-m-sh-el-shalalat-u16-girls"
+    ],
+    "src-7d371487--club-alex-olympi": [
+      "t-alex-olympi-u16-girls-b",
+      "t-alex-olympi-u16-girls-a",
+      "club-c39"
+    ],
+    "src-7d371487--club-alex-el-gehad": [
+      "t-alex-el-gehad-u16-girls-a",
+      "t-alex-el-gehad-u16-girls-b"
+    ],
+    "src-7d371487--club-alex-thomas-el-nubi": [
+      "t-alex-thomas-el-nubi-u16-girls"
+    ],
+    "src-7d371487--club-ittihad-alexandria": [
+      "t-alex-ittihad-u16-girls-b",
+      "t-alex-ittihad-u16-girls-a",
+      "club-c35"
+    ],
+    "src-7d371487--club-alex-el-gaish": [
+      "t-alex-el-gaish-u16-girls-a",
+      "t-alex-el-gaish-u16-girls-b",
+      "club-c38"
+    ],
+    "src-7d371487--club-alex-tram": [
+      "t-alex-tram-u16-girls-b",
+      "t-alex-tram-u16-girls-a"
+    ],
+    "src-7d371487--club-alex-m-sh-smouha": [
+      "t-alex-m-sh-smouha-u16-girls",
+      "t-alex-m-sh-smouha-u16-girls-b",
+      "t-alex-m-sh-smouha-u16-girls-a"
+    ],
+    "src-7d371487--club-alex-el-muslimeen": [
+      "t-alex-el-muslimeen-u16-girls"
+    ],
+    "src-7d371487--club-alex-el-seid": [
+      "t-alex-el-seid-u16-girls"
+    ],
+    "src-7d371487--club-alex-wadi-degla": [
+      "t-alex-wadi-degla-u16-girls"
+    ],
+    "src-7d371487--club-alex-el-nubi-el-aam": [
+      "t-alex-el-nubi-el-aam-u16-girls",
+      "club-c34"
+    ],
+    "src-7d371487--t-tm-00037": [
+      "t-alex-m-sh-el-haramein-u16-girls"
+    ],
+    "src-7d371487--club-alex-el-yakhet": [
+      "t-alex-el-yakhet-u16-girls"
+    ],
+    "src-7d371487--club-alex-el-fath": [
+      "t-alex-el-fath-u16-girls"
+    ],
+    "src-7d371487--club-alex-tarbeya-riyadia": [
+      "t-alex-tarbeya-riyadia-u16-girls"
+    ],
+    "src-9c684dea--club-police-union-club": [
+      "t-ittihad-el-shorta-u18-boys"
+    ],
+    "src-14516835--club-alex-el-yakhet": [
+      "t-alex-el-yakhet-u18-boys"
+    ],
+    "src-14516835--club-ittihad-alexandria": [
+      "t-alex-ittihad-u18-boys-a"
+    ],
+    "src-14516835--club-alex-el-gehad": [
+      "t-alex-el-gehad-u18-boys"
+    ],
+    "src-14516835--club-alex-olympi": [
+      "t-alex-olympi-u18-boys-b",
+      "t-alex-olympi-u18-boys",
+      "t-alex-olympi-u18-boys-a"
+    ],
+    "src-14516835--club-alex-saint-mark": [
+      "t-alex-saint-mark-u18-boys-b",
+      "t-alex-saint-mark-u18-boys-a"
+    ],
+    "src-14516835--club-alex-shubban-muslimeen": [
+      "t-alex-shubban-muslimeen-u18-boys"
+    ],
+    "src-14516835--club-alex-sporting": [
+      "t-alex-sporting-u18-boys-a",
+      "t-alex-sporting-u18-boys-b",
+      "club-c33"
+    ],
+    "src-14516835--t-tm-00037": [
+      "t-alex-m-sh-el-haramein-u18-boys"
+    ],
+    "src-14516835--club-alex-el-gaish": [
+      "t-alex-el-gaish-u18-boys"
+    ],
+    "src-14516835--t-el-tram": [
+      "t-alex-tram-u18-boys"
+    ],
+    "src-14516835--club-alex-el-giyad": [
+      "t-alex-el-giyad-u18-boys-b",
+      "t-alex-el-giyad-u18-boys-a",
+      "club-c45"
+    ],
+    "src-14516835--t-tm-00158": [
+      "t-alex-smouha-u18-boys",
+      "club-c36"
+    ],
+    "src-14516835--club-alex-el-seid": [
+      "t-alex-el-seid-u18-boys"
+    ],
+    "src-14516835--t-tm-00159": [
+      "t-alex-el-montasser-u18-boys"
+    ],
+    "src-14516835--club-alex-el-maseehiya": [
+      "t-alex-el-maseehiya-u18-boys"
+    ],
+    "src-14516835--club-alex-smouha": [
+      "t-alex-smouha-u18-boys-a"
+    ],
+    "src-14516835--t-tm-00161": [
+      "t-alex-ittihad-u18-boys",
+      "club-c35"
+    ],
+    "src-bdeb845b--club-police-union-club": [
+      "t-ittihad-el-shorta-u18-girls"
+    ],
+    "src-bdeb845b--club-c78": [
+      "t-aerosport-u18-girls"
+    ],
+    "src-bdeb845b--club-c77": [
+      "t-markaz-shabab-saqr-quraish-u18-girls"
+    ],
+    "src-bdeb845b--379a88d2": [
+      "club-c101"
+    ],
+    "src-bdeb845b--club-c62": [
+      "t-city-club-u18-girls"
+    ],
+    "src-bdeb845b--4e503ce4": [
+      "t-markaz-shabab-el-tagamoa-el-awal-u18-girls"
+    ],
+    "src-bdeb845b--club-arab-contractors-club": [
+      "t-arab-contractors-u18-girls"
+    ],
+    "src-bdeb845b--club-c83": [
+      "t-gmg-academy-u18-girls"
+    ],
+    "src-18517edd--club-ittihad-alexandria": [
+      "t-alex-ittihad-u18-girls-b",
+      "t-alex-ittihad-u18-girls-a"
+    ],
+    "src-18517edd--t-tm-00158": [
+      "t-alex-smouha-u18-girls"
+    ],
+    "src-18517edd--club-alex-thomas-el-nubi": [
+      "t-alex-thomas-el-nubi-u18-girls"
+    ],
+    "src-18517edd--t-tm-00163": [
+      "t-alex-el-giyad-u18-girls"
+    ],
+    "src-18517edd--t-tm-00037": [
+      "t-alex-m-sh-el-haramein-u18-girls"
+    ],
+    "src-18517edd--club-alex-m-sh-smouha": [
+      "t-alex-m-sh-smouha-u18-girls"
+    ],
+    "src-18517edd--club-alex-olympi": [
+      "t-alex-olympi-u18-girls"
+    ],
+    "src-18517edd--club-alex-el-fath": [
+      "t-alex-el-fath-u18-girls"
+    ],
+    "src-18517edd--club-alex-el-gehad": [
+      "t-alex-el-gehad-u18-girls"
+    ],
+    "src-18517edd--t-tm-00159": [
+      "t-alex-el-montasser-u18-girls"
+    ],
+    "src-18517edd--club-alex-shubban-muslimeen": [
+      "t-alex-shubban-muslimeen-u18-girls"
+    ],
+    "src-18517edd--club-alex-sporting": [
+      "t-alex-sporting-u18-girls"
+    ],
+    "src-18517edd--t-team-630": [
+      "t-alex-m-sh-el-obour-u18-girls"
+    ],
+    "src-18517edd--club-alex-el-yakhet": [
+      "t-alex-el-yakhet-u18-girls"
+    ],
+    "src-18517edd--t-el-tram": [
+      "t-alex-tram-u18-girls"
+    ],
+    "src-18517edd--club-alex-el-gaish": [
+      "t-alex-el-gaish-u18-girls"
+    ],
+    "src-18517edd--club-alex-el-seid": [
+      "t-alex-el-seid-u18-girls"
+    ],
+    "src-18517edd--club-alex-tarbeya-riyadia": [
+      "t-alex-tarbeya-riyadia-u18-girls"
+    ],
+    "src-87aa9427--club-police-union-club": [
+      "t-ittihad-el-shorta-u20-boys"
+    ],
+    "src-87aa9427--t-tm-00016": [
+      "club-c16"
+    ],
+    "src-87aa9427--t-tm-00001": [
+      "club-c1"
+    ],
+    "src-87aa9427--t-tm-00025": [
+      "club-c25"
+    ],
+    "src-87aa9427--t-tm-00006": [
+      "club-c6"
+    ],
+    "src-87aa9427--t-tm-00026": [
+      "club-c26"
+    ],
+    "src-87aa9427--t-tm-00002": [
+      "club-c2"
+    ],
+    "src-87aa9427--t-tm-00022": [
+      "club-c22"
+    ],
+    "src-87aa9427--t-tm-00005": [
+      "club-c5"
+    ],
+    "src-ade07f65--t-tm-00163": [
+      "t-alex-el-giyad-u20-boys"
+    ],
+    "src-ade07f65--t-tm-00166": [
+      "t-alex-saint-mark-u20-boys"
+    ],
+    "src-ade07f65--t-tm-00037": [
+      "t-alex-m-sh-el-haramein-u20-boys"
+    ],
+    "src-ade07f65--club-alex-el-maseehiya": [
+      "t-alex-el-maseehiya-u20-boys"
+    ],
+    "src-ade07f65--club-alex-olympi": [
+      "t-alex-olympi-u20-boys"
+    ],
+    "src-ade07f65--t-tm-00158": [
+      "t-alex-smouha-u20-boys"
+    ],
+    "src-ade07f65--t-el-tram": [
+      "t-alex-tram-u20-boys"
+    ],
+    "src-ade07f65--club-alex-el-seid": [
+      "t-alex-el-seid-u20-boys"
+    ],
+    "src-ade07f65--club-alex-sporting": [
+      "t-alex-sporting-u20-boys"
+    ],
+    "src-ade07f65--t-tm-00161": [
+      "t-alex-ittihad-u20-boys"
+    ],
+    "src-7a4f6b58--club-police-union-club": [
+      "t-ittihad-el-shorta-u20-girls"
+    ],
+    "src-7a4f6b58--4e503ce4": [
+      "t-markaz-shabab-el-tagamoa-el-awal-u20-girls"
+    ],
+    "src-7a4f6b58--club-c78": [
+      "t-aerosport-u20-girls"
+    ],
+    "src-7a4f6b58--379a88d2": [
+      "club-c101",
+      "club-c29"
+    ],
+    "src-7a4f6b58--t-tm-00016": [
+      "club-c16"
+    ],
+    "src-7a4f6b58--t-tm-00006": [
+      "club-c6"
+    ],
+    "src-7a4f6b58--t-tm-00001": [
+      "club-c1"
+    ],
+    "src-7a4f6b58--t-misr-lel-betrol": [
+      "club-c17"
+    ],
+    "src-7a4f6b58--t-tm-00011": [
+      "club-c11"
+    ],
+    "src-7a4f6b58--club-alex-wadi-degla": [
+      "club-c42"
+    ],
+    "src-7a4f6b58--t-tm-00003": [
+      "club-c3"
+    ],
+    "src-7a4f6b58--t-tm-00010": [
+      "club-c10"
+    ],
+    "src-7a4f6b58--t-tm-00007": [
+      "club-c7"
+    ],
+    "src-7a4f6b58--t-tm-00005": [
+      "club-c5"
+    ],
+    "src-656f1b4f--t-tm-00158": [
+      "t-alex-smouha-u20-girls"
+    ],
+    "src-656f1b4f--t-tm-00167": [
+      "t-alex-raya-u20-girls"
+    ],
+    "src-656f1b4f--club-alex-thomas-el-nubi": [
+      "t-alex-thomas-el-nubi-u20-girls"
+    ],
+    "src-656f1b4f--t-tm-00163": [
+      "t-alex-el-giyad-u20-girls"
+    ],
+    "src-656f1b4f--club-alex-olympi": [
+      "t-alex-olympi-u20-girls",
+      "club-c39"
+    ],
+    "src-656f1b4f--club-alex-sporting": [
+      "t-alex-sporting-u20-girls",
+      "club-c33"
+    ],
+    "src-656f1b4f--t-tm-00161": [
+      "t-alex-ittihad-u20-girls"
+    ],
+    "src-656f1b4f--t-el-tram": [
+      "t-alex-tram-u20-girls"
+    ],
+    "src-01f0493e--club-c99": [
+      "club-c50"
+    ],
+    "src-01f0493e--club-c160": [
+      "club-c29"
+    ],
+    "src-8ad1a26c--club-c160": [
+      "club-c29"
+    ],
+    "src-22ed923a--club-c160": [
+      "club-c29"
+    ],
+    "src-22ed923a--club-c99": [
+      "club-c50"
+    ],
+    "src-6eb9f90a--club-c120": [
+      "club-c79"
+    ],
+    "src-6eb9f90a--club-c99": [
+      "club-c50"
+    ],
+    "src-6eb9f90a--club-c160": [
+      "club-c29"
+    ],
+    "src-64182148--t-tm-00217": [
+      "t-gz-hadayek-ahram-u14-boys"
+    ],
+    "src-64182148--club-c130": [
+      "t-gz-tersana-u14-boys"
+    ],
+    "src-64182148--t-tm-00209": [
+      "t-gz-zamalek-u14-boys",
+      "club-c127"
+    ],
+    "src-64182148--club-c137": [
+      "t-gz-sheikh-zayed-u14-boys"
+    ],
+    "src-64182148--club-c132": [
+      "t-gz-abu-el-hol-u14-boys"
+    ],
+    "src-64182148--t-tm-00216": [
+      "t-gz-wadi-degla-u14-boys-1"
+    ],
+    "src-64182148--club-c131": [
+      "t-gz-olympic-champion-u14-boys"
+    ],
+    "src-64182148--club-c126": [
+      "t-gz-sayd-dokki-u14-boys-b",
+      "t-gz-sayd-dokki-u14-boys-a"
+    ],
+    "src-64182148--club-c129": [
+      "t-gz-mina-sporting-u14-boys"
+    ],
+    "src-64182148--club-c128": [
+      "t-gz-new-giza-u14-boys"
+    ],
+    "src-64182148--t-tm-00219": [
+      "t-gz-wadi-degla-u14-boys-2"
+    ],
+    "src-64182148--club-c138": [
+      "t-gz-ahly-bank-u14-boys"
+    ],
+    "src-64182148--t-tm-00222": [
+      "t-gz-nadi-nadi-u14-boys"
+    ],
+    "src-64182148--t-6th-of-october": [
+      "t-gz-6-october-u14-boys"
+    ],
+    "src-29d40b90--club-c128": [
+      "t-gz-new-giza-u14-girls-a"
+    ],
+    "src-29d40b90--t-remo": [
+      "t-gz-remo-u14-girls"
+    ],
+    "src-29d40b90--club-c157": [
+      "t-gz-tawfiqiya-u14-girls"
+    ],
+    "src-29d40b90--club-c156": [
+      "t-gz-sodic-u14-girls"
+    ],
+    "src-29d40b90--club-c129": [
+      "t-gz-mina-sporting-u14-girls-b",
+      "t-gz-mina-sporting-u14-girls-c",
+      "t-gz-mina-sporting-u14-girls-a"
+    ],
+    "src-29d40b90--club-c160": [
+      "t-gz-gezira-yc-u14-girls-a",
+      "t-gz-gezira-yc-u14-girls-b",
+      "t-gz-gezira-yc-u14-girls-c"
+    ],
+    "src-29d40b90--t-tm-00216": [
+      "t-gz-wadi-degla-u14-girls-1"
+    ],
+    "src-29d40b90--t-6th-of-october": [
+      "t-gz-6-october-u14-girls"
+    ],
+    "src-29d40b90--club-c131": [
+      "t-gz-olympic-champion-u14-girls"
+    ],
+    "src-29d40b90--t-tm-00219": [
+      "t-gz-wadi-degla-u14-girls-2"
+    ],
+    "src-29d40b90--club-c138": [
+      "t-gz-ahly-bank-u14-girls"
+    ],
+    "src-29d40b90--club-c159": [
+      "t-gz-sharqia-tobacco-u14-girls"
+    ],
+    "src-29d40b90--t-tm-00222": [
+      "t-gz-nadi-nadi-u14-girls"
+    ],
+    "src-29d40b90--t-tm-00209": [
+      "t-gz-zamalek-u14-girls",
+      "club-c127"
+    ],
+    "src-29d40b90--club-c126": [
+      "t-gz-sayd-dokki-u14-girls-a"
+    ],
+    "src-29d40b90--t-tm-00217": [
+      "t-gz-hadayek-ahram-u14-girls"
+    ],
+    "src-29d40b90--club-c155": [
+      "t-gz-sayd-october-u14-girls-a"
+    ],
+    "src-29d40b90--club-c130": [
+      "t-gz-tersana-u14-girls"
+    ],
+    "src-29d40b90--club-c158": [
+      "t-gz-zayed-united-u14-girls"
+    ],
+    "src-25f7b986--club-c126": [
+      "t-gz-sayd-dokki-u16-boys-c",
+      "t-gz-sayd-dokki-u16-boys-b",
+      "t-gz-sayd-dokki-u16-boys-a"
+    ],
+    "src-25f7b986--club-zayed-united": [
+      "t-gz-zayed-united-u16-boys",
+      "t-gz-zayed-united-u16-boys-b"
+    ],
+    "src-25f7b986--club-c138": [
+      "t-gz-ahly-bank-u16-boys"
+    ],
+    "src-25f7b986--club-c127": [
+      "t-gz-zamalek-u16-boys-a",
+      "t-gz-zamalek-u16-boys-b"
+    ],
+    "src-25f7b986--t-6th-of-october": [
+      "t-gz-6-october-u16-boys"
+    ],
+    "src-25f7b986--club-c159": [
+      "t-gz-sharqia-tobacco-u16-boys"
+    ],
+    "src-25f7b986--club-olympic-champion": [
+      "t-gz-olympic-champion-u16-boys-a",
+      "t-gz-olympic-champion-u16-boys-b"
+    ],
+    "src-25f7b986--club-c132": [
+      "t-gz-abu-el-hol-u16-boys"
+    ],
+    "src-25f7b986--club-el-tersana": [
+      "t-gz-tersana-u16-boys-a",
+      "t-gz-tersana-u16-boys-b"
+    ],
+    "src-25f7b986--club-6th-of-october": [
+      "t-gz-6-october-u16-boys-a"
+    ],
+    "src-25f7b986--t-tm-00216": [
+      "t-gz-wadi-degla-u16-boys-1"
+    ],
+    "src-25f7b986--club-c168": [
+      "t-gz-pegasus-u16-boys"
+    ],
+    "src-25f7b986--t-tm-00217": [
+      "t-gz-hadayek-ahram-u16-boys"
+    ],
+    "src-25f7b986--club-c137": [
+      "t-gz-sheikh-zayed-u16-boys"
+    ],
+    "src-25f7b986--t-tm-00219": [
+      "t-gz-wadi-degla-u16-boys-2"
+    ],
+    "src-25f7b986--t-tm-00222": [
+      "t-gz-nadi-nadi-u16-boys"
+    ],
+    "src-25f7b986--t-tm-00270": [
+      "club-c5"
+    ],
+    "src-25f7b986--t-tm-00268": [
+      "t-gz-sayd-october-u16-boys"
+    ],
+    "src-25f7b986--club-c129": [
+      "t-gz-mina-sporting-u16-boys"
+    ],
+    "src-915d4415--club-c137": [
+      "t-gz-sheikh-zayed-u16-girls-b",
+      "t-gz-sheikh-zayed-u16-girls-a"
+    ],
+    "src-915d4415--club-c139": [
+      "t-gz-nadi-nadi-u16-girls-b",
+      "t-gz-nadi-nadi-u16-girls-a"
+    ],
+    "src-915d4415--club-c129": [
+      "t-gz-mina-sporting-u16-girls"
+    ],
+    "src-915d4415--club-misr-insurance-club": [
+      "t-gz-misr-insurance-u16-girls-a",
+      "club-c5"
+    ],
+    "src-915d4415--t-tm-00270": [
+      "t-gz-misr-insurance-u16-girls-b"
+    ],
+    "src-915d4415--club-c138": [
+      "t-gz-ahly-bank-u16-girls-b",
+      "t-gz-ahly-bank-u16-girls-a"
+    ],
+    "src-915d4415--club-c174": [
+      "t-gz-elamiyeen-u16-girls"
+    ],
+    "src-915d4415--club-gezira-youth-center": [
+      "t-gz-gezira-yc-u16-girls-c",
+      "t-gz-gezira-yc-u16-girls-a"
+    ],
+    "src-915d4415--club-el-tersana": [
+      "t-gz-tersana-u16-girls-b",
+      "club-c130"
+    ],
+    "src-915d4415--t-tm-00217": [
+      "t-gz-hadayek-ahram-u16-girls"
+    ],
+    "src-915d4415--club-c168": [
+      "t-gz-pegasus-u16-girls"
+    ],
+    "src-915d4415--club-c128": [
+      "t-gz-new-giza-u16-girls-b",
+      "t-gz-new-giza-u16-girls-c",
+      "t-gz-new-giza-u16-girls-a"
+    ],
+    "src-915d4415--club-zayed-united": [
+      "t-gz-zayed-united-u16-girls",
+      "club-c158"
+    ],
+    "src-915d4415--club-c127": [
+      "t-gz-zamalek-u16-girls-b",
+      "t-gz-zamalek-u16-girls-a"
+    ],
+    "src-915d4415--club-c126": [
+      "t-gz-sayd-dokki-u16-girls-b",
+      "t-gz-sayd-dokki-u16-girls-a"
+    ],
+    "src-915d4415--t-remo": [
+      "t-gz-remo-u16-girls"
+    ],
+    "src-915d4415--club-c173": [
+      "t-gz-hawamdia-sugar-u16-girls"
+    ],
+    "src-915d4415--t-tm-00268": [
+      "t-gz-sayd-october-u16-girls"
+    ],
+    "src-915d4415--club-6th-of-october": [
+      "t-gz-6-october-u16-girls-b",
+      "club-c125"
+    ],
+    "src-915d4415--club-olympic-champion": [
+      "t-gz-olympic-champion-u16-girls-c"
+    ],
+    "src-915d4415--club-c157": [
+      "t-gz-tawfiqiya-u16-girls"
+    ],
+    "src-915d4415--club-c159": [
+      "t-gz-sharqia-tobacco-u16-girls"
+    ],
+    "src-915d4415--t-gz-wadi-degla-u16-girls-1": [
+      "t-tm-00216"
+    ],
+    "src-915d4415--t-gz-olympic-champion-u16-girls-a": [
+      "club-c131"
+    ],
+    "src-915d4415--club-c130": [
+      "t-gz-tersana-u16-girls-a"
+    ],
+    "src-915d4415--t-tm-00219": [
+      "t-gz-wadi-degla-u16-girls-2"
+    ],
+    "src-915d4415--club-c156": [
+      "t-gz-sodic-u16-girls"
+    ],
+    "src-915d4415--club-c125": [
+      "t-gz-6-october-u16-girls-a"
+    ],
+    "src-915d4415--t-tm-00222": [
+      "t-gz-nadi-nadi-u16-girls"
+    ],
+    "src-5763c33f--club-c132": [
+      "t-gz-abu-el-hol-u18-boys"
+    ],
+    "src-5763c33f--club-c137": [
+      "t-gz-sheikh-zayed-u18-boys"
+    ],
+    "src-5763c33f--t-tm-00209": [
+      "t-gz-zamalek-u18-boys"
+    ],
+    "src-5763c33f--club-el-tersana": [
+      "t-gz-tersana-u18-boys"
+    ],
+    "src-922912e0--club-c101": [
+      "t-gz-gezira-yc-u18-girls"
+    ],
+    "src-922912e0--t-tm-00268": [
+      "t-gz-sayd-october-u18-girls"
+    ],
+    "src-922912e0--t-6th-of-october": [
+      "t-gz-6-october-u18-girls"
+    ],
+    "src-922912e0--club-c137": [
+      "t-gz-sheikh-zayed-u18-girls",
+      "t-gz-sheikh-zayed-u18-girls-b"
+    ],
+    "src-922912e0--t-tm-00270": [
+      "t-gz-misr-insurance-u18-girls-b"
+    ],
+    "src-922912e0--club-olympic-champion": [
+      "t-gz-olympic-champion-u18-girls-b",
+      "t-gz-olympic-champion-u18-girls-a"
+    ],
+    "src-922912e0--club-6th-of-october": [
+      "t-gz-6-october-u18-girls-b"
+    ],
+    "src-922912e0--club-c128": [
+      "t-gz-new-giza-u18-girls-a",
+      "t-gz-new-giza-u18-girls-b"
+    ],
+    "src-922912e0--club-misr-insurance-club": [
+      "t-gz-misr-insurance-u18-girls-a",
+      "club-c5"
+    ],
+    "src-922912e0--club-zayed-united": [
+      "t-gz-zayed-united-u18-girls"
+    ],
+    "src-922912e0--club-c138": [
+      "t-gz-ahly-bank-u18-girls-a",
+      "t-gz-ahly-bank-u18-girls-b"
+    ],
+    "src-922912e0--t-tm-00209": [
+      "t-gz-zamalek-u18-girls",
+      "club-c127"
+    ],
+    "src-922912e0--club-c129": [
+      "t-gz-mina-sporting-u18-girls-a"
+    ],
+    "src-922912e0--t-tm-00217": [
+      "t-gz-hadayek-ahram-u18-girls"
+    ],
+    "src-922912e0--club-el-tersana": [
+      "t-gz-tersana-u18-girls"
+    ],
+    "src-922912e0--club-c173": [
+      "t-gz-hawamdia-sugar-u18-girls"
+    ],
+    "src-b81bf74f--club-c138": [
+      "t-gz-ahly-bank-u20-boys"
+    ],
+    "src-b81bf74f--club-el-tersana": [
+      "t-gz-tersana-u20-boys"
+    ],
+    "src-b81bf74f--t-6th-of-october": [
+      "t-gz-6-october-u20-boys"
+    ],
+    "src-b81bf74f--t-tm-00209": [
+      "t-gz-zamalek-u20-boys"
+    ],
+    "src-b81bf74f--club-c137": [
+      "t-gz-sheikh-zayed-u20-boys"
+    ],
+    "src-b81bf74f--club-c126": [
+      "t-gz-sayd-dokki-u20-boys"
+    ],
+    "src-b81bf74f--club-zayed-united": [
+      "t-gz-zayed-united-u20-boys"
+    ],
+    "src-b81bf74f--club-misr-insurance-club": [
+      "t-gz-misr-insurance-u20-boys"
+    ],
+    "src-3c8efbdb--club-c132": [
+      "t-gz-abu-el-hol-u20-girls"
+    ],
+    "src-3c8efbdb--club-c137": [
+      "t-gz-sheikh-zayed-u20-girls"
+    ],
+    "src-3c8efbdb--club-c128": [
+      "t-gz-new-giza-u20-girls"
+    ],
+    "src-3c8efbdb--t-6th-of-october": [
+      "t-gz-6-october-u20-girls"
+    ],
+    "src-3c8efbdb--club-misr-insurance-club": [
+      "t-gz-misr-insurance-u20-girls"
+    ],
+    "src-3c8efbdb--t-tm-00209": [
+      "t-gz-zamalek-u20-girls"
+    ],
+    "src-3c8efbdb--club-olympic-champion": [
+      "t-gz-olympic-champion-u20-girls"
+    ],
+    "src-3c8efbdb--club-c126": [
+      "t-gz-sayd-dokki-u20-girls"
+    ],
+    "src-3c8efbdb--club-c138": [
+      "t-gz-ahly-bank-u20-girls"
+    ],
+    "first-men--t-qus-sugar": [
+      "club-c199"
+    ],
+    "first-men--t-assiut-sporting-2": [
+      "club-c200"
+    ],
+    "first-men--t-sohag": [
+      "club-c201"
+    ],
+    "first-men--t-kima": [
+      "club-c197"
+    ],
+    "first-men--t-aswan": [
+      "club-c196"
+    ],
+    "first-men--t-mallawi": [
+      "club-c195"
+    ],
+    "first-men--t-muslimeen-qena": [
+      "club-c198"
+    ],
+    "first-men--t-6th-of-october": [
+      "club-c125"
+    ],
+    "first-men--club-el-tersana": [
+      "club-c130"
+    ],
+    "premier-b-women--t-wadi-degla": [
+      "club-c42"
+    ],
+    "premier-b-women--t-misr-lel-betrol": [
+      "club-c17"
+    ],
+    "premier-b-women--t-el-ghaba": [
+      "club-c48"
+    ],
+    "premier-b-women--t-el-tram": [
+      "club-c41"
+    ],
+    "premier-b-women--t-6th-of-october": [
+      "club-c125"
+    ],
+    "premier-b-women--club-c213": [
+      "club-c70"
+    ],
+    "premier-b-women--t-el-tayaran": [
+      "club-c8"
+    ],
+    "premier-b-women--t-el-obour": [
+      "club-c106"
+    ],
+    "premier-b-women--t-remo": [
+      "club-c161"
+    ],
+    "premier-b-women--t-al-maadi": [
+      "club-c19"
+    ],
+    "premier-b-women--t-raya": [
+      "club-c85"
+    ],
+    "premier-men--t-ittihad-alexandria": [
+      "club-c35"
+    ],
+    "premier-men--t-al-ahly": [
+      "club-c1"
+    ],
+    "src-813ac3fc--t-tm-00337": [
+      "club-c226"
+    ],
+    "src-813ac3fc--t-tm-00335": [
+      "club-c225"
+    ],
+    "src-813ac3fc--t-tm-00338": [
+      "club-c179"
+    ],
+    "src-4230d792--club-c262": [
+      "t-team-382",
+      "t-team-383"
+    ],
+    "src-484b6265--t-t-assiut-sporting": [
+      "t-assiut-sporting-2"
+    ],
+    "src-484b6265--club-c224": [
+      "t-team-380"
+    ],
+    "src-aec65b94--t-team-380": [
+      "club-c224"
+    ],
+    "src-aec65b94--t-team-381": [
+      "club-c264"
+    ],
+    "src-ba8ef610--club-c271": [
+      "t-team-390"
+    ],
+    "src-ba8ef610--club-c277": [
+      "t-team-396"
+    ],
+    "src-ba8ef610--club-c272": [
+      "t-team-391"
+    ],
+    "src-ba8ef610--club-c275": [
+      "t-team-394"
+    ],
+    "premier-women--t-team-493": [
+      "club-c33"
+    ],
+    "premier-women--t-team-497": [
+      "club-c36"
+    ],
+    "premier-women--t-team-494": [
+      "club-c1"
+    ],
+    "premier-women--t-team-491": [
+      "club-c11"
+    ],
+    "src-5b3c6d79--t-team-509": [
+      "club-c33"
+    ],
+    "src-5b3c6d79--t-team-513": [
+      "club-c36"
+    ],
+    "src-5b3c6d79--t-team-510": [
+      "club-c1"
+    ],
+    "src-5b3c6d79--t-team-507": [
+      "club-c11"
+    ],
+    "premier-women--t-team-500": [
+      "club-c3"
+    ],
+    "premier-women--t-team-502": [
+      "club-c26"
+    ],
+    "src-5b3c6d79--t-team-518": [
+      "club-c26"
+    ],
+    "src-5b3c6d79--t-team-516": [
+      "club-c3"
+    ],
+    "premier-men--t-tm-00522": [
+      "club-c6"
+    ],
+    "premier-men--t-tm-00523": [
+      "club-c36"
+    ],
+    "premier-men--t-tm-00524": [
+      "club-c127"
+    ],
+    "premier-men--t-tm-00525": [
+      "club-c33"
+    ],
+    "src-c3800a21--t-tm-00527": [
+      "club-c315"
+    ],
+    "src-c3800a21--t-tm-00537": [
+      "club-c321"
+    ],
+    "src-c3800a21--t-tm-00538": [
+      "club-c322"
+    ],
+    "src-c3800a21--t-tm-00539": [
+      "club-c323"
+    ],
+    "src-c3800a21--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-c3800a21--t-tm-00534": [
+      "club-c319"
+    ],
+    "src-c3800a21--t-tm-00528": [
+      "club-c316"
+    ],
+    "src-6aa689b0--t-tm-00527": [
+      "club-c315"
+    ],
+    "src-6aa689b0--t-tm-00537": [
+      "club-c321"
+    ],
+    "src-6aa689b0--t-tm-00538": [
+      "club-c322"
+    ],
+    "src-6aa689b0--t-tm-00539": [
+      "club-c323"
+    ],
+    "src-6aa689b0--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-6aa689b0--t-tm-00534": [
+      "club-c319"
+    ],
+    "src-6aa689b0--t-tm-00528": [
+      "club-c316"
+    ],
+    "src-fb3f70ed--t-tm-00532": [
+      "club-c316"
+    ],
+    "src-fb3f70ed--t-tm-00542": [
+      "club-c315"
+    ],
+    "src-fb3f70ed--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-fb3f70ed--t-tm-00537": [
+      "club-c321"
+    ],
+    "src-fb3f70ed--t-tm-00543": [
+      "club-c315"
+    ],
+    "src-fb3f70ed--t-tm-00535": [
+      "club-c316"
+    ],
+    "src-fb3f70ed--t-tm-00539": [
+      "club-c323"
+    ],
+    "src-fb3f70ed--t-tm-00526": [
+      "club-c42"
+    ],
+    "src-2c85a33f--t-tm-00532": [
+      "club-c316"
+    ],
+    "src-2c85a33f--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-2c85a33f--t-tm-00543": [
+      "club-c315"
+    ],
+    "src-2c85a33f--t-tm-00535": [
+      "club-c316"
+    ],
+    "src-2c85a33f--t-tm-00526": [
+      "club-c42"
+    ],
+    "src-2c85a33f--t-tm-00542": [
+      "club-c315"
+    ],
+    "src-2c85a33f--t-tm-00546": [
+      "club-c323"
+    ],
+    "src-2c85a33f--t-tm-00547": [
+      "club-c327"
+    ],
+    "src-2a5833e0--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-2a5833e0--t-tm-00528": [
+      "club-c316"
+    ],
+    "src-2a5833e0--t-tm-00539": [
+      "club-c323"
+    ],
+    "src-2a5833e0--t-tm-00527": [
+      "club-c315"
+    ],
+    "src-b00f9a2c--t-tm-00537": [
+      "club-c321"
+    ],
+    "src-b00f9a2c--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-b00f9a2c--t-tm-00547": [
+      "club-c327"
+    ],
+    "src-b00f9a2c--t-tm-00539": [
+      "club-c323"
+    ],
+    "src-b00f9a2c--t-tm-00548": [
+      "club-c73"
+    ],
+    "src-b00f9a2c--t-tm-00527": [
+      "club-c315"
+    ],
+    "src-b00f9a2c--t-tm-00528": [
+      "club-c316"
+    ],
+    "src-3e7b4747--t-tm-00527": [
+      "club-c315"
+    ],
+    "src-3e7b4747--t-tm-00539": [
+      "club-c323"
+    ],
+    "src-3e7b4747--t-tm-00528": [
+      "club-c316"
+    ],
+    "src-3e7b4747--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-3e7b4747--t-tm-00549": [
+      "club-c329"
+    ],
+    "src-256e293e--t-tm-00540": [
+      "club-c324"
+    ],
+    "src-256e293e--t-tm-00528": [
+      "club-c316"
+    ],
+    "src-256e293e--t-tm-00539": [
+      "club-c323"
+    ],
+    "src-256e293e--t-tm-00527": [
+      "club-c315"
+    ],
+    "src-256e293e--t-tm-00548": [
+      "club-c73"
+    ],
+    "src-d4c44681--t-tm-00042": [
+      "t-el-tram"
+    ],
+    "src-9fc0b774--t-tm-00061": [
+      "club-c54"
+    ],
+    "src-9fc0b774--club-talaea-el-gaish-club": [
+      "club-c2"
+    ],
+    "src-9fc0b774--t-tm-00063": [
+      "club-c56"
+    ],
+    "src-9fc0b774--t-tm-00058": [
+      "club-c51"
+    ],
+    "src-98e59f52--t-tm-00003": [
+      "t-team-516"
+    ],
+    "src-ade07f65--t-team-480": [
+      "club-c204"
+    ],
+    "wbla-2026--wbla-team-626": [
+      "t-team-626",
+      "club-c360"
+    ],
+    "wbla-2026--wbla-team-619": [
+      "club-c353"
+    ],
+    "wbla-2026--wbla-team-620": [
+      "club-c354"
+    ],
+    "wbla-2026--wbla-team-616": [
+      "club-c350"
+    ],
+    "wbla-2026--wbla-team-618": [
+      "club-c352"
+    ],
+    "wbla-2026--t-team-625": [
+      "club-c359"
+    ],
+    "wbla-2026--t-team-623": [
+      "club-c357"
+    ],
+    "wbla-2026--t-team-624": [
+      "club-c358"
+    ],
+    "wbla-2026--wbla-team-622": [
+      "club-c356"
+    ],
+    "first-women--t-sr-first-women-markaz-shabab-el-gezira": [
+      "club-c101"
+    ],
+    "first-women--t-sr-first-women-zayed-united": [
+      "t-team-628"
+    ],
+    "first-women--t-sr-first-women-green-hills": [
+      "t-tm-00007"
+    ],
+    "first-women--t-sr-first-women-hadayek-el-ahram": [
+      "t-tm-00217"
+    ],
+    "first-women--t-sr-first-women-olympic-champion": [
+      "club-olympic-champion"
+    ],
+    "first-women--t-sr-first-women-ittihad-el-shorta": [
+      "club-police-union-club"
+    ],
+    "first-women--t-sr-first-women-tagamoa-heights": [
+      "t-tm-00063"
+    ],
+    "first-women--t-sr-first-women-katameya-petrosport": [
+      "t-team-629"
+    ],
+    "first-women--t-sr-first-women-heliolido": [
+      "t-heliolido"
+    ],
+    "first-women--t-sr-first-women-el-nasr": [
+      "t-tm-00012"
+    ],
+    "first-women--t-sr-first-women-obour-youth-center": [
+      "t-team-630"
+    ],
+    "first-women--t-sr-first-women-markaz-shabab-el-tagamoa-el-awal": [
+      "club-first-tagamoa-youth-center"
+    ],
+    "first-women--t-sr-first-women-tanta": [
+      "t-team-632"
+    ],
+    "first-women--t-sr-first-women-city-club-banha": [
+      "t-tm-00193"
+    ],
+    "first-women--t-sr-first-women-hay-qebly-youth-center": [
+      "t-team-634"
+    ],
+    "first-women--t-sr-first-women-el-hewar": [
+      "t-tm-00527"
+    ],
+    "first-women--t-sr-first-women-baladeyet-el-mahalla": [
+      "club-baladeyet-el-mahalla"
+    ],
+    "first-women--t-sr-first-women-muslimeen-banha": [
+      "t-team-633"
+    ],
+    "first-women--t-sr-first-women-markaz-shabab-al-haramain": [
+      "club-c37"
+    ],
+    "first-women--t-sr-first-women-el-montaser": [
+      "club-c44"
+    ],
+    "first-women--t-sr-first-women-el-daher": [
+      "club-c52"
+    ],
+    "first-women--t-sr-first-women-mit-alwan": [
+      "club-c181"
+    ],
+    "first-women--t-sr-first-women-desouk": [
+      "club-c252"
+    ],
+    "first-women--t-sr-first-women-el-safwa": [
+      "t-tm-00169"
+    ],
+    "first-women--t-sr-first-women-ramses": [
+      "club-ramses"
+    ],
+    "first-women--t-sr-first-women-el-merreikh": [
+      "club-el-merreikh"
+    ],
+    "first-women--t-sr-first-women-capsy": [
+      "t-tm-00231"
+    ],
+    "first-women--t-sr-first-women-suez-select": [
+      "club-suez-select"
+    ],
+    "first-women--t-sr-first-women-el-mostaqbal": [
+      "club-el-mostaqbal"
+    ],
+    "first-women--t-sohag": [
+      "club-c201"
+    ],
+    "first-women--club-assiut-sporting": [
+      "club-c200"
+    ],
+    "premier-b-men--t-sr-premier-b-banha": [
+      "club-c370"
+    ],
+    "premier-b-men--t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid": [
+      "club-c10"
+    ],
+    "premier-b-men--t-sr-premier-b-misr-lel-betrol": [
+      "club-c17"
+    ],
+    "premier-b-men--t-sr-premier-b-raya": [
+      "club-c85"
+    ],
+    "premier-b-men--t-sr-premier-b-gezirat-el-ward": [
+      "club-c316"
+    ],
+    "premier-b-men--t-sr-premier-b-el-dakhleya": [
+      "club-c15"
+    ],
+    "premier-b-men--t-sr-premier-b-el-shams": [
+      "club-c16"
+    ],
+    "premier-b-men--t-sr-premier-b-ittihad-el-shorta": [
+      "club-c4"
+    ],
+    "premier-b-men--t-sr-premier-b-nasr-city": [
+      "club-c3"
+    ],
+    "premier-b-men--t-sr-premier-b-el-tram": [
+      "club-c41"
+    ],
+    "premier-b-men--t-sr-premier-b-el-obour": [
+      "club-c106"
+    ],
+    "premier-b-men--t-sr-premier-b-tanta": [
+      "club-c222"
+    ],
+    "premier-b-men--t-sr-premier-b-6th-of-october": [
+      "club-c125"
+    ],
+    "premier-b-men--t-sr-premier-b-el-tersana": [
+      "club-c130"
+    ],
+    "premier-b-men--t-sr-premier-b-misr-lel-tameen": [
+      "club-c5"
+    ],
+    "premier-b-men--t-sr-premier-b-el-tayaran": [
+      "club-c8"
+    ],
+    "premier-b-men--t-sr-premier-b-el-kahraba": [
+      "club-c60"
+    ],
+    "src-331fcb96--t-team-635": [
+      "club-c367"
+    ],
+    "src-331fcb96--t-team-636": [
+      "club-c368"
+    ],
+    "src-9c684dea--t-tm-00005": [
+      "club-c5"
+    ],
+    "src-9c684dea--t-tm-00021": [
+      "club-c21"
+    ],
+    "src-9c684dea--t-tm-00016": [
+      "club-c16"
+    ],
+    "src-9c684dea--t-tm-00025": [
+      "club-c25"
+    ],
+    "src-bdeb845b--t-misr-lel-betrol": [
+      "t-tm-00017"
+    ],
+    "src-23bf9db5--club-c222": [
+      "t-tm-00336"
+    ],
+    "src-23bf9db5--club-c179": [
+      "t-tm-00338"
+    ],
+    "src-23bf9db5--club-c343": [
+      "t-tm-00606"
+    ],
+    "men-senior--club-petrojet": [
+      "club-c25"
+    ],
+    "men-senior--club-talaea-el-gaish-club": [
+      "club-c2"
     ]
   },
-  "unassignedMatches": []
+  "unassignedMatches": [],
+  "matchConflicts": [
+    {
+      "key": "href|m-4603",
+      "sourcePath": "/p/st-228.html",
+      "existing": {
+        "id": "match-premier-b-men-80",
+        "home": "اتحاد الشرطة",
+        "away": "مدينة نصر",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": "https://egybasketball.com/p/m-4603.html"
+      },
+      "stageCard": {
+        "home": "القاهرة الجديدة (أ)",
+        "away": "الشمس (أ)",
+        "homeScore": 57,
+        "awayScore": 32,
+        "date": "2026-12-06"
+      }
+    },
+    {
+      "key": "href|m-4604",
+      "sourcePath": "/p/st-228.html",
+      "existing": {
+        "id": "match-premier-b-men-81",
+        "home": "سان مارك",
+        "away": "العبور",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": "https://egybasketball.com/p/m-4604.html"
+      },
+      "stageCard": {
+        "home": "الاهلي (أ)",
+        "away": "مصر للبترول",
+        "homeScore": 65,
+        "awayScore": 19,
+        "date": "2026-12-06"
+      }
+    },
+    {
+      "key": "href|m-4605",
+      "sourcePath": "/p/st-228.html",
+      "existing": {
+        "id": "match-premier-b-men-82",
+        "home": "الترام",
+        "away": "6 أكتوبر",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": "https://egybasketball.com/p/m-4605.html"
+      },
+      "stageCard": {
+        "home": "السكة الحديد أ",
+        "away": "مركز شباب التجمع الاول (أ)",
+        "homeScore": 36,
+        "awayScore": 15,
+        "date": "2026-12-06"
+      }
+    },
+    {
+      "key": "href|m-4606",
+      "sourcePath": "/p/st-228.html",
+      "existing": {
+        "id": "match-premier-b-men-83",
+        "home": "الترسانة",
+        "away": "طنطا",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": "https://egybasketball.com/p/m-4606.html"
+      },
+      "stageCard": {
+        "home": "الشمس (ب)",
+        "away": "مدينة نصر",
+        "homeScore": 45,
+        "awayScore": 43,
+        "date": "2026-12-06"
+      }
+    },
+    {
+      "key": "href|m-4607",
+      "sourcePath": "/p/st-228.html",
+      "existing": {
+        "id": "match-premier-b-men-84",
+        "home": "الكهرباء",
+        "away": "مصر للتأمين",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": "https://egybasketball.com/p/m-4607.html"
+      },
+      "stageCard": {
+        "home": "مصر للتامين",
+        "away": "الزهور (ب)",
+        "homeScore": 39,
+        "awayScore": 33,
+        "date": "2026-12-06"
+      }
+    }
+  ]
 }
