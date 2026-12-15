@@ -9,3 +9,4 @@ export * from "./venues";
 export * from "./news";
 export * from "./search";
 export * from "./sitemap";
+export * from "./featured";

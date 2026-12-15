@@ -53,7 +53,7 @@ export async function TeamMatches({ teamId }: { teamId: ID }) {
             },
             { limit: LIMIT },
         ),
-        getMatches({ teamId, status: ["finished"], order: "desc" }, { limit: LIMIT }),
+        getMatches({ teamId, status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" }, { limit: LIMIT }),
     ]);
 
     const tabs: TabItem[] = [

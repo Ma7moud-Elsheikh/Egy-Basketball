@@ -4,6 +4,12 @@ export type Club = {
     id: ID;
     slug: string;
     name: string;
+    /** Original/English name, when known. */
+    nameEn: string | null;
+    /** Home governorate/city, when known. */
+    governorateId: ID | null;
+    city: string | null;
+    description: string | null;
     logoUrl: string | null;
 };
 
@@ -11,9 +17,15 @@ export type Team = {
     id: ID;
     slug: string;
     name: string;
+    /** Original/English name (foreign teams in international tournaments). */
+    nameEn: string | null;
     /** Compact name for tight spaces such as mobile match cards. */
     shortName: string | null;
     clubId: ID | null;
+    /** Country for foreign teams; null for Egyptian teams. */
+    country: string | null;
+    /** Squad inside the club, e.g. "A" / "B" / "C" or "الفريق الأول" / "تحت 16". */
+    squadLabel: string | null;
     logoUrl: string | null;
 };
 

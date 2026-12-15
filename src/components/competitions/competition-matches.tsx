@@ -63,7 +63,7 @@ export async function CompetitionMatches({ competitionId, seasonId }: Competitio
             { limit: LIMIT },
         ),
         getMatches(
-            { competitionId, seasonId, status: ["finished"], order: "desc" },
+            { competitionId, seasonId, status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" },
             { limit: LIMIT },
         ),
     ]);

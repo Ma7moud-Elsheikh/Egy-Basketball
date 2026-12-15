@@ -5,6 +5,129 @@
         "name": "دور المجموعات",
         "type": "group_stage",
         "order": 1,
-        "scoringRules": { "winPoints": 2, "lossPoints": 1 }
+        "scoringRules": {
+            "winPoints": 2,
+            "lossPoints": 1,
+            "forfeitPoints": 0,
+            "awardedWinPoints": 2,
+            "awardedLossPoints": 1
+        },
+        "tieBreakers": [
+            "league_points",
+            "head_to_head",
+            "score_diff",
+            "scored",
+            "name"
+        ],
+        "linkedStageId": null
+    },
+    {
+        "id": "stage-linked-senior",
+        "seasonId": "season-national",
+        "name": "المرتبط - الفريق الأول",
+        "type": "league",
+        "order": 1,
+        "scoringRules": {
+            "winPoints": 2,
+            "lossPoints": 1,
+            "forfeitPoints": 0,
+            "awardedWinPoints": 2,
+            "awardedLossPoints": 1
+        },
+        "tieBreakers": [
+            "league_points",
+            "score_diff",
+            "scored",
+            "name"
+        ],
+        "linkedStageId": "stage-linked-u16"
+    },
+    {
+        "id": "stage-linked-u16",
+        "seasonId": "season-national",
+        "name": "المرتبط - تحت 16 سنة",
+        "type": "league",
+        "order": 2,
+        "scoringRules": {
+            "winPoints": 2,
+            "lossPoints": 1,
+            "forfeitPoints": 0,
+            "awardedWinPoints": 2,
+            "awardedLossPoints": 1
+        },
+        "tieBreakers": [
+            "league_points",
+            "head_to_head",
+            "score_diff",
+            "scored",
+            "name"
+        ],
+        "linkedStageId": "stage-linked-senior"
+    },
+    {
+        "id": "stage-deciding",
+        "seasonId": "season-national",
+        "name": "المباراة الفاصلة التجريبية",
+        "type": "deciding_match",
+        "order": 3,
+        "scoringRules": {
+            "winPoints": 2,
+            "lossPoints": 1,
+            "forfeitPoints": 0,
+            "awardedWinPoints": 2,
+            "awardedLossPoints": 1
+        },
+        "tieBreakers": [
+            "league_points",
+            "head_to_head",
+            "score_diff",
+            "scored",
+            "name"
+        ],
+        "linkedStageId": null
+    },
+    {
+        "id": "stage-intl",
+        "seasonId": "season-international",
+        "name": "ذهاب وعودة تجريبي",
+        "type": "two_legged",
+        "order": 1,
+        "scoringRules": {
+            "winPoints": 2,
+            "lossPoints": 1,
+            "forfeitPoints": 0,
+            "awardedWinPoints": 2,
+            "awardedLossPoints": 1
+        },
+        "tieBreakers": [
+            "league_points",
+            "head_to_head",
+            "score_diff",
+            "scored",
+            "name"
+        ],
+        "linkedStageId": null
+    },
+    {
+        "id": "stage-intl-placement",
+        "seasonId": "season-international",
+        "name": "تحديد مراكز تجريبي",
+        "type": "placement",
+        "order": 2,
+        "scoringRules": {
+            "winPoints": 2,
+            "lossPoints": 1,
+            "forfeitPoints": 0,
+            "awardedWinPoints": 2,
+            "awardedLossPoints": 1
+        },
+        "tieBreakers": [
+            "league_points",
+            "head_to_head",
+            "score_diff",
+            "scored",
+            "name"
+        ],
+        "linkedStageId": null
     }
 ]

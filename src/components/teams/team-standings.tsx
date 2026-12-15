@@ -47,6 +47,7 @@ export async function TeamStandings({ teamId, participations }: TeamStandingsPro
                                 rows={tables[index]}
                                 caption={`${item.competition.name} - ${item.group.name}`}
                                 highlightTeamId={teamId}
+                                group={item.group}
                             />
                         </div>
                     ))}

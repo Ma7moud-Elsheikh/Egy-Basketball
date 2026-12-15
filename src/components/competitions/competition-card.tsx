@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { ArrowLeftIcon, TrophyIcon } from "@/components/ui/icons";
-import { genderLabels } from "@/lib/labels";
+import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { CompetitionDetails } from "@/types";
 import { getSeasonTeams } from "./competition-utils";
@@ -56,9 +56,9 @@ export function CompetitionCard({ details }: { details: CompetitionDetails }) {
             </div>
 
             <div className="flex flex-wrap gap-2">
-                <Chip>{competition.ageGroup.label}</Chip>
-                <Chip>{genderLabels[competition.gender]}</Chip>
-                <Chip>{competition.governorate.name}</Chip>
+                {getCompetitionFactLabels(competition).map((label) => (
+                    <Chip key={label}>{label}</Chip>
+                ))}
             </div>
 
             <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3 text-sm text-ink-muted">

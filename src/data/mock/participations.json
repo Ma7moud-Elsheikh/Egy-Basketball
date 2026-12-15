@@ -1,10 +1,112 @@
 [
-    { "id": "part-1", "groupId": "group-a", "teamId": "team-1" },
-    { "id": "part-2", "groupId": "group-a", "teamId": "team-2" },
-    { "id": "part-3", "groupId": "group-a", "teamId": "team-3" },
-    { "id": "part-4", "groupId": "group-a", "teamId": "team-4" },
-    { "id": "part-5", "groupId": "group-b", "teamId": "team-5" },
-    { "id": "part-6", "groupId": "group-b", "teamId": "team-6" },
-    { "id": "part-7", "groupId": "group-b", "teamId": "team-7" },
-    { "id": "part-8", "groupId": "group-b", "teamId": "team-8" }
+    {
+        "id": "part-1",
+        "groupId": "group-a",
+        "teamId": "team-1"
+    },
+    {
+        "id": "part-2",
+        "groupId": "group-a",
+        "teamId": "team-2"
+    },
+    {
+        "id": "part-3",
+        "groupId": "group-a",
+        "teamId": "team-3"
+    },
+    {
+        "id": "part-4",
+        "groupId": "group-a",
+        "teamId": "team-4"
+    },
+    {
+        "id": "part-5",
+        "groupId": "group-b",
+        "teamId": "team-5"
+    },
+    {
+        "id": "part-6",
+        "groupId": "group-b",
+        "teamId": "team-6"
+    },
+    {
+        "id": "part-7",
+        "groupId": "group-b",
+        "teamId": "team-7"
+    },
+    {
+        "id": "part-8",
+        "groupId": "group-b",
+        "teamId": "team-8"
+    },
+    {
+        "id": "part-9",
+        "groupId": "group-linked-senior",
+        "teamId": "team-senior-1"
+    },
+    {
+        "id": "part-10",
+        "groupId": "group-linked-senior",
+        "teamId": "team-senior-2"
+    },
+    {
+        "id": "part-11",
+        "groupId": "group-linked-senior",
+        "teamId": "team-senior-3"
+    },
+    {
+        "id": "part-12",
+        "groupId": "group-linked-senior",
+        "teamId": "team-senior-4"
+    },
+    {
+        "id": "part-13",
+        "groupId": "group-linked-u16",
+        "teamId": "team-u16-1"
+    },
+    {
+        "id": "part-14",
+        "groupId": "group-linked-u16",
+        "teamId": "team-u16-2"
+    },
+    {
+        "id": "part-15",
+        "groupId": "group-linked-u16",
+        "teamId": "team-u16-3"
+    },
+    {
+        "id": "part-16",
+        "groupId": "group-linked-u16",
+        "teamId": "team-u16-4"
+    },
+    {
+        "id": "part-17",
+        "groupId": "group-deciding",
+        "teamId": "team-senior-1"
+    },
+    {
+        "id": "part-18",
+        "groupId": "group-deciding",
+        "teamId": "team-senior-2"
+    },
+    {
+        "id": "part-19",
+        "groupId": "group-intl",
+        "teamId": "team-intl-local"
+    },
+    {
+        "id": "part-20",
+        "groupId": "group-intl",
+        "teamId": "team-foreign-1"
+    },
+    {
+        "id": "part-21",
+        "groupId": "group-intl-placement",
+        "teamId": "team-intl-local"
+    },
+    {
+        "id": "part-22",
+        "groupId": "group-intl-placement",
+        "teamId": "team-foreign-1"
+    }
 ]

@@ -15,6 +15,10 @@ export type NewsArticle = {
     /** Full text for articles written on the platform. Null for external links. */
     body: string | null;
     categoryId: ID;
+    /** Optional links so an article can surface on its competition/club/team page. */
+    competitionId: ID | null;
+    clubId: ID | null;
+    teamId: ID | null;
     imageUrl: string | null;
     publishedAt: ISODateTime;
     /** Original publisher when the article comes from another website. */

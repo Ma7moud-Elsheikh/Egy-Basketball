@@ -9,7 +9,13 @@ export async function getNews(
     page: PageParams = {},
 ): Promise<Page<NewsView>> {
     const items = (await loadNews())
-        .filter((article) => !filters.categoryId || article.categoryId === filters.categoryId)
+        .filter(
+            (article) =>
+                (!filters.categoryId || article.categoryId === filters.categoryId) &&
+                (!filters.competitionId || article.competitionId === filters.competitionId) &&
+                (!filters.clubId || article.clubId === filters.clubId) &&
+                (!filters.teamId || article.teamId === filters.teamId),
+        )
         .map(buildNewsView)
         .filter((article) =>
             includesQuery(filters.query, article.title, article.excerpt, article.body),

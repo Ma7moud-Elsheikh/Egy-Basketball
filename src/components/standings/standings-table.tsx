@@ -2,8 +2,9 @@ import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { TeamLogo } from "@/components/ui/team-logo";
+import { standingZoneLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
-import type { ID, StandingView } from "@/types";
+import type { Group, ID, StandingView, StandingZoneKind } from "@/types";
 
 type StandingsTableProps = {
     rows: readonly StandingView[];
@@ -11,7 +12,16 @@ type StandingsTableProps = {
     caption: string;
     /** Highlights one team, for example on that team's own page. */
     highlightTeamId?: ID;
+    /** Zones, provisional flag and notes of the group this table belongs to. */
+    group?: Pick<Group, "zones" | "isProvisional" | "notes">;
     className?: string;
+};
+
+const zoneDotClasses: Record<StandingZoneKind, string> = {
+    champion: "bg-brand",
+    promotion: "bg-status-finished",
+    playoff: "bg-status-live",
+    relegation: "bg-status-cancelled",
 };
 
 function formatDiff(value: number): string {
@@ -24,6 +34,7 @@ export function StandingsTable({
     rows,
     caption,
     highlightTeamId,
+    group,
     className = "",
 }: StandingsTableProps) {
     if (rows.length === 0) {
@@ -43,6 +54,11 @@ export function StandingsTable({
 
     return (
         <Card variant="solid" className={`overflow-hidden ${className}`}>
+            {group?.isProvisional ? (
+                <p className="border-b border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-status-postponed">
+                    جدول مؤقت
+                </p>
+            ) : null}
             <div className="overflow-x-auto">
                 <table className="w-full min-w-[22rem] border-collapse text-start">
                     <caption className="sr-only">{caption}</caption>
@@ -83,7 +99,20 @@ export function StandingsTable({
                                 }`}
                             >
                                 <td className="font-score px-3 py-3 text-lg text-ink-muted">
-                                    {row.rank}
+                                    <span className="inline-flex items-center gap-1.5">
+                                        {row.zone ? (
+                                            <span
+                                                aria-hidden="true"
+                                                className={`size-2 rounded-full ${zoneDotClasses[row.zone]}`}
+                                            />
+                                        ) : null}
+                                        {row.rank}
+                                        {row.zone ? (
+                                            <span className="sr-only">
+                                                ({standingZoneLabels[row.zone]})
+                                            </span>
+                                        ) : null}
+                                    </span>
                                 </td>
                                 <td className="max-w-40 px-3 py-3 sm:max-w-none">
                                     <Link
@@ -107,6 +136,23 @@ export function StandingsTable({
                     </tbody>
                 </table>
             </div>
+            {group && (group.zones.length > 0 || group.notes.length > 0) ? (
+                <div className="flex flex-col gap-1 border-t border-white/10 px-3 py-2 text-sm text-ink-muted">
+                    {group.zones.map((zone) => (
+                        <p key={`${zone.kind}-${zone.fromRank}`} className="flex items-center gap-2">
+                            <span
+                                aria-hidden="true"
+                                className={`size-2 rounded-full ${zoneDotClasses[zone.kind]}`}
+                            />
+                            {zone.label ?? standingZoneLabels[zone.kind]}: المركز {zone.fromRank}
+                            {zone.toRank !== zone.fromRank ? ` إلى ${zone.toRank}` : ""}
+                        </p>
+                    ))}
+                    {group.notes.map((note) => (
+                        <p key={note}>{note}</p>
+                    ))}
+                </div>
+            ) : null}
         </Card>
     );
 }

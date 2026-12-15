@@ -22,6 +22,7 @@ import venuesJson from "@/data/mock/venues.json";
 import { getNow, relativeToCairoISO } from "@/lib/time";
 import type {
     Club,
+    ClubView,
     CoachAssignment,
     CoachView,
     Competition,
@@ -50,9 +51,12 @@ import type {
 // Fixture-only shapes. Dates are relative to "today" (see src/data/mock/README.md).
 // ---------------------------------------------------------------------------
 
-type MatchFixture = Omit<Match, "startsAt" | "updatedAt"> & {
+type MatchFixture = Omit<Match, "startsAt" | "updatedAt" | "postponedTo"> & {
     dayOffset: number;
     time: string;
+    /** Relative form of Match.postponedTo in the fixtures. */
+    postponedDayOffset: number | null;
+    postponedTime: string | null;
 };
 
 type NewsFixture = Omit<NewsArticle, "publishedAt"> & {
@@ -136,9 +140,13 @@ export async function loadMatches(): Promise<Match[]> {
     const updatedAt = now.toISOString();
 
     return matchFixtures
-        .map(({ dayOffset, time, ...rest }): Match => ({
+        .map(({ dayOffset, time, postponedDayOffset, postponedTime, ...rest }): Match => ({
             ...rest,
             startsAt: relativeToCairoISO(now, dayOffset, time),
+            postponedTo:
+                postponedDayOffset !== null && postponedTime !== null
+                    ? relativeToCairoISO(now, postponedDayOffset, postponedTime)
+                    : null,
             updatedAt,
         }))
         .sort(byTimeThenId((match) => match.startsAt));
@@ -190,12 +198,32 @@ export function buildVenueView(venue: Venue): VenueView {
 export function buildCompetitionView(competition: Competition): CompetitionView {
     return {
         ...competition,
-        governorate: must(governorateById, competition.governorateId, "governorate"),
+        governorate: competition.governorateId
+            ? must(governorateById, competition.governorateId, "governorate")
+            : null,
+    };
+}
+
+export function buildClubView(club: Club): ClubView {
+    return {
+        ...club,
+        governorate: club.governorateId
+            ? must(governorateById, club.governorateId, "governorate")
+            : null,
+        teams: teams.filter((team) => team.clubId === club.id).map(buildTeamView),
     };
 }
 
 export function buildNewsView(article: NewsArticle): NewsView {
-    return { ...article, category: must(newsCategoryById, article.categoryId, "news category") };
+    return {
+        ...article,
+        category: must(newsCategoryById, article.categoryId, "news category"),
+        competition: article.competitionId
+            ? must(competitionById, article.competitionId, "competition")
+            : null,
+        club: article.clubId ? must(clubById, article.clubId, "club") : null,
+        team: article.teamId ? must(teamById, article.teamId, "team") : null,
+    };
 }
 
 export function buildPlayerView(entry: RosterEntry): PlayerView {

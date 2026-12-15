@@ -8,7 +8,7 @@ import {
 import { CompetitionStructuredData } from "@/components/seo/page-structured-data";
 import { ArrowLeftIcon } from "@/components/ui/icons";
 import { getCompetitionBySlug } from "@/lib/data";
-import { genderLabels } from "@/lib/labels";
+import { getCompetitionFactLabels } from "@/lib/labels";
 import type { SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildMetadata, notFoundMetadata } from "@/lib/seo";
@@ -23,7 +23,7 @@ export async function generateMetadata({
     const competition = await getCompetitionBySlug(slug);
     if (!competition) return notFoundMetadata();
 
-    const facts = `${competition.ageGroup.label} - ${genderLabels[competition.gender]} - ${competition.governorate.name}`;
+    const facts = getCompetitionFactLabels(competition).join(" - ");
 
     return buildMetadata({
         title: competition.name,

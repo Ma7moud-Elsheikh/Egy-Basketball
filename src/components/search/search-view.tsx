@@ -10,7 +10,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { VenueCard } from "@/components/venues/venue-card";
 import { searchAll } from "@/lib/data";
-import { genderLabels } from "@/lib/labels";
+import { genderLabels, getAgeGroupLabel } from "@/lib/labels";
 import { firstParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { normalizeSearchText } from "@/lib/text";
@@ -151,7 +151,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                                             {competition.name}
                                         </span>
                                         <span className="block truncate text-sm text-ink-muted">
-                                            {competition.ageGroup.label} ·{" "}
+                                            {getAgeGroupLabel(competition.ageGroup)} ·{" "}
                                             {genderLabels[competition.gender]}
                                         </span>
                                     </span>

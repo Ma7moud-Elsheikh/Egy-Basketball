@@ -34,6 +34,7 @@ export async function StandingsSection() {
             <StandingsTable
                 rows={standingsByGroup[index]}
                 caption={`${featured.competition.name} - ${group.name}`}
+                group={group}
             />
         ),
     }));

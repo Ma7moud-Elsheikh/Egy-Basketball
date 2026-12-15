@@ -30,5 +30,21 @@
         "startDate": null,
         "endDate": null,
         "isCurrent": true
+    },
+    {
+        "id": "season-national",
+        "competitionId": "comp-national",
+        "label": "2026/2027",
+        "startDate": null,
+        "endDate": null,
+        "isCurrent": true
+    },
+    {
+        "id": "season-international",
+        "competitionId": "comp-international",
+        "label": "2026/2027",
+        "startDate": null,
+        "endDate": null,
+        "isCurrent": true
     }
 ]

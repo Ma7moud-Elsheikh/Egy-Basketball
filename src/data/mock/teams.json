@@ -1,10 +1,200 @@
 [
-    { "id": "team-1", "slug": "test-team-1", "name": "فريق تجريبي 1", "shortName": "تجريبي 1", "clubId": "club-1", "logoUrl": null },
-    { "id": "team-2", "slug": "test-team-2", "name": "فريق تجريبي 2", "shortName": "تجريبي 2", "clubId": "club-2", "logoUrl": null },
-    { "id": "team-3", "slug": "test-team-3", "name": "فريق تجريبي 3", "shortName": "تجريبي 3", "clubId": "club-3", "logoUrl": null },
-    { "id": "team-4", "slug": "test-team-4", "name": "فريق تجريبي 4", "shortName": "تجريبي 4", "clubId": "club-4", "logoUrl": null },
-    { "id": "team-5", "slug": "test-team-5", "name": "فريق تجريبي 5", "shortName": "تجريبي 5", "clubId": "club-5", "logoUrl": null },
-    { "id": "team-6", "slug": "test-team-6", "name": "فريق تجريبي 6", "shortName": "تجريبي 6", "clubId": "club-6", "logoUrl": null },
-    { "id": "team-7", "slug": "test-team-7", "name": "فريق تجريبي 7", "shortName": "تجريبي 7", "clubId": null, "logoUrl": null },
-    { "id": "team-8", "slug": "test-team-8", "name": "فريق تجريبي 8", "shortName": "تجريبي 8", "clubId": null, "logoUrl": null }
+    {
+        "id": "team-1",
+        "slug": "test-team-1",
+        "name": "فريق تجريبي 1",
+        "nameEn": "Test Team 1",
+        "shortName": "تجريبي 1",
+        "clubId": "club-1",
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-2",
+        "slug": "test-team-2",
+        "name": "فريق تجريبي 2",
+        "nameEn": "Test Team 2",
+        "shortName": "تجريبي 2",
+        "clubId": "club-2",
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-3",
+        "slug": "test-team-3",
+        "name": "فريق تجريبي 3",
+        "nameEn": "Test Team 3",
+        "shortName": "تجريبي 3",
+        "clubId": "club-3",
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-4",
+        "slug": "test-team-4",
+        "name": "فريق تجريبي 4",
+        "nameEn": "Test Team 4",
+        "shortName": "تجريبي 4",
+        "clubId": "club-4",
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-5",
+        "slug": "test-team-5",
+        "name": "فريق تجريبي 5",
+        "nameEn": "Test Team 5",
+        "shortName": "تجريبي 5",
+        "clubId": "club-5",
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-6",
+        "slug": "test-team-6",
+        "name": "فريق تجريبي 6",
+        "nameEn": "Test Team 6",
+        "shortName": "تجريبي 6",
+        "clubId": "club-6",
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-7",
+        "slug": "test-team-7",
+        "name": "فريق تجريبي 7",
+        "nameEn": "Test Team 7",
+        "shortName": "تجريبي 7",
+        "clubId": null,
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-8",
+        "slug": "test-team-8",
+        "name": "فريق تجريبي 8",
+        "nameEn": "Test Team 8",
+        "shortName": "تجريبي 8",
+        "clubId": null,
+        "country": null,
+        "squadLabel": "تحت 18",
+        "logoUrl": null
+    },
+    {
+        "id": "team-senior-1",
+        "slug": "test-club-1-senior",
+        "name": "نادي تجريبي 1 - الفريق الأول",
+        "nameEn": "Test Club 1 Senior",
+        "shortName": "تجريبي 1 أول",
+        "clubId": "club-1",
+        "country": null,
+        "squadLabel": "الفريق الأول",
+        "logoUrl": null
+    },
+    {
+        "id": "team-u16-1",
+        "slug": "test-club-1-u16",
+        "name": "نادي تجريبي 1 - تحت 16",
+        "nameEn": "Test Club 1 U16",
+        "shortName": "تجريبي 1 16",
+        "clubId": "club-1",
+        "country": null,
+        "squadLabel": "تحت 16",
+        "logoUrl": null
+    },
+    {
+        "id": "team-senior-2",
+        "slug": "test-club-2-senior",
+        "name": "نادي تجريبي 2 - الفريق الأول",
+        "nameEn": "Test Club 2 Senior",
+        "shortName": "تجريبي 2 أول",
+        "clubId": "club-2",
+        "country": null,
+        "squadLabel": "الفريق الأول",
+        "logoUrl": null
+    },
+    {
+        "id": "team-u16-2",
+        "slug": "test-club-2-u16",
+        "name": "نادي تجريبي 2 - تحت 16",
+        "nameEn": "Test Club 2 U16",
+        "shortName": "تجريبي 2 16",
+        "clubId": "club-2",
+        "country": null,
+        "squadLabel": "تحت 16",
+        "logoUrl": null
+    },
+    {
+        "id": "team-senior-3",
+        "slug": "test-club-3-senior",
+        "name": "نادي تجريبي 3 - الفريق الأول",
+        "nameEn": "Test Club 3 Senior",
+        "shortName": "تجريبي 3 أول",
+        "clubId": "club-3",
+        "country": null,
+        "squadLabel": "الفريق الأول",
+        "logoUrl": null
+    },
+    {
+        "id": "team-u16-3",
+        "slug": "test-club-3-u16",
+        "name": "نادي تجريبي 3 - تحت 16",
+        "nameEn": "Test Club 3 U16",
+        "shortName": "تجريبي 3 16",
+        "clubId": "club-3",
+        "country": null,
+        "squadLabel": "تحت 16",
+        "logoUrl": null
+    },
+    {
+        "id": "team-senior-4",
+        "slug": "test-club-4-senior",
+        "name": "نادي تجريبي 4 - الفريق الأول",
+        "nameEn": "Test Club 4 Senior",
+        "shortName": "تجريبي 4 أول",
+        "clubId": "club-4",
+        "country": null,
+        "squadLabel": "الفريق الأول",
+        "logoUrl": null
+    },
+    {
+        "id": "team-u16-4",
+        "slug": "test-club-4-u16",
+        "name": "نادي تجريبي 4 - تحت 16",
+        "nameEn": "Test Club 4 U16",
+        "shortName": "تجريبي 4 16",
+        "clubId": "club-4",
+        "country": null,
+        "squadLabel": "تحت 16",
+        "logoUrl": null
+    },
+    {
+        "id": "team-intl-local",
+        "slug": "test-intl-local",
+        "name": "فريق تجريبي محلي - دولي",
+        "nameEn": "Test Local Team",
+        "shortName": "محلي تجريبي",
+        "clubId": "club-5",
+        "country": null,
+        "squadLabel": "الفريق الأول",
+        "logoUrl": null
+    },
+    {
+        "id": "team-foreign-1",
+        "slug": "test-foreign-team",
+        "name": "فريق أجنبي تجريبي",
+        "nameEn": "Test Foreign Team",
+        "shortName": "أجنبي تجريبي",
+        "clubId": null,
+        "country": "دولة تجريبية",
+        "squadLabel": "الفريق الأول",
+        "logoUrl": null
+    }
 ]

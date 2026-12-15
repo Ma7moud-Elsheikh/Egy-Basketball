@@ -63,7 +63,7 @@ export async function TeamSnapshot({ teamId, id, title, seasonId }: TeamSnapshot
     const [standings, recentPage, upcomingPage] = await Promise.all([
         getStandings(participation.group.id),
         getMatches(
-            { teamId, seasonId: participation.season.id, status: ["finished"], order: "desc" },
+            { teamId, seasonId: participation.season.id, status: ["finished", "forfeit", "awarded"], order: "desc" },
             { limit: 5 },
         ),
         getMatches(

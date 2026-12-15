@@ -83,24 +83,25 @@ If the backend needs a different shape, change the types first, then update this
 | --- | --- |
 | Governorate | `id`, `slug`, `name` |
 | Venue | `id`, `slug`, `name`, `address`, `area?`, `governorateId`, `latitude?`, `longitude?`, `mapUrl?` |
-| Competition | `id`, `slug`, `name`, `gender` (`female` or `male`), `ageGroup` (`{ code, label }`), `governorateId`, `logoUrl?`, `description?` |
+| Competition | `id`, `slug`, `name`, `nameEn?`, `gender`, `scope` (`regional`/`national`/`international`), `ageGroup?` (`{ code, label }`, null = seniors), `governorateId?` (null unless regional), `logoUrl?`, `description?` |
 | Season | `id`, `competitionId`, `label` (for example `2026/2027`), `startDate?`, `endDate?`, `isCurrent` |
-| Stage | `id`, `seasonId`, `name`, `type` (`league`, `group_stage`, `knockout`), `order` (from 1), `scoringRules` (`{ winPoints, lossPoints }`) |
-| Group | `id`, `stageId`, `name`, `order` |
+| Stage | `id`, `seasonId`, `name`, `type` (`league`, `group_stage`, `knockout`, `placement`, `two_legged`, `deciding_match`), `order`, `scoringRules` (`{ winPoints, lossPoints, forfeitPoints, awardedWinPoints, awardedLossPoints }`), `tieBreakers[]`, `linkedStageId?` (linked league pair, symmetric) |
+| Group | `id`, `stageId`, `name`, `order`, `zones[]` (`{ kind, fromRank, toRank, label? }`), `isProvisional`, `notes[]` |
 | TeamParticipation | `id`, `groupId`, `teamId` |
-| Club | `id`, `slug`, `name`, `logoUrl?` |
-| Team | `id`, `slug`, `name`, `shortName?`, `clubId?`, `logoUrl?` |
+| Club | `id`, `slug`, `name`, `nameEn?`, `governorateId?`, `city?`, `description?`, `logoUrl?` |
+| Team | `id`, `slug`, `name`, `nameEn?`, `shortName?`, `clubId?`, `country?` (foreign teams), `squadLabel?` (A/B/C, senior, U16...), `logoUrl?` |
 | Person | `id`, `fullName` (nothing else, see section 7) |
 | RosterEntry | `id`, `seasonId`, `teamId`, `personId`, `jerseyNumber?`, `position?`, `isPublic` |
 | CoachAssignment | `id`, `seasonId`, `teamId`, `personId`, `role` (`head` or `assistant`) |
-| Match | `id`, `groupId`, `round?`, `homeTeamId`, `awayTeamId`, `venueId?`, `startsAt`, `status`, `statusNote?`, `homeScore?`, `awayScore?`, `period?`, `updatedAt` |
+| Match | `id`, `groupId`, `round?`, `homeTeamId`, `awayTeamId`, `venueId?`, `startsAt`, `status`, `statusNote?`, `homeScore?`, `awayScore?`, `quarterScores?`, `period?`, `postponedTo?`, `forfeitedByTeamId?`, `sourceName?`, `sourceUrl?`, `updatedAt` |
 | NewsCategory | `id`, `slug`, `name` |
-| NewsArticle | `id`, `slug`, `title`, `excerpt`, `body?` (plain text), `categoryId`, `imageUrl?`, `publishedAt`, `sourceName?`, `sourceUrl?` |
+| NewsArticle | `id`, `slug`, `title`, `excerpt`, `body?` (plain text), `categoryId`, `competitionId?`, `clubId?`, `teamId?`, `imageUrl?`, `publishedAt`, `sourceName?`, `sourceUrl?` |
+| FeaturedMatch / FanPoll | Types only (Phase 3 UI): featured pick per match; poll «مين هيكسب؟» closes when the match starts (`isFanPollOpen`) |
 
 Hierarchy: Competition, then Season, then Stage, then Group, then TeamParticipation, then Match.
 
 Enumerations:
-- Match status: `scheduled`, `live`, `finished`, `postponed`, `cancelled`.
+- Match status: `scheduled`, `live`, `finished`, `postponed`, `cancelled`, `forfeit` (20-0, forfeiter gets `forfeitPoints`), `awarded` (by decision), `appeal_pending` (played, excluded from standings until decided).
 - Player position: `point_guard`, `shooting_guard`, `small_forward`, `power_forward`, `center`.
 
 `StandingRow` is NOT stored. It is calculated (section 9).
@@ -126,7 +127,7 @@ Matches:
 - `homeTeamId` differs from `awayTeamId`, and both teams participate in the match's group.
 - `scheduled`, `postponed`, `cancelled`: scores and `period` are null.
 - `live`: both scores are set and `period` is 1 or more (1 to 4 are quarters, 5 and above are overtime).
-- `finished`: both scores are set, `period` is null, and the scores are different (no ties in basketball).
+- `finished`/`forfeit`/`awarded`/`appeal_pending`: both scores set, `period` null, scores different. A forfeit is recorded 20-0 with `forfeitedByTeamId` set.
 - A postponed match keeps its original `startsAt`. `statusNote` may explain the reason.
 - `updatedAt` changes whenever the match changes, so clients can detect updates.
 
@@ -171,7 +172,7 @@ The real API may return these joined shapes directly.
 | `getTodayMatches()` | `MatchView[]` | Matches whose Cairo start day is today, any status, soonest first (up to 100). |
 | `getLiveMatches()` | `MatchView[]` | Status `live`. |
 | `getUpcomingMatches(limit = 10)` | `MatchView[]` | Status `scheduled`, Cairo day today or later, soonest first. Postponed matches are excluded. |
-| `getRecentResults(limit = 10)` | `MatchView[]` | Status `finished`, most recent first. |
+| `getRecentResults(limit = 10)` | `MatchView[]` | Decided matches (`finished`/`forfeit`/`awarded`), most recent first. |
 
 `MatchView` = `Match` + `homeTeam`, `awayTeam`, `venue?`, `group`, `stage`, `season`, `competition`.
 
@@ -183,6 +184,8 @@ The real API may return these joined shapes directly.
 | `getCompetitionBySlug(slug)` | `CompetitionView or null` | |
 | `getCompetitionDetails(slug, seasonId?)` | `CompetitionDetails or null` | Seasons (newest first), the selected season, and its stages, groups and teams. The selected season is the requested one, else the current one, else the newest. Stages and groups sorted by `order`, teams by name. |
 | `getStandings(groupId)` | `StandingView[]` | See section 9. |
+| `getLinkedStandings(stageId)` | `LinkedStandingView[]` | Senior + linked-stage points aggregated per club. Empty when the stage is not linked. |
+| `getClubs()` / `getClubBySlug(slug)` / `getClubTeams(clubId)` | `ClubView[]` / `ClubView or null` / `TeamView[]` | Club with governorate and every team it fields. |
 
 ### Teams, players, coaches
 
@@ -217,13 +220,13 @@ Every filter is optional and filters combine with AND. `query` is free text (sec
 
 - `MatchFilters`: `status[]` (any of), `competitionId`, `seasonId`, `groupId`, `teamId` (home or away), `venueId`, `date`, `from`, `to` (inclusive Cairo days), `query`, `order`.
   `query` matches team names, competition name and venue name.
-- `CompetitionFilters`: `gender`, `ageGroupCode`, `governorateId`, `query` (name, age group label, governorate name).
-- `TeamFilters`: `competitionId`, `seasonId`, `groupId`, `query` (name, short name, club name).
+- `CompetitionFilters`: `scope`, `gender`, `ageGroupCode`, `governorateId`, `query` (name, English name, age group label, governorate name).
+- `TeamFilters`: `clubId`, `country`, `competitionId`, `seasonId`, `groupId`, `query` (name, English name, short name, club name).
   The three id filters must all be satisfied by the SAME participation.
 - `PlayerFilters`: `teamId`, `seasonId`, `position`, `query` (player name, team name).
 - `CoachFilters`: `teamId`, `seasonId`, `query` (coach name, team name).
 - `VenueFilters`: `governorateId`, `query` (name, address, area, governorate name).
-- `NewsFilters`: `categoryId`, `query` (title, excerpt, body).
+- `NewsFilters`: `categoryId`, `competitionId`, `clubId`, `teamId`, `query` (title, excerpt, body).
 
 ### Which page uses what
 
@@ -244,17 +247,19 @@ Every filter is optional and filters combine with AND. `query` is free text (sec
 
 ## 9. Standings
 
-Standings are calculated from finished matches of one group, never stored.
+Standings are calculated from counted matches of one group, never stored.
 
 - Every team of the group appears, even with zero games.
-- Only matches with status `finished` and both scores set count.
-- Per team: `played`, `won`, `lost`, `scored`, `conceded`, `scoreDiff = scored - conceded`.
-- `leaguePoints = won * winPoints + lost * lossPoints`, using the `scoringRules` of the group's stage.
+- Counted statuses: `finished`, `forfeit`, `awarded`. `appeal_pending` matches are excluded
+  (reported per row as `pendingAppeals`) and the group should be marked `isProvisional`.
+- Per team: `played`, `won`, `lost`, `forfeits`, `pendingAppeals`, `scored`, `conceded`, `scoreDiff`.
+- League points are summed per match from the stage `scoringRules`: win/loss points normally,
+  `forfeitPoints` (usually 0) for the forfeiting team, awarded win/loss points for decided matches.
   The UI never hard-codes these values.
-- `rank` is 1-based, after sorting.
-
-PLACEHOLDER tie-break order (not official): league points, then score difference, then points scored, then team name.
-The official rules must come from the client and be implemented per competition.
+- `rank` is 1-based after sorting by the stage `tieBreakers` (league points, head-to-head,
+  wins, score difference, scored, name — in the stage's configured order). `zone` comes from
+  the group's rank zones. Official rules still must come from the client per competition.
+- Linked league: `getLinkedStandings` adds a stage and its `linkedStageId` partner per club.
 
 **Featured competition (home page):** the home page highlights one competition (standings and banner).
 Today `getFeaturedCompetition` in `src/components/home/competition-overviews.ts` picks the first competition that has

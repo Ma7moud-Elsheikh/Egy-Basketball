@@ -1,4 +1,120 @@
 [
-    { "id": "group-a", "stageId": "stage-main-1", "name": "المجموعة الأولى", "order": 1 },
-    { "id": "group-b", "stageId": "stage-main-1", "name": "المجموعة الثانية", "order": 2 }
+    {
+        "id": "group-a",
+        "stageId": "stage-main-1",
+        "name": "المجموعة الأولى",
+        "order": 1,
+        "zones": [
+            {
+                "kind": "promotion",
+                "fromRank": 1,
+                "toRank": 2,
+                "label": null
+            }
+        ],
+        "isProvisional": false,
+        "notes": [
+            "مثال تجريبي: أول مركزين في منطقة الصعود."
+        ]
+    },
+    {
+        "id": "group-b",
+        "stageId": "stage-main-1",
+        "name": "المجموعة الثانية",
+        "order": 2,
+        "zones": [
+            {
+                "kind": "playoff",
+                "fromRank": 1,
+                "toRank": 2,
+                "label": null
+            }
+        ],
+        "isProvisional": true,
+        "notes": [
+            "جدول مؤقت لوجود مباراة مؤجلة."
+        ]
+    },
+    {
+        "id": "group-linked-senior",
+        "stageId": "stage-linked-senior",
+        "name": "جدول الفريق الأول",
+        "order": 1,
+        "zones": [
+            {
+                "kind": "playoff",
+                "fromRank": 1,
+                "toRank": 2,
+                "label": null
+            },
+            {
+                "kind": "relegation",
+                "fromRank": 4,
+                "toRank": 4,
+                "label": null
+            }
+        ],
+        "isProvisional": true,
+        "notes": [
+            "جدول مؤقت: توجد نتيجة قيد الاستئناف لا تدخل الحساب بعد.",
+            "نقاط هذا الجدول تُجمع مع نقاط تحت 16 على مستوى النادي."
+        ]
+    },
+    {
+        "id": "group-linked-u16",
+        "stageId": "stage-linked-u16",
+        "name": "جدول تحت 16 سنة",
+        "order": 1,
+        "zones": [
+            {
+                "kind": "champion",
+                "fromRank": 1,
+                "toRank": 1,
+                "label": null
+            }
+        ],
+        "isProvisional": false,
+        "notes": []
+    },
+    {
+        "id": "group-deciding",
+        "stageId": "stage-deciding",
+        "name": "المباراة الفاصلة",
+        "order": 1,
+        "zones": [
+            {
+                "kind": "champion",
+                "fromRank": 1,
+                "toRank": 1,
+                "label": null
+            }
+        ],
+        "isProvisional": false,
+        "notes": []
+    },
+    {
+        "id": "group-intl",
+        "stageId": "stage-intl",
+        "name": "المواجهة التجريبية",
+        "order": 1,
+        "zones": [
+            {
+                "kind": "playoff",
+                "fromRank": 1,
+                "toRank": 1,
+                "label": null
+            }
+        ],
+        "isProvisional": false,
+        "notes": []
+    },
+    {
+        "id": "group-intl-placement",
+        "stageId": "stage-intl-placement",
+        "name": "تحديد المراكز",
+        "order": 1,
+        "zones": [],
+        "isProvisional": false,
+        "notes": []
+    }
 ]

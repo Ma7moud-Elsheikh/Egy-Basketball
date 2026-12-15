@@ -43,6 +43,7 @@ export async function CompetitionStandings({ competitionName, stages }: Competit
                                 <StandingsTable
                                     rows={standingsByGroup.get(group.id) ?? []}
                                     caption={`${competitionName} - ${stage.name} - ${group.name}`}
+                                    group={group}
                                 />
                             ),
                         }));

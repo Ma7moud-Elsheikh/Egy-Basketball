@@ -1,4 +1,5 @@
 import type { Gender, ID, ISODate } from "./common";
+import type { CompetitionScope } from "./competition";
 import type { MatchStatus } from "./match";
 import type { PlayerPosition } from "./team";
 
@@ -26,6 +27,7 @@ export type MatchFilters = {
 };
 
 export type CompetitionFilters = {
+    scope?: CompetitionScope;
     gender?: Gender;
     ageGroupCode?: string;
     governorateId?: ID;
@@ -33,6 +35,9 @@ export type CompetitionFilters = {
 };
 
 export type TeamFilters = {
+    clubId?: ID;
+    /** Country of foreign teams; Egyptian teams have a null country. */
+    country?: string;
     competitionId?: ID;
     seasonId?: ID;
     groupId?: ID;
@@ -59,5 +64,8 @@ export type VenueFilters = {
 
 export type NewsFilters = {
     categoryId?: ID;
+    competitionId?: ID;
+    clubId?: ID;
+    teamId?: ID;
     query?: string;
 };

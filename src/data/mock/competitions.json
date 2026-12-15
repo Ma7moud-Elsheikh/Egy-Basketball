@@ -3,8 +3,13 @@
         "id": "comp-main",
         "slug": "cairo-u18-girls",
         "name": "بطولة القاهرة لكرة السلة - تحت 18 سنة بنات",
+        "nameEn": null,
         "gender": "female",
-        "ageGroup": { "code": "u18", "label": "تحت 18 سنة" },
+        "scope": "regional",
+        "ageGroup": {
+            "code": "u18",
+            "label": "تحت 18 سنة"
+        },
         "governorateId": "gov-cairo",
         "logoUrl": null,
         "description": "وصف تجريبي للبطولة."
@@ -13,8 +18,13 @@
         "id": "comp-u16",
         "slug": "test-u16-girls",
         "name": "بطولة تجريبية - تحت 16 سنة بنات",
+        "nameEn": null,
         "gender": "female",
-        "ageGroup": { "code": "u16", "label": "تحت 16 سنة" },
+        "scope": "regional",
+        "ageGroup": {
+            "code": "u16",
+            "label": "تحت 16 سنة"
+        },
         "governorateId": "gov-cairo",
         "logoUrl": null,
         "description": null
@@ -23,10 +33,39 @@
         "id": "comp-boys-u18",
         "slug": "test-u18-boys",
         "name": "بطولة تجريبية - تحت 18 سنة بنين",
+        "nameEn": null,
         "gender": "male",
-        "ageGroup": { "code": "u18", "label": "تحت 18 سنة" },
+        "scope": "regional",
+        "ageGroup": {
+            "code": "u18",
+            "label": "تحت 18 سنة"
+        },
         "governorateId": "gov-giza",
         "logoUrl": null,
         "description": null
+    },
+    {
+        "id": "comp-national",
+        "slug": "test-national-linked",
+        "name": "بطولة تجريبية قومية - مرتبطة كبار وتحت 16",
+        "nameEn": "Test National Linked League",
+        "gender": "male",
+        "scope": "national",
+        "ageGroup": null,
+        "governorateId": null,
+        "logoUrl": null,
+        "description": "مثال تجريبي لبطولة قومية للكبار بنظام المرتبط."
+    },
+    {
+        "id": "comp-international",
+        "slug": "test-international",
+        "name": "بطولة تجريبية دولية",
+        "nameEn": "Test International Cup",
+        "gender": "female",
+        "scope": "international",
+        "ageGroup": null,
+        "governorateId": null,
+        "logoUrl": null,
+        "description": "مثال تجريبي لبطولة دولية فيها فريق أجنبي."
     }
 ]

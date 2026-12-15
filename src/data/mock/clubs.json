@@ -1,8 +1,62 @@
 [
-    { "id": "club-1", "slug": "test-club-1", "name": "نادي تجريبي 1", "logoUrl": null },
-    { "id": "club-2", "slug": "test-club-2", "name": "نادي تجريبي 2", "logoUrl": null },
-    { "id": "club-3", "slug": "test-club-3", "name": "نادي تجريبي 3", "logoUrl": null },
-    { "id": "club-4", "slug": "test-club-4", "name": "نادي تجريبي 4", "logoUrl": null },
-    { "id": "club-5", "slug": "test-club-5", "name": "نادي تجريبي 5", "logoUrl": null },
-    { "id": "club-6", "slug": "test-club-6", "name": "نادي تجريبي 6", "logoUrl": null }
+    {
+        "id": "club-1",
+        "slug": "test-club-1",
+        "name": "نادي تجريبي 1",
+        "nameEn": "Test Club 1",
+        "governorateId": "gov-cairo",
+        "city": null,
+        "description": null,
+        "logoUrl": null
+    },
+    {
+        "id": "club-2",
+        "slug": "test-club-2",
+        "name": "نادي تجريبي 2",
+        "nameEn": "Test Club 2",
+        "governorateId": "gov-giza",
+        "city": null,
+        "description": null,
+        "logoUrl": null
+    },
+    {
+        "id": "club-3",
+        "slug": "test-club-3",
+        "name": "نادي تجريبي 3",
+        "nameEn": "Test Club 3",
+        "governorateId": "gov-cairo",
+        "city": null,
+        "description": null,
+        "logoUrl": null
+    },
+    {
+        "id": "club-4",
+        "slug": "test-club-4",
+        "name": "نادي تجريبي 4",
+        "nameEn": "Test Club 4",
+        "governorateId": "gov-giza",
+        "city": null,
+        "description": null,
+        "logoUrl": null
+    },
+    {
+        "id": "club-5",
+        "slug": "test-club-5",
+        "name": "نادي تجريبي 5",
+        "nameEn": "Test Club 5",
+        "governorateId": "gov-cairo",
+        "city": null,
+        "description": null,
+        "logoUrl": null
+    },
+    {
+        "id": "club-6",
+        "slug": "test-club-6",
+        "name": "نادي تجريبي 6",
+        "nameEn": "Test Club 6",
+        "governorateId": "gov-giza",
+        "city": null,
+        "description": null,
+        "logoUrl": null
+    }
 ]

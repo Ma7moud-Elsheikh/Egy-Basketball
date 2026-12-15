@@ -12,8 +12,14 @@ import { fileURLToPath } from "node:url";
 const dataDir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "mock");
 
 // Keep these lists in sync with src/types.
-const MATCH_STATUSES = ["scheduled", "live", "finished", "postponed", "cancelled"];
-const STAGE_TYPES = ["league", "group_stage", "knockout"];
+const MATCH_STATUSES = [
+    "scheduled", "live", "finished", "postponed", "cancelled",
+    "forfeit", "awarded", "appeal_pending",
+];
+const STAGE_TYPES = ["league", "group_stage", "knockout", "placement", "two_legged", "deciding_match"];
+const COMPETITION_SCOPES = ["regional", "national", "international"];
+const TIE_BREAKERS = ["league_points", "head_to_head", "wins", "score_diff", "scored", "name"];
+const ZONE_KINDS = ["champion", "promotion", "playoff", "relegation"];
 const GENDERS = ["female", "male"];
 const POSITIONS = [
     "point_guard",
@@ -193,7 +199,13 @@ for (const [label, items] of [
 
 // Foreign keys
 requireRef("venues", venues, "governorateId", governorateIds, "governorates");
-requireRef("competitions", competitions, "governorateId", governorateIds, "governorates");
+requireRef("competitions", competitions, "governorateId", governorateIds, "governorates", true);
+requireRef("clubs", clubs, "governorateId", governorateIds, "governorates", true);
+requireRef("stages", stages, "linkedStageId", stageIds, "stages", true);
+requireRef("matches", matches, "forfeitedByTeamId", teamIds, "teams", true);
+requireRef("news", news, "competitionId", competitionIds, "competitions", true);
+requireRef("news", news, "clubId", clubIds, "clubs", true);
+requireRef("news", news, "teamId", teamIds, "teams", true);
 requireRef("seasons", seasons, "competitionId", competitionIds, "competitions");
 requireRef("stages", stages, "seasonId", seasonIds, "seasons");
 requireRef("groups", groups, "stageId", stageIds, "stages");
@@ -214,6 +226,7 @@ requireRef("news", news, "categoryId", newsCategoryIds, "news-categories");
 
 // Enums
 requireEnum("competitions", competitions, "gender", GENDERS);
+requireEnum("competitions", competitions, "scope", COMPETITION_SCOPES);
 requireEnum("stages", stages, "type", STAGE_TYPES);
 requireEnum("matches", matches, "status", MATCH_STATUSES);
 requireEnum("coaches", coaches, "role", COACH_ROLES);
@@ -222,6 +235,75 @@ for (const entry of roster) {
         fail(`roster "${entry.id}": position "${entry.position}" is not valid`);
     }
     if (typeof entry.isPublic !== "boolean") fail(`roster "${entry.id}": isPublic must be true or false`);
+}
+
+// Competitions: regional ones belong to a governorate; national/international do not.
+for (const competition of competitions) {
+    const id = `competitions "${competition.id}"`;
+    if (competition.scope === "regional" && competition.governorateId === null) {
+        fail(`${id}: a regional competition needs a governorateId`);
+    }
+    if (competition.scope !== "regional" && competition.governorateId !== null) {
+        fail(`${id}: a ${competition.scope} competition must have governorateId null`);
+    }
+    if (competition.ageGroup !== null) {
+        if (typeof competition.ageGroup?.code !== "string" || typeof competition.ageGroup?.label !== "string") {
+            fail(`${id}: ageGroup must be null (seniors) or { code, label }`);
+        }
+    }
+}
+
+// Stages: full scoring rules, valid tie-breakers, symmetric linked pairs.
+for (const stage of stages) {
+    const id = `stages "${stage.id}"`;
+    for (const key of ["winPoints", "lossPoints", "forfeitPoints", "awardedWinPoints", "awardedLossPoints"]) {
+        if (typeof stage.scoringRules?.[key] !== "number") fail(`${id}: scoringRules.${key} must be a number`);
+    }
+    if (!Array.isArray(stage.tieBreakers) || stage.tieBreakers.length === 0) {
+        fail(`${id}: tieBreakers must be a non-empty array`);
+    } else {
+        for (const item of stage.tieBreakers) {
+            if (!TIE_BREAKERS.includes(item)) fail(`${id}: tieBreaker "${item}" is not valid`);
+        }
+        if (new Set(stage.tieBreakers).size !== stage.tieBreakers.length) {
+            fail(`${id}: tieBreakers must not repeat`);
+        }
+    }
+    if (stage.linkedStageId !== null) {
+        if (stage.linkedStageId === stage.id) fail(`${id}: a stage cannot link to itself`);
+        const other = stages.find((item) => item.id === stage.linkedStageId);
+        if (other && other.linkedStageId !== stage.id) {
+            fail(`${id}: linked stage "${other.id}" does not link back (linked pairs are symmetric)`);
+        }
+        if (other && other.seasonId !== stage.seasonId) {
+            fail(`${id}: linked stages must belong to the same season`);
+        }
+    }
+}
+
+// Groups: zones are valid non-overlapping rank ranges; notes are strings.
+for (const group of groups) {
+    const id = `groups "${group.id}"`;
+    if (typeof group.isProvisional !== "boolean") fail(`${id}: isProvisional must be true or false`);
+    if (!Array.isArray(group.notes) || group.notes.some((note) => typeof note !== "string")) {
+        fail(`${id}: notes must be an array of strings`);
+    }
+    if (!Array.isArray(group.zones)) {
+        fail(`${id}: zones must be an array`);
+        continue;
+    }
+    const covered = new Set();
+    for (const zone of group.zones) {
+        if (!ZONE_KINDS.includes(zone.kind)) fail(`${id}: zone kind "${zone.kind}" is not valid`);
+        if (!isInteger(zone.fromRank) || !isInteger(zone.toRank) || zone.fromRank < 1 || zone.toRank < zone.fromRank) {
+            fail(`${id}: zone ranks must be integers with 1 <= fromRank <= toRank`);
+            continue;
+        }
+        for (let rank = zone.fromRank; rank <= zone.toRank; rank += 1) {
+            if (covered.has(rank)) fail(`${id}: rank ${rank} is in two zones`);
+            covered.add(rank);
+        }
+    }
 }
 
 // Privacy guard: people and roster hold only the approved fields.
@@ -310,7 +392,8 @@ for (const venue of venues) {
 // Matches
 onlyKeys("matches", matches, [
     "id", "groupId", "round", "homeTeamId", "awayTeamId", "venueId", "dayOffset", "time",
-    "status", "statusNote", "homeScore", "awayScore", "period",
+    "status", "statusNote", "homeScore", "awayScore", "quarterScores", "period",
+    "postponedDayOffset", "postponedTime", "forfeitedByTeamId", "sourceName", "sourceUrl",
 ]);
 for (const match of matches) {
     const id = `matches "${match.id}"`;
@@ -332,10 +415,49 @@ for (const match of matches) {
         if (!hasScores) fail(`${id}: a live match needs both scores`);
         if (!isInteger(match.period) || match.period < 1) fail(`${id}: a live match needs a period of 1 or more`);
     }
-    if (match.status === "finished") {
-        if (!hasScores) fail(`${id}: a finished match needs both scores`);
-        if (match.period !== null) fail(`${id}: a finished match must not have a period`);
-        if (hasScores && match.homeScore === match.awayScore) fail(`${id}: a finished basketball match cannot end in a tie`);
+    if (["finished", "forfeit", "awarded", "appeal_pending"].includes(match.status)) {
+        if (!hasScores) fail(`${id}: a ${match.status} match needs both scores`);
+        if (match.period !== null) fail(`${id}: a ${match.status} match must not have a period`);
+        if (hasScores && match.homeScore === match.awayScore) {
+            fail(`${id}: a decided basketball match cannot end in a tie`);
+        }
+    }
+    if (match.status === "forfeit") {
+        if (![match.homeTeamId, match.awayTeamId].includes(match.forfeitedByTeamId)) {
+            fail(`${id}: a forfeit match needs forfeitedByTeamId to be one of the two teams`);
+        } else if (hasScores) {
+            const forfeiterScore = match.forfeitedByTeamId === match.homeTeamId ? match.homeScore : match.awayScore;
+            const winnerScore = match.forfeitedByTeamId === match.homeTeamId ? match.awayScore : match.homeScore;
+            if (forfeiterScore !== 0 || winnerScore !== 20) {
+                fail(`${id}: a forfeit is recorded 20-0 for the winner`);
+            }
+        }
+    } else if (match.status !== "awarded" && match.forfeitedByTeamId !== null) {
+        fail(`${id}: forfeitedByTeamId is only set for forfeit (or an awarded match caused by a forfeit)`);
+    }
+    if ((match.postponedDayOffset === null) !== (match.postponedTime === null)) {
+        fail(`${id}: postponedDayOffset and postponedTime must both be set or both be null`);
+    }
+    if (match.postponedDayOffset !== null) {
+        if (match.status !== "postponed") fail(`${id}: only a postponed match has a postponed-to time`);
+        if (!isInteger(match.postponedDayOffset)) fail(`${id}: postponedDayOffset must be an integer`);
+        if (typeof match.postponedTime !== "string" || !TIME_PATTERN.test(match.postponedTime)) {
+            fail(`${id}: postponedTime must look like "HH:mm"`);
+        }
+    }
+    if (match.quarterScores !== null) {
+        if (!Array.isArray(match.quarterScores) || match.quarterScores.length === 0) {
+            fail(`${id}: quarterScores must be null or a non-empty array`);
+        } else if (hasScores && match.status !== "live") {
+            const home = match.quarterScores.reduce((sum, q) => sum + q.home, 0);
+            const away = match.quarterScores.reduce((sum, q) => sum + q.away, 0);
+            if (home !== match.homeScore || away !== match.awayScore) {
+                fail(`${id}: quarterScores must add up to the final score`);
+            }
+        }
+    }
+    if ((match.sourceName === null) !== (match.sourceUrl === null) && match.sourceUrl !== null) {
+        fail(`${id}: a sourceUrl needs a sourceName`);
     }
     if (hasScores) {
         for (const score of [match.homeScore, match.awayScore]) {
@@ -346,7 +468,8 @@ for (const match of matches) {
 
 // News
 onlyKeys("news", news, [
-    "id", "slug", "title", "excerpt", "body", "categoryId", "imageUrl",
+    "id", "slug", "title", "excerpt", "body", "categoryId",
+    "competitionId", "clubId", "teamId", "imageUrl",
     "publishedDayOffset", "publishedTime", "sourceName", "sourceUrl",
 ]);
 for (const article of news) {

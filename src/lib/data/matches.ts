@@ -69,7 +69,9 @@ export async function getUpcomingMatches(limit = 10): Promise<MatchView[]> {
     return (await getMatches({ status: ["scheduled"], from: today }, { limit })).items;
 }
 
-/** Finished matches, most recent first. */
+/** Decided matches (finished, forfeit or awarded), most recent first. Appeal-pending results are not final yet. */
 export async function getRecentResults(limit = 10): Promise<MatchView[]> {
-    return (await getMatches({ status: ["finished"], order: "desc" }, { limit })).items;
+    return (
+        await getMatches({ status: ["finished", "forfeit", "awarded"], order: "desc" }, { limit })
+    ).items;
 }

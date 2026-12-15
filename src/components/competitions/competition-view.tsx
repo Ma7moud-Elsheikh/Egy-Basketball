@@ -7,7 +7,7 @@ import { Card } from "@/components/ui/card";
 import { PageBanner } from "@/components/ui/page-banner";
 import { EmptyState, Skeleton } from "@/components/ui/states";
 import { getCompetitionDetails } from "@/lib/data";
-import { genderLabels } from "@/lib/labels";
+import { getCompetitionFactLabels } from "@/lib/labels";
 import { firstParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { CompetitionMatches } from "./competition-matches";
@@ -39,11 +39,7 @@ export async function CompetitionView({ params, searchParams }: CompetitionViewP
                 description={competition.description ?? undefined}
             >
                 <div className="mt-4 flex flex-wrap gap-2">
-                    {[
-                        competition.ageGroup.label,
-                        genderLabels[competition.gender],
-                        competition.governorate.name,
-                    ].map((label) => (
+                    {getCompetitionFactLabels(competition).map((label) => (
                         <span
                             key={label}
                             className="rounded-chip bg-white/10 px-3 py-1 text-sm text-ink-muted"

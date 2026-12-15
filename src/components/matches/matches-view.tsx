@@ -29,7 +29,7 @@ function getTabFilters(tab: MatchesTab, today: string): MatchFilters {
             // Postponed and cancelled matches stay visible so fans know what happened to them.
             return { from: today, status: ["scheduled", "postponed", "cancelled"] };
         case "results":
-            return { status: ["finished"], order: "desc" };
+            return { status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" };
     }
 }
 

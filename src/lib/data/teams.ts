@@ -1,6 +1,7 @@
 import type {
     CoachFilters,
     CoachProfile,
+    ClubView,
     CoachView,
     ID,
     Page,
@@ -17,9 +18,12 @@ import type {
 import { paginate } from "./paginate";
 import { compareNames, includesQuery } from "./query";
 import {
+    buildClubView,
     buildCoachView,
     buildPlayerView,
     buildTeamView,
+    clubById,
+    clubs,
     coachAssignments,
     competitionById,
     groupById,
@@ -90,9 +94,16 @@ export async function getTeams(
     }
 
     const items = teams
-        .filter((team: Team) => allowedTeamIds === null || allowedTeamIds.has(team.id))
+        .filter(
+            (team: Team) =>
+                (allowedTeamIds === null || allowedTeamIds.has(team.id)) &&
+                (!filters.clubId || team.clubId === filters.clubId) &&
+                (!filters.country || team.country === filters.country),
+        )
         .map(buildTeamView)
-        .filter((team) => includesQuery(filters.query, team.name, team.shortName, team.club?.name))
+        .filter((team) =>
+            includesQuery(filters.query, team.name, team.nameEn, team.shortName, team.club?.name),
+        )
         .sort((a, b) => compareNames(a.name, b.name));
 
     return paginate(items, page);
@@ -210,4 +221,27 @@ export async function getCoachProfile(personId: ID): Promise<CoachProfile | null
     if (assignments.length === 0) return null;
 
     return { personId, fullName: assignments[0].fullName, assignments };
+}
+
+// ---------------------------------------------------------------------------
+// Clubs
+// ---------------------------------------------------------------------------
+
+/** Lists clubs with their governorate and all their teams, sorted by name. */
+export async function getClubs(): Promise<ClubView[]> {
+    return clubs.map(buildClubView).sort((a, b) => compareNames(a.name, b.name));
+}
+
+export async function getClubBySlug(slug: string): Promise<ClubView | null> {
+    const club = clubs.find((item) => item.slug === slug);
+    return club ? buildClubView(club) : null;
+}
+
+/** Every team a club fields (senior, age groups, A/B/C squads), sorted by name. */
+export async function getClubTeams(clubId: ID): Promise<TeamView[]> {
+    if (!clubById.has(clubId)) return [];
+    return teams
+        .filter((team) => team.clubId === clubId)
+        .map(buildTeamView)
+        .sort((a, b) => compareNames(a.name, b.name));
 }

@@ -10,7 +10,10 @@
         "publishedDayOffset": -2,
         "publishedTime": "10:00",
         "sourceName": null,
-        "sourceUrl": null
+        "sourceUrl": null,
+        "competitionId": "comp-main",
+        "clubId": "club-1",
+        "teamId": "team-1"
     },
     {
         "id": "news-2",
@@ -23,7 +26,10 @@
         "publishedDayOffset": -3,
         "publishedTime": "14:30",
         "sourceName": "مصدر تجريبي",
-        "sourceUrl": "https://example.com/news/2"
+        "sourceUrl": "https://example.com/news/2",
+        "competitionId": null,
+        "clubId": null,
+        "teamId": null
     },
     {
         "id": "news-3",
@@ -36,7 +42,10 @@
         "publishedDayOffset": -5,
         "publishedTime": "09:15",
         "sourceName": null,
-        "sourceUrl": null
+        "sourceUrl": null,
+        "competitionId": null,
+        "clubId": null,
+        "teamId": null
     },
     {
         "id": "news-4",
@@ -49,7 +58,10 @@
         "publishedDayOffset": -8,
         "publishedTime": "18:45",
         "sourceName": "مصدر تجريبي",
-        "sourceUrl": "https://example.com/news/4"
+        "sourceUrl": "https://example.com/news/4",
+        "competitionId": null,
+        "clubId": null,
+        "teamId": null
     },
     {
         "id": "news-5",
@@ -60,6 +72,25 @@
         "categoryId": "cat-tournaments",
         "imageUrl": null,
         "publishedDayOffset": -10,
+        "publishedTime": "12:00",
+        "sourceName": null,
+        "sourceUrl": null,
+        "competitionId": null,
+        "clubId": null,
+        "teamId": null
+    },
+    {
+        "id": "news-6",
+        "slug": "test-news-6",
+        "title": "خبر تجريبي: البطولة القومية المرتبطة",
+        "excerpt": "ملخص تجريبي لخبر مرتبط ببطولة ونادٍ وفريق.",
+        "body": "نص تجريبي كامل.",
+        "categoryId": "cat-tournaments",
+        "competitionId": "comp-national",
+        "clubId": "club-1",
+        "teamId": "team-senior-1",
+        "imageUrl": null,
+        "publishedDayOffset": -1,
         "publishedTime": "12:00",
         "sourceName": null,
         "sourceUrl": null

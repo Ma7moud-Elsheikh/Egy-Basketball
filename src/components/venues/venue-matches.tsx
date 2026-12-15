@@ -22,7 +22,7 @@ export async function VenueMatches({ venueId }: { venueId: ID }) {
             },
             { limit: LIMIT },
         ),
-        getMatches({ venueId, status: ["finished"], order: "desc" }, { limit: LIMIT }),
+        getMatches({ venueId, status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" }, { limit: LIMIT }),
     ]);
 
     const tabs: TabItem[] = [

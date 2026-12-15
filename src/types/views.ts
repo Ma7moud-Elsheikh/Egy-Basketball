@@ -54,11 +54,39 @@ export type VenueView = Venue & {
 };
 
 export type CompetitionView = Competition & {
-    governorate: Governorate;
+    /** Null for national/international competitions. */
+    governorate: Governorate | null;
+};
+
+// A club with its governorate and every team it fields (all age groups/squads).
+export type ClubView = Club & {
+    governorate: Governorate | null;
+    teams: TeamView[];
+};
+
+// One club row of a linked-league aggregate table (senior + U16 points combined).
+export type LinkedStandingView = {
+    clubId: ID;
+    club: Club;
+    rank: number;
+    /** Teams of this club that fed the aggregate (senior, U16, ...). */
+    teamIds: ID[];
+    played: number;
+    won: number;
+    lost: number;
+    forfeits: number;
+    pendingAppeals: number;
+    scored: number;
+    conceded: number;
+    scoreDiff: number;
+    leaguePoints: number;
 };
 
 export type NewsView = NewsArticle & {
     category: NewsCategory;
+    competition: Competition | null;
+    club: Club | null;
+    team: Team | null;
 };
 
 export type GroupView = Group & {

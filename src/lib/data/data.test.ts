@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
 import {
+    getClubTeams,
+    getCompetitions,
+    getLinkedStandings,
     getLiveMatches,
+    getNews,
     getMatches,
     getPlayerProfile,
     getPlayers,
@@ -12,6 +16,7 @@ import {
     getTeams,
     getTodayMatches,
     getUpcomingMatches,
+    isFanPollOpen,
     searchAll,
 } from "@/lib/data";
 
@@ -149,8 +154,13 @@ describe("matches", () => {
             "match-03",
             "match-08",
             "match-07",
+            "match-deciding-1",
             "match-02",
             "match-01",
+            "match-intl-2",
+            "match-intl-1",
+            "match-linked-u3",
+            "match-linked-s4",
         ]);
     });
 
@@ -160,23 +170,131 @@ describe("matches", () => {
     });
 
     it("paginates without repeating matches", async () => {
-        const first = await getMatches({}, { limit: 5 });
-        const second = await getMatches({}, { limit: 5, cursor: first.nextCursor ?? undefined });
-        const third = await getMatches({}, { limit: 5, cursor: second.nextCursor ?? undefined });
+        const seen: string[] = [];
+        let cursor: string | undefined;
+        do {
+            const page = await getMatches({}, { limit: 5, cursor });
+            seen.push(...ids(page.items));
+            cursor = page.nextCursor ?? undefined;
+        } while (cursor);
 
-        expect(first.items).toHaveLength(5);
-        expect(second.items).toHaveLength(5);
-        expect(third.items).toHaveLength(2);
-        expect(third.nextCursor).toBeNull();
-
-        const all = [...first.items, ...second.items, ...third.items];
-        expect(new Set(ids(all)).size).toBe(12);
+        expect(seen).toHaveLength(22);
+        expect(new Set(seen).size).toBe(22);
     });
 });
 
 describe("Arabic search", () => {
     it("finds a team with different spelling and Arabic digits", async () => {
         const page = await getTeams({ query: "تجريبى ٣" });
-        expect(page.items.map((team) => team.slug)).toEqual(["test-team-3"]);
+        expect(page.items.map((team) => team.slug)).toEqual([
+            "test-team-3",
+            "test-club-3-senior",
+            "test-club-3-u16",
+        ]);
+    });
+});
+
+describe("phase 1 data model", () => {
+    it("gives a forfeiting team 0 points for that match, not the loss point", async () => {
+        const rows = await getStandings("group-linked-senior");
+        const forfeiter = rows.find((row) => row.teamId === "team-senior-4");
+        // Forfeit (0) + one ordinary loss (1) = 1, never 1 + 1.
+        expect(forfeiter).toMatchObject({ played: 2, lost: 2, forfeits: 1, leaguePoints: 1 });
+        const winner = rows.find((row) => row.teamId === "team-senior-3");
+        expect(winner).toMatchObject({ won: 1, leaguePoints: 2 });
+    });
+
+    it("excludes appeal-pending results from the standings until decided", async () => {
+        const rows = await getStandings("group-linked-senior");
+        // Senior 1 beat senior 2 (counted) and senior 3 under appeal (not counted).
+        expect(rows.find((row) => row.teamId === "team-senior-1")).toMatchObject({
+            played: 1,
+            won: 1,
+            leaguePoints: 2,
+            pendingAppeals: 1,
+        });
+        expect(rows.find((row) => row.teamId === "team-senior-3")?.pendingAppeals).toBe(1);
+    });
+
+    it("assigns standing zones by rank", async () => {
+        const rows = await getStandings("group-linked-senior");
+        expect(rows[0].zone).toBe("playoff");
+        expect(rows[rows.length - 1].zone).toBe("relegation");
+        const deciding = await getStandings("group-deciding");
+        expect(deciding[0]).toMatchObject({ teamId: "team-senior-1", leaguePoints: 2, zone: "champion" });
+    });
+
+    it("aggregates linked senior + U16 points per club", async () => {
+        const rows = await getLinkedStandings("stage-linked-senior");
+        expect(rows.map((row) => row.clubId)).toEqual(["club-3", "club-1", "club-2", "club-4"]);
+        expect(rows.map((row) => row.leaguePoints)).toEqual([5, 5, 5, 2]);
+        expect(rows[0].teamIds).toEqual(
+            expect.arrayContaining(["team-senior-3", "team-u16-3"]),
+        );
+        expect(await getLinkedStandings("stage-main-1")).toEqual([]);
+    });
+
+    it("supports national and international senior competitions without governorate or age group", async () => {
+        const national = await getCompetitions({ scope: "national" });
+        expect(national).toHaveLength(1);
+        expect(national[0]).toMatchObject({ ageGroup: null, governorateId: null, governorate: null });
+
+        const international = await getCompetitions({ scope: "international" });
+        expect(international[0]).toMatchObject({ ageGroup: null, governorate: null, nameEn: "Test International Cup" });
+
+        const regional = await getCompetitions({ scope: "regional" });
+        expect(regional.every((item) => item.governorate !== null)).toBe(true);
+    });
+
+    it("lists every team of a club across squads", async () => {
+        const teams = await getClubTeams("club-1");
+        expect(teams.map((team) => team.slug)).toEqual(
+            expect.arrayContaining(["test-team-1", "test-club-1-senior", "test-club-1-u16"]),
+        );
+        expect(teams).toHaveLength(3);
+    });
+
+    it("filters news by competition and club", async () => {
+        const byCompetition = await getNews({ competitionId: "comp-national" });
+        expect(byCompetition.items.map((item) => item.id)).toEqual(["news-6"]);
+        expect(byCompetition.items[0].club?.id).toBe("club-1");
+        const byClub = await getNews({ clubId: "club-1" });
+        expect(byClub.items.map((item) => item.id)).toEqual(["news-6", "news-1"]);
+    });
+
+    it("closes a fan poll exactly when the match starts", () => {
+        const match = {
+            id: "match-poll",
+            groupId: "group-a",
+            round: 1,
+            homeTeamId: "team-1",
+            awayTeamId: "team-2",
+            venueId: null,
+            startsAt: "2026-11-02T18:00:00+02:00",
+            status: "scheduled" as const,
+            statusNote: null,
+            homeScore: null,
+            awayScore: null,
+            quarterScores: null,
+            period: null,
+            postponedTo: null,
+            forfeitedByTeamId: null,
+            sourceName: null,
+            sourceUrl: null,
+            updatedAt: "2026-11-02T10:00:00+02:00",
+        };
+        const poll = {
+            id: "poll-1",
+            matchId: "match-poll",
+            question: "مين هيكسب؟",
+            opensAt: "2026-11-01T10:00:00+02:00",
+            homeVotes: 0,
+            awayVotes: 0,
+        };
+        expect(isFanPollOpen(poll, match, new Date("2026-11-02T15:59:00Z"))).toBe(true);
+        expect(isFanPollOpen(poll, match, new Date("2026-11-02T16:00:00Z"))).toBe(false);
+        expect(
+            isFanPollOpen(poll, { ...match, status: "live" as const }, new Date("2026-11-02T15:00:00Z")),
+        ).toBe(false);
     });
 });

@@ -3,6 +3,7 @@ import { Stagger } from "@/components/motion/stagger";
 import { ArrowLeftIcon, TrophyIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
+import { getAgeGroupLabel } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import { getCompetitionOverviews } from "./competition-overviews";
 
@@ -34,7 +35,7 @@ export async function CompetitionsSection() {
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-bold">{competition.name}</span>
                                     <span className="block text-sm text-ink-muted">
-                                        {competition.ageGroup.label}
+                                        {getAgeGroupLabel(competition.ageGroup)}
                                         {season ? (
                                             <>
                                                 {" · موسم "}

@@ -21,6 +21,9 @@ const eventStatuses: Record<MatchStatus, string> = {
     finished: "https://schema.org/EventScheduled",
     postponed: "https://schema.org/EventPostponed",
     cancelled: "https://schema.org/EventCancelled",
+    forfeit: "https://schema.org/EventScheduled",
+    awarded: "https://schema.org/EventScheduled",
+    appeal_pending: "https://schema.org/EventScheduled",
 };
 
 function organizationReference(): JsonLdObject {

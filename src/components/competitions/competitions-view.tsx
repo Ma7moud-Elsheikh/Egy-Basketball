@@ -37,14 +37,18 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
     }));
     const ages = [
         ...new Map(
-            everything.map((item) => [item.ageGroup.code, item.ageGroup.label] as const),
+            everything.flatMap((item) =>
+                item.ageGroup ? [[item.ageGroup.code, item.ageGroup.label] as const] : [],
+            ),
         ).entries(),
     ]
         .map(([value, label]) => ({ value, label }))
         .sort(byLabel);
     const governorates = [
         ...new Map(
-            everything.map((item) => [item.governorate.id, item.governorate.name] as const),
+            everything.flatMap((item) =>
+                item.governorate ? [[item.governorate.id, item.governorate.name] as const] : [],
+            ),
         ).entries(),
     ]
         .map(([value, label]) => ({ value, label }))
