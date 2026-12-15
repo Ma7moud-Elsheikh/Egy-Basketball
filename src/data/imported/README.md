@@ -1,4 +1,4 @@
-# Imported data — Phase 2, batches 1–3
+# Imported data — Phase 2, batches 1–3 + news
 
 Real data extracted from the client's public site (egybasketball.com) into
 the Phase-1 model. This does **not** replace `src/data/mock/` yet and is not
@@ -11,6 +11,7 @@ node scripts/migration/inventory.mjs
 node scripts/migration/extract-batch1.mjs
 node scripts/migration/extract-stages.mjs
 node scripts/migration/extract-batch3.mjs
+node scripts/migration/extract-news.mjs
 node scripts/migration/verify.mjs
 ```
 
@@ -31,4 +32,8 @@ counts and every assumption; `source-refs.json` keeps alternate source
 slugs per team.
 
 Reports live in `docs/migration/` (INVENTORY, DISCREPANCIES,
-COMPLETION_PLAN). No player data and no full news texts are imported.
+COMPLETION_PLAN). News batch (`extract-news.mjs`) imports all 171 Arabic news items as
+title/excerpt/date/derived-category/image-reference/link only, linked to
+competition/club/team on explicit evidence only (`news-extracts.json`
+logs evidence and unlinked items). No player data and no full news
+texts are imported.

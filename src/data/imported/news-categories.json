@@ -1,5 +1,25 @@
 [
   {
+    "id": "news-cat-results",
+    "slug": "results",
+    "name": "نتائج"
+  },
+  {
+    "id": "news-cat-international",
+    "slug": "international",
+    "name": "بطولات دولية"
+  },
+  {
+    "id": "news-cat-pros",
+    "slug": "pros-abroad",
+    "name": "محترفون بالخارج"
+  },
+  {
+    "id": "news-cat-youth",
+    "slug": "youth",
+    "name": "ناشئون"
+  },
+  {
     "id": "news-cat-general",
     "slug": "general",
     "name": "أخبار عامة"

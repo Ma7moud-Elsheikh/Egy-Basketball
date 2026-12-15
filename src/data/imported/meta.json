@@ -1,6 +1,6 @@
 {
-  "batch": 3,
-  "extractedAt": "2026-12-15T14:41:34.184Z",
+  "batch": "3+news",
+  "extractedAt": "2026-12-15T14:51:15.070Z",
   "source": "https://egybasketball.com",
   "seasonLabel": "2026/2027",
   "counts": {
@@ -14,7 +14,7 @@
     "participations": 3746,
     "matches": 5293,
     "publishedTables": 417,
-    "news": 24
+    "news": 171
   },
   "assumptions": [
     "Scoring rules 2/1 with forfeit=0 are assumed from the published tables; official rules still need client confirmation.",
@@ -28,7 +28,8 @@
     "Batch 3: senior detailed results exist on the client site only for recent rounds (team pages say so explicitly); published senior tables therefore remain partly unverifiable from detailed matches — documented in DISCREPANCIES.md, never back-filled by invention.",
     "Batch 3: a result found only on a senior team page is stored with that team as home (له-عليه orientation); standings are unaffected.",
     "Batch 3: club identity is the club-page slug; same-name clubs under different slugs are recorded as merge candidates in club-extracts.json and NOT merged.",
-    "Batch 3: club city/governorate come only from the club page info block when published; most pages say لم تضف بعد."
+    "Batch 3: club city/governorate come only from the club page info block when published; most pages say لم تضف بعد.",
+    "News batch: all Arabic sitemap-news items imported as title/excerpt/date/category/image-reference/link only; imageUrl points at the client's site and is not re-hosted. Categories are derived by transparent keyword rules (source publishes hashtags, kept in news-extracts.json). News->competition/club/team links use explicit evidence only (entity links, unique club mention, unambiguous slug keyword); uncertain items stay unlinked and are logged."
   ],
   "batch2": {
     "stagePages": 262,

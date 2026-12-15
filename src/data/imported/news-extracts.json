@@ -1,0 +1,2831 @@
+{
+  "sitemapTotal": 306,
+  "arabicItems": 171,
+  "failures": [],
+  "linked": {
+    "competition": 23,
+    "club": 46,
+    "team": 16,
+    "any": 56
+  },
+  "categoryCounts": {
+    "results": 40,
+    "international": 25,
+    "pros-abroad": 2,
+    "youth": 92,
+    "general": 12
+  },
+  "items": [
+    {
+      "slug": "news-assem-marei-lg-samsung-2026-12-14",
+      "wasExisting": true,
+      "categoryId": "news-cat-pros",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بيانات الأرباع من Statscore (كي سكور).",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-results-2026-12-14",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#الأهلي",
+        "#إف_بي_إيه",
+        "#بريميرو_دي_أجوستو",
+        "#إم_إف_إم_كوينز",
+        "#كوت_ديفوار",
+        "#أنجولا",
+        "#نيجيريا"
+      ],
+      "sourceNote": "البوكس سكور الرسمي للمباراتين على صفحة البطولة الرسمية، والبيانات المسجلة في قاعدة بيانات الموقع.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-fir-reg-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-cfm-kpa-result-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-ahly-fba-result-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-ahly-cnss-result-2026-12-11",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-minibasket-winter-break-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-2026-day3-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (الجزيرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-gharbia-u16g-decision-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-giza-u14g-wadi-degla-complaint-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بيان نادي وادي دجلة أكتوبر ١ — 13 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-giza-zone-complaints-channels-2026-12-11",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": "club-c209",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القناة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بيان إدارة منطقة الجيزة لكرة السلة — 11 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-u20-boys-cairo-results-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، الأهلي، الشمس، الجيش) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "سجل نتائج Egy Basketball 2026/2027",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-dakahlia-u20-boys-standings-2026-12-08",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (جزيرة الورد، الموهوبين، الحوار) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-dakahlia-u20-boys-2026-12-08",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (جزيرة الورد، الموهوبين، الحوار) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u16g-qualifiers-2026-12-08",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u16g-round2-results-2026-12-08",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (مصر للبترول، مدينة نصر، الجزيرة، القاهرة، الأهلي، الشمس) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جداول اتحاد كرة السلة – منطقة القاهرة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u16b-stage2-round-2026-12-07",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة، الغابة، الأهلي، الجيش) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نتائج المباريات المسجلة في قاعدة بيانات الموقع — ٧ ديسمبر ٢٠٢٦",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-u14g-final-crowd-2026-12-07",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "فيديو: الحسين محمود محمد",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-assem-marei-lg-sk-2026-12-07",
+      "wasExisting": true,
+      "categoryId": "news-cat-pros",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: يونهاب: تقرير فوز LG على سول SK شوسن سبورتس: الدبل دبل السابع على التوالي باسكت كوريا: تقرير المباراة سكور بيس: متوسطات مرعي 2026-27 باسكتورا: مواعيد LG القادمة",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-cairo-u14g-super-finals-2026-12-07",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (مدينة نصر، الجزيرة، القاهرة، الأهلي، الشمس) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بوستر صفحة Cairo Basketball الرسمية على فيسبوك، 7 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-3x3-africa-cup-2026-egypt-day3-results",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: FIBA: تقرير اليوم الثالث",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-3x3-africa-cup-2026-egypt-full-story",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: FIBA: تقرير اليوم الثالث | FIBA: تقرير اليوم الثاني | FIBA: دليل البطولة | AfricaSoccer: القوائم والترتيب",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-africa-cup-3x3-2026-egypt-schedule-dec5",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "FIBA وSport News Africa والصفحة الرسمية للاتحاد المصري لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ahly-letitia-amihere-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: فيل جول: الأهلي يضم ليتيسيا أميهير",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ahly-women-soraya-mohamed-acl",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: بيان النادي الأهلي ، اليوم السابع ، القاهرة 24 ، ويكيبيديا (الملف الشخصي) .",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-ahly-zamalek-2026-27-results",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: اليوم السابع | اليوم السابع | القاهرة 24 | موقع الأهلي | اليوم السابع | موقع الأهلي | موقع الأهلي | FilGoal",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ahly-zamalek-meetings-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: اليوم السابع",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ahly-zamalek-road-to-super-cup-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": "comp-super-cup",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> super-cup",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: المصري اليوم | القاهرة 24 | الأهلي.كوم",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ahly-zamalek-super-cup-guide-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": "comp-super-cup",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> super-cup",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: الأهلي.كوم | المصري اليوم | القاهرة 24",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-alex-minibasket-cancelled-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بيانا منطقة الإسكندرية لكرة السلة على صفحتها على فيسبوك، الجمعة 4 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-alex-minibasket-cancelled-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعلان منطقة الإسكندرية لكرة السلة على صفحتها على فيسبوك، السبت 5 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-alex-u16g-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c39",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «الأوليمبي»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-alex-u18-cluster1-results-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأوليمبي، الجياد) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة الإسكندرية لكرة السلة.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-alex-u20g-olympic-final-round-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأوليمبي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جدول نتائج لجنة مسابقات منطقة الإسكندرية",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-aluminium-u16g-qena-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "وصلنا من قنا (2 ديسمبر 2026).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-anas-osama-role-ittihad-title-murtabit-final-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بطاقة إحصائيات الاتحاد المصري لكرة السلة (EBF) وتقدير الموقع من المتابعة المباشرة",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-beheira-postponed-all-matches-sat-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "تنويه منطقة البحيرة لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-beheira-u16g-prelim-results-2026-12-02-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c152",
+      "teamId": "src-5776a157--club-c152",
+      "evidence": [
+        "unique club mention «مركز شباب الحرية»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نتائج منطقة البحيرة لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-bhr-u16g-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-cairo-aviation-dec-matches-heliopolis-u14-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (مدينة نصر، الطيران، القاهرة) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جدول مباريات منطقة القاهرة على الموقع، وصورة نتيجة مباراة هليوبوليس ومدينة نصر المنشورة من صفحة بطولات القاهرة.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-cairo-postponed-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14-ahly-telecom-66-27-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منشور منطقة القاهرة لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14-boys-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جدول نهائيات منطقة القاهرة (نهائي دوري السوبر) وجدول المباريات على الموقع.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-cairo-u14-sun-telecom-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (القاهرة، الشمس) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-cairo-u14-super-final-gezira-heliopolis-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة القاهرة لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14b-shams-petrojet-65-38-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (القاهرة، الشمس، بنها) — left unlinked"
+      ],
+      "entityLinks": [
+        "c-u14-boys",
+        "s-cairo-u14"
+      ],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-cairo-u14g-final-ahly-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (مدينة نصر، المعادي، القاهرة، الأهلي، الشمس) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة القاهرة لكرة السلة، 5 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14g-heliopolis-greenhills-59-44-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة القاهرة لكرة السلة، 5 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14g-jezira-zohour-69-32-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة القاهرة لكرة السلة، 5 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u16b-matches-moved-zohour-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-cairo-u16g-round2-results-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منشورات منطقة القاهرة لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u18-results-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-zone-finals-regulations-2026-2027",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منشور مجلس إدارة منطقة القاهرة لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-dakahlia-minibasket-postponed-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بيان منطقة الدقهلية ودمياط لكرة السلة، الجمعة 4 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-eru-women-badr-rifai54-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصدر: بيان الجامعة المصرية الروسية (2 ديسمبر 2026).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-gezira-third-murtabit-men-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": "club-c124",
+      "teamId": "src-6eb9f90a--club-c124",
+      "evidence": [
+        "unique club mention «الجزيرة»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "وكالة أنباء أسيا",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-gharbia-u14b-results-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c179",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «بلدية المحلة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-gharbia-u14b-semifinals-2026-12-11",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة الغربية لكرة السلة.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-gharbia-u14g-final-round-preview-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c179",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «بلدية المحلة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-gharbia-u16b-final-round-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (بلدية المحلة، غزل المحلة، الموهوبين) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نتائج منطقة الغربية لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-gharbia-u16g-final-round-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (بلدية المحلة، الموهوبين) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-giza-03dec-u16-boys-girls-semifinal-results-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة الجيزة لكرة السلة، 5 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-giza-schedule-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة الجيزة لكرة السلة، 5 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-giza-u14g-bank-ahly-6october-30-28-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة الجيزة لكرة السلة، 5 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-giza-u16g-sayd-dokki-bank-ahly-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (صيد الدقي، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعلان نادي صيد الدقي",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-giza-u16g-semi-round-results-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (صيد الدقي، 6 أكتوبر، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الصفحة الرسمية لمنطقة الجيزة لكرة السلة، 3 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-ittihad-alex-murtabit-champion-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: القاهرة 24 (الفاصلة والنقاط) ، تحيا مصر (تفاصيل الربع الرابع) ، فيلجول (تغطية مباشرة) ، يلاكورة ، بطولات ، اليوم السابع ، المصري اليوم (اللقب التاسع) ، القاهرة 24 (قبل المباراة) ، المصري اليوم (إياب النهائي) ، فيلجول (إياب النهائي) ، فيلجول (تتويج الاتحاد 2019) ، القاهرة 24 (غياب كيجو) ، القاهرة 24 (أنس أسامة) . بطاقات الاتحاد المصري لكرة السلة ومتابعة الموقع.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-ittihad-murtabit-champion-2026-11-30",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: الهيئة الوطنية للإعلام ومصراوي وتليجراف مصر (30 نوفمبر - 2 ديسمبر 2026).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-ittihad-players-summoned-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: كورة بلس ، فيل جول ، القاهرة 24 ، بتاريخ 2 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-iwbf-3x3-open-world-cup-2026-egypt",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: IWBF: صفحة البطولة - FIBA: تقرير التتويج - وزارة الشباب والرياضة - اتحاد كندا لكرة السلة على الكراسي",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-jp12-egypt-point-guards",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعلان منشور على إنستجرام (حساب jp12sportsentertainment)",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-luxor-u16g-qena-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "وصلنا من الأقصر (3 ديسمبر 2026).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-minis-schedule-update-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: الحسين محمود محمد",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-murtabit-final-investigation-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصدر: مصراوي (2 ديسمبر 2026) وتليجراف مصر (1 ديسمبر 2026).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-murtabit-final-referees-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: تليجراف مصر (1 ديسمبر 2026)، الهيئة الوطنية للإعلام (2022)، اليوم السابع وBBC عربي وسكاي نيوز عربية وكورة بلس (مسيرة سارة جمال).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-murtabit-final-sanctions-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: فيل جول: إيقاف وغرامات.. عقوبات على الأهلي والاتحاد كورة بلس: قرارات اتحاد السلة",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-nasr-city-zohour-murtabit-women-9-12-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": "club-nasr-city-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «مدينة نصر»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نص أرسله المستخدم",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-men-senior",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u14-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u14-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u16-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u16-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u18-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u18-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u20-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-u20-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-nataej-women-senior",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-premb-men-group1-three-way-lead-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (اتحاد الشرطة، مدينة نصر، العبور، الشمس) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جدول ترتيب دوري الممتاز ب رجال 2026/2027 بعد مباريات الجولة الثانية، 4 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-premb-men-round2-results-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (اتحاد الشرطة، مصر للبترول، 6 أكتوبر، العبور، الشمس) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جدول دوري الممتاز ب رجال 2026/2027، 4 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-premb-men-sekka-hadid-chases-misr-tameen-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": "club-c10",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «السكة الحديد»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جدول ترتيب دوري الممتاز ب رجال 2026/2027 بعد مباريات الجولة الثانية، 4 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-prembw-6oct-petrol-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (مصر للبترول، 6 أكتوبر) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "وفقًا لتغطية كابتن حاتم عبدالعزيز للبطولة",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-prembw-week9-results-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (المعادي، العبور، ريمو) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نتائج الأسبوع 9 من بطاقة أسرة كرة السلة، وتفاصيل الانسحاب والتأجيل من بيان الاتحاد المصري لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-ps-u14-boys-standings-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ps-u14-girls-standings-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ps-u16-boys-standings-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c146",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «المريخ»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ps-u16-girls-standings-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c170",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «المستقبل»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ps-u18-boys-standings-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c149",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «رمسيس»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-ps-u18-girls-standings-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c146",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «المريخ»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعداد: فريق إيجي باسكتبول",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-qadema-men-senior",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u10-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u10-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u11-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u11-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u12-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u12-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u13-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u13-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u14-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u14-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u16-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u16-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u18-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u18-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u20-boys",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-u20-girls",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-qadema-women-senior",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-sekka-u16-super",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c10",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «السكة الحديد»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المركز الإعلامي لنادي السكة الحديد",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-sporting-ahly-final-murtabit-women-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "ماسبيرو، اليوم السابع، فيلجول",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-stars-anas-osama-ehab-amin-murtabit-final-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بطاقة إحصائيات الاتحاد المصري لكرة السلة (EBF) من المباراة النهائية",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-super-cup-referees-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": "comp-super-cup",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> super-cup",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: كورة بلس: موقف اتحاد السلة من استقدام حكام أجانب",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-tanta-rifai54-results-2026-12-02",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "وصلنا من طنطا (2 ديسمبر 2026).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-tanta-university-basketball-league-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-u16-boys-misr-taamin-october-sayd-october-43-40-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منشور فريق مصر للتأمين أكتوبر",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-u20g-day1-2026-12-01",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأوليمبي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نتائج وترتيب الدورة المجمعة الأولى من سجلات منطقة الإسكندرية في Egy Basketball.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-2026-ahly-women-signings",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-wbla-2026-cairo-ahly-host",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: كورة بلس ، نظام المنافسة (فيبا) ، اكتمال الفرق المشاركة (فيبا) ، Sport News Africa ، GNB Sports Africa ، حتى 4 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-zamalek-pierre-jackson-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: بطولات: الزمالك يتوصل إلى اتفاق مع جاكسون",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-zamalek-sporting-76-52-murtabit-2026",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "الموقع الرسمي لنادي الزمالك",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-giza-results-2026-12-05",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (صيد الدقي، نيو جيزة، 6 أكتوبر) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-3x3-africa-cup-2026-egypt-final-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-raneem-elgedawy-celje-eurocup-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-allianz-super-league-2026-27-groups-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-3x3-africa-cup-2026-egypt-men-final-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-3x3-africa-cup-2026-egypt-women-quarterfinal-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-3x3-africa-cup-2026-men-final-result-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-3x3-africa-cup-2026-women-final-result-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14-finals-petrojet-telecom-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [
+        "c-u14-boys",
+        "s-cairo-u14"
+      ],
+      "hashtags": [],
+      "sourceNote": "صفحة Cairo Basketball على فيسبوك، منشور 6 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14-finals-ahly-shams-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (القاهرة، الأهلي، الشمس) — left unlinked"
+      ],
+      "entityLinks": [
+        "c-u14-boys",
+        "s-cairo-u14"
+      ],
+      "hashtags": [],
+      "sourceNote": "الجدول الرسمي لنهائيات منطقة القاهرة لكرة السلة، موسم 2026/2027، منشور صفحة Cairo Basketball يوم 6 ديسمبر 2026.",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u14-placement-roundup-2026-12-06",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [
+        "c-u14-boys"
+      ],
+      "hashtags": [],
+      "sourceNote": "نتائج وترتيب من سجلات المنافسات الرسمية على الموقع.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-tanta-university-league-2026-12-07",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نص الخبر كما ورد إلينا.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-ahly-cairo-u14g-champion-2026-12-07",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-wbla-2026-draw-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (الجزيرة، القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: ivoire.ci — القرعة أُجريت الاثنين 7 ديسمبر في الأمانة العامة لفيبا (8 ديسمبر 2026) ، فيبا — جدول مباريات WBLA 2026 ، فيبا — صفحة البطولة ، فيبا — نظام المنافسة ، فيبا — اكتمال الفرق الـ12 ، سبورت نيوز أفريقيا — بيان موعد القرعة (نُشر قبل إجرائها) .",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-allianz-premier-men-2026-27-format-2026-12-08",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "البوستر المعلن لمجموعات دوري الممتاز رجال — الاتحاد المصري لكرة السلة",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-alex-u14g-placement-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c69",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «الجهاد»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منطقة الإسكندرية لكرة السلة، النتائج المسجلة في جدول البطولة على الموقع.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-alex-u16g-pre-round1-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c39",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «الأوليمبي»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منطقة الإسكندرية لكرة السلة، النتائج المسجلة في جدول البطولة على الموقع.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-alex-u18b-cluster1-day1-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الجياد) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منطقة الإسكندرية لكرة السلة، النتائج المسجلة في جدول البطولة على الموقع.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-alex-u20g-cluster1-2026-12-03",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "منطقة الإسكندرية لكرة السلة، النتائج المسجلة في جدول البطولة على الموقع.",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-wbla-2026-draw-groups",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المصادر: فيبا — جدول مباريات WBLA 2026 ، فيبا — صفحة البطولة ، فيبا — نظام المنافسة ، كورة بلس — مجموعات بطولة إفريقيا للأندية سيدات (8 ديسمبر 2026) ، 3alTrack — مجموعات الدوري الأفريقي للسيدات (8 ديسمبر 2026) ، Sport Ivoire ، EC Sport .",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-matchday-alexandria-u20g-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الاتحاد السكندري، الأوليمبي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جداول ونتائج Egy Basketball 2026/2027",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-matchday-cairo-u20-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (الجزيرة، القاهرة، الأهلي، الجيش) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جداول ونتائج Egy Basketball 2026/2027",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-matchday-giza-u18-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جداول ونتائج Egy Basketball 2026/2027",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-matchday-sharqia-u16g-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c144",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «أبو كبير»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جداول ونتائج Egy Basketball 2026/2027",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-matchday-dakahlia-u16-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c316",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «جزيرة الورد»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جداول ونتائج Egy Basketball 2026/2027",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-matchday-suez-u14g-2026-12-09",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-c330",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «منتخب السويس»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "جداول ونتائج Egy Basketball 2026/2027",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-petrojet-cairo-premier-final-2026-12-10",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (القاهرة، الجيش) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-giza-women-first-division-final-2026-12-11",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (صيد الدقي، نيو جيزة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "إعلان منطقة الجيزة لكرة السلة 11 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-alahly-cnss-2026-12-11",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "multiple clubs mentioned (القاهرة، الأهلي) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": "المصادر: تقرير القاهرة 24 (11 ديسمبر 2026، 9:54 م) ، و صفحة المباراة على الموقع ، والشيت الرسمي على صفحة المباراة الرسمية .",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-giza-men-first-division-champion-2026-12-12",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (صيد الدقي، نيو جيزة، 6 أكتوبر) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "تقارير الملعب 9 ديسمبر وفاصل نيوز 10 ديسمبر 2026",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-first-women-round8-2026-12-12",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": "comp-first-women",
+      "clubId": "club-c209",
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> first-women",
+        "unique club mention «القناة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-cairo-u18g-superfinal-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-premier-b-women-week10-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": "comp-premier-b-women",
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> premier-b-women"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-cfm-kpa-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": "بوكس سكور المباراة على موقع الاتحاد الدولي لكرة السلة (FIBA) وصفحة المباراة الرسمية للبطولة. / Fonte: FIBA (caixa de resultados oficial).",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-giza-u14-boys-final-awards-2026-12-14",
+      "wasExisting": true,
+      "categoryId": "news-cat-youth",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [
+        "multiple clubs mentioned (صيد الدقي، نيو جيزة) — left unlinked"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-wbla-ahly-fba-video-2026-12-14",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#بطولة_إفريقيا_للأندية_سيدات",
+        "#كرة_السلة",
+        "#مصر",
+        "#مصر",
+        "#الكونغو_الديمقراطية",
+        "#كوت_ديفوار",
+        "#مالاوي",
+        "#موزمبيق",
+        "#غينيا",
+        "#كينيا",
+        "#رواندا",
+        "#أنجولا",
+        "#الكاميرون",
+        "#نيجيريا"
+      ],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-wbla-primeiro-mfm-2026-12-14",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [
+        "#WBLA2026",
+        "#كرة_السلة_سيدات",
+        "#إم_إف_إم_كوينز",
+        "#بريميرو_دي_أجوستو",
+        "#المجموعة_الثالثة"
+      ],
+      "sourceNote": "صفحة المباراة الرسمية على فيبا (14 ديسمبر 2026).",
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-alex-open-courts-postponed-2026-12-04",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-news-wbla-cfm-kpa-2026-12-13",
+      "wasExisting": true,
+      "categoryId": "news-cat-international",
+      "competitionId": "comp-wbla-2026",
+      "clubId": "club-cairo-sporting-club",
+      "teamId": null,
+      "evidence": [
+        "slug keyword -> wbla-2026",
+        "unique club mention «القاهرة»"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "بوكس سكور المباراة على موقع الاتحاد الدولي لكرة السلة (FIBA) وصفحة المباراة الرسمية للبطولة. / Fonte: FIBA (caixa de resultados oficial).",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-zamalek-super-cup-champion-2026-12-14",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": "comp-super-cup",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> super-cup",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نص من صاحب الموقع",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-mohamed-salim-soly-zamalek-super-cup-2026-12-14",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": "comp-super-cup",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> super-cup",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "نص من صاحب الموقع",
+      "hasImage": true,
+      "hasDatePublished": false
+    },
+    {
+      "slug": "news-zamalek-super-cup-numbers-2026-12-15",
+      "wasExisting": true,
+      "categoryId": "news-cat-results",
+      "competitionId": "comp-super-cup",
+      "clubId": "club-al-ahly-club",
+      "teamId": "super-cup--t-al-ahly",
+      "evidence": [
+        "slug keyword -> super-cup",
+        "unique club mention «الأهلي»",
+        "club has exactly one team"
+      ],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": null,
+      "hasImage": true,
+      "hasDatePublished": true
+    },
+    {
+      "slug": "news-lebanon-world-cup-2027-qualification",
+      "wasExisting": true,
+      "categoryId": "news-cat-general",
+      "competitionId": null,
+      "clubId": null,
+      "teamId": null,
+      "evidence": [],
+      "entityLinks": [],
+      "hashtags": [],
+      "sourceNote": "المباراة: الدور الثاني من تصفيات آسيا وأوقيانوسيا، المجموعة F، مجمع نهاد نوفل الرياضي في زوق مكايل.",
+      "hasImage": true,
+      "hasDatePublished": true
+    }
+  ]
+}
