@@ -10,7 +10,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
     title: "سياسة الخصوصية",
-    description: "كيف تتعامل منصة Egypt Hoops مع بياناتك، وما الذي نعرضه عن اللاعبين، وكيف تطلب التصحيح أو الإخفاء.",
+    description: "كيف تتعامل منصة Egy Basketball مع بياناتك، وما الذي نعرضه عن اللاعبين، وكيف تطلب التصحيح أو الإخفاء.",
     path: routes.privacy,
 });
 
@@ -20,7 +20,7 @@ const sections: readonly LegalSection[] = [
     {
         title: "مقدمة",
         paragraphs: [
-            "تحترم منصة Egypt Hoops خصوصية زوّارها. توضّح هذه السياسة ما الذي نجمعه من بيانات عند استخدامك للموقع، وكيف نتعامل معه، وما هي حقوقك.",
+            "تحترم منصة Egy Basketball خصوصية زوّارها. توضّح هذه السياسة ما الذي نجمعه من بيانات عند استخدامك للموقع، وكيف نتعامل معه، وما هي حقوقك.",
         ],
     },
     {

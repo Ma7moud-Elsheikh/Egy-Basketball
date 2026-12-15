@@ -1,4 +1,4 @@
-# Egypt Hoops: Backend Handover
+# Egy Basketball: Backend Handover
 
 This document describes everything the backend needs to know to replace the mock data with a
 real implementation **without changing any page or component**.

@@ -1,4 +1,4 @@
-# Egypt Hoops
+# Egy Basketball
 
 Everything basketball in Egypt, in one place: tournaments, match schedules and results,
 live scores, venues with maps, teams, players and coaches.

@@ -12,7 +12,7 @@ export type FaqItem = {
 
 export const faqItems: readonly FaqItem[] = [
     {
-        question: "ما هي Egypt Hoops؟",
+        question: "ما هي Egy Basketball؟",
         answer: "منصة عربية تجمع معلومات كرة السلة المصرية في مكان واحد: المباريات والنتائج والترتيب والفرق واللاعبين والمدربين والملاعب والأخبار.",
         link: { label: "اقرأ المزيد عنا", href: routes.about },
     },

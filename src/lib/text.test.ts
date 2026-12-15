@@ -33,7 +33,7 @@ describe("normalizeSearchText", () => {
     });
 
     it("lowercases Latin letters and collapses whitespace", () => {
-        expect(normalizeSearchText("  EGYPT   Hoops ")).toBe("egypt hoops");
+        expect(normalizeSearchText("  EGY   Basketball ")).toBe("egy basketball");
     });
 
     it("keeps different words different", () => {

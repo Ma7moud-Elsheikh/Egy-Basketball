@@ -23,7 +23,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 export const metadata: Metadata = buildMetadata({
     title: "من نحن",
     description:
-        "Egypt Hoops منصة عربية تجمع أخبار كرة السلة المصرية في مكان واحد: المباريات والنتائج والترتيب والفرق واللاعبين والملاعب.",
+        "Egy Basketball منصة عربية تجمع أخبار كرة السلة المصرية في مكان واحد: المباريات والنتائج والترتيب والفرق واللاعبين والملاعب.",
     path: routes.about,
 });
 
@@ -111,7 +111,7 @@ export default function AboutPage() {
                 <SectionHeading id="about-platform" title="عن المنصة" />
                 <div className="mt-4 flex max-w-3xl flex-col gap-4 leading-8 text-ink-soft">
                     <p>
-                        <span lang="en">Egypt Hoops</span> منصة تهدف إلى جمع معلومات كرة السلة في مصر في
+                        <span lang="en">Egy Basketball</span> منصة تهدف إلى جمع معلومات كرة السلة في مصر في
                         مكان واحد منظّم وسهل، حتى يجد الجمهور واللاعبون والأندية والمدربون ما
                         يحتاجونه من غير البحث في مصادر متفرقة.
                     </p>

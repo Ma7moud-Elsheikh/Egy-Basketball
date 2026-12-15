@@ -12,7 +12,7 @@ import { breadcrumbJsonLd, type JsonLdObject } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
     title: "الأسئلة الشائعة",
-    description: "إجابات عن أكثر الأسئلة شيوعاً حول منصة Egypt Hoops: البطولات والنتائج والترتيب وبيانات اللاعبين.",
+    description: "إجابات عن أكثر الأسئلة شيوعاً حول منصة Egy Basketball: البطولات والنتائج والترتيب وبيانات اللاعبين.",
     path: routes.faq,
 });
 

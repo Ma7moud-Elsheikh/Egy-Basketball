@@ -21,7 +21,7 @@ function resolveSiteUrl(): string {
 }
 
 export const siteConfig = {
-    name: "Egypt Hoops",
+    name: "Egy Basketball",
     taglineEn: "Everything Basketball in Egypt",
     taglineAr: "كل ما يخص كرة السلة المصرية في مكان واحد",
     // Decorative hero slogan. It is drawn by src/components/home/hero-slogan.tsx.
@@ -61,6 +61,12 @@ export const siteConfig = {
         phone: null as string | null,
         whatsapp: null as string | null,
     },
+
+    // The client's WhatsApp channel. Deliberately null and not rendered anywhere:
+    // the project has not been presented to the client yet. Fill this in only
+    // after he accepts the project and gives permission to link his channel.
+    whatsappChannelUrl: null as string | null,
+
 
     // Social links. Left empty on purpose: the real URLs must come from the client.
     socialLinks: [] as ReadonlyArray<{

@@ -10,7 +10,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
     title: "الشروط والأحكام",
-    description: "شروط استخدام موقع Egypt Hoops: الاستخدام المقبول، ودقة المعلومات، والملكية الفكرية.",
+    description: "شروط استخدام موقع Egy Basketball: الاستخدام المقبول، ودقة المعلومات، والملكية الفكرية.",
     path: routes.terms,
 });
 
@@ -19,7 +19,7 @@ const sections: readonly LegalSection[] = [
     {
         title: "القبول",
         paragraphs: [
-            "باستخدامك موقع Egypt Hoops فإنك توافق على هذه الشروط. إذا لم توافق عليها فنرجو عدم استخدام الموقع.",
+            "باستخدامك موقع Egy Basketball فإنك توافق على هذه الشروط. إذا لم توافق عليها فنرجو عدم استخدام الموقع.",
         ],
     },
     {

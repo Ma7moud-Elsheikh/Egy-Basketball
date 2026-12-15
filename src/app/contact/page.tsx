@@ -15,7 +15,7 @@ import { breadcrumbJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = buildMetadata({
     title: "تواصل معنا",
-    description: "تواصل مع فريق Egypt Hoops لتصحيح معلومة أو اقتراح تحسين أو الإبلاغ عن مشكلة.",
+    description: "تواصل مع فريق Egy Basketball لتصحيح معلومة أو اقتراح تحسين أو الإبلاغ عن مشكلة.",
     path: routes.contact,
 });
 
