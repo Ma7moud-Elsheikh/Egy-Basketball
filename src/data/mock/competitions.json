@@ -1,0 +1,32 @@
+[
+    {
+        "id": "comp-main",
+        "slug": "cairo-u18-girls",
+        "name": "بطولة القاهرة لكرة السلة - تحت 18 سنة بنات",
+        "gender": "female",
+        "ageGroup": { "code": "u18", "label": "تحت 18 سنة" },
+        "governorateId": "gov-cairo",
+        "logoUrl": null,
+        "description": "وصف تجريبي للبطولة."
+    },
+    {
+        "id": "comp-u16",
+        "slug": "test-u16-girls",
+        "name": "بطولة تجريبية - تحت 16 سنة بنات",
+        "gender": "female",
+        "ageGroup": { "code": "u16", "label": "تحت 16 سنة" },
+        "governorateId": "gov-cairo",
+        "logoUrl": null,
+        "description": null
+    },
+    {
+        "id": "comp-boys-u18",
+        "slug": "test-u18-boys",
+        "name": "بطولة تجريبية - تحت 18 سنة بنين",
+        "gender": "male",
+        "ageGroup": { "code": "u18", "label": "تحت 18 سنة" },
+        "governorateId": "gov-giza",
+        "logoUrl": null,
+        "description": null
+    }
+]

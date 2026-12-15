@@ -1,0 +1,34 @@
+[
+    {
+        "id": "season-main",
+        "competitionId": "comp-main",
+        "label": "2026/2027",
+        "startDate": null,
+        "endDate": null,
+        "isCurrent": true
+    },
+    {
+        "id": "season-main-prev",
+        "competitionId": "comp-main",
+        "label": "2025/2026",
+        "startDate": null,
+        "endDate": null,
+        "isCurrent": false
+    },
+    {
+        "id": "season-u16",
+        "competitionId": "comp-u16",
+        "label": "2026/2027",
+        "startDate": null,
+        "endDate": null,
+        "isCurrent": true
+    },
+    {
+        "id": "season-boys-u18",
+        "competitionId": "comp-boys-u18",
+        "label": "2026/2027",
+        "startDate": null,
+        "endDate": null,
+        "isCurrent": true
+    }
+]

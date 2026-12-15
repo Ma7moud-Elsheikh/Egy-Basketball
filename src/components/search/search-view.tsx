@@ -1,0 +1,241 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { MatchCard } from "@/components/matches/match-card";
+import { NewsCard } from "@/components/news/news-card";
+import { CoachList } from "@/components/coaches/coach-list";
+import { PlayerList } from "@/components/players/player-list";
+import { TeamCard } from "@/components/teams/team-card";
+import { SearchIcon, TrophyIcon } from "@/components/ui/icons";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
+import { VenueCard } from "@/components/venues/venue-card";
+import { searchAll } from "@/lib/data";
+import { genderLabels } from "@/lib/labels";
+import { firstParam, type SearchParams } from "@/lib/params";
+import { routes } from "@/lib/routes";
+import { normalizeSearchText } from "@/lib/text";
+import { buildHref } from "@/lib/url";
+import { SearchForm } from "./search-form";
+
+// Results shown per type. Each section links to its full list page when there are more.
+const LIMIT_PER_TYPE = 6;
+// Matches the minimum used by the data layer: shorter queries return nothing.
+const MIN_QUERY_LENGTH = 2;
+// A very long query is cut, so a strange request cannot slow the search down.
+const MAX_QUERY_LENGTH = 100;
+
+type ResultSectionProps = {
+    id: string;
+    title: string;
+    /** Link to the full list page. Omit it for types that have no text search page. */
+    viewAllHref?: string;
+    children: ReactNode;
+};
+
+function ResultSection({ id, title, viewAllHref, children }: ResultSectionProps) {
+    return (
+        <section aria-labelledby={id} className="mt-10">
+            <SectionHeading
+                id={id}
+                title={title}
+                href={viewAllHref}
+                linkLabel="عرض كل النتائج"
+            />
+            <div className="mt-4">{children}</div>
+        </section>
+    );
+}
+
+// Content of the search page. It reads the URL, so the page wraps it in <Suspense>.
+// PRIVACY: searchAll only searches public players, so hidden ones can never show up here.
+export async function SearchView({ searchParams }: { searchParams: Promise<SearchParams> }) {
+    const params = await searchParams;
+    const query = firstParam(params.q)?.slice(0, MAX_QUERY_LENGTH);
+
+    // A new key resets the field after every navigation
+    const form = <SearchForm key={query ?? ""} query={query} />;
+
+    if (!query) {
+        return (
+            <>
+                {form}
+                <EmptyState
+                    className="mt-8"
+                    icon={<SearchIcon className="size-7" />}
+                    title="ابدأ البحث"
+                    description="اكتب اسم فريق أو لاعب أو مدرب أو بطولة أو ملعب أو خبر."
+                />
+            </>
+        );
+    }
+
+    if (normalizeSearchText(query).length < MIN_QUERY_LENGTH) {
+        return (
+            <>
+                {form}
+                <EmptyState
+                    className="mt-8"
+                    icon={<SearchIcon className="size-7" />}
+                    title="اكتب حرفين على الأقل"
+                    description="كلمة البحث قصيرة جداً. اكتب حرفين أو أكثر."
+                />
+            </>
+        );
+    }
+
+    const results = await searchAll(query, LIMIT_PER_TYPE);
+
+    const total =
+        results.teams.length +
+        results.competitions.length +
+        results.players.length +
+        results.coaches.length +
+        results.venues.length +
+        results.matches.length +
+        results.news.length;
+
+    if (total === 0) {
+        return (
+            <>
+                {form}
+                <EmptyState
+                    className="mt-8"
+                    icon={<SearchIcon className="size-7" />}
+                    title={`لا توجد نتائج لـ «${query}»`}
+                    description="جرّب كلمات أخرى، أو اكتب جزءاً من الاسم، أو تأكد من كتابة الكلمة."
+                />
+            </>
+        );
+    }
+
+    return (
+        <>
+            {form}
+            <p className="mt-6 text-ink-muted">
+                نتائج البحث عن «<span className="font-medium text-ink">{query}</span>»
+            </p>
+
+            {results.teams.length > 0 ? (
+                <ResultSection
+                    id="search-teams"
+                    title="الفرق"
+                    viewAllHref={buildHref(routes.teams, { q: query })}
+                >
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {results.teams.map((team) => (
+                            <li key={team.id}>
+                                <TeamCard team={team} />
+                            </li>
+                        ))}
+                    </ul>
+                </ResultSection>
+            ) : null}
+
+            {results.competitions.length > 0 ? (
+                <ResultSection id="search-competitions" title="البطولات">
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                        {results.competitions.map((competition) => (
+                            <li key={competition.id}>
+                                <Link
+                                    href={routes.competition(competition.slug)}
+                                    className="surface-solid rounded-card flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
+                                >
+                                    <span
+                                        aria-hidden="true"
+                                        className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
+                                    >
+                                        <TrophyIcon className="size-6" />
+                                    </span>
+                                    <span className="min-w-0">
+                                        <span className="block truncate font-bold">
+                                            {competition.name}
+                                        </span>
+                                        <span className="block truncate text-sm text-ink-muted">
+                                            {competition.ageGroup.label} ·{" "}
+                                            {genderLabels[competition.gender]}
+                                        </span>
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </ResultSection>
+            ) : null}
+
+            {results.players.length > 0 ? (
+                <ResultSection
+                    id="search-players"
+                    title="اللاعبين"
+                    viewAllHref={buildHref(routes.players, { q: query })}
+                >
+                    <PlayerList players={results.players} showTeam />
+                </ResultSection>
+            ) : null}
+
+            {results.coaches.length > 0 ? (
+                <ResultSection
+                    id="search-coaches"
+                    title="المدربين"
+                    viewAllHref={buildHref(routes.coaches, { q: query })}
+                >
+                    <CoachList coaches={results.coaches} showTeam />
+                </ResultSection>
+            ) : null}
+
+            {results.venues.length > 0 ? (
+                <ResultSection
+                    id="search-venues"
+                    title="الملاعب"
+                    viewAllHref={buildHref(routes.venues, { q: query })}
+                >
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {results.venues.map((venue) => (
+                            <li key={venue.id}>
+                                <VenueCard venue={venue} />
+                            </li>
+                        ))}
+                    </ul>
+                </ResultSection>
+            ) : null}
+
+            {results.matches.length > 0 ? (
+                <ResultSection id="search-matches" title="المباريات">
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {results.matches.map((match) => (
+                            <MatchCard key={match.id} match={match} />
+                        ))}
+                    </div>
+                </ResultSection>
+            ) : null}
+
+            {results.news.length > 0 ? (
+                <ResultSection
+                    id="search-news"
+                    title="الأخبار"
+                    viewAllHref={buildHref(routes.news, { q: query })}
+                >
+                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                        {results.news.map((article) => (
+                            <NewsCard key={article.id} article={article} />
+                        ))}
+                    </div>
+                </ResultSection>
+            ) : null}
+        </>
+    );
+}
+
+/** Loading placeholder with the same structure as the content above. */
+export function SearchSkeleton() {
+    return (
+        <div aria-hidden="true">
+            <Skeleton className="mt-6 h-28 w-full" />
+            <Skeleton className="mt-10 h-9 w-40" />
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <CardSkeleton lines={1} />
+                <CardSkeleton lines={1} />
+                <CardSkeleton lines={1} />
+            </div>
+        </div>
+    );
+}

@@ -1,0 +1,108 @@
+import { Stagger } from "@/components/motion/stagger";
+import { Button } from "@/components/ui/button";
+import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
+import { getVenues } from "@/lib/data";
+import { firstParam, intParam, type SearchParams } from "@/lib/params";
+import { routes } from "@/lib/routes";
+import { buildHref } from "@/lib/url";
+import { VenueCard } from "./venue-card";
+import { VenuesFilters } from "./venues-filters";
+
+const PAGE_SIZE = 24;
+// The data layer never returns more than 100 items per request.
+const MAX_LIMIT = 96;
+
+// Content of the venues page. It reads the URL, so the page wraps it in <Suspense>.
+export async function VenuesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
+    const params = await searchParams;
+
+    const query = firstParam(params.q);
+    const governorate = firstParam(params.governorate);
+    const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
+
+    const [page, everything] = await Promise.all([
+        getVenues({ query, governorateId: governorate }, { limit }),
+        getVenues({}, { limit: 100 }),
+    ]);
+
+    // Filter options come from ALL venues, so they do not disappear after filtering
+    const governorates = [
+        ...new Map(
+            everything.items.map((venue) => [venue.governorate.id, venue.governorate.name] as const),
+        ).entries(),
+    ]
+        .map(([value, label]) => ({ value, label }))
+        .sort((a, b) => a.label.localeCompare(b.label, "ar"));
+
+    const hasFilters = Boolean(query || governorate);
+    const canLoadMore = page.nextCursor !== null && limit < MAX_LIMIT;
+
+    return (
+        <>
+            <VenuesFilters
+                // A new key resets the fields after every navigation
+                key={`${query ?? ""}|${governorate ?? ""}`}
+                query={query}
+                governorate={governorate}
+                governorates={governorates}
+            />
+
+            {page.items.length === 0 ? (
+                <EmptyState
+                    className="mt-8"
+                    title={hasFilters ? "لا توجد ملاعب مطابقة" : "لا توجد ملاعب حالياً"}
+                    description={
+                        hasFilters
+                            ? "جرّب كلمات بحث أخرى أو امسح الفلاتر لعرض كل الملاعب."
+                            : "ستظهر الملاعب هنا فور إضافتها."
+                    }
+                    action={
+                        hasFilters ? (
+                            <Button href={routes.venues} variant="secondary">
+                                مسح الفلاتر
+                            </Button>
+                        ) : undefined
+                    }
+                />
+            ) : (
+                <Stagger as="ul" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {page.items.map((venue) => (
+                        <li key={venue.id}>
+                            <VenueCard venue={venue} />
+                        </li>
+                    ))}
+                </Stagger>
+            )}
+
+            {canLoadMore ? (
+                <div className="mt-10 flex justify-center">
+                    <Button
+                        href={buildHref(routes.venues, {
+                            q: query,
+                            governorate,
+                            limit: Math.min(limit + PAGE_SIZE, MAX_LIMIT),
+                        })}
+                        variant="secondary"
+                        scroll={false}
+                    >
+                        عرض المزيد
+                    </Button>
+                </div>
+            ) : null}
+        </>
+    );
+}
+
+/** Loading placeholder with the same structure as the content above. */
+export function VenuesSkeleton() {
+    return (
+        <div aria-hidden="true">
+            <Skeleton className="mt-6 h-28 w-full" />
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                <CardSkeleton lines={2} />
+                <CardSkeleton lines={2} />
+                <CardSkeleton lines={2} />
+            </div>
+        </div>
+    );
+}

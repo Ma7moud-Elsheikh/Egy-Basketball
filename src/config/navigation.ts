@@ -1,0 +1,33 @@
+import { routes } from "@/lib/routes";
+
+export type NavItem = {
+    label: string;
+    href: string;
+};
+
+// Main navigation, in the same order as the approved design.
+export const mainNav: readonly NavItem[] = [
+    { label: "الرئيسية", href: routes.home },
+    { label: "المباريات", href: routes.matches },
+    { label: "البطولات", href: routes.competitions },
+    { label: "الفرق", href: routes.teams },
+    { label: "اللاعبين", href: routes.players },
+    { label: "المدربين", href: routes.coaches },
+    { label: "الملاعب", href: routes.venues },
+];
+
+// Browse links: the main links plus the news page. Used by the footer and the mobile menu.
+export const footerNav: readonly NavItem[] = [...mainNav, { label: "الأخبار", href: routes.news }];
+
+// Information pages, shown in the footer.
+export const aboutNav: readonly NavItem[] = [
+    { label: "من نحن", href: routes.about },
+    { label: "الأسئلة الشائعة", href: routes.faq },
+    { label: "تواصل معنا", href: routes.contact },
+];
+
+// Legal pages, shown in the bottom bar of the footer.
+export const legalNav: readonly NavItem[] = [
+    { label: "سياسة الخصوصية", href: routes.privacy },
+    { label: "الشروط والأحكام", href: routes.terms },
+];

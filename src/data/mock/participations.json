@@ -1,0 +1,10 @@
+[
+    { "id": "part-1", "groupId": "group-a", "teamId": "team-1" },
+    { "id": "part-2", "groupId": "group-a", "teamId": "team-2" },
+    { "id": "part-3", "groupId": "group-a", "teamId": "team-3" },
+    { "id": "part-4", "groupId": "group-a", "teamId": "team-4" },
+    { "id": "part-5", "groupId": "group-b", "teamId": "team-5" },
+    { "id": "part-6", "groupId": "group-b", "teamId": "team-6" },
+    { "id": "part-7", "groupId": "group-b", "teamId": "team-7" },
+    { "id": "part-8", "groupId": "group-b", "teamId": "team-8" }
+]

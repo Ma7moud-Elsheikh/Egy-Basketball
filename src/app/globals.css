@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens for Egypt Hoops.
+ * `static` makes Tailwind emit every variable even when unused,
+ * so the full token set is always visible in the browser dev tools.
+ */
+@theme static {
+    /* Brand: dark navy scale */
+    --color-navy-950: #070d18;
+    --color-navy-900: #0b1220;
+    --color-navy-800: #121c2f;
+    --color-navy-700: #1b2842;
+
+    /* Brand: basketball orange, plus an amber accent for small highlights */
+    --color-brand: #f26a1b;
+    --color-brand-hover: #ff7a2f;
+    --color-amber: #ffb547;
+
+    /*
+     * Text on dark surfaces, in three levels so a page is not one flat gray:
+     * - ink: titles and names
+     * - ink-soft: descriptions and paragraphs
+     * - ink-muted: metadata such as dates and captions
+     */
+    --color-ink: #f4f7fb;
+    --color-ink-soft: #d3dbe8;
+    --color-ink-muted: #b0bcd0;
+
+    /* Match status: text color + translucent surface */
+    --color-status-scheduled: #86efac;
+    --color-status-scheduled-surface: rgb(34 197 94 / 0.15);
+    --color-status-live: #fca5a5;
+    --color-status-live-surface: rgb(239 68 68 / 0.18);
+    --color-status-finished: #cbd5e1;
+    --color-status-finished-surface: rgb(148 163 184 / 0.18);
+    --color-status-postponed: #fcd34d;
+    --color-status-postponed-surface: rgb(245 158 11 / 0.18);
+    --color-status-cancelled: #d1d5db;
+    --color-status-cancelled-surface: rgb(156 163 175 / 0.18);
+
+    /* Semantic radii */
+    --radius-chip: 0.5rem;
+    --radius-card: 0.75rem;
+    --radius-panel: 1rem;
+
+    /* Shadows */
+    --shadow-glass: 0 8px 32px rgb(0 0 0 / 0.35);
+}
+
+/*
+ * Font families.
+ * `inline` resolves the next/font CSS variables at the point of use.
+ * - sans: body text and UI
+ * - display: large Arabic headings
+ * - score: scoreboard numbers and the Latin wordmark
+ */
+@theme inline {
+    --font-sans: var(--font-cairo), system-ui, sans-serif;
+    --font-display: var(--font-lalezar), var(--font-cairo), system-ui, sans-serif;
+    --font-score: var(--font-oswald), var(--font-cairo), system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        color-scheme: dark;
+        background-color: var(--color-navy-900);
+        color: var(--color-ink);
+    }
+
+    /*
+     * Page background: navy at the top that warms up into dark ember orange toward the bottom,
+     * with soft glows. It is painted on the body, so it spans the whole page height.
+     */
+    body {
+        background-color: var(--color-navy-900);
+        background-image:
+            radial-gradient(70rem 42rem at 92% 0%, rgb(242 106 27 / 0.24), transparent 62%),
+            radial-gradient(55rem 40rem at 0% 38%, rgb(59 130 246 / 0.12), transparent 62%),
+            radial-gradient(60rem 44rem at 4% 70%, rgb(255 140 50 / 0.14), transparent 62%),
+            radial-gradient(70rem 40rem at 100% 100%, rgb(242 106 27 / 0.2), transparent 62%),
+            linear-gradient(180deg, #0b1220 0%, #0e1526 32%, #151222 62%, #1f1410 100%);
+    }
+
+    /*
+     * A grid without explicit columns gets ONE column that is allowed to shrink (minimum 0).
+     * Without this, a long unbreakable text can widen the column beyond the screen on phones.
+     * Classes such as `md:grid-cols-2` still override it.
+     */
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Visible keyboard focus on every interactive element */
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+
+    /*
+     * Pointer cursor for every clickable element.
+     * Tailwind v4 no longer sets this on buttons, so it is defined once here.
+     * Utility classes such as `cursor-default` still override these rules.
+     */
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    a[href],
+    summary,
+    select,
+    label[for],
+    input:is([type="button"], [type="submit"], [type="reset"], [type="checkbox"], [type="radio"]):not(:disabled) {
+        cursor: pointer;
+    }
+
+    /* Disabled controls must not look clickable */
+    button:disabled,
+    [aria-disabled="true"],
+    input:disabled {
+        cursor: not-allowed;
+    }
+}
+
+/*
+ * Glass surfaces.
+ * Text on glass must keep a 4.5:1 contrast ratio, so the tint stays strong.
+ * Use sparingly (header, hero tiles, a few cards): blur is costly on low-end phones.
+ * Long lists and tables should use `surface-solid` instead.
+ */
+@utility glass {
+    background-color: rgb(18 28 47 / 0.55);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: var(--shadow-glass);
+}
+
+@utility glass-strong {
+    background-color: rgb(11 18 32 / 0.75);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: var(--shadow-glass);
+}
+
+@utility surface-solid {
+    background-color: var(--color-navy-800);
+    border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+/* Fallback: solid surfaces when blur is unsupported or transparency is reduced */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    .glass-strong {
+        background-color: var(--color-navy-800);
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass,
+    .glass-strong {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background-color: var(--color-navy-800);
+    }
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

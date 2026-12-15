@@ -1,0 +1,67 @@
+[
+    {
+        "id": "news-1",
+        "slug": "test-news-1",
+        "title": "خبر تجريبي: انطلاق منافسات البطولة",
+        "excerpt": "ملخص تجريبي للخبر الأول لاختبار شكل كارت الأخبار في الصفحة الرئيسية.",
+        "body": "هذا نص تجريبي كامل للخبر الأول.\n\nيستخدم لاختبار صفحة الخبر وتنسيق الفقرات والمسافات.",
+        "categoryId": "cat-tournaments",
+        "imageUrl": null,
+        "publishedDayOffset": -2,
+        "publishedTime": "10:00",
+        "sourceName": null,
+        "sourceUrl": null
+    },
+    {
+        "id": "news-2",
+        "slug": "test-news-2",
+        "title": "خبر تجريبي: جدول مباريات الجولة الأولى",
+        "excerpt": "ملخص تجريبي لخبر قادم من مصدر خارجي مع رابط للمصدر.",
+        "body": null,
+        "categoryId": "cat-news",
+        "imageUrl": null,
+        "publishedDayOffset": -3,
+        "publishedTime": "14:30",
+        "sourceName": "مصدر تجريبي",
+        "sourceUrl": "https://example.com/news/2"
+    },
+    {
+        "id": "news-3",
+        "slug": "test-news-3",
+        "title": "خبر تجريبي: افتتاح ملعب جديد",
+        "excerpt": "ملخص تجريبي لخبر عن الملاعب لاختبار تصنيف الأخبار.",
+        "body": "نص تجريبي للخبر الثالث.",
+        "categoryId": "cat-venues",
+        "imageUrl": null,
+        "publishedDayOffset": -5,
+        "publishedTime": "09:15",
+        "sourceName": null,
+        "sourceUrl": null
+    },
+    {
+        "id": "news-4",
+        "slug": "test-news-4",
+        "title": "خبر تجريبي: تعديل مواعيد بعض المباريات",
+        "excerpt": "ملخص تجريبي لخبر خارجي آخر.",
+        "body": null,
+        "categoryId": "cat-news",
+        "imageUrl": null,
+        "publishedDayOffset": -8,
+        "publishedTime": "18:45",
+        "sourceName": "مصدر تجريبي",
+        "sourceUrl": "https://example.com/news/4"
+    },
+    {
+        "id": "news-5",
+        "slug": "test-news-5",
+        "title": "خبر تجريبي: نتائج الأسبوع الماضي",
+        "excerpt": "ملخص تجريبي لخبر عن النتائج.",
+        "body": "نص تجريبي للخبر الخامس.",
+        "categoryId": "cat-tournaments",
+        "imageUrl": null,
+        "publishedDayOffset": -10,
+        "publishedTime": "12:00",
+        "sourceName": null,
+        "sourceUrl": null
+    }
+]

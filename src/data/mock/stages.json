@@ -1,0 +1,10 @@
+[
+    {
+        "id": "stage-main-1",
+        "seasonId": "season-main",
+        "name": "دور المجموعات",
+        "type": "group_stage",
+        "order": 1,
+        "scoringRules": { "winPoints": 2, "lossPoints": 1 }
+    }
+]

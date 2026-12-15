@@ -1,0 +1,4 @@
+[
+    { "id": "group-a", "stageId": "stage-main-1", "name": "المجموعة الأولى", "order": 1 },
+    { "id": "group-b", "stageId": "stage-main-1", "name": "المجموعة الثانية", "order": 2 }
+]

@@ -1,0 +1,213 @@
+import type {
+    CoachFilters,
+    CoachProfile,
+    CoachView,
+    ID,
+    Page,
+    PageParams,
+    PlayerFilters,
+    PlayerProfile,
+    PlayerView,
+    Team,
+    TeamFilters,
+    TeamParticipation,
+    TeamParticipationView,
+    TeamView,
+} from "@/types";
+import { paginate } from "./paginate";
+import { compareNames, includesQuery } from "./query";
+import {
+    buildCoachView,
+    buildPlayerView,
+    buildTeamView,
+    coachAssignments,
+    competitionById,
+    groupById,
+    must,
+    participations,
+    publicRoster,
+    seasonById,
+    stageById,
+    teams,
+} from "./store";
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+function getParticipationContext(participation: TeamParticipation) {
+    const group = must(groupById, participation.groupId, "group");
+    const stage = must(stageById, group.stageId, "stage");
+    const season = must(seasonById, stage.seasonId, "season");
+    const competition = must(competitionById, season.competitionId, "competition");
+    return { group, stage, season, competition };
+}
+
+/** The season shown by default for a team: its current season, else its newest one. */
+function getDefaultSeasonId(teamId: ID): ID | null {
+    const teamSeasons = participations
+        .filter((participation) => participation.teamId === teamId)
+        .map((participation) => getParticipationContext(participation).season);
+
+    if (teamSeasons.length === 0) return null;
+
+    const current = teamSeasons.find((season) => season.isCurrent);
+    if (current) return current.id;
+
+    return [...teamSeasons].sort((a, b) => b.label.localeCompare(a.label))[0].id;
+}
+
+const byJerseyThenName = (a: PlayerView, b: PlayerView): number =>
+    (a.jerseyNumber ?? 999) - (b.jerseyNumber ?? 999) || compareNames(a.fullName, b.fullName);
+
+const bySeasonNewestFirst = <T extends { season: { label: string } }>(a: T, b: T): number =>
+    b.season.label.localeCompare(a.season.label);
+
+// ---------------------------------------------------------------------------
+// Teams
+// ---------------------------------------------------------------------------
+
+/** Lists teams, sorted by name. Competition, season and group filters use team participations. */
+export async function getTeams(
+    filters: TeamFilters = {},
+    page: PageParams = {},
+): Promise<Page<TeamView>> {
+    let allowedTeamIds: Set<ID> | null = null;
+
+    if (filters.competitionId || filters.seasonId || filters.groupId) {
+        allowedTeamIds = new Set(
+            participations
+                .filter((participation) => {
+                    const context = getParticipationContext(participation);
+                    return (
+                        (!filters.groupId || context.group.id === filters.groupId) &&
+                        (!filters.seasonId || context.season.id === filters.seasonId) &&
+                        (!filters.competitionId || context.competition.id === filters.competitionId)
+                    );
+                })
+                .map((participation) => participation.teamId),
+        );
+    }
+
+    const items = teams
+        .filter((team: Team) => allowedTeamIds === null || allowedTeamIds.has(team.id))
+        .map(buildTeamView)
+        .filter((team) => includesQuery(filters.query, team.name, team.shortName, team.club?.name))
+        .sort((a, b) => compareNames(a.name, b.name));
+
+    return paginate(items, page);
+}
+
+export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
+    const team = teams.find((item) => item.slug === slug);
+    return team ? buildTeamView(team) : null;
+}
+
+/** Every competition entry of a team (a team can play in several competitions and seasons). */
+export async function getTeamParticipations(teamId: ID): Promise<TeamParticipationView[]> {
+    return participations
+        .filter((participation) => participation.teamId === teamId)
+        .map((participation): TeamParticipationView => {
+            const { competition, season, stage, group } = getParticipationContext(participation);
+            return { id: participation.id, competition, season, stage, group };
+        })
+        .sort(
+            (a, b) =>
+                Number(b.season.isCurrent) - Number(a.season.isCurrent) ||
+                compareNames(a.competition.name, b.competition.name),
+        );
+}
+
+/** Public players of a team in one season (default: the team's current or newest season). */
+export async function getTeamRoster(teamId: ID, seasonId?: ID): Promise<PlayerView[]> {
+    const season = seasonId ?? getDefaultSeasonId(teamId);
+    if (!season) return [];
+
+    return publicRoster
+        .filter((entry) => entry.teamId === teamId && entry.seasonId === season)
+        .map(buildPlayerView)
+        .sort(byJerseyThenName);
+}
+
+/** Coaches of a team in one season (default: the team's current or newest season). */
+export async function getTeamCoaches(teamId: ID, seasonId?: ID): Promise<CoachView[]> {
+    const season = seasonId ?? getDefaultSeasonId(teamId);
+    if (!season) return [];
+
+    return coachAssignments
+        .filter((assignment) => assignment.teamId === teamId && assignment.seasonId === season)
+        .map(buildCoachView)
+        .sort(
+            (a, b) =>
+                Number(b.role === "head") - Number(a.role === "head") ||
+                compareNames(a.fullName, b.fullName),
+        );
+}
+
+// ---------------------------------------------------------------------------
+// Players (public only)
+// ---------------------------------------------------------------------------
+
+/** Lists public players, one row per team and season, sorted by name. */
+export async function getPlayers(
+    filters: PlayerFilters = {},
+    page: PageParams = {},
+): Promise<Page<PlayerView>> {
+    const items = publicRoster
+        .filter(
+            (entry) =>
+                (!filters.teamId || entry.teamId === filters.teamId) &&
+                (!filters.seasonId || entry.seasonId === filters.seasonId) &&
+                (!filters.position || entry.position === filters.position),
+        )
+        .map(buildPlayerView)
+        .filter((player) => includesQuery(filters.query, player.fullName, player.team.name))
+        .sort((a, b) => compareNames(a.fullName, b.fullName));
+
+    return paginate(items, page);
+}
+
+/** A public player across seasons. Returns null for unknown AND for non-public players. */
+export async function getPlayerProfile(personId: ID): Promise<PlayerProfile | null> {
+    const entries = publicRoster
+        .filter((entry) => entry.personId === personId)
+        .map(buildPlayerView)
+        .sort(bySeasonNewestFirst);
+
+    if (entries.length === 0) return null;
+
+    return { personId, fullName: entries[0].fullName, entries };
+}
+
+// ---------------------------------------------------------------------------
+// Coaches
+// ---------------------------------------------------------------------------
+
+/** Lists coach assignments, one row per team and season, sorted by name. */
+export async function getCoaches(
+    filters: CoachFilters = {},
+    page: PageParams = {},
+): Promise<Page<CoachView>> {
+    const items = coachAssignments
+        .filter(
+            (assignment) =>
+                (!filters.teamId || assignment.teamId === filters.teamId) &&
+                (!filters.seasonId || assignment.seasonId === filters.seasonId),
+        )
+        .map(buildCoachView)
+        .filter((coach) => includesQuery(filters.query, coach.fullName, coach.team.name))
+        .sort((a, b) => compareNames(a.fullName, b.fullName));
+
+    return paginate(items, page);
+}
+
+export async function getCoachProfile(personId: ID): Promise<CoachProfile | null> {
+    const assignments = coachAssignments
+        .filter((assignment) => assignment.personId === personId)
+        .map(buildCoachView)
+        .sort(bySeasonNewestFirst);
+
+    if (assignments.length === 0) return null;
+
+    return { personId, fullName: assignments[0].fullName, assignments };
+}

@@ -1,0 +1,10 @@
+[
+    { "id": "team-1", "slug": "test-team-1", "name": "فريق تجريبي 1", "shortName": "تجريبي 1", "clubId": "club-1", "logoUrl": null },
+    { "id": "team-2", "slug": "test-team-2", "name": "فريق تجريبي 2", "shortName": "تجريبي 2", "clubId": "club-2", "logoUrl": null },
+    { "id": "team-3", "slug": "test-team-3", "name": "فريق تجريبي 3", "shortName": "تجريبي 3", "clubId": "club-3", "logoUrl": null },
+    { "id": "team-4", "slug": "test-team-4", "name": "فريق تجريبي 4", "shortName": "تجريبي 4", "clubId": "club-4", "logoUrl": null },
+    { "id": "team-5", "slug": "test-team-5", "name": "فريق تجريبي 5", "shortName": "تجريبي 5", "clubId": "club-5", "logoUrl": null },
+    { "id": "team-6", "slug": "test-team-6", "name": "فريق تجريبي 6", "shortName": "تجريبي 6", "clubId": "club-6", "logoUrl": null },
+    { "id": "team-7", "slug": "test-team-7", "name": "فريق تجريبي 7", "shortName": "تجريبي 7", "clubId": null, "logoUrl": null },
+    { "id": "team-8", "slug": "test-team-8", "name": "فريق تجريبي 8", "shortName": "تجريبي 8", "clubId": null, "logoUrl": null }
+]

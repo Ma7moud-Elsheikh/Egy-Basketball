@@ -1,0 +1,116 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { buttonClasses } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { Skeleton } from "@/components/ui/states";
+import { getArticleBySlug, getLatestNews } from "@/lib/data";
+import { formatFullDate } from "@/lib/format";
+import { buildHref, getSafeExternalUrl } from "@/lib/url";
+import { routes } from "@/lib/routes";
+import { NewsCard, NewsImage } from "./news-card";
+
+// Content of the article page. It reads the route params, so the page wraps it in <Suspense>.
+//
+// The body is plain text, never HTML, so content from the backend cannot inject markup.
+// Paragraphs are separated by a blank line.
+export async function ArticleContent({ params }: { params: Promise<{ slug: string }> }) {
+    const { slug } = await params;
+
+    const article = await getArticleBySlug(slug);
+    if (!article) notFound();
+
+    // Only real web links are used: a bad link from the backend is ignored
+    const sourceUrl = getSafeExternalUrl(article.sourceUrl);
+    const paragraphs = article.body
+        ? article.body
+              .split(/\n{2,}/)
+              .map((paragraph) => paragraph.trim())
+              .filter(Boolean)
+        : [];
+
+    const related = (await getLatestNews(4)).filter((item) => item.id !== article.id).slice(0, 3);
+
+    return (
+        <>
+            <article>
+                <header>
+                    <Link
+                        href={buildHref(routes.news, { category: article.category.slug })}
+                        className="inline-flex rounded-chip bg-brand/15 px-3 py-1 text-sm font-bold text-brand transition-colors hover:bg-brand/25"
+                    >
+                        {article.category.name}
+                    </Link>
+                    <h1 className="font-display mt-4 text-3xl leading-tight sm:text-5xl">
+                        {article.title}
+                    </h1>
+                    <p className="mt-4 text-sm text-ink-muted">
+                        <time dateTime={article.publishedAt}>{formatFullDate(article.publishedAt)}</time>
+                        {article.sourceName ? ` · المصدر: ${article.sourceName}` : ""}
+                    </p>
+                </header>
+
+                <NewsImage article={article} className="mt-6 w-full" />
+
+                <p className="mt-6 text-lg leading-8">{article.excerpt}</p>
+
+                {paragraphs.length > 0 ? (
+                    <div className="mt-4 flex flex-col gap-4 leading-8 text-ink-muted">
+                        {paragraphs.map((paragraph, index) => (
+                            // Single line breaks inside a paragraph are kept
+                            <p key={index} className="whitespace-pre-line">
+                                {paragraph}
+                            </p>
+                        ))}
+                    </div>
+                ) : null}
+
+                {sourceUrl ? (
+                    <Card variant="solid" className="mt-8 flex flex-col gap-4 p-5">
+                        <p className="text-ink-muted">
+                            {paragraphs.length === 0
+                                ? "هذا الخبر منشور في مصدره الأصلي. يمكنك قراءته كاملاً من هناك."
+                                : "المصدر الأصلي لهذا الخبر:"}
+                        </p>
+                        <div>
+                            <a
+                                href={sourceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={buttonClasses("primary")}
+                            >
+                                قراءة الخبر على {article.sourceName ?? "المصدر"}
+                                <span className="sr-only"> (يفتح في تبويب جديد)</span>
+                            </a>
+                        </div>
+                    </Card>
+                ) : null}
+            </article>
+
+            {related.length > 0 ? (
+                <section aria-labelledby="related-news-title" className="mt-14">
+                    <SectionHeading id="related-news-title" title="أخبار أخرى" href={routes.news} />
+                    <div className="mt-4 grid gap-4 md:grid-cols-3">
+                        {related.map((item) => (
+                            <NewsCard key={item.id} article={item} />
+                        ))}
+                    </div>
+                </section>
+            ) : null}
+        </>
+    );
+}
+
+/** Loading placeholder with the same structure as the content above. */
+export function ArticleSkeleton() {
+    return (
+        <div aria-hidden="true">
+            <Skeleton className="h-8 w-24" />
+            <Skeleton className="mt-4 h-12 w-full" />
+            <Skeleton className="mt-4 h-5 w-1/3" />
+            <Skeleton className="mt-6 aspect-video w-full rounded-card" />
+            <Skeleton className="mt-6 h-6 w-full" />
+            <Skeleton className="mt-3 h-6 w-4/5" />
+        </div>
+    );
+}

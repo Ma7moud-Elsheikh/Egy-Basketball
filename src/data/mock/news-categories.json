@@ -1,0 +1,5 @@
+[
+    { "id": "cat-tournaments", "slug": "tournaments", "name": "بطولات" },
+    { "id": "cat-news", "slug": "news", "name": "أخبار" },
+    { "id": "cat-venues", "slug": "venues", "name": "ملاعب" }
+]

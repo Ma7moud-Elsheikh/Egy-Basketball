@@ -1,0 +1,10 @@
+[
+    { "id": "coach-1", "seasonId": "season-main", "teamId": "team-1", "personId": "person-c1", "role": "head" },
+    { "id": "coach-2", "seasonId": "season-main", "teamId": "team-2", "personId": "person-c2", "role": "head" },
+    { "id": "coach-3", "seasonId": "season-main", "teamId": "team-3", "personId": "person-c3", "role": "head" },
+    { "id": "coach-4", "seasonId": "season-main", "teamId": "team-4", "personId": "person-c4", "role": "head" },
+    { "id": "coach-5", "seasonId": "season-main", "teamId": "team-5", "personId": "person-c5", "role": "head" },
+    { "id": "coach-6", "seasonId": "season-main", "teamId": "team-6", "personId": "person-c6", "role": "head" },
+    { "id": "coach-7", "seasonId": "season-main", "teamId": "team-7", "personId": "person-c7", "role": "head" },
+    { "id": "coach-8", "seasonId": "season-main", "teamId": "team-8", "personId": "person-c8", "role": "head" }
+]

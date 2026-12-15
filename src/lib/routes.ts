@@ -1,0 +1,38 @@
+// Central route table. Use these helpers instead of hard-coded paths,
+// so every link in the app stays consistent and easy to change.
+
+// Encode dynamic segments so Arabic or special characters stay safe in URLs.
+const segment = (value: string): string => encodeURIComponent(value);
+
+export const routes = {
+    home: "/",
+
+    matches: "/matches",
+    match: (id: string) => `/matches/${segment(id)}`,
+
+    competitions: "/competitions",
+    competition: (slug: string) => `/competitions/${segment(slug)}`,
+
+    teams: "/teams",
+    team: (slug: string) => `/teams/${segment(slug)}`,
+
+    players: "/players",
+    player: (id: string) => `/players/${segment(id)}`,
+
+    coaches: "/coaches",
+    coach: (id: string) => `/coaches/${segment(id)}`,
+
+    venues: "/venues",
+    venue: (slug: string) => `/venues/${segment(slug)}`,
+
+    news: "/news",
+    article: (slug: string) => `/news/${segment(slug)}`,
+
+    search: "/search",
+
+    about: "/about",
+    contact: "/contact",
+    faq: "/faq",
+    privacy: "/privacy",
+    terms: "/terms",
+} as const;

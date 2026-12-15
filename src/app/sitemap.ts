@@ -1,0 +1,37 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
+import { getSitemapEntries } from "@/lib/data";
+import { routes } from "@/lib/routes";
+import { absoluteUrl } from "@/lib/seo";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+    const entries = await getSitemapEntries();
+
+    const paths: string[] = [
+        routes.home,
+        routes.matches,
+        routes.competitions,
+        routes.teams,
+        // Player pages stay out of the sitemap until the client approves indexing them
+        ...(siteConfig.seo.indexPlayerPages ? [routes.players] : []),
+        routes.coaches,
+        routes.venues,
+        routes.news,
+        routes.about,
+        routes.contact,
+        routes.faq,
+        routes.privacy,
+        routes.terms,
+        ...entries.competitions.map((slug) => routes.competition(slug)),
+        ...entries.teams.map((slug) => routes.team(slug)),
+        ...(siteConfig.seo.indexPlayerPages
+            ? entries.players.map((id) => routes.player(id))
+            : []),
+        ...entries.coaches.map((id) => routes.coach(id)),
+        ...entries.venues.map((slug) => routes.venue(slug)),
+        ...entries.matches.map((id) => routes.match(id)),
+        ...entries.news.map((slug) => routes.article(slug)),
+    ];
+
+    return paths.map((path) => ({ url: absoluteUrl(path) }));
+}
