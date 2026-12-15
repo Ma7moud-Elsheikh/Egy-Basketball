@@ -6445,5 +6445,1205 @@
     ],
     "linkedStageId": null,
     "sourcePath": "/p/st-275.html"
+  },
+  {
+    "id": "stage-b3-c-u10-boys",
+    "seasonId": "season-src-407b008a",
+    "name": "مباريات القاهرة تحت 10 (أولاد) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u10-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u10-girls",
+    "seasonId": "season-src-8c48cc29",
+    "name": "مباريات القاهرة تحت 10 (بنات) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u10-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u11-boys",
+    "seasonId": "season-src-8a5c7d69",
+    "name": "مباريات القاهرة تحت 11 (أولاد) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u11-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u11-girls",
+    "seasonId": "season-src-44cbde10",
+    "name": "مباريات القاهرة تحت 11 (بنات) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u11-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u12-boys",
+    "seasonId": "season-src-2cf564af",
+    "name": "مباريات القاهرة تحت 12 (أولاد) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u12-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u12-girls",
+    "seasonId": "season-src-5a25895d",
+    "name": "مباريات القاهرة تحت 12 (بنات) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u12-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u13-boys",
+    "seasonId": "season-src-764dc4f6",
+    "name": "مباريات القاهرة تحت 13 (أولاد) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u13-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u13-girls",
+    "seasonId": "season-src-bd8ed3ac",
+    "name": "مباريات القاهرة تحت 13 (بنات) - مباريات فقط",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u13-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u14-boys",
+    "seasonId": "season-b3-0532f409",
+    "name": "جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026 والنتائج الكاملة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u14-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u14-girls",
+    "seasonId": "season-b3-3101c5bd",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئات تحت 14 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u14-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u16-boys",
+    "seasonId": "season-b3-96528ef4",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئين تحت 16 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u16-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u16-girls",
+    "seasonId": "season-b3-bf8d94bc",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئات تحت 16 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u16-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u16b-semifinal",
+    "seasonId": "season-b3-d2ad55a3",
+    "name": "الدور قبل النهائي — منطقة القاهرة ناشئين تحت 16 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u16b-semifinal.html"
+  },
+  {
+    "id": "stage-b3-c-u18-boys",
+    "seasonId": "season-b3-11cc4d87",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئين تحت 18 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u18-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u18-girls",
+    "seasonId": "season-b3-5bbe0ffa",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئات تحت 18 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u18-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u20-boys",
+    "seasonId": "season-b3-499bda45",
+    "name": "نتائج وترتيب بطولة القاهرة شباب تحت 20 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u20-boys.html"
+  },
+  {
+    "id": "stage-b3-c-u20-girls",
+    "seasonId": "season-b3-fa0f1bfa",
+    "name": "نتائج وترتيب بطولة القاهرة شابات تحت 20 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u20-girls.html"
+  },
+  {
+    "id": "stage-b3-c-u8-u9",
+    "seasonId": "season-src-8a7a59da",
+    "name": "مهرجان تحت 8 و9 سنة أولاد وبنات - منطقة القاهرة",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/c-u8-u9.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-final-u14-boys",
+    "seasonId": "season-src-2fb88fb8",
+    "name": "بطولة الإسكندرية ناشئين تحت 14 سنة — الموسم خلص",
+    "type": "group_stage",
+    "order": 8,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-final-u14-boys.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-final-u18-boys",
+    "seasonId": "season-src-7ea57efc",
+    "name": "بطولة الإسكندرية ناشئين تحت 18 سنة — الموسم خلص",
+    "type": "group_stage",
+    "order": 10,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-final-u18-boys.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-final-u20-girls",
+    "seasonId": "season-src-30deb565",
+    "name": "بطولة الإسكندرية شابات تحت 20 سنة — الموسم خلص",
+    "type": "group_stage",
+    "order": 5,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-final-u20-girls.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-first-men",
+    "seasonId": "season-src-cc0c6c6f",
+    "name": "بطولة الإسكندرية الدرجة الأولى رجال",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-first-men.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-first-women",
+    "seasonId": "season-src-be311714",
+    "name": "بطولة الإسكندرية الدرجة الأولى سيدات",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-first-women.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-u14",
+    "seasonId": "season-b3-8670a482",
+    "name": "الإسكندرية: تحت 14 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-u14.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-u16",
+    "seasonId": "season-b3-158cbe98",
+    "name": "الإسكندرية: تحت 16 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-u16.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-u18",
+    "seasonId": "season-b3-8d7d161e",
+    "name": "الإسكندرية: تحت 18 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-u18.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-u18g",
+    "seasonId": "season-b3-cfd82780",
+    "name": "نهائيات بطولة الإسكندرية ناشئات تحت 18 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-u18g.html"
+  },
+  {
+    "id": "stage-b3-s-alexandria-u20",
+    "seasonId": "season-b3-e0fedd68",
+    "name": "الإسكندرية: تحت 20 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-u20.html"
+  },
+  {
+    "id": "stage-b3-s-beheira-u14",
+    "seasonId": "season-b3-df5ae490",
+    "name": "منطقة البحيرة: تحت 14 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-beheira-u14.html"
+  },
+  {
+    "id": "stage-b3-s-beheira-u16",
+    "seasonId": "season-b3-69f86a1f",
+    "name": "منطقة البحيرة: تحت 16 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-beheira-u16.html"
+  },
+  {
+    "id": "stage-b3-s-beheira-u18",
+    "seasonId": "season-b3-5497c46c",
+    "name": "منطقة البحيرة: تحت 18 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-beheira-u18.html"
+  },
+  {
+    "id": "stage-b3-s-beheira-u20",
+    "seasonId": "season-b3-67147510",
+    "name": "منطقة البحيرة: تحت 20 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-beheira-u20.html"
+  },
+  {
+    "id": "stage-b3-s-cairo-u14",
+    "seasonId": "season-b3-dac200d3",
+    "name": "جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026: نتائج كل يوم والمجموعتين",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-cairo-u14.html"
+  },
+  {
+    "id": "stage-b3-s-cairo-u14g",
+    "seasonId": "season-b3-d80fb201",
+    "name": "ترتيب نهائيات دوري السوبر ناشئات تحت 14 سنة: المراكز 1-4 والمراكز 5-8",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-cairo-u14g.html"
+  },
+  {
+    "id": "stage-b3-s-cairo-u16",
+    "seasonId": "season-b3-b88d5470",
+    "name": "القاهرة: تحت 16 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-cairo-u16.html"
+  },
+  {
+    "id": "stage-b3-s-cairo-u18",
+    "seasonId": "season-b3-8619868b",
+    "name": "القاهرة: تحت 18 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-cairo-u18.html"
+  },
+  {
+    "id": "stage-b3-s-cairo-u20",
+    "seasonId": "season-b3-4bb2062d",
+    "name": "القاهرة: تحت 20 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-cairo-u20.html"
+  },
+  {
+    "id": "stage-b3-s-giza-u14",
+    "seasonId": "season-b3-8ae138fd",
+    "name": "منطقة الجيزة: تحت 14 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-giza-u14.html"
+  },
+  {
+    "id": "stage-b3-s-giza-u16",
+    "seasonId": "season-b3-b68a314b",
+    "name": "منطقة الجيزة: تحت 16 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-giza-u16.html"
+  },
+  {
+    "id": "stage-b3-s-giza-u18",
+    "seasonId": "season-b3-3d0cc8b5",
+    "name": "منطقة الجيزة: تحت 18 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-giza-u18.html"
+  },
+  {
+    "id": "stage-b3-s-giza-u20",
+    "seasonId": "season-b3-450f3c59",
+    "name": "منطقة الجيزة: تحت 20 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-giza-u20.html"
+  },
+  {
+    "id": "stage-b3-s-portsaid-u14",
+    "seasonId": "season-b3-99d5a8ab",
+    "name": "منطقة بورسعيد: تحت 14 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-portsaid-u14.html"
+  },
+  {
+    "id": "stage-b3-s-portsaid-u16",
+    "seasonId": "season-b3-c59fc21e",
+    "name": "منطقة بورسعيد: تحت 16 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-portsaid-u16.html"
+  },
+  {
+    "id": "stage-b3-s-portsaid-u18",
+    "seasonId": "season-b3-6fd013a1",
+    "name": "منطقة بورسعيد: تحت 18 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-portsaid-u18.html"
+  },
+  {
+    "id": "stage-b3-s-portsaid-u20",
+    "seasonId": "season-b3-f4f0d5e4",
+    "name": "منطقة بورسعيد: تحت 20 سنة",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-portsaid-u20.html"
+  },
+  {
+    "id": "stage-b3-s-premier-b-women",
+    "seasonId": "season-b3-e74d6eb1",
+    "name": "دوري الممتاز ب سيدات",
+    "type": "group_stage",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-premier-b-women.html"
+  },
+  {
+    "id": "stage-b3-s-sharqia-u14",
+    "seasonId": "season-b3-dd101358",
+    "name": "منطقة الشرقية: تحت 14 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-sharqia-u14.html"
+  },
+  {
+    "id": "stage-b3-s-sharqia-u16",
+    "seasonId": "season-b3-b93a7065",
+    "name": "منطقة الشرقية: تحت 16 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-sharqia-u16.html"
+  },
+  {
+    "id": "stage-b3-s-sharqia-u18",
+    "seasonId": "season-b3-57072c35",
+    "name": "منطقة الشرقية: تحت 18 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-sharqia-u18.html"
+  },
+  {
+    "id": "stage-b3-s-sharqia-u20",
+    "seasonId": "season-b3-35842fb8",
+    "name": "منطقة الشرقية: تحت 20 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-sharqia-u20.html"
   }
 ]

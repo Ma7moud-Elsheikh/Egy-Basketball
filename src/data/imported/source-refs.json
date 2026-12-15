@@ -63,7 +63,9 @@
     ],
     "first-men--t-sr-first-men-heliolido": [
       "t-heliolido",
-      "club-c30"
+      "club-c30",
+      "t-heliolido-u20-boys",
+      "t-heliolido-u20-girls"
     ],
     "first-women--سيدي-عبد-الرحيم": [
       "t-sidi-abdel-rahim"
@@ -95,7 +97,9 @@
       "club-c7"
     ],
     "src-bba2605e--t-tm-00022": [
-      "club-c22"
+      "club-c22",
+      "t-telecom-egypt-u18-boys",
+      "t-telecom-egypt-u20-boys"
     ],
     "src-bba2605e--t-el-tayaran": [
       "club-c8"
@@ -107,7 +111,8 @@
       "club-c18"
     ],
     "src-bba2605e--t-tm-00026": [
-      "club-c26"
+      "club-c26",
+      "club-zohour-club"
     ],
     "src-bba2605e--t-tm-00003": [
       "club-c3"
@@ -116,7 +121,8 @@
       "t-telecom-egypt-2-u14-boys"
     ],
     "src-bba2605e--club-c32": [
-      "t-degla-maadi-u14-boys"
+      "t-degla-maadi-u14-boys",
+      "t-degla-maadi-u14-girls"
     ],
     "src-6471b482--club-alex-sporting": [
       "t-alex-sporting-u14-boys-a",
@@ -151,7 +157,10 @@
       "t-alex-el-yakhet-u14-boys"
     ],
     "src-6471b482--club-alex-wadi-degla": [
-      "t-alex-wadi-degla-u14-boys"
+      "t-alex-wadi-degla-u14-boys",
+      "t-wadi-degla-u20-boys",
+      "club-wadi-degla",
+      "t-wadi-degla-u20-girls"
     ],
     "src-6471b482--club-alex-el-montasser": [
       "t-alex-el-montasser-u14-boys-b",
@@ -168,7 +177,9 @@
       "t-alex-nogoum-el-nasr-u14-boys"
     ],
     "src-9ab7295a--4e503ce4": [
-      "t-markaz-shabab-el-tagamoa-el-awal-u14-girls"
+      "t-markaz-shabab-el-tagamoa-el-awal-u14-girls",
+      "club-c50",
+      "t-markaz-shabab-el-tagamoa-el-awal-u20-girls"
     ],
     "src-9ab7295a--club-police-union-club": [
       "t-ittihad-el-shorta-u14-girls"
@@ -348,7 +359,8 @@
       "club-c8"
     ],
     "src-9fc0b774--t-tm-00091": [
-      "club-c25"
+      "club-c25",
+      "t-petrojet-u16-boys-b"
     ],
     "src-9fc0b774--t-tm-00098": [
       "club-c26"
@@ -461,7 +473,8 @@
       "t-markaz-shabab-el-tagamoa-el-awal-u16-girls-a"
     ],
     "src-98e59f52--club-c78": [
-      "t-aerosport-u16-girls"
+      "t-aerosport-u16-girls",
+      "t-aerosport-u20-girls"
     ],
     "src-98e59f52--379a88d2": [
       "club-c101",
@@ -480,13 +493,15 @@
       "club-c14"
     ],
     "src-98e59f52--club-green-hills": [
-      "club-c7"
+      "club-c7",
+      "t-green-hills-u14-girls-a"
     ],
     "src-98e59f52--t-tm-00018": [
       "club-c18"
     ],
     "src-98e59f52--t-tm-00021": [
-      "club-c21"
+      "club-c21",
+      "t-wadi-degla-maadi-u18-boys"
     ],
     "src-98e59f52--t-tm-00058": [
       "club-c51"
@@ -630,7 +645,8 @@
       "club-c33"
     ],
     "src-14516835--t-tm-00037": [
-      "t-alex-m-sh-el-haramein-u18-boys"
+      "t-alex-m-sh-el-haramein-u18-boys",
+      "club-alex-m-sh-el-haramein"
     ],
     "src-14516835--club-alex-el-gaish": [
       "t-alex-el-gaish-u18-boys"
@@ -645,7 +661,8 @@
     ],
     "src-14516835--t-tm-00158": [
       "t-alex-smouha-u18-boys",
-      "club-c36"
+      "club-c36",
+      "club-alex-smouha"
     ],
     "src-14516835--club-alex-el-seid": [
       "t-alex-el-seid-u18-boys"
@@ -661,7 +678,8 @@
     ],
     "src-14516835--t-tm-00161": [
       "t-alex-ittihad-u18-boys",
-      "club-c35"
+      "club-c35",
+      "club-ittihad-alexandria"
     ],
     "src-bdeb845b--club-police-union-club": [
       "t-ittihad-el-shorta-u18-girls"
@@ -692,7 +710,9 @@
       "t-alex-ittihad-u18-girls-a"
     ],
     "src-18517edd--t-tm-00158": [
-      "t-alex-smouha-u18-girls"
+      "t-alex-smouha-u18-girls",
+      "club-c36",
+      "t-alex-smouha-u18-boys"
     ],
     "src-18517edd--club-alex-thomas-el-nubi": [
       "t-alex-thomas-el-nubi-u18-girls"
@@ -869,7 +889,8 @@
       "t-alex-tram-u20-girls"
     ],
     "src-01f0493e--club-c99": [
-      "club-c50"
+      "club-c50",
+      "t-markaz-shabab-el-tagamoa-el-awal-u20-girls"
     ],
     "src-01f0493e--club-c160": [
       "club-c29"
@@ -1248,7 +1269,8 @@
       "t-gz-zayed-united-u20-boys"
     ],
     "src-b81bf74f--club-misr-insurance-club": [
-      "t-gz-misr-insurance-u20-boys"
+      "t-gz-misr-insurance-u20-boys",
+      "t-tm-00005"
     ],
     "src-3c8efbdb--club-c132": [
       "t-gz-abu-el-hol-u20-girls"
@@ -1281,7 +1303,8 @@
       "club-c199"
     ],
     "first-men--t-assiut-sporting-2": [
-      "club-c200"
+      "club-c200",
+      "t-assiut-sporting"
     ],
     "first-men--t-sohag": [
       "club-c201"
@@ -1305,40 +1328,59 @@
       "club-c130"
     ],
     "premier-b-women--t-wadi-degla": [
-      "club-c42"
+      "club-c42",
+      "t-sr-premier-b-women-wadi-degla"
     ],
     "premier-b-women--t-misr-lel-betrol": [
-      "club-c17"
+      "club-c17",
+      "t-sr-premier-b-women-misr-lel-betrol",
+      "t-misr-lel-betrol-u20-girls"
     ],
     "premier-b-women--t-el-ghaba": [
-      "club-c48"
+      "club-c48",
+      "t-sr-premier-b-women-el-ghaba",
+      "t-el-ghaba-u20-boys",
+      "t-el-ghaba-u20-girls"
     ],
     "premier-b-women--t-el-tram": [
-      "club-c41"
+      "club-c41",
+      "t-sr-premier-b-women-el-tram"
     ],
     "premier-b-women--t-6th-of-october": [
-      "club-c125"
+      "club-c125",
+      "t-sr-premier-b-women-6th-of-october"
     ],
     "premier-b-women--club-c213": [
       "club-c70"
     ],
     "premier-b-women--t-el-tayaran": [
-      "club-c8"
+      "club-c8",
+      "t-sr-premier-b-women-el-tayaran",
+      "t-el-tayaran-u20-boys",
+      "t-el-tayaran-u20-girls"
     ],
     "premier-b-women--t-el-obour": [
-      "club-c106"
+      "club-c106",
+      "t-sr-premier-b-women-el-obour"
     ],
     "premier-b-women--t-remo": [
-      "club-c161"
+      "club-c161",
+      "t-sr-premier-b-women-remo"
     ],
     "premier-b-women--t-al-maadi": [
-      "club-c19"
+      "club-c19",
+      "t-sr-premier-b-women-al-maadi",
+      "t-al-maadi-u20-boys",
+      "t-al-maadi-u20-girls"
     ],
     "premier-b-women--t-raya": [
-      "club-c85"
+      "club-c85",
+      "t-sr-premier-b-women-raya"
     ],
     "premier-men--t-ittihad-alexandria": [
-      "club-c35"
+      "club-c35",
+      "t-alex-ittihad-u20-girls",
+      "club-ittihad-alexandria"
     ],
     "premier-men--t-al-ahly": [
       "club-c1"
@@ -1381,16 +1423,20 @@
       "t-team-394"
     ],
     "premier-women--t-team-493": [
-      "club-c33"
+      "club-c33",
+      "t-sporting"
     ],
     "premier-women--t-team-497": [
-      "club-c36"
+      "club-c36",
+      "t-smouha"
     ],
     "premier-women--t-team-494": [
-      "club-c1"
+      "club-c1",
+      "t-al-ahly"
     ],
     "premier-women--t-team-491": [
-      "club-c11"
+      "club-c11",
+      "t-heliopolis"
     ],
     "src-5b3c6d79--t-team-509": [
       "club-c33"
@@ -1405,10 +1451,16 @@
       "club-c11"
     ],
     "premier-women--t-team-500": [
-      "club-c3"
+      "club-c3",
+      "t-nasr-city-u20-boys",
+      "t-nasr-city-u20-girls"
     ],
     "premier-women--t-team-502": [
-      "club-c26"
+      "club-c26",
+      "t-tm-00026",
+      "club-zohour-club",
+      "t-zohour-u20-boys",
+      "t-zohour-u20-girls"
     ],
     "src-5b3c6d79--t-team-518": [
       "club-c26"
@@ -1417,16 +1469,24 @@
       "club-c3"
     ],
     "premier-men--t-tm-00522": [
-      "club-c6"
+      "club-c6",
+      "t-gezira-club",
+      "t-tm-00006",
+      "t-gezira-club-u20-boys",
+      "t-gezira-club-u20-girls"
     ],
     "premier-men--t-tm-00523": [
-      "club-c36"
+      "club-c36",
+      "t-smouha",
+      "t-alex-smouha-u20-girls",
+      "club-alex-smouha"
     ],
     "premier-men--t-tm-00524": [
       "club-c127"
     ],
     "premier-men--t-tm-00525": [
-      "club-c33"
+      "club-c33",
+      "club-alex-sporting"
     ],
     "src-c3800a21--t-tm-00527": [
       "club-c315"
@@ -1582,7 +1642,8 @@
       "club-c73"
     ],
     "src-d4c44681--t-tm-00042": [
-      "t-el-tram"
+      "t-el-tram",
+      "club-c41"
     ],
     "src-9fc0b774--t-tm-00061": [
       "club-c54"
@@ -1631,13 +1692,15 @@
       "club-c356"
     ],
     "first-women--t-sr-first-women-markaz-shabab-el-gezira": [
-      "club-c101"
+      "club-c101",
+      "t-markaz-shabab-el-gezira-u20-girls"
     ],
     "first-women--t-sr-first-women-zayed-united": [
       "t-team-628"
     ],
     "first-women--t-sr-first-women-green-hills": [
-      "t-tm-00007"
+      "t-tm-00007",
+      "t-green-hills-u20-girls"
     ],
     "first-women--t-sr-first-women-hadayek-el-ahram": [
       "t-tm-00217"
@@ -1646,10 +1709,14 @@
       "club-olympic-champion"
     ],
     "first-women--t-sr-first-women-ittihad-el-shorta": [
-      "club-police-union-club"
+      "club-police-union-club",
+      "t-ittihad-el-shorta-u20-boys",
+      "t-ittihad-el-shorta-u20-girls"
     ],
     "first-women--t-sr-first-women-tagamoa-heights": [
-      "t-tm-00063"
+      "t-tm-00063",
+      "t-tagamoa-heights-u20-boys",
+      "t-tagamoa-heights-u20-girls"
     ],
     "first-women--t-sr-first-women-katameya-petrosport": [
       "t-team-629"
@@ -1658,7 +1725,8 @@
       "t-heliolido"
     ],
     "first-women--t-sr-first-women-el-nasr": [
-      "t-tm-00012"
+      "t-tm-00012",
+      "t-el-nasr-u16-boys"
     ],
     "first-women--t-sr-first-women-obour-youth-center": [
       "t-team-630"
@@ -1742,7 +1810,11 @@
       "club-c15"
     ],
     "premier-b-men--t-sr-premier-b-el-shams": [
-      "club-c16"
+      "club-c16",
+      "t-tm-00016",
+      "club-el-shams",
+      "t-el-shams-u20-boys",
+      "t-el-shams-u20-girls"
     ],
     "premier-b-men--t-sr-premier-b-ittihad-el-shorta": [
       "club-c4"
@@ -1766,7 +1838,13 @@
       "club-c130"
     ],
     "premier-b-men--t-sr-premier-b-misr-lel-tameen": [
-      "club-c5"
+      "club-c5",
+      "t-tm-00005",
+      "t-misr-lel-tameen-u18-boys",
+      "t-misr-lel-tameen-u16-boys",
+      "t-misr-lel-tameen-u20-boys",
+      "club-misr-insurance-club",
+      "t-misr-lel-tameen-u20-girls"
     ],
     "premier-b-men--t-sr-premier-b-el-tayaran": [
       "club-c8"
@@ -1805,10 +1883,482 @@
       "t-tm-00606"
     ],
     "men-senior--club-petrojet": [
-      "club-c25"
+      "club-c25",
+      "t-tm-00025",
+      "t-petrojet-u20-boys"
     ],
     "men-senior--club-talaea-el-gaish-club": [
-      "club-c2"
+      "club-c2",
+      "t-talaea-el-gaish-u20-boys"
+    ],
+    "premier-b-women--t-el-qahera": [
+      "t-sr-premier-b-women-el-qahera"
+    ],
+    "src-bba2605e--t-tm-00001": [
+      "t-al-ahly-u14-boys",
+      "t-al-ahly-u20-boys",
+      "club-c1",
+      "t-al-ahly-u20-girls"
+    ],
+    "b3-384225d6--t-talaea-el-gaish-u14-boys": [
+      "club-talaea-el-gaish-club"
+    ],
+    "b3-384225d6--t-misr-lel-tameen-u14-boys": [
+      "club-misr-insurance-club"
+    ],
+    "b3-384225d6--t-nasr-city-u14-boys": [
+      "club-c3"
+    ],
+    "b3-b0bed397--t-al-ahly-u14-girls": [
+      "club-c1",
+      "t-tm-00001"
+    ],
+    "b3-b0bed397--t-gezira-club-u14-girls": [
+      "club-c6",
+      "t-tm-00006"
+    ],
+    "b3-b0bed397--t-zohour-u14-girls": [
+      "club-c26",
+      "club-zohour-club"
+    ],
+    "b3-b0bed397--t-nasr-city-u14-girls": [
+      "club-c3"
+    ],
+    "b3-b0bed397--t-heliopolis-u14-girls": [
+      "club-heliopolis-club",
+      "club-c11"
+    ],
+    "b3-b0bed397--t-el-shams-u14-girls": [
+      "club-el-shams",
+      "club-c16"
+    ],
+    "b3-b0bed397--t-el-nasr-u14-girls": [
+      "t-tm-00012"
+    ],
+    "b3-b0bed397--t-el-sekka-el-hadid-el-sekka-el-hadid-u14-girls": [
+      "club-railways-club"
+    ],
+    "b3-b0bed397--t-wadi-degla-el-nakheel-u14-girls": [
+      "t-tm-00014"
+    ],
+    "b3-b0bed397--t-heliolido-u14-girls": [
+      "t-heliolido"
+    ],
+    "b3-b0bed397--t-rebound-u14-girls": [
+      "t-tm-00027"
+    ],
+    "b3-b0bed397--t-el-kahraba-u14-girls": [
+      "t-tm-00069"
+    ],
+    "b3-b0bed397--t-tagamoa-heights-u14-girls": [
+      "t-tm-00063"
+    ],
+    "b3-b0bed397--t-el-tayaran-u14-girls": [
+      "t-el-tayaran"
+    ],
+    "b3-b0bed397--t-wadi-degla-maadi-u14-girls": [
+      "t-tm-00021"
+    ],
+    "b3-b0bed397--t-misr-lel-betrol-u14-girls": [
+      "t-misr-lel-betrol"
+    ],
+    "b3-b0bed397--t-petrosport-u14-girls": [
+      "t-tm-00009"
+    ],
+    "b3-b0bed397--t-el-entag-el-harby-u14-girls": [
+      "t-tm-00054"
+    ],
+    "b3-b0bed397--t-el-daher-2-u14-girls": [
+      "t-tm-00059"
+    ],
+    "b3-b0bed397--t-el-ghaba-u14-girls": [
+      "t-el-ghaba"
+    ],
+    "b3-b0bed397--t-zohour-tagamoa-u14-girls": [
+      "club-zohour-tagamoa"
+    ],
+    "b3-b0bed397--t-wadi-degla-sheraton-u14-girls": [
+      "t-tm-00018"
+    ],
+    "b3-b0bed397--t-helwan-u14-girls": [
+      "t-tm-00066"
+    ],
+    "b3-b0bed397--t-mokattam-u14-girls": [
+      "t-tm-00056"
+    ],
+    "b3-b0bed397--t-royal-u14-girls": [
+      "t-tm-00061"
+    ],
+    "b3-b0bed397--t-sayd-el-katameya-2-u14-girls": [
+      "t-tm-00060"
+    ],
+    "b3-b0bed397--t-el-qahera-el-gedida-u14-girls": [
+      "t-tm-00065"
+    ],
+    "b3-b0bed397--t-arab-contractors-u14-girls-b": [
+      "club-arab-contractors-club"
+    ],
+    "b3-b0bed397--t-madinaty-u14-girls": [
+      "t-tm-00067"
+    ],
+    "src-9fc0b774--club-el-ghaba-club": [
+      "t-el-ghaba-u16-boys-a"
+    ],
+    "src-bba2605e--t-tm-00021": [
+      "t-wadi-degla-maadi-u16-boys",
+      "t-wadi-degla-maadi-u20-boys",
+      "t-wadi-degla-maadi-u20-girls"
+    ],
+    "src-bba2605e--t-tm-00014": [
+      "t-wadi-degla-el-nakheel-u16-boys"
+    ],
+    "src-bba2605e--t-tm-00005": [
+      "t-misr-lel-tameen-u16-boys",
+      "t-misr-lel-tameen-u20-boys",
+      "club-misr-insurance-club",
+      "t-misr-lel-tameen-u20-girls"
+    ],
+    "b3-b3c41612--t-markaz-shabab-el-gezira-u16-boys": [
+      "club-c101"
+    ],
+    "b3-b3c41612--t-royal-u16-boys": [
+      "t-tm-00061"
+    ],
+    "b3-b3c41612--t-talaea-el-gaish-u16-boys-b": [
+      "club-talaea-el-gaish-club"
+    ],
+    "b3-b3c41612--t-zohour-u16-boys-b": [
+      "t-tm-00098"
+    ],
+    "b3-b3c41612--t-tagamoa-heights-u16-boys": [
+      "t-tm-00063"
+    ],
+    "b3-b3c41612--t-wadi-degla-sheraton-u16-boys": [
+      "t-tm-00018"
+    ],
+    "b3-b3c41612--t-heliopolis-shorouk-u16-boys": [
+      "t-tm-00058"
+    ],
+    "b3-b3c41612--t-nasr-city-u16-boys": [
+      "club-c3"
+    ],
+    "b3-b3c41612--t-el-tayaran-u16-boys": [
+      "t-el-tayaran"
+    ],
+    "b3-b3c41612--club-zohour-club": [
+      "t-tm-00187"
+    ],
+    "b3-b3c41612--t-petrosport-u16-boys": [
+      "t-tm-00009"
+    ],
+    "b3-b3c41612--t-el-kahraba-u16-boys": [
+      "t-tm-00069"
+    ],
+    "b3-b3c41612--t-el-nasr-u16-boys-b": [
+      "club-c12"
+    ],
+    "b3-b3c41612--t-al-maadi-u16-boys": [
+      "t-al-maadi"
+    ],
+    "b3-b3c41612--t-al-ahly-u16-boys-b": [
+      "club-c1"
+    ],
+    "b3-b3c41612--t-heliolido-u16-boys": [
+      "t-heliolido"
+    ],
+    "b3-b3c41612--t-gezira-club-u16-boys-b": [
+      "t-tm-00096"
+    ],
+    "b3-b3c41612--t-el-ghaba-u16-boys-b": [
+      "club-el-ghaba-club"
+    ],
+    "b3-b3c41612--t-rebound-u16-boys": [
+      "t-tm-00027"
+    ],
+    "b3-b3c41612--t-misr-lel-betrol-u16-boys": [
+      "t-misr-lel-betrol"
+    ],
+    "b3-b3c41612--t-telecom-egypt-u16-boys-b": [
+      "club-c22"
+    ],
+    "b3-b3c41612--t-el-tayaran-u16-boys-b": [
+      "club-aviation-club"
+    ],
+    "b3-b3c41612--t-zohour-tagamoa-u16-boys": [
+      "club-zohour-tagamoa"
+    ],
+    "b3-b3c41612--t-el-shams-u16-boys-a": [
+      "club-el-shams"
+    ],
+    "b3-ea6e544a--t-gezira-club-u16-girls-b": [
+      "t-tm-00096"
+    ],
+    "b3-ea6e544a--t-el-nasr-u16-girls-a": [
+      "club-c12"
+    ],
+    "b3-ea6e544a--t-el-qahera-el-gedida-u16-girls-a": [
+      "club-c57"
+    ],
+    "b3-ea6e544a--t-misr-lel-betrol-u16-girls": [
+      "t-misr-lel-betrol"
+    ],
+    "b3-ea6e544a--t-markaz-shabab-el-tagamoa-el-awal-u16-girls-a": [
+      "club-c50"
+    ],
+    "b3-ea6e544a--t-el-shams-u16-girls-b": [
+      "club-el-shams"
+    ],
+    "b3-ea6e544a--t-zohour-u16-girls-b": [
+      "t-tm-00098"
+    ],
+    "b3-ea6e544a--t-wadi-degla-sheraton-u16-girls": [
+      "t-tm-00018"
+    ],
+    "b3-ea6e544a--t-el-ghaba-u16-girls-a": [
+      "club-el-ghaba-club"
+    ],
+    "b3-ea6e544a--t-petrosport-u16-girls-a": [
+      "club-c9"
+    ],
+    "b3-ea6e544a--t-el-tayaran-u16-girls-a": [
+      "club-aviation-club"
+    ],
+    "b3-ea6e544a--t-wadi-degla-maadi-u16-girls": [
+      "t-tm-00021"
+    ],
+    "b3-ea6e544a--t-ymca-u16-girls": [
+      "t-tm-00149"
+    ],
+    "b3-ea6e544a--t-al-ahly-u16-girls-b": [
+      "club-c1"
+    ],
+    "b3-ea6e544a--t-platinum-u16-girls-a": [
+      "club-platinum-club"
+    ],
+    "b3-ea6e544a--t-zohour-tagamoa-u16-girls": [
+      "club-zohour-tagamoa"
+    ],
+    "b3-ea6e544a--t-al-maadi-u16-girls-b": [
+      "club-al-maadi"
+    ],
+    "b3-ea6e544a--t-el-nasr-u16-girls-b": [
+      "club-c12"
+    ],
+    "b3-ea6e544a--t-el-entag-el-harby-u16-girls-b": [
+      "club-military-production-club"
+    ],
+    "b3-ea6e544a--t-15-mayo-u16-girls-b": [
+      "club-c61"
+    ],
+    "b3-ea6e544a--t-rebound-u16-girls": [
+      "t-tm-00027"
+    ],
+    "b3-ea6e544a--t-madinaty-u16-girls": [
+      "t-tm-00067"
+    ],
+    "b3-ea6e544a--t-nasr-city-u16-girls-b": [
+      "club-c3"
+    ],
+    "b3-ea6e544a--t-el-entag-el-harby-u16-girls-a": [
+      "club-military-production-club"
+    ],
+    "b3-ea6e544a--t-el-qahera-el-gedida-u16-girls-b": [
+      "club-c57"
+    ],
+    "b3-ea6e544a--t-platinum-u16-girls-b": [
+      "club-platinum-club"
+    ],
+    "b3-ea6e544a--t-heliopolis-u16-girls-c": [
+      "club-heliopolis-club"
+    ],
+    "b3-ea6e544a--t-markaz-shabab-manshiet-el-tahrir-u16-girls": [
+      "club-c79"
+    ],
+    "b3-ea6e544a--t-markaz-shabab-el-gezira-u16-girls": [
+      "club-c101"
+    ],
+    "b3-ea6e544a--t-royal-u16-girls-a": [
+      "club-c54"
+    ],
+    "b3-ea6e544a--t-sayd-el-katameya-2-u16-girls": [
+      "t-tm-00060"
+    ],
+    "b3-ea6e544a--t-wadi-degla-el-nakheel-u16-girls": [
+      "t-tm-00014"
+    ],
+    "b3-ea6e544a--t-el-kahraba-u16-girls-b": [
+      "club-c60"
+    ],
+    "b3-ea6e544a--t-telecom-egypt-u16-girls": [
+      "club-c22"
+    ],
+    "b3-ea6e544a--t-markaz-shabab-saqr-quraish-u16-girls": [
+      "club-c77"
+    ],
+    "b3-ea6e544a--t-arab-contractors-u16-girls-b": [
+      "club-arab-contractors-club"
+    ],
+    "b3-ea6e544a--t-tagamoa-heights-u16-girls-a": [
+      "club-c56"
+    ],
+    "b3-ea6e544a--t-al-maadi-u16-girls-a": [
+      "club-al-maadi"
+    ],
+    "b3-ea6e544a--t-el-kahraba-u16-girls-a": [
+      "club-c60"
+    ],
+    "b3-ea6e544a--t-el-tayaran-u16-girls-b": [
+      "club-aviation-club"
+    ],
+    "b3-ea6e544a--t-petrosport-u16-girls-c": [
+      "club-c9"
+    ],
+    "b3-ea6e544a--t-helwan-u16-girls": [
+      "t-tm-00066"
+    ],
+    "b3-ea6e544a--t-talaea-el-gaish-u16-girls": [
+      "club-talaea-el-gaish-club"
+    ],
+    "b3-ea6e544a--t-heliolido-u16-girls": [
+      "t-heliolido"
+    ],
+    "b3-ea6e544a--t-tagamoa-heights-u16-girls-b": [
+      "club-c56"
+    ],
+    "b3-ea6e544a--t-petrosport-u16-girls-b": [
+      "club-c9"
+    ],
+    "b3-ea6e544a--t-mokattam-u16-girls": [
+      "t-tm-00056"
+    ],
+    "b3-ea6e544a--t-el-daher-2-u16-girls": [
+      "t-tm-00059"
+    ],
+    "b3-ea6e544a--t-el-ghaba-u16-girls-b": [
+      "club-el-ghaba-club"
+    ],
+    "b3-ea6e544a--t-15-mayo-u16-girls-a": [
+      "club-c61"
+    ],
+    "b3-ea6e544a--t-heliopolis-shorouk-u16-girls": [
+      "t-tm-00058"
+    ],
+    "b3-ea6e544a--t-royal-u16-girls-b": [
+      "club-c54"
+    ],
+    "b3-bda12902--t-al-ahly-u18-boys": [
+      "club-c1",
+      "t-tm-00001"
+    ],
+    "b3-bda12902--t-el-ghaba-u18-boys": [
+      "t-el-ghaba"
+    ],
+    "b3-bda12902--t-heliopolis-u18-boys": [
+      "club-heliopolis-club"
+    ],
+    "b3-bda12902--t-el-kahraba-u18-boys": [
+      "t-tm-00069"
+    ],
+    "b3-bda12902--t-el-tayaran-u18-boys": [
+      "t-el-tayaran"
+    ],
+    "b3-d368965a--t-al-ahly-u18-girls": [
+      "t-tm-00001"
+    ],
+    "b3-d368965a--t-heliopolis-u18-girls": [
+      "t-tm-00011",
+      "club-heliopolis-club"
+    ],
+    "b3-d368965a--t-heliopolis-shorouk-u18-girls": [
+      "t-tm-00058"
+    ],
+    "b3-d368965a--t-talaea-el-gaish-u18-girls": [
+      "club-talaea-el-gaish-club"
+    ],
+    "b3-d368965a--t-petrosport-u18-girls-b": [
+      "club-c9"
+    ],
+    "b3-d368965a--t-el-ghaba-u18-girls": [
+      "t-el-ghaba"
+    ],
+    "b3-d368965a--t-15-mayo-u18-girls": [
+      "t-tm-00070"
+    ],
+    "b3-d368965a--t-el-tayaran-u18-girls": [
+      "t-el-tayaran"
+    ],
+    "src-bba2605e--t-tm-00006": [
+      "club-c6"
+    ],
+    "src-bba2605e--t-tm-00016": [
+      "club-el-shams"
+    ],
+    "b3-384225d6--club-zohour-club": [
+      "t-zohour-u20-boys",
+      "t-zohour-u20-girls"
+    ],
+    "b3-384225d6--club-heliopolis-club": [
+      "t-heliopolis-u20-boys",
+      "t-heliopolis-u20-girls"
+    ],
+    "b3-384225d6--club-el-shams": [
+      "t-el-shams-u20-boys",
+      "t-el-shams-u20-girls"
+    ],
+    "b3-384225d6--club-railways-club": [
+      "t-el-sekka-el-hadid-el-sekka-el-hadid-u20-boys",
+      "t-el-sekka-el-hadid-el-sekka-el-hadid-u20-girls"
+    ],
+    "src-9ab7295a--t-tm-00059": [
+      "t-el-daher-2-u20-boys",
+      "t-el-daher-2-u20-girls"
+    ],
+    "b3-9ad994c3--club-c13": [
+      "t-el-qahera-u20-girls"
+    ],
+    "src-9ab7295a--t-tm-00061": [
+      "t-royal-u20-girls"
+    ],
+    "src-656f1b4f--t-alex-m-sh-smouha-u20-girls": [
+      "club-alex-m-sh-smouha"
+    ],
+    "src-b0d0de51--t-tm-00166": [
+      "club-c43"
+    ],
+    "src-b0d0de51--t-tm-00037": [
+      "club-c37"
+    ],
+    "src-b0d0de51--t-el-tram": [
+      "club-c41"
+    ],
+    "src-b0d0de51--t-tm-00159": [
+      "club-c44"
+    ],
+    "src-d4c44681--t-tm-00037": [
+      "club-c37"
+    ],
+    "src-d4c44681--t-tm-00159": [
+      "club-c44"
+    ],
+    "src-d4c44681--t-tm-00167": [
+      "club-c85"
+    ],
+    "src-d4c44681--t-tm-00161": [
+      "club-c35"
+    ],
+    "src-d4c44681--t-tm-00163": [
+      "club-c45",
+      "t-alex-el-giyad-u20-girls"
+    ],
+    "b3-fd682d5f--t-alex-el-giyad-u18-boys-a": [
+      "club-c45",
+      "club-alex-el-giyad"
+    ],
+    "premier-b-women--club-c204": [
+      "t-tm-00480"
+    ],
+    "src-ff353a94--club-c316": [
+      "t-tm-00531"
     ]
   },
   "unassignedMatches": [],
@@ -1907,6 +2457,4526 @@
         "awayScore": 33,
         "date": "2026-12-06"
       }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-ittihad-alexandria",
+      "sourcePath": "/p/t-ittihad-alexandria.html",
+      "existing": {
+        "home": "الاتحاد السكندري",
+        "away": "club-c35",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الاتحاد السكندري",
+        "away": "club-ittihad-alexandria",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/t-al-ahly.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-obour",
+      "sourcePath": "/p/t-sr-premier-b-el-obour.html",
+      "existing": {
+        "home": "العبور",
+        "away": "club-c106",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "العبور",
+        "away": "club-obour-social-sports-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|العبور|سان مارك",
+      "sourcePath": "/p/t-sr-premier-b-el-obour.html",
+      "existing": {
+        "id": "match-b3-7",
+        "home": "سان مارك",
+        "away": "العبور",
+        "homeScore": 55,
+        "awayScore": 60,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "العبور",
+        "away": "سان مارك",
+        "homeScore": 55,
+        "awayScore": 60,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-ittihad-el-shorta",
+      "sourcePath": "/p/t-sr-premier-b-ittihad-el-shorta.html",
+      "existing": {
+        "home": "اتحاد الشرطة",
+        "away": "club-c4",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "اتحاد الشرطة",
+        "away": "club-police-union-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|اتحاد الشرطه|مدينه نصر",
+      "sourcePath": "/p/t-sr-premier-b-ittihad-el-shorta.html",
+      "existing": {
+        "id": "match-b3-6",
+        "home": "اتحاد الشرطة",
+        "away": "مدينة نصر",
+        "homeScore": 66,
+        "awayScore": 69,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "اتحاد الشرطة",
+        "away": "مدينة نصر",
+        "homeScore": 69,
+        "awayScore": 66,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-shams",
+      "sourcePath": "/p/t-sr-premier-b-el-shams.html",
+      "existing": {
+        "home": "الشمس",
+        "away": "club-c16",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الشمس",
+        "away": "club-el-shams",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-nasr-city",
+      "sourcePath": "/p/t-sr-premier-b-nasr-city.html",
+      "existing": {
+        "home": "مدينة نصر",
+        "away": "club-c3",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "مدينة نصر",
+        "away": "club-nasr-city-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|مدينه نصر|اتحاد الشرطه",
+      "sourcePath": "/p/t-sr-premier-b-nasr-city.html",
+      "existing": {
+        "id": "match-b3-6",
+        "home": "اتحاد الشرطة",
+        "away": "مدينة نصر",
+        "homeScore": 66,
+        "awayScore": 69,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "مدينة نصر",
+        "away": "اتحاد الشرطة",
+        "homeScore": 66,
+        "awayScore": 69,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|سان مارك|العبور",
+      "sourcePath": "/p/t-sr-premier-b-san-marc.html",
+      "existing": {
+        "id": "match-b3-7",
+        "home": "سان مارك",
+        "away": "العبور",
+        "homeScore": 55,
+        "awayScore": 60,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "سان مارك",
+        "away": "العبور",
+        "homeScore": 60,
+        "awayScore": 55,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-tersana",
+      "sourcePath": "/p/t-sr-premier-b-el-tersana.html",
+      "existing": {
+        "home": "الترسانة",
+        "away": "club-c130",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترسانة",
+        "away": "club-el-tersana",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|الترسانه|طنطا",
+      "sourcePath": "/p/t-sr-premier-b-el-tersana.html",
+      "existing": {
+        "id": "match-b3-9",
+        "home": "الترسانة",
+        "away": "طنطا",
+        "homeScore": 58,
+        "awayScore": 49,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "الترسانة",
+        "away": "طنطا",
+        "homeScore": 49,
+        "awayScore": 58,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-6th-of-october",
+      "sourcePath": "/p/t-sr-premier-b-6th-of-october.html",
+      "existing": {
+        "home": "6 أكتوبر",
+        "away": "club-c125",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "6 أكتوبر",
+        "away": "club-6th-of-october",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|6 اكتوبر|الترام",
+      "sourcePath": "/p/t-sr-premier-b-6th-of-october.html",
+      "existing": {
+        "id": "match-b3-8",
+        "home": "الترام",
+        "away": "6 أكتوبر",
+        "homeScore": 73,
+        "awayScore": 66,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "6 أكتوبر",
+        "away": "الترام",
+        "homeScore": 73,
+        "awayScore": 66,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-tram",
+      "sourcePath": "/p/t-sr-premier-b-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-c41",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|الترام|6 اكتوبر",
+      "sourcePath": "/p/t-sr-premier-b-el-tram.html",
+      "existing": {
+        "id": "match-b3-8",
+        "home": "الترام",
+        "away": "6 أكتوبر",
+        "homeScore": 73,
+        "awayScore": 66,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "6 أكتوبر",
+        "homeScore": 66,
+        "awayScore": 73,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-tanta",
+      "sourcePath": "/p/t-sr-premier-b-tanta.html",
+      "existing": {
+        "home": "طنطا",
+        "away": "club-c222",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "طنطا",
+        "away": "club-tanta",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|طنطا|الترسانه",
+      "sourcePath": "/p/t-sr-premier-b-tanta.html",
+      "existing": {
+        "id": "match-b3-9",
+        "home": "الترسانة",
+        "away": "طنطا",
+        "homeScore": 58,
+        "awayScore": 49,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "طنطا",
+        "away": "الترسانة",
+        "homeScore": 58,
+        "awayScore": 49,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-misr-lel-tameen",
+      "sourcePath": "/p/t-sr-premier-b-misr-lel-tameen.html",
+      "existing": {
+        "home": "مصر للتأمين",
+        "away": "club-c5",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "مصر للتأمين",
+        "away": "club-misr-insurance-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|مصر للتامين|الكهرباء",
+      "sourcePath": "/p/t-sr-premier-b-misr-lel-tameen.html",
+      "existing": {
+        "id": "match-b3-10",
+        "home": "الكهرباء",
+        "away": "مصر للتأمين",
+        "homeScore": 38,
+        "awayScore": 73,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "مصر للتأمين",
+        "away": "الكهرباء",
+        "homeScore": 38,
+        "awayScore": 73,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid",
+      "sourcePath": "/p/t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid.html",
+      "existing": {
+        "home": "السكة الحديد",
+        "away": "club-c10",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "السكة الحديد",
+        "away": "club-railways-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|السكه الحديد|بنها",
+      "sourcePath": "/p/t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid.html",
+      "existing": {
+        "id": "match-premier-b-men-85",
+        "home": "بنها",
+        "away": "السكة الحديد",
+        "homeScore": 59,
+        "awayScore": 70,
+        "sourceUrl": "https://egybasketball.com/p/m-4608.html"
+      },
+      "stageCard": {
+        "home": "السكة الحديد",
+        "away": "بنها",
+        "homeScore": 59,
+        "awayScore": 70,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-raya",
+      "sourcePath": "/p/t-sr-premier-b-raya.html",
+      "existing": {
+        "home": "راية",
+        "away": "club-c85",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "راية",
+        "away": "club-raya",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|رايه|مصر للبترول",
+      "sourcePath": "/p/t-sr-premier-b-raya.html",
+      "existing": {
+        "id": "match-premier-b-men-86",
+        "home": "مصر للبترول",
+        "away": "راية",
+        "homeScore": 64,
+        "awayScore": 63,
+        "sourceUrl": "https://egybasketball.com/p/m-4609.html"
+      },
+      "stageCard": {
+        "home": "راية",
+        "away": "مصر للبترول",
+        "homeScore": 64,
+        "awayScore": 63,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-misr-lel-betrol",
+      "sourcePath": "/p/t-sr-premier-b-misr-lel-betrol.html",
+      "existing": {
+        "home": "مصر للبترول",
+        "away": "club-c17",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "مصر للبترول",
+        "away": "club-misr-petroleum-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|مصر للبترول|رايه",
+      "sourcePath": "/p/t-sr-premier-b-misr-lel-betrol.html",
+      "existing": {
+        "id": "match-premier-b-men-86",
+        "home": "مصر للبترول",
+        "away": "راية",
+        "homeScore": 64,
+        "awayScore": 63,
+        "sourceUrl": "https://egybasketball.com/p/m-4609.html"
+      },
+      "stageCard": {
+        "home": "مصر للبترول",
+        "away": "راية",
+        "homeScore": 63,
+        "awayScore": 64,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-gezirat-el-ward",
+      "sourcePath": "/p/t-sr-premier-b-gezirat-el-ward.html",
+      "existing": {
+        "home": "جزيرة الورد",
+        "away": "club-c316",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "جزيرة الورد",
+        "away": "club-gezirat-el-ward",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|جزيره الورد|الداخليه",
+      "sourcePath": "/p/t-sr-premier-b-gezirat-el-ward.html",
+      "existing": {
+        "id": "match-premier-b-men-87",
+        "home": "جزيرة الورد",
+        "away": "الداخلية",
+        "homeScore": 73,
+        "awayScore": 69,
+        "sourceUrl": "https://egybasketball.com/p/m-4610.html"
+      },
+      "stageCard": {
+        "home": "جزيرة الورد",
+        "away": "الداخلية",
+        "homeScore": 69,
+        "awayScore": 73,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-dakhleya",
+      "sourcePath": "/p/t-sr-premier-b-el-dakhleya.html",
+      "existing": {
+        "home": "الداخلية",
+        "away": "club-c15",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الداخلية",
+        "away": "club-el-dakhleya",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|الداخليه|جزيره الورد",
+      "sourcePath": "/p/t-sr-premier-b-el-dakhleya.html",
+      "existing": {
+        "id": "match-premier-b-men-87",
+        "home": "جزيرة الورد",
+        "away": "الداخلية",
+        "homeScore": 73,
+        "awayScore": 69,
+        "sourceUrl": "https://egybasketball.com/p/m-4610.html"
+      },
+      "stageCard": {
+        "home": "الداخلية",
+        "away": "جزيرة الورد",
+        "homeScore": 73,
+        "awayScore": 69,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-tayaran",
+      "sourcePath": "/p/t-sr-premier-b-el-tayaran.html",
+      "existing": {
+        "home": "الطيران",
+        "away": "club-c8",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الطيران",
+        "away": "club-aviation-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-banha",
+      "sourcePath": "/p/t-sr-premier-b-banha.html",
+      "existing": {
+        "home": "بنها",
+        "away": "club-c370",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "بنها",
+        "away": "club-banha",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|بنها|السكه الحديد",
+      "sourcePath": "/p/t-sr-premier-b-banha.html",
+      "existing": {
+        "id": "match-premier-b-men-85",
+        "home": "بنها",
+        "away": "السكة الحديد",
+        "homeScore": 59,
+        "awayScore": 70,
+        "sourceUrl": "https://egybasketball.com/p/m-4608.html"
+      },
+      "stageCard": {
+        "home": "بنها",
+        "away": "السكة الحديد",
+        "homeScore": 70,
+        "awayScore": 59,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-men--t-sr-premier-b-el-kahraba",
+      "sourcePath": "/p/t-sr-premier-b-el-kahraba.html",
+      "existing": {
+        "home": "الكهرباء",
+        "away": "club-c60",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الكهرباء",
+        "away": "club-electricity-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "orientation|premier-b-men|2026-11-27|الكهرباء|مصر للتامين",
+      "sourcePath": "/p/t-sr-premier-b-el-kahraba.html",
+      "existing": {
+        "id": "match-b3-10",
+        "home": "الكهرباء",
+        "away": "مصر للتأمين",
+        "homeScore": 38,
+        "awayScore": 73,
+        "sourceUrl": "https://egybasketball.com/p/results.html"
+      },
+      "stageCard": {
+        "home": "الكهرباء",
+        "away": "مصر للتأمين",
+        "homeScore": 73,
+        "awayScore": 38,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-wadi-degla",
+      "sourcePath": "/p/t-wadi-degla.html",
+      "existing": {
+        "home": "وادي دجلة",
+        "away": "club-alex-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "وادي دجلة",
+        "away": "club-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-tram",
+      "sourcePath": "/p/t-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/t-el-qahera.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-raya",
+      "sourcePath": "/p/t-raya.html",
+      "existing": {
+        "home": "راية",
+        "away": "club-alex-raya",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "راية",
+        "away": "club-raya",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-obour",
+      "sourcePath": "/p/t-el-obour.html",
+      "existing": {
+        "home": "العبور",
+        "away": "club-c106",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "العبور",
+        "away": "club-obour-social-sports-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-desouk",
+      "sourcePath": "/p/t-sr-first-men-desouk.html",
+      "existing": {
+        "home": "دسوق",
+        "away": "club-c252",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "دسوق",
+        "away": "club-desouk",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-haramain-youth-center",
+      "sourcePath": "/p/t-sr-first-men-haramain-youth-center.html",
+      "existing": {
+        "home": "مركز شباب الحرمين",
+        "away": "club-alex-m-sh-el-haramein",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "مركز شباب الحرمين",
+        "away": "club-haramain-youth-center",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/t-sr-first-men-el-qahera.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-sr-first-women-markaz-shabab-el-gezira",
+      "sourcePath": "/p/t-sr-first-women-markaz-shabab-el-gezira.html",
+      "existing": {
+        "home": "مركز شباب الجزيرة",
+        "away": "club-c101",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "مركز شباب الجزيرة",
+        "away": "club-gezira-youth-center",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-sr-first-women-el-montaser",
+      "sourcePath": "/p/t-sr-first-women-el-montaser.html",
+      "existing": {
+        "home": "المنتصر",
+        "away": "club-c44",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "المنتصر",
+        "away": "club-el-montaser",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-sr-first-women-markaz-shabab-al-haramain",
+      "sourcePath": "/p/t-sr-first-women-markaz-shabab-al-haramain.html",
+      "existing": {
+        "home": "مركز شباب الحرمين",
+        "away": "club-c37",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "مركز شباب الحرمين",
+        "away": "club-markaz-shabab-al-haramain",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-sr-first-women-mit-alwan",
+      "sourcePath": "/p/t-sr-first-women-mit-alwan.html",
+      "existing": {
+        "home": "ميت علوان",
+        "away": "club-c181",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "ميت علوان",
+        "away": "club-mit-alwan",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-sr-first-women-desouk",
+      "sourcePath": "/p/t-sr-first-women-desouk.html",
+      "existing": {
+        "home": "دسوق",
+        "away": "club-c252",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "دسوق",
+        "away": "club-desouk",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-6th-of-october",
+      "sourcePath": "/p/club-6th-of-october.html",
+      "existing": {
+        "home": "6 أكتوبر",
+        "away": "club-c125",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "6 أكتوبر",
+        "away": "club-6th-of-october",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-al-ahly",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-494",
+      "sourcePath": "/p/club-al-ahly-club.html",
+      "existing": {
+        "home": "الأهلي",
+        "away": "club-c1",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الأهلي",
+        "away": "club-al-ahly-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bba2605e--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9ab7295a--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9fc0b774--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-98e59f52--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-9c684dea--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-bdeb845b--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-7a4f6b58--t-el-qahera",
+      "sourcePath": "/p/club-cairo-sporting-club.html",
+      "existing": {
+        "home": "القاهرة",
+        "away": "club-c13",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "القاهرة",
+        "away": "club-cairo-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-desouk",
+      "sourcePath": "/p/club-desouk.html",
+      "existing": {
+        "home": "دسوق",
+        "away": "club-c252",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "دسوق",
+        "away": "club-desouk",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-desouk",
+      "sourcePath": "/p/club-desouk.html",
+      "existing": {
+        "home": "دسوق",
+        "away": "club-c252",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "دسوق",
+        "away": "club-desouk",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-6471b482--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-2e3c1856--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-4351cadf--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-14516835--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-18517edd--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-ade07f65--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-656f1b4f--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-b0d0de51--t-el-tram",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|src-d4c44681--t-tm-00042",
+      "sourcePath": "/p/club-el-tram.html",
+      "existing": {
+        "home": "الترام",
+        "away": "club-alex-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الترام",
+        "away": "club-el-tram",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00522",
+      "sourcePath": "/p/club-gezira-sporting-club.html",
+      "existing": {
+        "home": "الجزيرة",
+        "away": "club-c6",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الجزيرة",
+        "away": "club-gezira-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-men--t-sr-first-men-haramain-youth-center",
+      "sourcePath": "/p/club-haramain-youth-center.html",
+      "existing": {
+        "home": "مركز شباب الحرمين",
+        "away": "club-alex-m-sh-el-haramein",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "مركز شباب الحرمين",
+        "away": "club-haramain-youth-center",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-491",
+      "sourcePath": "/p/club-heliopolis-sporting-club.html",
+      "existing": {
+        "home": "هليوبوليس",
+        "away": "club-c11",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "هليوبوليس",
+        "away": "club-heliopolis-sporting-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-team-387",
+      "sourcePath": "/p/club-hurghada.html",
+      "existing": {
+        "home": "الغردقة",
+        "away": "club-c268",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الغردقة",
+        "away": "club-hurghada",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-ittihad-alexandria",
+      "sourcePath": "/p/club-ittihad-alexandria.html",
+      "existing": {
+        "home": "الاتحاد السكندري",
+        "away": "club-c35",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الاتحاد السكندري",
+        "away": "club-ittihad-alexandria",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-ittihad-alexandria",
+      "sourcePath": "/p/club-ittihad-alexandria.html",
+      "existing": {
+        "home": "الاتحاد السكندري",
+        "away": "club-c35",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "الاتحاد السكندري",
+        "away": "club-ittihad-alexandria",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-obour",
+      "sourcePath": "/p/club-obour-social-sports-club.html",
+      "existing": {
+        "home": "العبور",
+        "away": "club-c106",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "العبور",
+        "away": "club-obour-social-sports-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-obour",
+      "sourcePath": "/p/club-obour-social-sports-club.html",
+      "existing": {
+        "home": "العبور",
+        "away": "club-c106",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "العبور",
+        "away": "club-obour-social-sports-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-el-obour",
+      "sourcePath": "/p/club-obour-social-sports-club.html",
+      "existing": {
+        "home": "العبور",
+        "away": "club-c106",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "العبور",
+        "away": "club-obour-social-sports-club",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-raya",
+      "sourcePath": "/p/club-raya.html",
+      "existing": {
+        "home": "راية",
+        "away": "club-alex-raya",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "راية",
+        "away": "club-raya",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00523",
+      "sourcePath": "/p/club-smouha.html",
+      "existing": {
+        "home": "سموحة",
+        "away": "club-c36",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سموحة",
+        "away": "club-smouha",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-497",
+      "sourcePath": "/p/club-smouha.html",
+      "existing": {
+        "home": "سموحة",
+        "away": "club-c36",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سموحة",
+        "away": "club-smouha",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00523",
+      "sourcePath": "/p/club-smouha.html",
+      "existing": {
+        "home": "سموحة",
+        "away": "club-c36",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سموحة",
+        "away": "club-smouha",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-497",
+      "sourcePath": "/p/club-smouha.html",
+      "existing": {
+        "home": "سموحة",
+        "away": "club-c36",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سموحة",
+        "away": "club-smouha",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-men--t-tm-00523",
+      "sourcePath": "/p/club-smouha.html",
+      "existing": {
+        "home": "سموحة",
+        "away": "club-c36",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سموحة",
+        "away": "club-smouha",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-497",
+      "sourcePath": "/p/club-smouha.html",
+      "existing": {
+        "home": "سموحة",
+        "away": "club-c36",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سموحة",
+        "away": "club-smouha",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-sohag",
+      "sourcePath": "/p/club-sohag.html",
+      "existing": {
+        "home": "سوهاج",
+        "away": "club-c201",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سوهاج",
+        "away": "club-sohag",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|first-women--t-sohag",
+      "sourcePath": "/p/club-sohag.html",
+      "existing": {
+        "home": "سوهاج",
+        "away": "club-c201",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سوهاج",
+        "away": "club-sohag",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-women--t-team-493",
+      "sourcePath": "/p/club-sporting.html",
+      "existing": {
+        "home": "سبورتنج",
+        "away": "club-c33",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "سبورتنج",
+        "away": "club-sporting",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-wadi-degla",
+      "sourcePath": "/p/club-wadi-degla.html",
+      "existing": {
+        "home": "وادي دجلة",
+        "away": "club-alex-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "وادي دجلة",
+        "away": "club-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-wadi-degla",
+      "sourcePath": "/p/club-wadi-degla.html",
+      "existing": {
+        "home": "وادي دجلة",
+        "away": "club-alex-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "وادي دجلة",
+        "away": "club-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    },
+    {
+      "batch": 3,
+      "key": "club-link|premier-b-women--t-wadi-degla",
+      "sourcePath": "/p/club-wadi-degla.html",
+      "existing": {
+        "home": "وادي دجلة",
+        "away": "club-alex-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "sourceUrl": null
+      },
+      "stageCard": {
+        "home": "وادي دجلة",
+        "away": "club-wadi-degla",
+        "homeScore": null,
+        "awayScore": null,
+        "date": null
+      }
+    }
+  ],
+  "batch3TeamClubLinks": [
+    {
+      "teamId": "premier-b-men--t-sr-premier-b-san-marc",
+      "clubId": "club-alex-saint-mark"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-zayed-united",
+      "clubId": "club-zayed-united"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-green-hills",
+      "clubId": "club-green-hills"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-hadayek-el-ahram",
+      "clubId": "club-hadayek-el-ahram"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-tagamoa-heights",
+      "clubId": "club-tagamoa-heights-club"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-obour-youth-center",
+      "clubId": "club-obour-youth-center"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-el-nasr",
+      "clubId": "club-nasr-sporting-club"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-heliolido",
+      "clubId": "club-heliolido-club"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-katameya-petrosport",
+      "clubId": "club-katameya-petrosport-club"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-tanta",
+      "clubId": "club-tanta"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-muslimeen-banha",
+      "clubId": "club-muslimeen-banha"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-el-hewar",
+      "clubId": "club-el-hewar"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-city-club-banha",
+      "clubId": "club-city-club-banha"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-hay-qebly-youth-center",
+      "clubId": "club-hay-qebly-youth-center"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-al-ittihad",
+      "clubId": "club-al-ittihad"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-el-safwa",
+      "clubId": "club-el-safwa"
+    },
+    {
+      "teamId": "first-women--t-sr-first-women-capsy",
+      "clubId": "club-capsy"
+    },
+    {
+      "teamId": "first-men--t-kafr-el-sheikh",
+      "clubId": "club-kafr-el-sheikh"
+    },
+    {
+      "teamId": "b3-384225d6--t-talaea-el-gaish-u14-boys",
+      "clubId": "club-talaea-el-gaish-club"
+    },
+    {
+      "teamId": "b3-384225d6--t-misr-lel-tameen-u14-boys",
+      "clubId": "club-misr-insurance-club"
+    },
+    {
+      "teamId": "b3-384225d6--t-nasr-city-u14-boys",
+      "clubId": "club-c3"
+    },
+    {
+      "teamId": "b3-b0bed397--t-al-ahly-u14-girls",
+      "clubId": "club-c1"
+    },
+    {
+      "teamId": "b3-b0bed397--t-gezira-club-u14-girls",
+      "clubId": "club-c6"
+    },
+    {
+      "teamId": "b3-b0bed397--t-zohour-u14-girls",
+      "clubId": "club-c26"
+    },
+    {
+      "teamId": "b3-b0bed397--t-nasr-city-u14-girls",
+      "clubId": "club-c3"
+    },
+    {
+      "teamId": "b3-b0bed397--t-heliopolis-u14-girls",
+      "clubId": "club-heliopolis-club"
+    },
+    {
+      "teamId": "b3-b0bed397--t-el-shams-u14-girls",
+      "clubId": "club-el-shams"
+    },
+    {
+      "teamId": "b3-b0bed397--t-el-sekka-el-hadid-el-sekka-el-hadid-u14-girls",
+      "clubId": "club-railways-club"
+    },
+    {
+      "teamId": "src-9ab7295a--4e503ce4",
+      "clubId": "club-c50"
+    },
+    {
+      "teamId": "b3-b0bed397--t-zohour-tagamoa-u14-girls",
+      "clubId": "club-zohour-tagamoa"
+    },
+    {
+      "teamId": "b3-b0bed397--t-arab-contractors-u14-girls-b",
+      "clubId": "club-arab-contractors-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-el-shams-u16-boys-a",
+      "clubId": "club-el-shams"
+    },
+    {
+      "teamId": "b3-b3c41612--t-markaz-shabab-el-gezira-u16-boys",
+      "clubId": "club-c101"
+    },
+    {
+      "teamId": "b3-b3c41612--t-talaea-el-gaish-u16-boys-b",
+      "clubId": "club-talaea-el-gaish-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-nasr-city-u16-boys",
+      "clubId": "club-c3"
+    },
+    {
+      "teamId": "b3-b3c41612--t-el-nasr-u16-boys-b",
+      "clubId": "club-c12"
+    },
+    {
+      "teamId": "b3-b3c41612--t-al-ahly-u16-boys-b",
+      "clubId": "club-c1"
+    },
+    {
+      "teamId": "b3-b3c41612--t-el-ghaba-u16-boys-b",
+      "clubId": "club-el-ghaba-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-telecom-egypt-u16-boys-b",
+      "clubId": "club-c22"
+    },
+    {
+      "teamId": "b3-b3c41612--t-el-tayaran-u16-boys-b",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-zohour-tagamoa-u16-boys",
+      "clubId": "club-zohour-tagamoa"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-shams-u16-girls-b",
+      "clubId": "club-el-shams"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-nasr-u16-girls-a",
+      "clubId": "club-c12"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-qahera-el-gedida-u16-girls-a",
+      "clubId": "club-c57"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-markaz-shabab-el-tagamoa-el-awal-u16-girls-a",
+      "clubId": "club-c50"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-markaz-shabab-manshiet-el-tahrir-u16-girls",
+      "clubId": "club-c79"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-markaz-shabab-saqr-quraish-u16-girls",
+      "clubId": "club-c77"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-ghaba-u16-girls-a",
+      "clubId": "club-el-ghaba-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-petrosport-u16-girls-a",
+      "clubId": "club-c9"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-tayaran-u16-girls-a",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-al-ahly-u16-girls-b",
+      "clubId": "club-c1"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-platinum-u16-girls-a",
+      "clubId": "club-platinum-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-zohour-tagamoa-u16-girls",
+      "clubId": "club-zohour-tagamoa"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-al-maadi-u16-girls-b",
+      "clubId": "club-al-maadi"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-nasr-u16-girls-b",
+      "clubId": "club-c12"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-entag-el-harby-u16-girls-b",
+      "clubId": "club-military-production-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-15-mayo-u16-girls-b",
+      "clubId": "club-c61"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-nasr-city-u16-girls-b",
+      "clubId": "club-c3"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-entag-el-harby-u16-girls-a",
+      "clubId": "club-military-production-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-qahera-el-gedida-u16-girls-b",
+      "clubId": "club-c57"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-platinum-u16-girls-b",
+      "clubId": "club-platinum-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-heliopolis-u16-girls-c",
+      "clubId": "club-heliopolis-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-markaz-shabab-el-gezira-u16-girls",
+      "clubId": "club-c101"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-royal-u16-girls-a",
+      "clubId": "club-c54"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-kahraba-u16-girls-b",
+      "clubId": "club-c60"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-telecom-egypt-u16-girls",
+      "clubId": "club-c22"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-arab-contractors-u16-girls-b",
+      "clubId": "club-arab-contractors-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-tagamoa-heights-u16-girls-a",
+      "clubId": "club-c56"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-al-maadi-u16-girls-a",
+      "clubId": "club-al-maadi"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-kahraba-u16-girls-a",
+      "clubId": "club-c60"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-tayaran-u16-girls-b",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-petrosport-u16-girls-c",
+      "clubId": "club-c9"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-talaea-el-gaish-u16-girls",
+      "clubId": "club-talaea-el-gaish-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-tagamoa-heights-u16-girls-b",
+      "clubId": "club-c56"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-petrosport-u16-girls-b",
+      "clubId": "club-c9"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-el-ghaba-u16-girls-b",
+      "clubId": "club-el-ghaba-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-15-mayo-u16-girls-a",
+      "clubId": "club-c61"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-royal-u16-girls-b",
+      "clubId": "club-c54"
+    },
+    {
+      "teamId": "b3-bda12902--t-al-ahly-u18-boys",
+      "clubId": "club-c1"
+    },
+    {
+      "teamId": "b3-bda12902--t-heliopolis-u18-boys",
+      "clubId": "club-heliopolis-club"
+    },
+    {
+      "teamId": "b3-d368965a--t-talaea-el-gaish-u18-girls",
+      "clubId": "club-talaea-el-gaish-club"
+    },
+    {
+      "teamId": "b3-d368965a--t-petrosport-u18-girls-b",
+      "clubId": "club-c9"
+    },
+    {
+      "teamId": "b3-d368965a--t-heliopolis-u18-girls",
+      "clubId": "club-heliopolis-club"
+    },
+    {
+      "teamId": "src-656f1b4f--t-alex-m-sh-smouha-u20-girls",
+      "clubId": "club-alex-m-sh-smouha"
+    },
+    {
+      "teamId": "src-d4c44681--t-tm-00159",
+      "clubId": "club-c44"
+    },
+    {
+      "teamId": "src-d4c44681--t-tm-00163",
+      "clubId": "club-c45"
+    },
+    {
+      "teamId": "b3-fd682d5f--t-alex-el-giyad-u18-boys-a",
+      "clubId": "club-c45"
+    },
+    {
+      "teamId": "src-64182148--t-6th-of-october",
+      "clubId": "club-6th-of-october"
+    },
+    {
+      "teamId": "src-29d40b90--t-6th-of-october",
+      "clubId": "club-6th-of-october"
+    },
+    {
+      "teamId": "super-cup--t-al-ahly",
+      "clubId": "club-al-ahly-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-al-maadi-u16-boys",
+      "clubId": "club-al-maadi"
+    },
+    {
+      "teamId": "src-4230d792--t-assiut-sporting-2",
+      "clubId": "club-assiut-sporting"
+    },
+    {
+      "teamId": "src-98e59f52--t-el-tayaran",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-b0bed397--t-el-tayaran-u14-girls",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-el-tayaran-u16-boys",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-bda12902--t-el-tayaran-u18-boys",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-d368965a--t-el-tayaran-u18-girls",
+      "clubId": "club-aviation-club"
+    },
+    {
+      "teamId": "b3-b0bed397--t-el-ghaba-u14-girls",
+      "clubId": "club-el-ghaba-club"
+    },
+    {
+      "teamId": "b3-bda12902--t-el-ghaba-u18-boys",
+      "clubId": "club-el-ghaba-club"
+    },
+    {
+      "teamId": "b3-d368965a--t-el-ghaba-u18-girls",
+      "clubId": "club-el-ghaba-club"
+    },
+    {
+      "teamId": "b3-b0bed397--t-heliolido-u14-girls",
+      "clubId": "club-heliolido-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-heliolido-u16-boys",
+      "clubId": "club-heliolido-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-heliolido-u16-girls",
+      "clubId": "club-heliolido-club"
+    },
+    {
+      "teamId": "b3-b0bed397--t-misr-lel-betrol-u14-girls",
+      "clubId": "club-misr-petroleum-club"
+    },
+    {
+      "teamId": "b3-b3c41612--t-misr-lel-betrol-u16-boys",
+      "clubId": "club-misr-petroleum-club"
+    },
+    {
+      "teamId": "b3-ea6e544a--t-misr-lel-betrol-u16-girls",
+      "clubId": "club-misr-petroleum-club"
+    },
+    {
+      "teamId": "src-566c2bcc--t-el-obour",
+      "clubId": "club-obour-social-sports-club"
+    },
+    {
+      "teamId": "src-29d40b90--t-remo",
+      "clubId": "club-remo"
+    },
+    {
+      "teamId": "first-women--سيدي-عبد-الرحيم",
+      "clubId": "club-sidi-abdel-rahim"
     }
   ]
 }

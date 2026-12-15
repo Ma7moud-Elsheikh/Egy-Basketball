@@ -1591,5 +1591,542 @@
     "governorateId": "gov-593d7ba1",
     "logoUrl": null,
     "description": null
+  },
+  {
+    "id": "comp-b3-384225d6",
+    "slug": "b3-384225d6",
+    "name": "جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026 والنتائج الكاملة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-b0bed397",
+    "slug": "b3-b0bed397",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئات تحت 14 سنة",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-b3c41612",
+    "slug": "b3-b3c41612",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئين تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-ea6e544a",
+    "slug": "b3-ea6e544a",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئات تحت 16 سنة",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-ad1b1df9",
+    "slug": "b3-ad1b1df9",
+    "name": "الدور قبل النهائي — منطقة القاهرة ناشئين تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-bda12902",
+    "slug": "b3-bda12902",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئين تحت 18 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-d368965a",
+    "slug": "b3-d368965a",
+    "name": "نتائج وترتيب بطولة القاهرة ناشئات تحت 18 سنة",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-d96c1334",
+    "slug": "b3-d96c1334",
+    "name": "نتائج وترتيب بطولة القاهرة شباب تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-9ad994c3",
+    "slug": "b3-9ad994c3",
+    "name": "نتائج وترتيب بطولة القاهرة شابات تحت 20 سنة",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-1b7064ae",
+    "slug": "b3-1b7064ae",
+    "name": "الإسكندرية: تحت 14 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-75adb4c8",
+    "slug": "b3-75adb4c8",
+    "name": "الإسكندرية: تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-fd682d5f",
+    "slug": "b3-fd682d5f",
+    "name": "الإسكندرية: تحت 18 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-1e57518f",
+    "slug": "b3-1e57518f",
+    "name": "نهائيات بطولة الإسكندرية ناشئات تحت 18 سنة",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": "gov-a26da63f",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-78f62c61",
+    "slug": "b3-78f62c61",
+    "name": "الإسكندرية: تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-49b58117",
+    "slug": "b3-49b58117",
+    "name": "منطقة البحيرة: تحت 14 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-b7530320",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-c27d49bf",
+    "slug": "b3-c27d49bf",
+    "name": "منطقة البحيرة: تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": "gov-b7530320",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-bf553ead",
+    "slug": "b3-bf553ead",
+    "name": "منطقة البحيرة: تحت 18 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": "gov-b7530320",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-51b83c71",
+    "slug": "b3-51b83c71",
+    "name": "منطقة البحيرة: تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": "gov-b7530320",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-a4a9e0e0",
+    "slug": "b3-a4a9e0e0",
+    "name": "جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026: نتائج كل يوم والمجموعتين",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-75c7e0d7",
+    "slug": "b3-75c7e0d7",
+    "name": "ترتيب نهائيات دوري السوبر ناشئات تحت 14 سنة: المراكز 1-4 والمراكز 5-8",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-b7d3f9c7",
+    "slug": "b3-b7d3f9c7",
+    "name": "القاهرة: تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-0f0d3089",
+    "slug": "b3-0f0d3089",
+    "name": "القاهرة: تحت 18 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-ef664d4f",
+    "slug": "b3-ef664d4f",
+    "name": "القاهرة: تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-1a0c9e42",
+    "slug": "b3-1a0c9e42",
+    "name": "منطقة الجيزة: تحت 14 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-593d7ba1",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-4376f955",
+    "slug": "b3-4376f955",
+    "name": "منطقة الجيزة: تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": "gov-593d7ba1",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-c2efde80",
+    "slug": "b3-c2efde80",
+    "name": "منطقة الجيزة: تحت 18 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": "gov-593d7ba1",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-a96b0a12",
+    "slug": "b3-a96b0a12",
+    "name": "منطقة الجيزة: تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": "gov-593d7ba1",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-2abbf11e",
+    "slug": "b3-2abbf11e",
+    "name": "منطقة بورسعيد: تحت 14 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-611cd8e7",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-2366f0dd",
+    "slug": "b3-2366f0dd",
+    "name": "منطقة بورسعيد: تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": "gov-611cd8e7",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-c5a906cf",
+    "slug": "b3-c5a906cf",
+    "name": "منطقة بورسعيد: تحت 18 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": "gov-611cd8e7",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-c1c27768",
+    "slug": "b3-c1c27768",
+    "name": "منطقة بورسعيد: تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": "gov-611cd8e7",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-6e5cb13b",
+    "slug": "b3-6e5cb13b",
+    "name": "دوري الممتاز ب سيدات",
+    "nameEn": null,
+    "gender": "female",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-092825e8",
+    "slug": "b3-092825e8",
+    "name": "منطقة الشرقية: تحت 14 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-70eaaa7f",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-6b295a9f",
+    "slug": "b3-6b295a9f",
+    "name": "منطقة الشرقية: تحت 16 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u16",
+      "label": "تحت 16 سنة"
+    },
+    "governorateId": "gov-70eaaa7f",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-486315f1",
+    "slug": "b3-486315f1",
+    "name": "منطقة الشرقية: تحت 18 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u18",
+      "label": "تحت 18 سنة"
+    },
+    "governorateId": "gov-70eaaa7f",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-626f7949",
+    "slug": "b3-626f7949",
+    "name": "منطقة الشرقية: تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": "gov-70eaaa7f",
+    "logoUrl": null,
+    "description": null
   }
 ]

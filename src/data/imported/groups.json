@@ -4863,5 +4863,1923 @@
     ],
     "sourcePath": "/p/st-275.html",
     "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u10-boys-main",
+    "stageId": "stage-b3-c-u10-boys",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u10-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u10-girls-main",
+    "stageId": "stage-b3-c-u10-girls",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u10-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u11-boys-main",
+    "stageId": "stage-b3-c-u11-boys",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u11-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u11-girls-main",
+    "stageId": "stage-b3-c-u11-girls",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u11-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u12-boys-main",
+    "stageId": "stage-b3-c-u12-boys",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u12-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u12-girls-main",
+    "stageId": "stage-b3-c-u12-girls",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u12-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u13-boys-main",
+    "stageId": "stage-b3-c-u13-boys",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u13-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u13-girls-main",
+    "stageId": "stage-b3-c-u13-girls",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u13-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-1",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 1 إلى 4",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-2",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-3",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-4",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-5",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 5,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-6",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 6,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-7",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 1 إلى 4",
+    "order": 7,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-boys-8",
+    "stageId": "stage-b3-c-u14-boys",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 8,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-1",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-2",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 2",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-3",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 3",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-4",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 4",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-5",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 5",
+    "order": 5,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-6",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 6",
+    "order": 6,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-7",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 7",
+    "order": 7,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-8",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 8",
+    "order": 8,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-9",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 9",
+    "order": 9,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-10",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "المجموعة 10",
+    "order": 10,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-11",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "تحديد المراكز من 1 إلى 4",
+    "order": 11,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-12",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 12,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u14-girls-13",
+    "stageId": "stage-b3-c-u14-girls",
+    "name": "مباريات اليوم والقادمة",
+    "order": 13,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u14-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-1",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-2",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 2",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-3",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 3",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-4",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 4",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-5",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 5",
+    "order": 5,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-6",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 6",
+    "order": 6,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-7",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 7",
+    "order": 7,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-8",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 8",
+    "order": 8,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-9",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 9",
+    "order": 9,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-10",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 10",
+    "order": 10,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-11",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 11",
+    "order": 11,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-12",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 12",
+    "order": 12,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-boys-13",
+    "stageId": "stage-b3-c-u16-boys",
+    "name": "المجموعة 13",
+    "order": 13,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-1",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-2",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-3",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-4",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-5",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 5,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-6",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 6,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-7",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 7,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-8",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 8,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-9",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 9,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-10",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 10,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-11",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 11,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-12",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 12,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-13",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 13,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-14",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 14,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-15",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 15,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-16",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 16,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-17",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 17,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-18",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 18,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-19",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 19,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-20",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 20,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-21",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 21,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-22",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 22,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-23",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 23,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-24",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 24,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-25",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 25,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-26",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 26,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-27",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 27,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-28",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 28,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16-girls-29",
+    "stageId": "stage-b3-c-u16-girls",
+    "name": "الدور قبل النهائي (نصف النهائي) - الفرق المتأهلة",
+    "order": 29,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u16b-semifinal-1",
+    "stageId": "stage-b3-c-u16b-semifinal",
+    "name": "المجموعة أ (ترتيب المجموعة كامل)",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16b-semifinal.html",
+    "sourceGroupHref": "g-267.html"
+  },
+  {
+    "id": "group-b3-c-u16b-semifinal-2",
+    "stageId": "stage-b3-c-u16b-semifinal",
+    "name": "المجموعة ب (ترتيب المجموعة كامل)",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16b-semifinal.html",
+    "sourceGroupHref": "g-268.html"
+  },
+  {
+    "id": "group-b3-c-u16b-semifinal-3",
+    "stageId": "stage-b3-c-u16b-semifinal",
+    "name": "المجموعة ج (ترتيب المجموعة كامل)",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16b-semifinal.html",
+    "sourceGroupHref": "g-269.html"
+  },
+  {
+    "id": "group-b3-c-u16b-semifinal-4",
+    "stageId": "stage-b3-c-u16b-semifinal",
+    "name": "المجموعة د (ترتيب المجموعة كامل)",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u16b-semifinal.html",
+    "sourceGroupHref": "g-270.html"
+  },
+  {
+    "id": "group-b3-c-u18-boys-1",
+    "stageId": "stage-b3-c-u18-boys",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u18-boys-2",
+    "stageId": "stage-b3-c-u18-boys",
+    "name": "المجموعة 2",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u18-boys-3",
+    "stageId": "stage-b3-c-u18-boys",
+    "name": "المجموعة 3",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u18-boys-4",
+    "stageId": "stage-b3-c-u18-boys",
+    "name": "المجموعة 4",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u18-girls-1",
+    "stageId": "stage-b3-c-u18-girls",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u18-girls-2",
+    "stageId": "stage-b3-c-u18-girls",
+    "name": "المجموعة 2",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u18-girls-3",
+    "stageId": "stage-b3-c-u18-girls",
+    "name": "المجموعة 3",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u18-girls-4",
+    "stageId": "stage-b3-c-u18-girls",
+    "name": "المجموعة 4",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u18-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-1",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور الأول",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-2",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور الأول",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-3",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور الأول",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-4",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور الأول",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-5",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور الثاني",
+    "order": 5,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-6",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور الثاني",
+    "order": 6,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-7",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 7,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-8",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 8,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-9",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 9,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-10",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 10,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-11",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 11,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-12",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 12,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-13",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 13,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-14",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 14,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-15",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 15,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-16",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 16,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-boys-17",
+    "stageId": "stage-b3-c-u20-boys",
+    "name": "الدور قبل النهائي",
+    "order": 17,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-1",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الأول",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-2",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الأول",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-3",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الأول",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-4",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الأول",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-5",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور قبل النهائي",
+    "order": 5,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-6",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 6,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-7",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 7,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-8",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 8,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-9",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 9,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-10",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 10,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-11",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 11,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-12",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 12,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-13",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 13,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u20-girls-14",
+    "stageId": "stage-b3-c-u20-girls",
+    "name": "الدور الثاني",
+    "order": 14,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/c-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-c-u8-u9-main",
+    "stageId": "stage-b3-c-u8-u9",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/c-u8-u9.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-final-u14-boys-1",
+    "stageId": "stage-b3-s-alexandria-final-u14-boys",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-final-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-final-u14-boys-2",
+    "stageId": "stage-b3-s-alexandria-final-u14-boys",
+    "name": "الترتيب الكامل للبطولة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-final-u14-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-final-u18-boys-1",
+    "stageId": "stage-b3-s-alexandria-final-u18-boys",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-final-u18-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-final-u18-boys-2",
+    "stageId": "stage-b3-s-alexandria-final-u18-boys",
+    "name": "الترتيب الكامل للبطولة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-final-u18-boys.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-final-u20-girls-1",
+    "stageId": "stage-b3-s-alexandria-final-u20-girls",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-final-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-final-u20-girls-2",
+    "stageId": "stage-b3-s-alexandria-final-u20-girls",
+    "name": "الترتيب الكامل للبطولة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-final-u20-girls.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-first-men-1",
+    "stageId": "stage-b3-s-alexandria-first-men",
+    "name": "الدور التمهيدي الأول — المجموعة الأولى",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-first-men.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-first-women-1",
+    "stageId": "stage-b3-s-alexandria-first-women",
+    "name": "الدور التمهيدي الأول — المجموعة الأولى",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-first-women.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u14-1",
+    "stageId": "stage-b3-s-alexandria-u14",
+    "name": "الدور قبل النهائي — المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u14-2",
+    "stageId": "stage-b3-s-alexandria-u14",
+    "name": "الدور قبل النهائي - الجولة الثانية — المجموعة 1",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u16-1",
+    "stageId": "stage-b3-s-alexandria-u16",
+    "name": "تحديد المراكز من 9 إلى 12 — المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u16-2",
+    "stageId": "stage-b3-s-alexandria-u16",
+    "name": "الدور قبل النهائي - الجولة الأولى — المجموعة 1",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u16-3",
+    "stageId": "stage-b3-s-alexandria-u16",
+    "name": "الدور قبل النهائي - الجولة الأولى — المجموعة 2",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u18-1",
+    "stageId": "stage-b3-s-alexandria-u18",
+    "name": "جدول ترتيب الدورة المجمعة الأولى",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u18-2",
+    "stageId": "stage-b3-s-alexandria-u18",
+    "name": "تحت 18 ناشئين: الدورة المجمعة الثانية (٦ مباريات)",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u18-3",
+    "stageId": "stage-b3-s-alexandria-u18",
+    "name": "الدور النهائي - الدورة المجمعة الأولى — المجموعة 1",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u18-4",
+    "stageId": "stage-b3-s-alexandria-u18",
+    "name": "النهائيات",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u18g-1",
+    "stageId": "stage-b3-s-alexandria-u18g",
+    "name": "المجموعة 1",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u18g.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u20-1",
+    "stageId": "stage-b3-s-alexandria-u20",
+    "name": "الدور التمهيدي الأول",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u20-2",
+    "stageId": "stage-b3-s-alexandria-u20",
+    "name": "الدور التمهيدي الأول",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u20-3",
+    "stageId": "stage-b3-s-alexandria-u20",
+    "name": "الدور التمهيدي الثاني",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u20-4",
+    "stageId": "stage-b3-s-alexandria-u20",
+    "name": "النهائيات (الدورة المجمعة الأولى) — 6 مباريات",
+    "order": 4,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u20-5",
+    "stageId": "stage-b3-s-alexandria-u20",
+    "name": "الدورة المجمعة الثانية — 6 مباريات (١٤ – ١٦ ديسمبر ٢٠٢٦)",
+    "order": 5,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u20-6",
+    "stageId": "stage-b3-s-alexandria-u20",
+    "name": "الدور النهائي - الدورة المجمعة الأولى (شابات تحت 20) — ٦ مباريات",
+    "order": 6,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-alexandria-u20-7",
+    "stageId": "stage-b3-s-alexandria-u20",
+    "name": "الدورة المجمعة الثانية (شابات تحت 20) — ٦ مباريات",
+    "order": 7,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-alexandria-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-beheira-u14-main",
+    "stageId": "stage-b3-s-beheira-u14",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-beheira-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-beheira-u16-main",
+    "stageId": "stage-b3-s-beheira-u16",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-beheira-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-beheira-u18-main",
+    "stageId": "stage-b3-s-beheira-u18",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-beheira-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-beheira-u20-main",
+    "stageId": "stage-b3-s-beheira-u20",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-beheira-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u14-1",
+    "stageId": "stage-b3-s-cairo-u14",
+    "name": "تحديد المراكز من 1 إلى 4",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-cairo-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u14-2",
+    "stageId": "stage-b3-s-cairo-u14",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-cairo-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u14-3",
+    "stageId": "stage-b3-s-cairo-u14",
+    "name": "نهائي دوري النخبة — ناشئين ١٤ سنة",
+    "order": 3,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-cairo-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u14g-1",
+    "stageId": "stage-b3-s-cairo-u14g",
+    "name": "تحديد المراكز من 1 إلى 4",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-cairo-u14g.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u14g-2",
+    "stageId": "stage-b3-s-cairo-u14g",
+    "name": "تحديد المراكز من 5 إلى 8",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-cairo-u14g.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u16-main",
+    "stageId": "stage-b3-s-cairo-u16",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-cairo-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u18-main",
+    "stageId": "stage-b3-s-cairo-u18",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-cairo-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u20-main",
+    "stageId": "stage-b3-s-cairo-u20",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-cairo-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-giza-u14-main",
+    "stageId": "stage-b3-s-giza-u14",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-giza-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-giza-u16-main",
+    "stageId": "stage-b3-s-giza-u16",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-giza-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-giza-u18-main",
+    "stageId": "stage-b3-s-giza-u18",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-giza-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-giza-u20-main",
+    "stageId": "stage-b3-s-giza-u20",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-giza-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u14-1",
+    "stageId": "stage-b3-s-portsaid-u14",
+    "name": "ترتيب ناشئين تحت 14 سنة",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u14-2",
+    "stageId": "stage-b3-s-portsaid-u14",
+    "name": "ترتيب ناشئات تحت 14 سنة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u16-1",
+    "stageId": "stage-b3-s-portsaid-u16",
+    "name": "ترتيب ناشئين تحت 16 سنة",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u16-2",
+    "stageId": "stage-b3-s-portsaid-u16",
+    "name": "ترتيب ناشئات تحت 16 سنة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u18-1",
+    "stageId": "stage-b3-s-portsaid-u18",
+    "name": "ترتيب ناشئين تحت 18 سنة",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u18-2",
+    "stageId": "stage-b3-s-portsaid-u18",
+    "name": "ترتيب ناشئات تحت 18 سنة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u20-1",
+    "stageId": "stage-b3-s-portsaid-u20",
+    "name": "ترتيب شباب تحت 20 سنة",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-portsaid-u20-2",
+    "stageId": "stage-b3-s-portsaid-u20",
+    "name": "ترتيب شابات تحت 20 سنة",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-portsaid-u20.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-premier-b-women-1",
+    "stageId": "stage-b3-s-premier-b-women",
+    "name": "الترتيب المنشور",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-premier-b-women.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-premier-b-women-2",
+    "stageId": "stage-b3-s-premier-b-women",
+    "name": "الترتيب المنشور",
+    "order": 2,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-premier-b-women.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-sharqia-u14-main",
+    "stageId": "stage-b3-s-sharqia-u14",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-sharqia-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-sharqia-u16-main",
+    "stageId": "stage-b3-s-sharqia-u16",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-sharqia-u16.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-sharqia-u18-main",
+    "stageId": "stage-b3-s-sharqia-u18",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-sharqia-u18.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-sharqia-u20-main",
+    "stageId": "stage-b3-s-sharqia-u20",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-sharqia-u20.html",
+    "sourceGroupHref": null
   }
 ]

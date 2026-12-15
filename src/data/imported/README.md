@@ -1,4 +1,4 @@
-# Imported data — Phase 2, batches 1–2
+# Imported data — Phase 2, batches 1–3
 
 Real data extracted from the client's public site (egybasketball.com) into
 the Phase-1 model. This does **not** replace `src/data/mock/` yet and is not
@@ -10,12 +10,18 @@ Regenerate (polite, cached; `--refresh` bypasses the local cache):
 node scripts/migration/inventory.mjs
 node scripts/migration/extract-batch1.mjs
 node scripts/migration/extract-stages.mjs
+node scripts/migration/extract-batch3.mjs
 node scripts/migration/verify.mjs
 ```
 
 Batch 2 (`extract-stages.mjs`) adds the 260 extractable Arabic stage
 pages (st-*.html; 2 more return 404) merged on top of batch 1,
-idempotently. Files: competitions/seasons/stages/groups/teams/clubs/
+idempotently. Batch 3 (`extract-batch3.mjs`) completes senior matches
+from the results page, senior team pages, unreferenced match pages and
+category/zone pages (c-u*/s-*), and extracts all 424 Arabic club pages
+(identity candidates in `club-extracts.json`, never auto-merged).
+Senior detailed results only exist for recent rounds on the client
+site; the remaining senior gap is documented, not back-filled. Files: competitions/seasons/stages/groups/teams/clubs/
 governorates/participations/matches/news in model shape;
 `stage-extracts.json` is the per-stage extraction log;
 `published-standings.json` and

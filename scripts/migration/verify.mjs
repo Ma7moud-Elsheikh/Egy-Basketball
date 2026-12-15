@@ -18,6 +18,8 @@ const groups = read("groups.json");
 const participations = read("participations.json");
 const sourceRefs = read("source-refs.json");
 const stageExtracts = (() => { try { return read("stage-extracts.json"); } catch { return { stages: [], unparsed: [] }; } })();
+const clubExtracts = (() => { try { return read("club-extracts.json"); } catch { return { clubs: [], candidateClubMerges: [], unparsed: [] }; } })();
+const meta = (() => { try { return read("meta.json"); } catch { return {}; } })();
 const teamName = new Map(teams.map((team) => [team.id, team.name]));
 
 const findings = [];
@@ -223,6 +225,23 @@ for (const conflict of sourceRefs.matchConflicts ?? []) {
 for (const page of stageExtracts.unparsed ?? []) {
     add("صفحات مراحل غير مستخرجة", `${page.path} — ${page.title}: ${page.reason}`);
 }
+for (const page of clubExtracts.unparsed ?? []) {
+    add("صفحات دفعة 3 غير مستخرجة", `${page.path}${page.title ? ` — ${page.title}` : ""}: ${page.reason}`);
+}
+for (const candidate of clubExtracts.candidateClubMerges ?? []) {
+    add(
+        "أندية مرشحة للدمج (لم تُدمج)",
+        `«${candidate.name}» موجود بأكثر من رابط نادي: ${candidate.slugs.join("، ")} — الدمج يحتاج قرارًا بشريًا`,
+    );
+}
+if (meta.batch3) {
+    add(
+        "ملاحظات موثقة",
+        `دفعة 3: النتائج التفصيلية لبطولات الكبار موجودة على موقع العميل للجولات الحديثة فقط (صفحات الفرق تنص على ذلك صراحة: الجدول يشمل كل المباريات، والتفاصيل للمسجل فقط)؛ ` +
+            `لذلك تبقى جداول كبار منشورة غير قابلة للتحقق الكامل من مباريات تفصيلية مهما اكتمل الاستخراج من النتائج/المباريات/الفرق. ` +
+            `أضيفت ${meta.batch3.addedMatches} مباراة جديدة في الدفعة، وربطت ${meta.batch3.linkedTeamsToClubs} سجلات فرق بأنديتها.`,
+    );
+}
 
 const sections = [...new Set(findings.map((finding) => finding.section))];
 const body = sections
@@ -243,11 +262,12 @@ const coverageRows = withTable
 
 writeText(
     join(REPORTS_DIR, "DISCREPANCIES.md"),
-    `# تقرير التحقق الرقمي والتباينات — مرحلة 2 (دفعة 1 + صفحات المراحل)
+    `# تقرير التحقق الرقمي والتباينات — مرحلة 2 (دفعة 1 + المراحل + الكبار والأندية)
 
 تاريخ التحقق: ${new Date().toISOString().slice(0, 10)}
 جداول منشورة مفحوصة داخليًا: ${tablesChecked} — جداول قورنت بين صفحة البطولة وصفحة الترتيب العامة: ${crossChecked}.
 صفحات مراحل مستخرجة: ${stageExtracts.stages?.length ?? 0} — غير مستخرجة: ${stageExtracts.unparsed?.length ?? 0}.
+صفحات أندية مستخرجة (دفعة 3): ${clubExtracts.clubs?.length ?? 0} — أندية مرشحة للدمج: ${clubExtracts.candidateClubMerges?.length ?? 0}.
 مجموعات لها جدول منشور: ${withTable.length} — تغطية مباريات كاملة قابلة للمقارنة الرقمية: ${fullyVerified.length} — ناقصة/زائدة التغطية: ${withTable.length - fullyVerified.length}.
 القاعدة: أي اختلاف يتوثق هنا، ولا تُعدَّل داتا العميل من عندنا.
 

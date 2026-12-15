@@ -1,19 +1,19 @@
 {
-  "batch": 2,
-  "extractedAt": "2026-12-15T13:32:03.487Z",
+  "batch": 3,
+  "extractedAt": "2026-12-15T14:41:34.184Z",
   "source": "https://egybasketball.com",
   "seasonLabel": "2026/2027",
   "counts": {
-    "competitions": 110,
-    "seasons": 110,
-    "stages": 269,
-    "groups": 419,
-    "teams": 1587,
-    "clubs": 338,
+    "competitions": 146,
+    "seasons": 146,
+    "stages": 319,
+    "groups": 589,
+    "teams": 1783,
+    "clubs": 444,
     "clubIndex": 258,
-    "participations": 2624,
-    "matches": 4863,
-    "publishedTables": 271,
+    "participations": 3746,
+    "matches": 5293,
+    "publishedTables": 417,
     "news": 24
   },
   "assumptions": [
@@ -24,7 +24,11 @@
     "No player data and no full news texts were imported in this batch.",
     "Batch 2: stage-page competitions are keyed by normalized Arabic name; gender/age/scope/governorate are inferred from the competition name.",
     "Batch 2: a 20-0 score or an explicit انسحاب note is recorded as forfeit; استئناف/تظلم as appeal_pending; اعتبار/قرار as awarded; مؤجل as postponed.",
-    "Batch 2: senior league/group matches between teams of the same batch-1 group are merged into that group; other stages keep their own groups."
+    "Batch 2: senior league/group matches between teams of the same batch-1 group are merged into that group; other stages keep their own groups.",
+    "Batch 3: senior detailed results exist on the client site only for recent rounds (team pages say so explicitly); published senior tables therefore remain partly unverifiable from detailed matches — documented in DISCREPANCIES.md, never back-filled by invention.",
+    "Batch 3: a result found only on a senior team page is stored with that team as home (له-عليه orientation); standings are unaffected.",
+    "Batch 3: club identity is the club-page slug; same-name clubs under different slugs are recorded as merge candidates in club-extracts.json and NOT merged.",
+    "Batch 3: club city/governorate come only from the club page info block when published; most pages say لم تضف بعد."
   ],
   "batch2": {
     "stagePages": 262,
@@ -37,6 +41,28 @@
     "requests": {
       "network": 2,
       "cache": 262
+    }
+  },
+  "batch3": {
+    "resultsPageRows": 89,
+    "seniorTeamPages": 111,
+    "seniorTeamRows": 30,
+    "unknownMatchPages": 210,
+    "categoryZonePages": 50,
+    "clubPages": 424,
+    "addedMatches": 430,
+    "duplicateMatches": 1346,
+    "filledMatches": 0,
+    "addedTeams": 196,
+    "addedClubs": 106,
+    "linkedTeamsToClubs": 109,
+    "unlinkedClubTeamSlugs": 523,
+    "conflicts": 214,
+    "unparsedPages": 111,
+    "candidateClubMerges": 55,
+    "requests": {
+      "network": 1,
+      "cache": 799
     }
   }
 }
