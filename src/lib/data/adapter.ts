@@ -15,7 +15,20 @@
 //   - a match start at exactly midnight means "date only" on the source
 //     cards, flagged so the UI never shows a fake 12:00 AM kick-off;
 //   - the published venue name is kept as display text (venueName); no
-//     venue records are invented for it.
+//     venue records are invented for it;
+//   - polluted display names are cleaned (a match date glued to a team
+//     name, a club card's "name + region + N فريق" flattened into the name)
+//     without changing ids, slugs or identity: same-named clubs/teams are
+//     NEVER merged here, they are only told apart in the UI;
+//   - competition gender/scope/governorate are re-derived from the name
+//     when the name states them plainly (شابات is female, a منطقة/محافظة
+//     competition is regional, كأس إفريقيا is international);
+//   - a stage that merely duplicates another stage of the same competition
+//     (WBLA "دور المجموعات" st-239 re-listed the group matches under variant
+//     team names) is dropped from display, and matches whose teams do not
+//     belong to their recorded group are shown under an explicit
+//     "غير مربوطة بمجموعة" group instead of polluting a real group's table.
+//     Both are documented in docs/migration/DISCREPANCIES.md.
 // Players, coaches and venues do not exist in the imported data: those
 // collections stay empty and the UI hides their sections (see
 // getDataAvailability in store.ts). Nothing is back-filled from the mock.
@@ -157,6 +170,132 @@ export function cleanCompetitionName(name: string): string {
     return cleaned || name;
 }
 
+const ARABIC_MONTHS =
+    "يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر";
+const TRAILING_DATE = new RegExp(
+    `\\s+\\d{1,2}\\s+(?:${ARABIC_MONTHS})(?:\\s+\\d{4})?\\s*$`,
+);
+
+/**
+ * Removes a match date glued to the end of a team name by the extractor
+ * ("العبور 5 ديسمبر 2026", "بريف هارتس (Bravehearts) 13 ديسمبر" — 9 records).
+ * Names that ARE a date ("6 أكتوبر", "15 مايو (ب)") are untouched: the date
+ * must follow real name text. Identity, id and slug never change.
+ */
+export function cleanTeamName(name: string): string {
+    const cleaned = name.replace(TRAILING_DATE, "").trim();
+    return cleaned || name.trim();
+}
+
+/**
+ * Region wordings printed on the source club cards, longest first so
+ * "قنا والأقصر والبحر الأحمر" wins over any shorter tail. Every one of the
+ * 243 suffixed club names in the 2026-12-18 snapshot ends with one of these.
+ */
+const CLUB_CARD_REGIONS = [
+    "قنا والأقصر والبحر الأحمر",
+    "الدقهلية ودمياط",
+    "السويس والإسماعيلية",
+    "أولمبياد الجامعات المصرية",
+    "كفر الشيخ",
+    "غير محدد",
+    "الإسكندرية",
+    "القاهرة",
+    "الجيزة",
+    "الشرقية",
+    "الغربية",
+    "البحيرة",
+    "بورسعيد",
+    "أسيوط",
+    "إفريقيا",
+] as const;
+
+export type ParsedClubName = {
+    name: string;
+    regionLabel: string | null;
+    declaredTeamCount: number | null;
+};
+
+/**
+ * Splits a flattened club-card label back into its parts:
+ * "الزمالك الجيزة 9 فريق" -> { name: "الزمالك", regionLabel: "الجيزة",
+ * declaredTeamCount: 9 }. Names without the "N فريق" suffix, or with a tail
+ * that is not a known region, are returned unchanged (never guessed).
+ * "غير محدد" (unspecified) becomes a null region, not a place.
+ */
+export function parseClubCardName(rawName: string): ParsedClubName {
+    const match = rawName.trim().match(/^(.*?)\s+(\d+)\s*فريق$/);
+    if (!match) return { name: rawName.trim(), regionLabel: null, declaredTeamCount: null };
+
+    const base = match[1].trim();
+    const region = CLUB_CARD_REGIONS.find((candidate) => base.endsWith(` ${candidate}`));
+    if (!region) return { name: rawName.trim(), regionLabel: null, declaredTeamCount: null };
+
+    const name = base.slice(0, -(region.length + 1)).trim();
+    if (!name) return { name: rawName.trim(), regionLabel: null, declaredTeamCount: null };
+
+    return {
+        name,
+        regionLabel: region === "غير محدد" ? null : region,
+        declaredTeamCount: Number(match[2]),
+    };
+}
+
+/** Governorate a region label belongs to, when the dataset has that governorate. */
+const REGION_GOVERNORATE_ALIASES: Record<string, string> = {
+    "الدقهلية ودمياط": "الدقهلية",
+    "قنا والأقصر والبحر الأحمر": "قنا",
+    "السويس والإسماعيلية": "الإسماعيلية",
+};
+
+const FEMALE_WORDS = /(شابات|ناشئات|بنات|إناث|سيدات|آنسات|طالبات)/;
+const MALE_WORDS = /(شباب|ناشئين|بنين|أولاد|رجال)/;
+const INTERNATIONAL_WORDS = /(كأس إفريقيا|بطولة إفريقيا|البطولات الدولية|الدولية|العالمية)/;
+
+/**
+ * Re-derives gender/scope/governorate from the competition name when the
+ * name states them plainly and the imported fields disagree. The 5am audit
+ * found شابات competitions filed as بنين, Alexandria/Cairo zone competitions
+ * filed as national, and the Africa 3x3 cups filed as national. Mixed
+ * "أولاد وبنات" festivals keep their imported gender (the model has no mixed
+ * value) and are documented instead of guessed.
+ */
+export function classifyCompetition(
+    competition: Competition,
+    governorates: readonly Governorate[],
+): Competition {
+    const name = competition.name;
+    let { gender, scope, governorateId } = competition;
+
+    const female = FEMALE_WORDS.test(name);
+    const male = MALE_WORDS.test(name);
+    if (female && !male) gender = "female";
+    else if (male && !female) gender = "male";
+
+    if (INTERNATIONAL_WORDS.test(name)) {
+        scope = "international";
+        governorateId = null;
+    } else {
+        // A named zone/governorate in the title means a regional competition,
+        // e.g. "منطقة القاهرة الممتاز رجال", "الإسكندرية: تحت 14 سنة",
+        // "بطولة الدقهلية ودمياط تحت 14 (بنين)".
+        const region = CLUB_CARD_REGIONS.filter(
+            (candidate) => candidate !== "غير محدد" && candidate !== "إفريقيا",
+        ).find((candidate) => name.includes(candidate));
+        if (region && scope === "national") {
+            scope = "regional";
+            const governorateName = REGION_GOVERNORATE_ALIASES[region] ?? region;
+            governorateId =
+                governorates.find((item) => item.name === governorateName)?.id ?? governorateId;
+        }
+    }
+
+    if (gender === competition.gender && scope === competition.scope && governorateId === competition.governorateId) {
+        return competition;
+    }
+    return { ...competition, gender, scope, governorateId };
+}
+
 /**
  * Team slugs must be unique (they are URLs), but the imported data repeats
  * the source slug for every competition a club plays in. Duplicated slugs
@@ -282,19 +421,346 @@ const byStartsAtThenId = (a: Match, b: Match): number =>
 const byPublishedAtDescThenId = (a: NewsArticle, b: NewsArticle): number =>
     Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.id.localeCompare(b.id);
 
+
+// ---------------------------------------------------------------------------
+// Structural display fixes: duplicate stages, missing participations,
+// matches recorded under a group neither team belongs to.
+// ---------------------------------------------------------------------------
+
+const GENERIC_TEAM_TOKENS = new Set([
+    "women", "woman", "bbc", "club", "basketball", "team", "نادي", "فريق",
+]);
+
+function teamNameTokens(name: string): Set<string> {
+    return new Set(
+        cleanTeamName(name)
+            .toLowerCase()
+            .split(/[^\p{L}\p{N}]+/u)
+            // Length 2 keeps acronym pieces ("C.N.S.S. (سي إن إس إس)") matchable;
+            // a false overlap still needs the same time, score and both sides.
+            .filter((token) => token.length >= 2 && !GENERIC_TEAM_TOKENS.has(token)),
+    );
+}
+
+function tokensOverlap(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
+    for (const token of a) if (b.has(token)) return true;
+    return false;
+}
+
+type Structure = {
+    stages: RawStage[];
+    groups: RawGroup[];
+    participations: TeamParticipation[];
+    matches: RawMatch[];
+};
+
+/**
+ * The same fixture extracted twice under variant team names ("الجيش الرواندي
+ * (APR)" vs "APR WOMEN BBC (الجيش الرواندي)"): same competition, same real
+ * start time (never a date-only midnight), same score, and a shared name
+ * token on both sides. Coincidental same-time same-score youth matches
+ * (20-0 forfeits) share no team tokens and are not duplicates.
+ */
+function isDuplicateFixture(
+    a: RawMatch,
+    b: RawMatch,
+    tokensByTeamId: ReadonlyMap<string, ReadonlySet<string>>,
+): boolean {
+    if (a.startsAt !== b.startsAt || a.startsAt.slice(11, 19) === "00:00:00") return false;
+    if (a.homeScore === null || a.awayScore === null) return false;
+    const aHome = tokensByTeamId.get(a.homeTeamId) ?? new Set<string>();
+    const aAway = tokensByTeamId.get(a.awayTeamId) ?? new Set<string>();
+    const bHome = tokensByTeamId.get(b.homeTeamId) ?? new Set<string>();
+    const bAway = tokensByTeamId.get(b.awayTeamId) ?? new Set<string>();
+    const sameOrientation =
+        a.homeScore === b.homeScore &&
+        a.awayScore === b.awayScore &&
+        tokensOverlap(aHome, bHome) &&
+        tokensOverlap(aAway, bAway);
+    const swappedOrientation =
+        a.homeScore === b.awayScore &&
+        a.awayScore === b.homeScore &&
+        tokensOverlap(aHome, bAway) &&
+        tokensOverlap(aAway, bHome);
+    return sameOrientation || swappedOrientation;
+}
+
+/**
+ * Drops a stage that merely re-lists another stage's fixtures. In the
+ * 2026-12-18 snapshot WBLA has two group stages: the real one (groups
+ * A/B/C) and st-239 "دور المجموعات" whose single group re-lists 16 of the
+ * 18 group matches under variant team identities, producing a second,
+ * wrong standings table. A stage qualifies when at least 80% (and at
+ * least 4) of its matches duplicate matches of other stages of the same
+ * competition; among qualifying stages of one competition the one with
+ * the most groups (the real structure) is kept. Source files and the
+ * dropped records' ids are untouched — this is display only, and the
+ * conflict itself stays documented for the client to resolve.
+ */
+function dropDuplicateStages(raw: ImportedRaw): Structure {
+    const seasonById = new Map(raw.seasons.map((season) => [season.id, season]));
+    const stageById = new Map(raw.stages.map((stage) => [stage.id, stage]));
+    const groupById = new Map(raw.groups.map((group) => [group.id, group]));
+    const competitionOfGroup = (groupId: string): string | null => {
+        const group = groupById.get(groupId);
+        const stage = group ? stageById.get(group.stageId) : undefined;
+        return stage ? (seasonById.get(stage.seasonId)?.competitionId ?? null) : null;
+    };
+    const tokensByTeamId = new Map(
+        raw.teams.map((team) => [team.id, teamNameTokens(team.name)] as const),
+    );
+
+    const matchesByStageId = new Map<string, RawMatch[]>();
+    for (const match of raw.matches) {
+        const stageId = groupById.get(match.groupId)?.stageId;
+        if (!stageId) continue;
+        const list = matchesByStageId.get(stageId) ?? [];
+        list.push(match);
+        matchesByStageId.set(stageId, list);
+    }
+
+    // Bucket by competition + start time so duplicate checks stay cheap.
+    const buckets = new Map<string, RawMatch[]>();
+    for (const match of raw.matches) {
+        const key = `${competitionOfGroup(match.groupId)}|${match.startsAt}`;
+        const list = buckets.get(key) ?? [];
+        list.push(match);
+        buckets.set(key, list);
+    }
+    const duplicatedMatchIds = new Set<string>();
+    const twinStageIdsByStageId = new Map<string, Set<string>>();
+    for (const bucket of buckets.values()) {
+        if (bucket.length < 2) continue;
+        for (const match of bucket) {
+            const stageId = groupById.get(match.groupId)?.stageId;
+            if (!stageId) continue;
+            for (const other of bucket) {
+                const otherStageId = groupById.get(other.groupId)?.stageId;
+                if (
+                    other.id === match.id ||
+                    !otherStageId ||
+                    otherStageId === stageId ||
+                    !isDuplicateFixture(match, other, tokensByTeamId)
+                ) {
+                    continue;
+                }
+                duplicatedMatchIds.add(match.id);
+                const twins = twinStageIdsByStageId.get(stageId) ?? new Set<string>();
+                twins.add(otherStageId);
+                twinStageIdsByStageId.set(stageId, twins);
+            }
+        }
+    }
+
+    const groupsByStageId = new Map<string, number>();
+    for (const group of raw.groups) {
+        groupsByStageId.set(group.stageId, (groupsByStageId.get(group.stageId) ?? 0) + 1);
+    }
+
+    const candidatesByCompetition = new Map<string, RawStage[]>();
+    for (const stage of raw.stages) {
+        const stageMatches = matchesByStageId.get(stage.id) ?? [];
+        if (stageMatches.length < 4) continue;
+        const duplicated = stageMatches.filter((match) => duplicatedMatchIds.has(match.id)).length;
+        if (duplicated < 4 || duplicated / stageMatches.length < 0.8) continue;
+        const competitionId = seasonById.get(stage.seasonId)?.competitionId;
+        if (!competitionId) continue;
+        const list = candidatesByCompetition.get(competitionId) ?? [];
+        list.push(stage);
+        candidatesByCompetition.set(competitionId, list);
+    }
+
+    const droppedStageIds = new Set<string>();
+    for (const candidates of candidatesByCompetition.values()) {
+        for (const candidate of candidates) {
+            // Drop the re-listing only when its twins live in a stage with a
+            // richer group structure (WBLA: 1 group re-listing the real
+            // A/B/C stage). The real stage itself need not be a candidate:
+            // a few extracted duplicates filed inside it lower its ratio.
+            const twinStages = twinStageIdsByStageId.get(candidate.id) ?? new Set<string>();
+            const richerTwinExists = [...twinStages].some(
+                (stageId) =>
+                    (groupsByStageId.get(stageId) ?? 0) > (groupsByStageId.get(candidate.id) ?? 0),
+            );
+            if (richerTwinExists) droppedStageIds.add(candidate.id);
+        }
+    }
+
+    const droppedGroupIds = new Set(
+        raw.groups.filter((group) => droppedStageIds.has(group.stageId)).map((group) => group.id),
+    );
+    const keptMatches = raw.matches.filter((match) => !droppedGroupIds.has(match.groupId));
+
+    // A few duplicates were filed inside the real groups themselves (three
+    // WBLA group-B matches extracted twice). Drop the later copy of a
+    // duplicate fixture within one competition, preferring the copy whose
+    // teams both belong to its group, then the non-"st-" extraction id.
+    const participantsByGroupId = new Map<string, Set<string>>();
+    for (const participation of raw.participations) {
+        const set = participantsByGroupId.get(participation.groupId) ?? new Set<string>();
+        set.add(participation.teamId);
+        participantsByGroupId.set(participation.groupId, set);
+    }
+    const preference = (match: RawMatch): number => {
+        const participants = participantsByGroupId.get(match.groupId);
+        const bothBelong =
+            participants?.has(match.homeTeamId) && participants?.has(match.awayTeamId) ? 0 : 2;
+        return bothBelong + (/-st-\d+-/.test(match.id) ? 1 : 0);
+    };
+    const keptBuckets = new Map<string, RawMatch[]>();
+    for (const match of keptMatches) {
+        const key = `${competitionOfGroup(match.groupId)}|${match.startsAt}`;
+        const list = keptBuckets.get(key) ?? [];
+        list.push(match);
+        keptBuckets.set(key, list);
+    }
+    const droppedMatchIds = new Set<string>();
+    for (const bucket of keptBuckets.values()) {
+        if (bucket.length < 2) continue;
+        const sorted = [...bucket].sort(
+            (a, b) => preference(a) - preference(b) || a.id.localeCompare(b.id),
+        );
+        for (let i = 0; i < sorted.length; i += 1) {
+            if (droppedMatchIds.has(sorted[i].id)) continue;
+            for (let j = i + 1; j < sorted.length; j += 1) {
+                if (
+                    !droppedMatchIds.has(sorted[j].id) &&
+                    isDuplicateFixture(sorted[i], sorted[j], tokensByTeamId)
+                ) {
+                    droppedMatchIds.add(sorted[j].id);
+                }
+            }
+        }
+    }
+
+    return {
+        stages: raw.stages.filter((stage) => !droppedStageIds.has(stage.id)),
+        groups: raw.groups.filter((group) => !droppedGroupIds.has(group.id)),
+        participations: raw.participations.filter(
+            (participation) => !droppedGroupIds.has(participation.groupId),
+        ),
+        matches: keptMatches.filter((match) => !droppedMatchIds.has(match.id)),
+    };
+}
+
+/**
+ * Two display repairs on top of the de-duplicated structure:
+ * 1. A group with matches but no recorded participations (دوري المرتبط
+ *    رجال/سيدات, منطقة القاهرة الممتاز رجال) gets its participants derived
+ *    from the teams that actually played in it, so its standings table is
+ *    not empty. Nothing is invented: only teams with a recorded match.
+ * 2. A match recorded under a group NEITHER team belongs to (WBLA
+ *    KPA x MFM filed under group A; two الدرجة الأولى رجال matches) is moved
+ *    to an explicit "مباريات غير مربوطة بمجموعة" group of the same season.
+ *    Its real group is unknown, so none is guessed; it simply stops
+ *    polluting another group's table and label.
+ */
+function repairStructure(raw: ImportedRaw, structure: Structure): Structure {
+    const participations = [...structure.participations];
+    const participantsByGroupId = new Map<string, Set<string>>();
+    for (const participation of participations) {
+        const set = participantsByGroupId.get(participation.groupId) ?? new Set<string>();
+        set.add(participation.teamId);
+        participantsByGroupId.set(participation.groupId, set);
+    }
+
+    const matchesByGroupId = new Map<string, RawMatch[]>();
+    for (const match of structure.matches) {
+        const list = matchesByGroupId.get(match.groupId) ?? [];
+        list.push(match);
+        matchesByGroupId.set(match.groupId, list);
+    }
+
+    for (const [groupId, groupMatches] of matchesByGroupId) {
+        if ((participantsByGroupId.get(groupId)?.size ?? 0) > 0) continue;
+        const teamIds = new Set<string>();
+        for (const match of groupMatches) {
+            teamIds.add(match.homeTeamId);
+            teamIds.add(match.awayTeamId);
+        }
+        for (const teamId of teamIds) {
+            participations.push({
+                id: `part-derived-${groupId}-${teamId}`,
+                groupId,
+                teamId,
+            });
+        }
+        participantsByGroupId.set(groupId, teamIds);
+    }
+
+    const stageById = new Map(structure.stages.map((stage) => [stage.id, stage]));
+    const groupById = new Map(structure.groups.map((group) => [group.id, group]));
+
+    const unlinkedBySeasonId = new Map<string, RawMatch[]>();
+    const matches = structure.matches.filter((match) => {
+        const participants = participantsByGroupId.get(match.groupId);
+        if (!participants || participants.size === 0) return true;
+        if (participants.has(match.homeTeamId) || participants.has(match.awayTeamId)) return true;
+        const group = groupById.get(match.groupId);
+        const stage = group ? stageById.get(group.stageId) : undefined;
+        if (!stage) return true;
+        const list = unlinkedBySeasonId.get(stage.seasonId) ?? [];
+        list.push(match);
+        unlinkedBySeasonId.set(stage.seasonId, list);
+        return false;
+    });
+
+    if (unlinkedBySeasonId.size === 0) return { ...structure, participations, matches };
+
+    const stages = [...structure.stages];
+    const groups = [...structure.groups];
+    for (const [seasonId, unlinked] of unlinkedBySeasonId) {
+        const stageId = `stage-unlinked-${seasonId}`;
+        const groupId = `group-unlinked-${seasonId}`;
+        stages.push({
+            id: stageId,
+            seasonId,
+            name: "مباريات أخرى",
+            type: "placement",
+            order: 999,
+            scoringRules: {
+                winPoints: 2,
+                lossPoints: 1,
+                forfeitPoints: 0,
+                awardedWinPoints: 2,
+                awardedLossPoints: 1,
+            },
+            tieBreakers: ["league_points", "name"],
+            linkedStageId: null,
+        });
+        groups.push({
+            id: groupId,
+            stageId,
+            name: "مباريات غير مربوطة بمجموعة",
+            order: 1,
+            zones: [],
+            isProvisional: true,
+            notes: [
+                "هذه المباريات مسجلة في المصدر دون مجموعة تنتمي إليها فرقها، فتُعرض هنا كما هي دون تخمين مجموعتها.",
+            ],
+        });
+        for (const match of unlinked) matches.push({ ...match, groupId });
+    }
+
+    return { stages, groups, participations, matches };
+}
+
 export function adaptImportedData(raw: ImportedRaw): Dataset {
+    const structure = repairStructure(raw, dropDuplicateStages(raw));
     return {
         source: "imported",
         governorates: raw.governorates,
         // No venue, player or coach records were imported. They stay empty:
         // the UI hides those sections instead of mixing in mock data.
         venues: [],
-        competitions: raw.competitions.map((competition) => ({
-            ...competition,
-            name: cleanCompetitionName(competition.name),
-        })),
+        competitions: raw.competitions.map((competition) =>
+            classifyCompetition(
+                { ...competition, name: cleanCompetitionName(competition.name) },
+                raw.governorates,
+            ),
+        ),
         seasons: raw.seasons,
-        stages: raw.stages.map((stage) => ({
+        stages: structure.stages.map((stage) => ({
             id: stage.id,
             seasonId: stage.seasonId,
             name: stage.name,
@@ -304,22 +770,36 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
             tieBreakers: stage.tieBreakers,
             linkedStageId: stage.linkedStageId,
         })),
-        groups: adaptGroups(raw.groups, raw.matches, raw.publishedStandings),
-        clubs: raw.clubs.map((club) => ({
-            id: club.id,
-            slug: club.slug,
-            name: club.name,
-            nameEn: club.nameEn,
-            governorateId: club.governorateId,
-            city: club.city,
-            description: club.description,
-            logoUrl: club.logoUrl,
-        })),
+        groups: adaptGroups(structure.groups, structure.matches, raw.publishedStandings),
+        clubs: raw.clubs.map((club) => {
+            const parsed = parseClubCardName(club.name);
+            const governorateName = parsed.regionLabel
+                ? (REGION_GOVERNORATE_ALIASES[parsed.regionLabel] ?? parsed.regionLabel)
+                : null;
+            return {
+                id: club.id,
+                slug: club.slug,
+                // 12 source club pages carry no name: keep a clear fallback
+                // label for the page itself, flagged so lists can hide it.
+                name: parsed.name || "نادي بدون اسم مسجل",
+                nameIsRecorded: parsed.name !== "",
+                regionLabel: parsed.regionLabel,
+                declaredTeamCount: parsed.declaredTeamCount,
+                nameEn: club.nameEn,
+                governorateId:
+                    club.governorateId ??
+                    raw.governorates.find((item) => item.name === governorateName)?.id ??
+                    null,
+                city: club.city,
+                description: club.description,
+                logoUrl: club.logoUrl,
+            };
+        }),
         teams: withUniqueTeamSlugs(
             raw.teams.map((team) => ({
                 id: team.id,
                 slug: team.slug,
-                name: team.name,
+                name: cleanTeamName(team.name),
                 nameEn: team.nameEn,
                 shortName: team.shortName,
                 clubId: team.clubId,
@@ -328,12 +808,12 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
                 logoUrl: team.logoUrl,
             })),
         ),
-        participations: raw.participations,
+        participations: structure.participations,
         people: [],
         roster: [],
         coachAssignments: [],
         newsCategories: raw.newsCategories,
-        matches: raw.matches.map(adaptImportedMatch).sort(byStartsAtThenId),
+        matches: structure.matches.map(adaptImportedMatch).sort(byStartsAtThenId),
         matchFixtures: [],
         // News images are references to the client's site only: they are not
         // re-hosted or hot-linked in the demo, so cards use the designed
@@ -354,7 +834,12 @@ export function adaptMockData(raw: MockRaw): Dataset {
         seasons: raw.seasons,
         stages: raw.stages,
         groups: raw.groups,
-        clubs: raw.clubs,
+        clubs: raw.clubs.map((club) => ({
+            ...club,
+            nameIsRecorded: club.name.trim() !== "",
+            regionLabel: club.regionLabel ?? null,
+            declaredTeamCount: club.declaredTeamCount ?? null,
+        })),
         teams: withUniqueTeamSlugs(raw.teams),
         participations: raw.participations,
         people: raw.people,

@@ -12,6 +12,7 @@ import { compareNames } from "./query";
 import {
     buildCompetitionView,
     buildMatchView,
+    competitionIdsWithContent,
     competitions,
     groupContextById,
     loadMatches,
@@ -109,7 +110,8 @@ export async function getHomeCompetitions(limit = 6): Promise<CompetitionView[]>
     const rank = (competition: (typeof competitions)[number]): number =>
         competition.scope !== "regional" && competition.ageGroup === null ? 0 : 1;
 
-    return [...competitions]
+    return competitions
+        .filter((competition) => competitionIdsWithContent.has(competition.id))
         .sort(
             (a, b) =>
                 rank(a) - rank(b) ||

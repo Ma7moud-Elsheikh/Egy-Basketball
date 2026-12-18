@@ -73,7 +73,7 @@
           "teamName": "6 أكتوبر",
           "category": "رجال",
           "teamSlug": "t-6th-of-october",
-          "linkedTeamRecords": 7,
+          "linkedTeamRecords": 6,
           "candidateRecords": 8
         }
       ]
@@ -261,35 +261,35 @@
           "teamName": "المعادي",
           "category": "ناشئين وناشئات تحت 12 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "ناشئات تحت 13 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "ناشئين تحت 14 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "ناشئات تحت 14 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "ناشئين تحت 16 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
@@ -310,35 +310,35 @@
           "teamName": "المعادي",
           "category": "ناشئين تحت 18 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "ناشئات تحت 18 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "شباب تحت 20 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "شابات تحت 20 سنة",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "المعادي",
           "category": "رجال",
           "teamSlug": "t-al-maadi",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         }
       ]
@@ -1694,42 +1694,42 @@
           "teamName": "الطيران",
           "category": "ناشئات تحت 11 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "ناشئين تحت 12 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "ناشئين وناشئات تحت 13 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "ناشئين تحت 14 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "ناشئات تحت 14 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "ناشئين تحت 16 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
@@ -1750,35 +1750,35 @@
           "teamName": "الطيران",
           "category": "ناشئين تحت 18 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "ناشئات تحت 18 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "شباب تحت 20 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "شابات تحت 20 سنة",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         },
         {
           "teamName": "الطيران",
           "category": "رجال",
           "teamSlug": "t-el-tayaran",
-          "linkedTeamRecords": 13,
+          "linkedTeamRecords": 12,
           "candidateRecords": 13
         }
       ]
@@ -1895,6 +1895,16 @@
       "teams": []
     },
     {
+      "slug": "club-c103",
+      "path": "/p/club-c103.html",
+      "name": "زد",
+      "pageName": "زد",
+      "nameEn": "Zed",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c104",
       "path": "/p/club-c104.html",
       "name": "وادي دجلة الوتس",
@@ -1905,11 +1915,41 @@
       "teams": []
     },
     {
+      "slug": "club-c105",
+      "path": "/p/club-c105.html",
+      "name": "الزهور",
+      "pageName": "الزهور",
+      "nameEn": "Zohour (Tagamoa)",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c106",
       "path": "/p/club-c106.html",
-      "name": "العبور القاهرة 1 فريق",
+      "name": "العبور",
       "pageName": "العبور",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c107",
+      "path": "/p/club-c107.html",
+      "name": "هليوبوليس ب القاهرة 1 فريق",
+      "pageName": "هليوبوليس ب",
+      "nameEn": "Heliopolis B",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c108",
+      "path": "/p/club-c108.html",
+      "name": "هليوبوليس الشروق أ",
+      "pageName": "هليوبوليس الشروق أ",
+      "nameEn": "Heliopolis Shorouk A",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -1927,7 +1967,7 @@
     {
       "slug": "club-c11",
       "path": "/p/club-c11.html",
-      "name": "هليوبوليس",
+      "name": "هليوبوليس (أ)",
       "pageName": "هليوبوليس",
       "nameEn": null,
       "city": null,
@@ -1960,6 +2000,16 @@
       "name": "جرين هيلز",
       "pageName": "جرين هيلز ب",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c114",
+      "path": "/p/club-c114.html",
+      "name": "هليوبوليس الشروق ب",
+      "pageName": "هليوبوليس الشروق ب",
+      "nameEn": "Heliopolis Shorouk B",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -2365,6 +2415,16 @@
       "teams": []
     },
     {
+      "slug": "club-c151",
+      "path": "/p/club-c151.html",
+      "name": "راية",
+      "pageName": "راية",
+      "nameEn": "Raya",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c152",
       "path": "/p/club-c152.html",
       "name": "مركز شباب الحرية",
@@ -2635,6 +2695,16 @@
       "teams": []
     },
     {
+      "slug": "club-c177",
+      "path": "/p/club-c177.html",
+      "name": "الصفوه",
+      "pageName": "الصفوه",
+      "nameEn": "El Safwa (Sharqia",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c179",
       "path": "/p/club-c179.html",
       "name": "بلدية المحلة",
@@ -2670,6 +2740,16 @@
       "name": "كفرالشيخ",
       "pageName": "كفرالشيخ",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c184",
+      "path": "/p/club-c184.html",
+      "name": "دسوق",
+      "pageName": "دسوق",
+      "nameEn": "Desouk",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -2815,6 +2895,16 @@
       "teams": []
     },
     {
+      "slug": "club-c202",
+      "path": "/p/club-c202.html",
+      "name": "وادي دجلة",
+      "pageName": "وادي دجلة",
+      "nameEn": "Wadi Degla",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c204",
       "path": "/p/club-c204.html",
       "name": "أصحاب الجياد",
@@ -2840,6 +2930,36 @@
       "name": "وادي دجلة المعادي",
       "pageName": "وادي دجلة المعادي",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c210",
+      "path": "/p/club-c210.html",
+      "name": "راية",
+      "pageName": "راية",
+      "nameEn": "Raya",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c213",
+      "path": "/p/club-c213.html",
+      "name": "مركز شباب سموحة",
+      "pageName": "مركز شباب سموحة",
+      "nameEn": "M.Sh Smouha",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c219",
+      "path": "/p/club-c219.html",
+      "name": "نادي الجمهورية بشبين الكوم غير محدد 0 فريق",
+      "pageName": "الجمهورية بشبين الكوم",
+      "nameEn": "El Gomhouria Club Shebin El Kom",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -2925,6 +3045,36 @@
       "teams": []
     },
     {
+      "slug": "club-c227",
+      "path": "/p/club-c227.html",
+      "name": "المصري غير محدد 0 فريق",
+      "pageName": "المصري",
+      "nameEn": "Masry",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c228",
+      "path": "/p/club-c228.html",
+      "name": "الإسماعيلي السويس والإسماعيلية 0 فريق",
+      "pageName": "الإسماعيلي",
+      "nameEn": "Ismaily",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c229",
+      "path": "/p/club-c229.html",
+      "name": "المنيا غير محدد 0 فريق",
+      "pageName": "المنيا",
+      "nameEn": "Minya",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c23",
       "path": "/p/club-c23.html",
       "name": "الزهور",
@@ -2935,11 +3085,171 @@
       "teams": []
     },
     {
+      "slug": "club-c230",
+      "path": "/p/club-c230.html",
+      "name": "المنصورة",
+      "pageName": "المنصورة",
+      "nameEn": "Mansoura",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c231",
+      "path": "/p/club-c231.html",
+      "name": "مصر للمقاصة غير محدد 0 فريق",
+      "pageName": "مصر للمقاصة",
+      "nameEn": "Misr Clearing",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c232",
+      "path": "/p/club-c232.html",
+      "name": "الجونة غير محدد 0 فريق",
+      "pageName": "الجونة",
+      "nameEn": "El Gouna",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c233",
+      "path": "/p/club-c233.html",
+      "name": "بيراميدز القاهرة 0 فريق",
+      "pageName": "بيراميدز",
+      "nameEn": "Pyramids",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c234",
+      "path": "/p/club-c234.html",
+      "name": "حرس الحدود غير محدد 0 فريق",
+      "pageName": "حرس الحدود",
+      "nameEn": "Border Guards",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c235",
+      "path": "/p/club-c235.html",
+      "name": "التوفيقية للتنس غير محدد 0 فريق",
+      "pageName": "التوفيقية للتنس",
+      "nameEn": "El Tawfiqiya Tennis",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c236",
+      "path": "/p/club-c236.html",
+      "name": "الصيد المصري غير محدد 0 فريق",
+      "pageName": "الصيد المصري",
+      "nameEn": "Egyptian Hunting (El Seid)",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c237",
+      "path": "/p/club-c237.html",
+      "name": "اليخت المصري غير محدد 0 فريق",
+      "pageName": "اليخت المصري",
+      "nameEn": "Egyptian Yacht",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c238",
+      "path": "/p/club-c238.html",
+      "name": "المعادي الرياضي واليخت غير محدد 0 فريق",
+      "pageName": "المعادي الرياضي واليخت",
+      "nameEn": "Maadi Sporting and Yacht",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c239",
+      "path": "/p/club-c239.html",
+      "name": "قضاة مصر غير محدد 0 فريق",
+      "pageName": "قضاة مصر",
+      "nameEn": "Egypt Judges",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c24",
       "path": "/p/club-c24.html",
       "name": "بلاتينيوم",
       "pageName": "بلاتينيوم",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c241",
+      "path": "/p/club-c241.html",
+      "name": "سيراميكا كليوباترا غير محدد 0 فريق",
+      "pageName": "سيراميكا كليوباترا",
+      "nameEn": "Ceramica Cleopatra",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c242",
+      "path": "/p/club-c242.html",
+      "name": "بترول أسيوط غير محدد 0 فريق",
+      "pageName": "بترول أسيوط",
+      "nameEn": "Assiut Petroleum",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c243",
+      "path": "/p/club-c243.html",
+      "name": "بتروجت غير محدد 0 فريق",
+      "pageName": "بتروجت",
+      "nameEn": "Petrojet",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c244",
+      "path": "/p/club-c244.html",
+      "name": "إنبي القاهرة 0 فريق",
+      "pageName": "إنبي",
+      "nameEn": "ENPPI",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c245",
+      "path": "/p/club-c245.html",
+      "name": "الأهلي القاهرة 0 فريق",
+      "pageName": "الأهلي",
+      "nameEn": "Al Ahly (Sheikh Zayed Branch)",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c246",
+      "path": "/p/club-c246.html",
+      "name": "الأهلي",
+      "pageName": "الأهلي",
+      "nameEn": "Al Ahly (Nasr City Branch)",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -2997,7 +3307,7 @@
     {
       "slug": "club-c251",
       "path": "/p/club-c251.html",
-      "name": "نادي سيتي كفرالشيخ 1 فريق",
+      "name": "نادي سيتي كفر الشيخ 1 فريق",
       "pageName": "نادي سيتي",
       "nameEn": null,
       "city": null,
@@ -3007,7 +3317,7 @@
     {
       "slug": "club-c252",
       "path": "/p/club-c252.html",
-      "name": "نادي دسوق كفرالشيخ 4 فريق",
+      "name": "نادي دسوق كفر الشيخ 4 فريق",
       "pageName": "نادي دسوق",
       "nameEn": null,
       "city": null,
@@ -3017,7 +3327,7 @@
     {
       "slug": "club-c253",
       "path": "/p/club-c253.html",
-      "name": "تنمية شبابية دسوق كفرالشيخ 1 فريق",
+      "name": "تنمية شبابية دسوق كفر الشيخ 1 فريق",
       "pageName": "تنمية شبابية دسوق",
       "nameEn": null,
       "city": null,
@@ -3025,9 +3335,39 @@
       "teams": []
     },
     {
+      "slug": "club-c254",
+      "path": "/p/club-c254.html",
+      "name": "كفر الشيخ",
+      "pageName": "كفر الشيخ",
+      "nameEn": "Kafr El Sheikh Club",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c255",
+      "path": "/p/club-c255.html",
+      "name": "المشروع القومي",
+      "pageName": "المشروع القومي",
+      "nameEn": "National Project",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c256",
+      "path": "/p/club-c256.html",
+      "name": "مركز شباب الشمارقة",
+      "pageName": "مركز شباب الشمارقة",
+      "nameEn": "El Shamarka Youth Center",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c257",
       "path": "/p/club-c257.html",
-      "name": "أكاديمية زون كفرالشيخ 1 فريق",
+      "name": "أكاديمية زون كفر الشيخ 1 فريق",
       "pageName": "أكاديمية زون",
       "nameEn": null,
       "city": null,
@@ -3037,7 +3377,7 @@
     {
       "slug": "club-c258",
       "path": "/p/club-c258.html",
-      "name": "نادي بيلا كفرالشيخ 1 فريق",
+      "name": "نادي بيلا كفر الشيخ 1 فريق",
       "pageName": "نادي بيلا",
       "nameEn": null,
       "city": null,
@@ -3047,7 +3387,7 @@
     {
       "slug": "club-c259",
       "path": "/p/club-c259.html",
-      "name": "اتحاد دسوق كفرالشيخ 1 فريق",
+      "name": "اتحاد دسوق كفر الشيخ 1 فريق",
       "pageName": "اتحاد دسوق",
       "nameEn": null,
       "city": null,
@@ -3057,9 +3397,19 @@
     {
       "slug": "club-c26",
       "path": "/p/club-c26.html",
-      "name": "الزهور",
+      "name": "الزهور التجمع",
       "pageName": "الزهور",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c260",
+      "path": "/p/club-c260.html",
+      "name": "ميت علوان",
+      "pageName": "ميت علوان",
+      "nameEn": "Mit Alwan Club",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -3255,6 +3605,16 @@
       "teams": []
     },
     {
+      "slug": "club-c283",
+      "path": "/p/club-c283.html",
+      "name": "القاهرة",
+      "pageName": "القاهرة",
+      "nameEn": "Cairo",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c284",
       "path": "/p/club-c284.html",
       "name": "الإسكندرية أولمبياد الجامعات المصرية 1 فريق",
@@ -3335,6 +3695,16 @@
       "teams": []
     },
     {
+      "slug": "club-c299",
+      "path": "/p/club-c299.html",
+      "name": "",
+      "pageName": "",
+      "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c3",
       "path": "/p/club-c3.html",
       "name": "مدينة نصر القاهرة 4 فريق",
@@ -3360,6 +3730,16 @@
       "name": "المصرية الاتصالات القاهرة 1 فريق",
       "pageName": "المصرية الاتصالات",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c314",
+      "path": "/p/club-c314.html",
+      "name": "وادي دجلة",
+      "pageName": "وادي دجلة",
+      "nameEn": "Wadi Degla",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -3505,6 +3885,16 @@
       "teams": []
     },
     {
+      "slug": "club-c328",
+      "path": "/p/club-c328.html",
+      "name": "الصيد",
+      "pageName": "الصيد",
+      "nameEn": "El Seid Club",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c329",
       "path": "/p/club-c329.html",
       "name": "الموهوبين",
@@ -3625,6 +4015,16 @@
       "teams": []
     },
     {
+      "slug": "club-c344",
+      "path": "/p/club-c344.html",
+      "name": "وادى دجلة",
+      "pageName": "وادى دجلة",
+      "nameEn": "Wadi Degla",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c345",
       "path": "/p/club-c345.html",
       "name": "اكاديمية فيبا ستارز",
@@ -3660,6 +4060,16 @@
       "name": "سيتي طنطا الغربية 1 فريق",
       "pageName": "سيتي طنطا",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c349",
+      "path": "/p/club-c349.html",
+      "name": "الأهلي",
+      "pageName": "الأهلي",
+      "nameEn": "Al Ahly",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -3799,6 +4209,36 @@
       "path": "/p/club-c361.html",
       "name": "زايد يونايتد",
       "pageName": "زايد يونايتد",
+      "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c362",
+      "path": "/p/club-c362.html",
+      "name": "",
+      "pageName": "",
+      "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c363",
+      "path": "/p/club-c363.html",
+      "name": "",
+      "pageName": "",
+      "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c364",
+      "path": "/p/club-c364.html",
+      "name": "",
+      "pageName": "",
       "nameEn": null,
       "city": null,
       "governorateId": null,
@@ -3967,7 +4407,7 @@
     {
       "slug": "club-c41",
       "path": "/p/club-c41.html",
-      "name": "الترام",
+      "name": "الترام السكندري",
       "pageName": "الترام",
       "nameEn": null,
       "city": null,
@@ -4057,7 +4497,7 @@
     {
       "slug": "club-c5",
       "path": "/p/club-c5.html",
-      "name": "مصر للتأمين",
+      "name": "مصر للتامين",
       "pageName": "مصر للتامين",
       "nameEn": null,
       "city": null,
@@ -4109,6 +4549,16 @@
       "path": "/p/club-c54.html",
       "name": "رويال القاهرة 3 فريق",
       "pageName": "رويال",
+      "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c55",
+      "path": "/p/club-c55.html",
+      "name": "",
+      "pageName": "",
       "nameEn": null,
       "city": null,
       "governorateId": null,
@@ -4425,6 +4875,16 @@
       "teams": []
     },
     {
+      "slug": "club-c84",
+      "path": "/p/club-c84.html",
+      "name": "",
+      "pageName": "",
+      "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c85",
       "path": "/p/club-c85.html",
       "name": "راية",
@@ -4475,11 +4935,51 @@
       "teams": []
     },
     {
+      "slug": "club-c90",
+      "path": "/p/club-c90.html",
+      "name": "زد",
+      "pageName": "زد",
+      "nameEn": "Zed (White",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-c91",
       "path": "/p/club-c91.html",
       "name": "زد القاهرة 2 فريق",
       "pageName": "زد",
       "nameEn": null,
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c93",
+      "path": "/p/club-c93.html",
+      "name": "هليوبوليس الشروق",
+      "pageName": "هليوبوليس الشروق",
+      "nameEn": "Heliopolis Shorouk B",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c94",
+      "path": "/p/club-c94.html",
+      "name": "ريباوند",
+      "pageName": "ريباوند",
+      "nameEn": "Rebound (Red",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c95",
+      "path": "/p/club-c95.html",
+      "name": "هليوبوليس الشروق",
+      "pageName": "هليوبوليس الشروق",
+      "nameEn": "Heliopolis Shorouk A",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -4500,6 +5000,16 @@
       "name": "هليوبوليس",
       "pageName": "هليوبوليس",
       "nameEn": "Heliopolis B",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
+      "slug": "club-c98",
+      "path": "/p/club-c98.html",
+      "name": "ريباوند",
+      "pageName": "ريباوند",
+      "nameEn": "Rebound (White",
       "city": null,
       "governorateId": null,
       "teams": []
@@ -4779,7 +5289,7 @@
     {
       "slug": "club-desouk-youth-center",
       "path": "/p/club-desouk-youth-center.html",
-      "name": "مركز شباب دسوق كفرالشيخ 1 فريق",
+      "name": "مركز شباب دسوق كفر الشيخ 1 فريق",
       "pageName": "مركز شباب دسوق",
       "nameEn": "Desouk Youth Center",
       "city": null,
@@ -4883,6 +5393,16 @@
       ]
     },
     {
+      "slug": "club-el-daher",
+      "path": "/p/club-el-daher.html",
+      "name": "redirect",
+      "pageName": "redirect",
+      "nameEn": "El Daher",
+      "city": null,
+      "governorateId": null,
+      "teams": []
+    },
+    {
       "slug": "club-el-dakhleya",
       "path": "/p/club-el-dakhleya.html",
       "name": "الداخلية القاهرة 1 فريق",
@@ -4920,35 +5440,35 @@
           "teamName": "الغابة",
           "category": "ناشئات تحت 11 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "ناشئين وناشئات تحت 12 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "ناشئات تحت 13 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "ناشئات تحت 14 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "ناشئين تحت 16 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
@@ -4976,35 +5496,35 @@
           "teamName": "الغابة",
           "category": "ناشئين تحت 18 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "ناشئات تحت 18 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "شباب تحت 20 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "شابات تحت 20 سنة",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "الغابة",
           "category": "رجال",
           "teamSlug": "t-el-ghaba",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
@@ -6256,7 +6776,7 @@
     {
       "slug": "club-kafr-el-sheikh-2",
       "path": "/p/club-kafr-el-sheikh-2.html",
-      "name": "كفرالشيخ كفرالشيخ 2 فريق",
+      "name": "كفر الشيخ كفر الشيخ 2 فريق",
       "pageName": "كفرالشيخ",
       "nameEn": "Kafr El Sheikh",
       "city": null,
@@ -6284,7 +6804,7 @@
           "teamName": "كفر الشيخ",
           "category": "رجال",
           "teamSlug": "t-kafr-el-sheikh",
-          "linkedTeamRecords": 1,
+          "linkedTeamRecords": 0,
           "candidateRecords": 1
         }
       ]
@@ -6886,70 +7406,70 @@
           "teamName": "مصر للبترول",
           "category": "ناشئات تحت 11 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "ناشئات تحت 12 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "ناشئين وناشئات تحت 13 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "ناشئين تحت 14 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "ناشئات تحت 14 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "ناشئين تحت 16 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "ناشئات تحت 16 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "ناشئات تحت 18 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "شابات تحت 20 سنة",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         },
         {
           "teamName": "مصر للبترول",
           "category": "رجال",
           "teamSlug": "t-misr-lel-betrol",
-          "linkedTeamRecords": 10,
+          "linkedTeamRecords": 9,
           "candidateRecords": 10
         }
       ]
@@ -6957,7 +7477,7 @@
     {
       "slug": "club-mit-alwan",
       "path": "/p/club-mit-alwan.html",
-      "name": "ميت علوان كفرالشيخ 2 فريق",
+      "name": "ميت علوان كفر الشيخ 2 فريق",
       "pageName": "ميت علوان",
       "nameEn": "Mit Alwan",
       "city": null,
@@ -7801,7 +8321,7 @@
           "teamName": "ريمو",
           "category": "رجال",
           "teamSlug": "t-remo",
-          "linkedTeamRecords": 4,
+          "linkedTeamRecords": 3,
           "candidateRecords": 4
         }
       ]
@@ -9006,10 +9526,40 @@
   ],
   "candidateClubMerges": [
     {
+      "name": "وادي دجله",
+      "slugs": [
+        "club-c42",
+        "club-wadi-degla",
+        "club-c202",
+        "club-c314",
+        "club-c344",
+        "club-c375"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "رايه",
+      "slugs": [
+        "club-c85",
+        "club-raya",
+        "club-c151",
+        "club-c210"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "العبور",
+      "slugs": [
+        "club-c106",
+        "club-obour-social-sports-club"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
       "name": "مركز شباب سموحه",
       "slugs": [
-        "club-c213",
-        "club-c70"
+        "club-c70",
+        "club-c213"
       ],
       "evidence": "same normalized club name"
     },
@@ -9046,51 +9596,28 @@
       "evidence": "same normalized club name"
     },
     {
-      "name": "سموحه",
+      "name": "مركز شباب الجزيره",
       "slugs": [
-        "club-c36",
-        "club-smouha"
+        "club-c101",
+        "club-c160",
+        "club-markaz-shabab-el-gezira"
       ],
       "evidence": "same normalized club name"
     },
     {
-      "name": "سبورتنج",
+      "name": "جرين هيلز",
       "slugs": [
-        "club-c33",
-        "club-sporting"
+        "club-c7",
+        "club-c113",
+        "club-c117"
       ],
       "evidence": "same normalized club name"
     },
     {
-      "name": "الزهور",
+      "name": "الصفوه",
       "slugs": [
-        "club-c26",
-        "club-c23"
-      ],
-      "evidence": "same normalized club name"
-    },
-    {
-      "name": "هليوبوليس",
-      "slugs": [
-        "club-c11",
-        "club-c116",
-        "club-c97"
-      ],
-      "evidence": "same normalized club name"
-    },
-    {
-      "name": "الترام",
-      "slugs": [
-        "club-c41",
-        "club-el-tram"
-      ],
-      "evidence": "same normalized club name"
-    },
-    {
-      "name": "طنطا",
-      "slugs": [
-        "club-c222",
-        "club-c371"
+        "club-c87",
+        "club-c177"
       ],
       "evidence": "same normalized club name"
     },
@@ -9103,27 +9630,66 @@
       "evidence": "same normalized club name"
     },
     {
-      "name": "رايه",
+      "name": "مركز شباب التجمع الاول",
       "slugs": [
-        "club-c85",
-        "club-raya"
+        "club-c99",
+        "club-markaz-shabab-el-tagamoa-el-awal"
       ],
       "evidence": "same normalized club name"
     },
     {
-      "name": "مركز شباب الجزيره",
+      "name": "مركز شباب الشمارقه",
       "slugs": [
-        "club-c101",
-        "club-c160",
-        "club-markaz-shabab-el-gezira"
+        "club-c102",
+        "club-c256"
       ],
       "evidence": "same normalized club name"
     },
     {
-      "name": "المنتصر",
+      "name": "هليوبوليس",
       "slugs": [
-        "club-c44",
-        "club-el-montaser"
+        "club-c116",
+        "club-c97"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "زايد يونايتد",
+      "slugs": [
+        "club-c158",
+        "club-c361"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "سموحه",
+      "slugs": [
+        "club-c36",
+        "club-smouha"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "الصيد",
+      "slugs": [
+        "club-c73",
+        "club-c328"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "سبورتنج",
+      "slugs": [
+        "club-c33",
+        "club-sporting"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "طنطا",
+      "slugs": [
+        "club-c222",
+        "club-c371"
       ],
       "evidence": "same normalized club name"
     },
@@ -9138,6 +9704,22 @@
       "evidence": "same normalized club name"
     },
     {
+      "name": "المنتصر",
+      "slugs": [
+        "club-c44",
+        "club-el-montaser"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "ميت علوان",
+      "slugs": [
+        "club-c181",
+        "club-c260"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
       "name": "الغردقه",
       "slugs": [
         "club-c268",
@@ -9146,36 +9728,27 @@
       "evidence": "same normalized club name"
     },
     {
-      "name": "جرين هيلز",
+      "name": "الاهلي",
       "slugs": [
-        "club-c7",
-        "club-c113",
-        "club-c117"
+        "club-al-ahly-club",
+        "club-c246",
+        "club-c349"
       ],
       "evidence": "same normalized club name"
     },
     {
-      "name": "مركز شباب التجمع الاول",
+      "name": "دسوق",
       "slugs": [
-        "club-c99",
-        "club-markaz-shabab-el-tagamoa-el-awal"
+        "club-desouk",
+        "club-c184"
       ],
       "evidence": "same normalized club name"
     },
     {
-      "name": "زايد يونايتد",
+      "name": "القاهره",
       "slugs": [
-        "club-c158",
-        "club-c361"
-      ],
-      "evidence": "same normalized club name"
-    },
-    {
-      "name": "وادي دجله",
-      "slugs": [
-        "club-c42",
-        "club-wadi-degla",
-        "club-c375"
+        "club-cairo-sporting-club",
+        "club-c283"
       ],
       "evidence": "same normalized club name"
     },
@@ -9199,11 +9772,33 @@
       "name": "",
       "slugs": [
         "club-assiut-sporting-2",
+        "club-c299",
+        "club-c362",
+        "club-c363",
+        "club-c364",
+        "club-c55",
+        "club-c84",
         "club-panorama-club",
         "club-police-sports-union",
         "club-rebound-club",
         "club-san-marc",
         "club-tagamoa-heights"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "زد",
+      "slugs": [
+        "club-c103",
+        "club-c90"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "الزهور",
+      "slugs": [
+        "club-c105",
+        "club-c23"
       ],
       "evidence": "same normalized club name"
     },
@@ -9216,10 +9811,34 @@
       "evidence": "same normalized club name"
     },
     {
+      "name": "كفر الشيخ",
+      "slugs": [
+        "club-c254",
+        "club-kafr-el-sheikh"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
       "name": "اليخت",
       "slugs": [
         "club-c40",
         "club-yacht-club"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "هليوبوليس الشروق",
+      "slugs": [
+        "club-c93",
+        "club-c95"
+      ],
+      "evidence": "same normalized club name"
+    },
+    {
+      "name": "ريباوند",
+      "slugs": [
+        "club-c94",
+        "club-c98"
       ],
       "evidence": "same normalized club name"
     },
@@ -9238,14 +9857,6 @@
         "club-c1"
       ],
       "evidence": "team page /p/t-al-ahly.html links club-al-ahly-club as the club page"
-    },
-    {
-      "name": "العبور",
-      "slugs": [
-        "club-c106",
-        "club-obour-social-sports-club"
-      ],
-      "evidence": "team page /p/t-sr-premier-b-el-obour.html links club-obour-social-sports-club as the club page"
     },
     {
       "name": "اتحاد الشرطة",
@@ -9304,6 +9915,14 @@
       "evidence": "team page /p/t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid.html links club-railways-club as the club page"
     },
     {
+      "name": "راية",
+      "slugs": [
+        "club-c85",
+        "club-raya"
+      ],
+      "evidence": "team page /p/t-sr-premier-b-raya.html links club-raya as the club page"
+    },
+    {
       "name": "مصر للبترول",
       "slugs": [
         "club-c17",
@@ -9352,38 +9971,6 @@
       "evidence": "team page /p/t-sr-premier-b-el-kahraba.html links club-electricity-sporting-club as the club page"
     },
     {
-      "name": "وادي دجلة",
-      "slugs": [
-        "club-alex-wadi-degla",
-        "club-wadi-degla"
-      ],
-      "evidence": "team page /p/t-wadi-degla.html links club-wadi-degla as the club page"
-    },
-    {
-      "name": "الترام",
-      "slugs": [
-        "club-alex-tram",
-        "club-el-tram"
-      ],
-      "evidence": "team page /p/t-el-tram.html links club-el-tram as the club page"
-    },
-    {
-      "name": "القاهرة",
-      "slugs": [
-        "club-c13",
-        "club-cairo-sporting-club"
-      ],
-      "evidence": "team page /p/t-el-qahera.html links club-cairo-sporting-club as the club page"
-    },
-    {
-      "name": "راية",
-      "slugs": [
-        "club-alex-raya",
-        "club-raya"
-      ],
-      "evidence": "team page /p/t-raya.html links club-raya as the club page"
-    },
-    {
       "name": "دسوق",
       "slugs": [
         "club-c252",
@@ -9398,6 +9985,14 @@
         "club-haramain-youth-center"
       ],
       "evidence": "team page /p/t-sr-first-men-haramain-youth-center.html links club-haramain-youth-center as the club page"
+    },
+    {
+      "name": "القاهرة",
+      "slugs": [
+        "club-c13",
+        "club-cairo-sporting-club"
+      ],
+      "evidence": "team page /p/t-sr-first-men-el-qahera.html links club-cairo-sporting-club as the club page"
     },
     {
       "name": "مركز شباب الجزيرة",
@@ -9424,6 +10019,38 @@
       "evidence": "team page /p/t-sr-first-women-mit-alwan.html links club-mit-alwan as the club page"
     },
     {
+      "name": "المعادي",
+      "slugs": [
+        "club-al-maadi",
+        "club-c19"
+      ],
+      "evidence": "team page /p/club-al-maadi.html links club-al-maadi as the club page"
+    },
+    {
+      "name": "الغابة",
+      "slugs": [
+        "club-c48",
+        "club-el-ghaba-club"
+      ],
+      "evidence": "team page /p/club-el-ghaba-club.html links club-el-ghaba-club as the club page"
+    },
+    {
+      "name": "الترام السكندري",
+      "slugs": [
+        "club-c41",
+        "club-el-tram"
+      ],
+      "evidence": "team page /p/club-el-tram.html links club-el-tram as the club page"
+    },
+    {
+      "name": "الترام",
+      "slugs": [
+        "club-alex-tram",
+        "club-el-tram"
+      ],
+      "evidence": "team page /p/club-el-tram.html links club-el-tram as the club page"
+    },
+    {
       "name": "الجزيرة",
       "slugs": [
         "club-c6",
@@ -9448,19 +10075,39 @@
       "evidence": "team page /p/club-hurghada.html links club-hurghada as the club page"
     },
     {
+      "name": "كفر الشيخ",
+      "slugs": [
+        "club-kafr-el-sheikh",
+        "club-kafr-el-sheikh-2"
+      ],
+      "evidence": "team page /p/club-kafr-el-sheikh.html links club-kafr-el-sheikh as the club page"
+    },
+    {
+      "name": "ريمو",
+      "slugs": [
+        "club-c161",
+        "club-remo"
+      ],
+      "evidence": "team page /p/club-remo.html links club-remo as the club page"
+    },
+    {
       "name": "سوهاج",
       "slugs": [
         "club-c201",
         "club-sohag"
       ],
       "evidence": "team page /p/club-sohag.html links club-sohag as the club page"
+    },
+    {
+      "name": "وادي دجلة",
+      "slugs": [
+        "club-c42",
+        "club-wadi-degla"
+      ],
+      "evidence": "team page /p/club-wadi-degla.html links club-wadi-degla as the club page"
     }
   ],
   "unparsed": [
-    {
-      "path": "/p/m-1576.html",
-      "reason": "صفحة مباراة في الـsitemap ترجع 404/5xx وقت الاستخراج"
-    },
     {
       "path": "/p/m-3347.html",
       "title": "يُعلن لاحقاً × يُعلن لاحقاً | ناشئات 16 أسيوط 15 ديسمبر",
@@ -9492,353 +10139,8 @@
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-4416.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × الحوار 6 ديسمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنات) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4417.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × نادي الصيد 13 ديسمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنات) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4418.html",
-      "title": "موعد ومكان مباراة م ش دمياط × جزيرة الورد 15 ديسمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنات) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4419.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × م ش ستاد المنصورة 20 ديسمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنات) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4422.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × موهوبين الدقهلية 17 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4423.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × م ش ستاد المنصورة 24 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4427.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × م ش ستاد المنصورة 30 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (إناث) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4537.html",
-      "title": "م ش ستاد المنصورة 33-25 اكاديمية فيبا ستارز 13 نوفمبر",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4546.html",
-      "title": "اكاديمية فيبا ستارز 11-54 جزيرة الورد | ناشئات 14 27 نوفمبر",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4552.html",
-      "title": "اكاديمية فيبا ستارز × شباب بلقاس | ناشئات 14 4 ديسمبر",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
       "path": "/p/m-4578.html",
       "title": "موعد مباراة الحوار ونادي الصيد | بطولة الدقهلية ودمياط تحت 18 (بنات) | 15 نوفمبر",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-2420.html",
-      "title": "موعد ومكان مباراة وادي دجلة المعادي × الأهلي 27 نوفمبر 2026 | مباريات القاهرة تحت 12 (أولاد) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4051.html",
-      "title": "موعد ومكان مباراة شباب بلقاس × جزيرة الورد 3 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4420.html",
-      "title": "موعد ومكان مباراة شباب بلقاس × جزيرة الورد 3 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4446.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × شباب بلقاس 2 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4447.html",
-      "title": "موعد ومكان مباراة م ش ستاد المنصورة × جزيرة الورد 9 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4448.html",
-      "title": "موعد ومكان مباراة الحوار × جزيرة الورد 16 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4449.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × جامعة المنصورة 22 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنات) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4450.html",
-      "title": "موعد ومكان مباراة شباب بلقاس × جزيرة الورد 29 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 18 (بنات) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4456.html",
-      "title": "موعد ومكان مباراة الحوار × جزيرة الورد 10 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (بنين) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4459.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × شباب بلقاس 2 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (إناث) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4460.html",
-      "title": "موعد ومكان مباراة نادي الصيد × جزيرة الورد 9 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (إناث) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4461.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × الحوار 23 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 20 (إناث) — الدور الثاني",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4507.html",
-      "title": "موعد ونتيجة ومكان مباراة م ش ستاد المنصورة × وادى دجلة 23 سبتمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: م ش ستاد المنصورة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4508.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × ميت غمر 24 سبتمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4509.html",
-      "title": "موعد ونتيجة ومكان مباراة اكاديمية فيبا ستارز × م ش ستاد المنصورة 25 سبتمبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنات) — الدور الأول - بطل المباراة: اكاديمية فيبا ستارز",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4510.html",
-      "title": "موعد ونتيجة ومكان مباراة اكاديمية فيبا ستارز × م ش ستاد المنصورة 25 سبتمبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنين) — الدور الأول - بطل المباراة: م ش ستاد المنصورة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4511.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × جزيرة الورد أ 30 سبتمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: جزيرة الورد أ",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4512.html",
-      "title": "موعد ونتيجة ومكان مباراة م ش ستاد المنصورة أ × وادى دجلة 1 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4514.html",
-      "title": "موعد ونتيجة ومكان مباراة الحوار ب × وادى دجلة 7 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: الحوار ب",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4515.html",
-      "title": "موعد ونتيجة ومكان مباراة جزيرة الورد × اكاديمية فيبا ستارز 9 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنات) — الدور الأول - بطل المباراة: جزيرة الورد",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4516.html",
-      "title": "موعد ونتيجة ومكان مباراة جزيرة الورد × اكاديمية فيبا ستارز 9 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنين) — الدور الأول - بطل المباراة: جزيرة الورد",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4518.html",
-      "title": "موعد ونتيجة ومكان مباراة شباب بلقاس × وادى دجلة 14 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4519.html",
-      "title": "موعد ونتيجة ومكان مباراة جزيرة الورد ب × وادى دجلة 15 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4520.html",
-      "title": "موعد ونتيجة ومكان مباراة شباب بلقاس × اكاديمية فيبا ستارز 26 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنات) — الدور الأول - بطل المباراة: اكاديمية فيبا ستارز",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4521.html",
-      "title": "موعد ونتيجة ومكان مباراة شباب بلقاس × اكاديمية فيبا ستارز 26 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنين) — الدور الأول - بطل المباراة: شباب بلقاس",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4523.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × الحوار أ 21 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: الحوار أ",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4524.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × جزيرة الورد أ 22 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: جزيرة الورد أ",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4525.html",
-      "title": "موعد ونتيجة ومكان مباراة اكاديمية فيبا ستارز × الحوار 23 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنات) — الدور الأول - بطل المباراة: الحوار",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4526.html",
-      "title": "موعد ونتيجة ومكان مباراة اكاديمية فيبا ستارز × الحوار 23 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنين) — الدور الأول - بطل المباراة: الحوار",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4528.html",
-      "title": "موعد ونتيجة ومكان مباراة جزيرة الورد ب × وادى دجلة 28 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: جزيرة الورد ب",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4529.html",
-      "title": "موعد ونتيجة ومكان مباراة نادي المنصورة × وادى دجلة 29 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4530.html",
-      "title": "موعد ونتيجة ومكان مباراة اكاديمية فيبا ستارز × م ش دمياط 30 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنات) — الدور الأول - بطل المباراة: م ش دمياط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4531.html",
-      "title": "موعد ونتيجة ومكان مباراة اكاديمية فيبا ستارز × م ش دمياط 30 أكتوبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنين) — الدور الأول - بطل المباراة: م ش دمياط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4532.html",
-      "title": "موعد ونتيجة ومكان مباراة م ش دمياط × وادى دجلة 4 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: م ش دمياط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4533.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × شباب بلقاس 5 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4535.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × م ش ستاد المنصورة 11 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: م ش ستاد المنصورة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4536.html",
-      "title": "موعد ونتيجة ومكان مباراة الحوار أ × وادى دجلة 12 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: الحوار أ",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4539.html",
-      "title": "موعد ونتيجة ومكان مباراة ميت غمر × اكاديمية فيبا ستارز 15 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنات) — الدور الأول - بطل المباراة: اكاديمية فيبا ستارز",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4540.html",
-      "title": "موعد ونتيجة ومكان مباراة ميت غمر × اكاديمية فيبا ستارز 15 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 14 (بنين) — الدور الأول - بطل المباراة: ميت غمر",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4541.html",
-      "title": "موعد ونتيجة ومكان مباراة جزيرة الورد أ × وادى دجلة 18 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: جزيرة الورد أ",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4542.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × الحوار ب 19 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4544.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × الحوار ب 25 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4545.html",
-      "title": "موعد ونتيجة ومكان مباراة جامعة المنصورة × وادى دجلة 26 نوفمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنات) — الدور التمهيدي - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4551.html",
-      "title": "موعد ونتيجة ومكان مباراة وادى دجلة × شباب بلقاس 2 ديسمبر 2026 | بطولة الدقهلية ودمياط تحت 16 (بنين) — الدور الأول - بطل المباراة: وادى دجلة",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4669.html",
-      "title": "موعد ومكان مباراة وادي دجلة × الحوار 23 أكتوبر 2026 | مباريات الدقهلية ودمياط تحت 13 (أولاد) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4670.html",
-      "title": "موعد ومكان مباراة وادي دجلة × جزيرة الورد 30 أكتوبر 2026 | مباريات الدقهلية ودمياط تحت 13 (أولاد) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4671.html",
-      "title": "موعد ومكان مباراة فيبا ستارز × وادي دجلة 13 نوفمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (أولاد) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4672.html",
-      "title": "موعد ومكان مباراة الحوار × وادي دجلة 20 نوفمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (أولاد) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4673.html",
-      "title": "موعد ومكان مباراة جزيرة الورد × وادي دجلة 27 نوفمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (أولاد) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4674.html",
-      "title": "موعد ومكان مباراة فيبا ستارز × وادي دجلة 4 ديسمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (أولاد) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4675.html",
-      "title": "موعد ومكان مباراة جزيرة الورد أ × وادي دجلة 24 أكتوبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4676.html",
-      "title": "موعد ومكان مباراة جزيرة الورد د × وادي دجلة 31 أكتوبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4677.html",
-      "title": "موعد ومكان مباراة جزيرة الورد ج × وادي دجلة 14 نوفمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4678.html",
-      "title": "موعد ومكان مباراة وادي دجلة × ميت غمر 21 نوفمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4679.html",
-      "title": "موعد ومكان مباراة وادي دجلة × فيبا ستارز 28 نوفمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4680.html",
-      "title": "موعد ومكان مباراة وادي دجلة × ستاد المنصورة 5 ديسمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4681.html",
-      "title": "موعد ومكان مباراة الحوار × وادي دجلة 12 ديسمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4682.html",
-      "title": "موعد ومكان مباراة منية النصر × وادي دجلة 19 ديسمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
-      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
-    },
-    {
-      "path": "/p/m-4683.html",
-      "title": "موعد ومكان مباراة جزيرة الورد ب × وادي دجلة 26 ديسمبر 2026 | مباريات الدقهلية ودمياط تحت 13 (بنات) - مباريات فقط",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
@@ -9852,43 +10154,658 @@
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-719.html",
-      "title": "موعد ومكان مباراة الاهلي (أ) × وادي دجلة المعادي 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5168.html",
+      "title": "KPA Women´s Basketball Team (هيئة الموانئ الكينية) × MFM Queens Basketball (إم إف إم كوينز)",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-720.html",
-      "title": "موعد ومكان مباراة فائز الملحق × وادي دجلة النخيل 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5169.html",
+      "title": "REG Women BBC (رواندا للطاقة) × C.N.S.S. (سي إن إس إس)",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-721.html",
-      "title": "موعد ومكان مباراة الجزيرة (أ) × القاهرة 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5170.html",
+      "title": "APR WOMEN BBC (الجيش الرواندي) × F.A.P Women (القوات المسلحة والشرطة)",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-722.html",
-      "title": "موعد ومكان مباراة النصر × هليوبوليس (أ) 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5171.html",
+      "title": "FBA - Friend’s Basketball Association (إف بي إيه) × Ferroviario Maputo (فيروفياريو مابوتو)",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-723.html",
-      "title": "موعد ومكان مباراة طلائع الجيش (أ) × جرين هيلز (أ) 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5172.html",
+      "title": "Al Ahly Sporting Club (الأهلي) × Clube Desportivo 1° de Agosto (بريميرو دي أجوستو)",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-724.html",
-      "title": "موعد ومكان مباراة السكة الحديد × المصرية للاتصالات (أ) 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5173.html",
+      "title": "الخاسر من ربع النهائي: REG × CNSS × الخاسر من ربع النهائي: FBA × فيروفياريو",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-725.html",
-      "title": "موعد ومكان مباراة بتروجيت (أ) × بتروجيت (ب) 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5174.html",
+      "title": "الخاسر من ربع النهائي: APR × FAP × الخاسر من ربع النهائي: الأهلي × بريميرو",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
-      "path": "/p/m-726.html",
-      "title": "موعد ومكان مباراة مصر للتامين × الزهور (أ) 5 ديسمبر 2026 | منطقة القاهرة ناشئين تحت 16 سنة — دوري السوبر - الدور الثاني",
+      "path": "/p/m-5175.html",
+      "title": "الفائز من ربع النهائي: REG × CNSS × الفائز من ربع النهائي: FBA × فيروفياريو",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5176.html",
+      "title": "الفائز من ربع النهائي: APR × FAP × الفائز من ربع النهائي: الأهلي × بريميرو",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5177.html",
+      "title": "الخاسر من تصفية المراكز ٥–٨ (١) × الخاسر من تصفية المراكز ٥–٨ (٢)",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5178.html",
+      "title": "الفائز من تصفية المراكز ٥–٨ (١) × الفائز من تصفية المراكز ٥–٨ (٢)",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5179.html",
+      "title": "الخاسر من نصف النهائي (١) × الخاسر من نصف النهائي (٢)",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5180.html",
+      "title": "الفائز من نصف النهائي (١) × الفائز من نصف النهائي (٢)",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5181.html",
+      "title": "الزمالك × ألعاب دمنهور | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5182.html",
+      "title": "المصرية الاتصالات × الزمالك | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5183.html",
+      "title": "الأوليمبي × الزمالك | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5184.html",
+      "title": "الزمالك × أصحاب الجياد | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5185.html",
+      "title": "الزمالك × الأهلي | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5186.html",
+      "title": "الجزيرة × الزمالك | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5187.html",
+      "title": "الزمالك × هليوبوليس | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5188.html",
+      "title": "ألعاب دمنهور × الزمالك | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5189.html",
+      "title": "الزمالك × المصرية الاتصالات | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5190.html",
+      "title": "الزمالك × الأوليمبي | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5191.html",
+      "title": "أصحاب الجياد × الزمالك | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5192.html",
+      "title": "الأهلي × الزمالك | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5193.html",
+      "title": "الزمالك × الجزيرة | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5194.html",
+      "title": "هليوبوليس × الزمالك | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5195.html",
+      "title": "الأهلي × الأوليمبي | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5196.html",
+      "title": "الجزيرة × هليوبوليس | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5197.html",
+      "title": "المصرية الاتصالات × أصحاب الجياد | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5198.html",
+      "title": "ألعاب دمنهور × الجزيرة | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5199.html",
+      "title": "هليوبوليس × الأهلي | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5200.html",
+      "title": "أصحاب الجياد × الأوليمبي | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5201.html",
+      "title": "الأهلي × أصحاب الجياد | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5202.html",
+      "title": "الجزيرة × المصرية الاتصالات | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5203.html",
+      "title": "هليوبوليس × ألعاب دمنهور | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5204.html",
+      "title": "الأهلي × ألعاب دمنهور | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5205.html",
+      "title": "الجزيرة × الأوليمبي | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5206.html",
+      "title": "المصرية الاتصالات × هليوبوليس | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5207.html",
+      "title": "ألعاب دمنهور × المصرية الاتصالات | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5208.html",
+      "title": "هليوبوليس × الأوليمبي | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5209.html",
+      "title": "أصحاب الجياد × الجزيرة | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5210.html",
+      "title": "أصحاب الجياد × هليوبوليس | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5211.html",
+      "title": "الأوليمبي × ألعاب دمنهور | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5212.html",
+      "title": "المصرية الاتصالات × الأهلي | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5213.html",
+      "title": "الأهلي × الجزيرة | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5214.html",
+      "title": "ألعاب دمنهور × أصحاب الجياد | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5215.html",
+      "title": "الأوليمبي × المصرية الاتصالات | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5216.html",
+      "title": "هليوبوليس × الجزيرة | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5217.html",
+      "title": "أصحاب الجياد × المصرية الاتصالات | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5218.html",
+      "title": "الأوليمبي × الأهلي | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5219.html",
+      "title": "الأهلي × هليوبوليس | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5220.html",
+      "title": "الجزيرة × ألعاب دمنهور | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5221.html",
+      "title": "الأوليمبي × أصحاب الجياد | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5222.html",
+      "title": "ألعاب دمنهور × هليوبوليس | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5223.html",
+      "title": "أصحاب الجياد × الأهلي | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5224.html",
+      "title": "المصرية الاتصالات × الجزيرة | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5225.html",
+      "title": "ألعاب دمنهور × الأهلي | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5226.html",
+      "title": "هليوبوليس × المصرية الاتصالات | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5227.html",
+      "title": "الأوليمبي × الجزيرة | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5228.html",
+      "title": "الجزيرة × أصحاب الجياد | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5229.html",
+      "title": "الأوليمبي × هليوبوليس | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5230.html",
+      "title": "المصرية الاتصالات × ألعاب دمنهور | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5231.html",
+      "title": "الأهلي × المصرية الاتصالات | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5232.html",
+      "title": "ألعاب دمنهور × الأوليمبي | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5233.html",
+      "title": "هليوبوليس × أصحاب الجياد | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5234.html",
+      "title": "الجزيرة × الأهلي | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5235.html",
+      "title": "أصحاب الجياد × ألعاب دمنهور | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5236.html",
+      "title": "المصرية الاتصالات × الأوليمبي | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5237.html",
+      "title": "سبورتنج × طلائع الجيش | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5238.html",
+      "title": "الاتحاد السكندري × الصيد | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5239.html",
+      "title": "بتروجيت × الزهور | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5240.html",
+      "title": "سموحة × القناة | السوبر 18 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5241.html",
+      "title": "طلائع الجيش × سموحة | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5242.html",
+      "title": "القناة × الاتحاد السكندري | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5243.html",
+      "title": "بتروجيت × سبورتنج | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5244.html",
+      "title": "الزهور × الصيد | السوبر 21 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5245.html",
+      "title": "القناة × طلائع الجيش | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5246.html",
+      "title": "الاتحاد السكندري × الزهور | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5247.html",
+      "title": "الصيد × سبورتنج | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5248.html",
+      "title": "سموحة × بتروجيت | السوبر 25 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5249.html",
+      "title": "سبورتنج × الزهور | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5250.html",
+      "title": "الاتحاد السكندري × طلائع الجيش | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5251.html",
+      "title": "بتروجيت × القناة | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5252.html",
+      "title": "سموحة × الصيد | السوبر 28 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5253.html",
+      "title": "سبورتنج × الاتحاد السكندري | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5254.html",
+      "title": "طلائع الجيش × بتروجيت | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5255.html",
+      "title": "القناة × الصيد | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5256.html",
+      "title": "الزهور × سموحة | السوبر 2 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5257.html",
+      "title": "بتروجيت × الاتحاد السكندري | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5258.html",
+      "title": "الصيد × طلائع الجيش | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5259.html",
+      "title": "سموحة × سبورتنج | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5260.html",
+      "title": "الزهور × القناة | السوبر 5 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5261.html",
+      "title": "سبورتنج × القناة | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5262.html",
+      "title": "طلائع الجيش × الزهور | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5263.html",
+      "title": "الاتحاد السكندري × سموحة | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5264.html",
+      "title": "الصيد × بتروجيت | السوبر 8 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5265.html",
+      "title": "طلائع الجيش × سبورتنج | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5266.html",
+      "title": "القناة × سموحة | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5267.html",
+      "title": "الصيد × الاتحاد السكندري | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5268.html",
+      "title": "الزهور × بتروجيت | السوبر 11 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5269.html",
+      "title": "سبورتنج × بتروجيت | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5270.html",
+      "title": "الاتحاد السكندري × القناة | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5271.html",
+      "title": "الصيد × الزهور | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5272.html",
+      "title": "سموحة × طلائع الجيش | السوبر 15 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5273.html",
+      "title": "سبورتنج × الصيد | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5274.html",
+      "title": "طلائع الجيش × القناة | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5275.html",
+      "title": "بتروجيت × سموحة | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5276.html",
+      "title": "الزهور × الاتحاد السكندري | السوبر 18 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5277.html",
+      "title": "طلائع الجيش × الاتحاد السكندري | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5278.html",
+      "title": "القناة × بتروجيت | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5279.html",
+      "title": "الصيد × سموحة | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5280.html",
+      "title": "الزهور × سبورتنج | السوبر 22 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5281.html",
+      "title": "الاتحاد السكندري × سبورتنج | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5282.html",
+      "title": "بتروجيت × طلائع الجيش | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5283.html",
+      "title": "الصيد × القناة | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5284.html",
+      "title": "سموحة × الزهور | السوبر 25 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5285.html",
+      "title": "سبورتنج × سموحة | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5286.html",
+      "title": "طلائع الجيش × الصيد | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5287.html",
+      "title": "القناة × الزهور | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5288.html",
+      "title": "الاتحاد السكندري × بتروجيت | السوبر 29 يناير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5289.html",
+      "title": "القناة × سبورتنج | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5290.html",
+      "title": "بتروجيت × الصيد | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5291.html",
+      "title": "سموحة × الاتحاد السكندري | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5292.html",
+      "title": "الزهور × طلائع الجيش | السوبر 1 فبراير",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5298.html",
+      "title": "سبورتنج أ 54-40 النوبي العام | ناشئات 16 الإسكندرية 14 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5299.html",
+      "title": "الاتحاد السكندري أ 49-42 الجيش أ التاريخ يُعلن لاحقاً",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5308.html",
+      "title": "الجيش أ × الاتحاد السكندري أ | ناشئات 16 الإسكندرية 17 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5309.html",
+      "title": "النوبي العام × سبورتنج أ | ناشئات 16 الإسكندرية 17 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5310.html",
+      "title": "سبورتنج أ 67-60 الجيش أ | ناشئات 14 الإسكندرية 17 ديسمبر",
+      "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
+    },
+    {
+      "path": "/p/m-5311.html",
+      "title": "سموحة أ 97-36 الاتحاد السكندري أ | ناشئات 14 17 ديسمبر",
       "reason": "تعذر استخراج النتيجة/المرحلة/الفريقين من صفحة المباراة"
     },
     {
@@ -9934,6 +10851,11 @@
     {
       "path": "/p/c-u8-u9.html",
       "title": "جدول مباريات مهرجان تحت 8 و9 سنة أولاد وبنات - منطقة القاهرة 2026/2027 | Egy Basketball",
+      "reason": "لا كروت ولا جداول بصيغة معروفة (قد تكون صفحة فهرس/روابط)"
+    },
+    {
+      "path": "/p/s-alexandria-u20-boys.html",
+      "title": "أولمبي/بطولة الإسكندرية تحت 20 سنة",
       "reason": "لا كروت ولا جداول بصيغة معروفة (قد تكون صفحة فهرس/روابط)"
     },
     {

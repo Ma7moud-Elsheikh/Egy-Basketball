@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import courtBanner from "@/assets/images/banner-court.webp";
 import { SectionSkeleton } from "@/components/home/section-skeleton";
 import { Card } from "@/components/ui/card";
+import { ShareLinkButton } from "@/components/share/share-link-button";
 import { PageBanner } from "@/components/ui/page-banner";
 import { EmptyState, Skeleton } from "@/components/ui/states";
 import { getCompetitionDetails } from "@/lib/data";
@@ -38,7 +39,7 @@ export async function CompetitionView({ params, searchParams }: CompetitionViewP
                 title={competition.name}
                 description={competition.description ?? undefined}
             >
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap items-center gap-2">
                     {getCompetitionFactLabels(competition).map((label) => (
                         <span
                             key={label}
@@ -47,6 +48,7 @@ export async function CompetitionView({ params, searchParams }: CompetitionViewP
                             {label}
                         </span>
                     ))}
+                    <ShareLinkButton shareText={`${competition.name} — Egy Basketball`} />
                 </div>
             </PageBanner>
 

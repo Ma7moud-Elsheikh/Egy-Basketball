@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { contactIcons } from "@/components/ui/contact-icons";
 import {
-    aboutNav,
+    filterAboutNav,
     filterNavByAvailability,
     footerNav,
     legalNav,
@@ -73,7 +73,7 @@ export function Footer() {
                     </div>
 
                     <div className="lg:col-span-2">
-                        <LinkColumn title="المنصة" links={aboutNav} />
+                        <LinkColumn title="المنصة" links={filterAboutNav(contactMethods.length > 0)} />
                     </div>
 
                     {/* Contact: real values appear here once they are set in src/config/site.ts */}
@@ -108,13 +108,15 @@ export function Footer() {
                             </ul>
                         ) : (
                             <p className="mt-3 text-sm leading-7 text-ink-soft">
-                                نرحّب بملاحظاتك واقتراحاتك وطلبات تصحيح البيانات.
+                                لم تُنشر بيانات تواصل رسمية بعد؛ ستظهر هنا فور اعتمادها.
                             </p>
                         )}
 
-                        <Button href={routes.contact} variant="secondary" className="mt-4">
-                            صفحة التواصل
-                        </Button>
+                        {contactMethods.length > 0 ? (
+                            <Button href={routes.contact} variant="secondary" className="mt-4">
+                                صفحة التواصل
+                            </Button>
+                        ) : null}
 
                         {siteConfig.socialLinks.length > 0 ? (
                             <ul className="mt-5 flex flex-wrap gap-x-5">

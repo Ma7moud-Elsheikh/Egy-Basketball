@@ -323,8 +323,65 @@ export function buildMatchView(match: Match): MatchView {
     };
 }
 
+/**
+ * Competitions that have anything to show (a participating team or a
+ * recorded match). 17 imported competitions have neither — including the
+ * phantom "Egy Basketball" built from two empty source pages (st-119,
+ * st-233) — so lists, search, home and the sitemap hide them. Their pages
+ * stay reachable by URL and explain the empty state.
+ */
+export const competitionIdsWithContent: ReadonlySet<ID> = (() => {
+    const ids = new Set<ID>();
+    for (const [groupId, context] of groupContextById) {
+        if ((participationsByGroupId.get(groupId) ?? []).length > 0) {
+            ids.add(context.competition.id);
+        }
+    }
+    for (const match of dataset.matches) {
+        const context = groupContextById.get(match.groupId);
+        if (context) ids.add(context.competition.id);
+    }
+    for (const fixture of dataset.matchFixtures) {
+        const context = groupContextById.get(fixture.groupId);
+        if (context) ids.add(context.competition.id);
+    }
+    return ids;
+})();
+
+const SCOPE_RANK = { international: 0, national: 1, regional: 2 } as const;
+
+/**
+ * The competition that best identifies a team record among same-named ones:
+ * current season first, then senior before youth, then wider scope.
+ */
+function teamContextLabel(teamId: ID): string | null {
+    const contexts = (participationsByTeamId.get(teamId) ?? [])
+        .map((participation) => groupContextById.get(participation.groupId))
+        .filter((context) => context !== undefined);
+    if (contexts.length === 0) return null;
+
+    const sorted = [...contexts].sort(
+        (a, b) =>
+            Number(b.season.isCurrent) - Number(a.season.isCurrent) ||
+            Number(a.competition.ageGroup !== null) - Number(b.competition.ageGroup !== null) ||
+            SCOPE_RANK[a.competition.scope] - SCOPE_RANK[b.competition.scope] ||
+            a.competition.name.localeCompare(b.competition.name, "ar", { numeric: true }),
+    );
+    const best = sorted[0].competition;
+    const otherCompetitions = new Set(
+        contexts.map((context) => context.competition.id),
+    ).size - 1;
+    return otherCompetitions > 0
+        ? `${best.name} (+${otherCompetitions} بطولة أخرى)`
+        : best.name;
+}
+
 export function buildTeamView(team: Team): TeamView {
-    return { ...team, club: team.clubId ? must(clubById, team.clubId, "club") : null };
+    return {
+        ...team,
+        club: team.clubId ? must(clubById, team.clubId, "club") : null,
+        contextLabel: teamContextLabel(team.id),
+    };
 }
 
 export function buildVenueView(venue: Venue): VenueView {

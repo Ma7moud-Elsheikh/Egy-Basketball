@@ -11,6 +11,8 @@ export const routes = {
     match: (id: string) => `/matches/${segment(id)}`,
 
     competitions: "/competitions",
+
+    zones: "/zones",
     competition: (slug: string) => `/competitions/${segment(slug)}`,
 
     teams: "/teams",

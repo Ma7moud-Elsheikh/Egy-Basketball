@@ -4,6 +4,7 @@ import { MatchCard } from "@/components/matches/match-card";
 import { NewsCard } from "@/components/news/news-card";
 import { CoachList } from "@/components/coaches/coach-list";
 import { PlayerList } from "@/components/players/player-list";
+import { clubLocationLabel, clubTeamsLabel } from "@/components/clubs/club-card";
 import { TeamCard } from "@/components/teams/team-card";
 import { SearchIcon, TrophyIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -144,8 +145,9 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                                             {club.name}
                                         </span>
                                         <span className="block truncate text-sm text-ink-muted">
-                                            {club.governorate?.name ?? club.city ?? "نادي"} ·{" "}
-                                            {club.teams.length} فريق
+                                            {[clubLocationLabel(club), clubTeamsLabel(club)]
+                                                .filter(Boolean)
+                                                .join(" · ")}
                                         </span>
                                     </span>
                                 </Link>

@@ -9,6 +9,7 @@ export * from "./teams";
 export * from "./venues";
 export * from "./news";
 export * from "./search";
+export * from "./zones";
 export * from "./sitemap";
 export * from "./featured";
 export * from "./stats";

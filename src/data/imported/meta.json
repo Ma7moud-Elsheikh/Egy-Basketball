@@ -1,20 +1,20 @@
 {
   "batch": "3+news",
-  "extractedAt": "2026-12-15T14:51:15.070Z",
+  "extractedAt": "2026-12-18T04:27:19.607Z",
   "source": "https://egybasketball.com",
   "seasonLabel": "2026/2027",
   "counts": {
-    "competitions": 146,
-    "seasons": 146,
-    "stages": 319,
-    "groups": 589,
-    "teams": 1783,
-    "clubs": 444,
-    "clubIndex": 258,
-    "participations": 3746,
-    "matches": 5293,
-    "publishedTables": 417,
-    "news": 171
+    "competitions": 149,
+    "seasons": 149,
+    "stages": 324,
+    "groups": 591,
+    "teams": 1786,
+    "clubs": 477,
+    "clubIndex": 259,
+    "participations": 3767,
+    "matches": 5375,
+    "publishedTables": 416,
+    "news": 177
   },
   "assumptions": [
     "Scoring rules 2/1 with forfeit=0 are assumed from the published tables; official rules still need client confirmation.",
@@ -29,41 +29,120 @@
     "Batch 3: a result found only on a senior team page is stored with that team as home (له-عليه orientation); standings are unaffected.",
     "Batch 3: club identity is the club-page slug; same-name clubs under different slugs are recorded as merge candidates in club-extracts.json and NOT merged.",
     "Batch 3: club city/governorate come only from the club page info block when published; most pages say لم تضف بعد.",
-    "News batch: all Arabic sitemap-news items imported as title/excerpt/date/category/image-reference/link only; imageUrl points at the client's site and is not re-hosted. Categories are derived by transparent keyword rules (source publishes hashtags, kept in news-extracts.json). News->competition/club/team links use explicit evidence only (entity links, unique club mention, unambiguous slug keyword); uncertain items stay unlinked and are logged."
+    "News batch: all Arabic sitemap-news items imported as title/excerpt/date/category/image-reference/link only; imageUrl points at the client's site and is not re-hosted. Categories are derived by transparent keyword rules (source publishes hashtags, kept in news-extracts.json). News->competition/club/team links use explicit evidence only (entity links, unique club mention, unambiguous slug keyword); uncertain items stay unlinked and are logged.",
+    "Refresh 2026-12-18: snapshot rebuilt by re-running batches 1-3 + news in order over refreshed changing pages (see refresh20261218); club pages reused cache except 52 new ones. Published tables dropped 417->416 because the source c-u14-girls page no longer publishes its 3 placement tables. New stage pages st-119/st-233 are Redirect stubs and produced an empty \"Egy Basketball\" competition record - documented, not resolved."
   ],
   "batch2": {
-    "stagePages": 262,
-    "stagesExtracted": 260,
+    "stagePages": 263,
+    "stagesExtracted": 263,
     "unparsedPages": 2,
-    "addedMatches": 4712,
-    "duplicateMatches": 139,
-    "filledMatches": 3,
-    "matchConflicts": 5,
+    "addedMatches": 4740,
+    "duplicateMatches": 148,
+    "filledMatches": 2,
+    "matchConflicts": 13,
     "requests": {
-      "network": 2,
-      "cache": 262
+      "network": 263,
+      "cache": 2
     }
   },
   "batch3": {
     "resultsPageRows": 89,
-    "seniorTeamPages": 111,
+    "seniorTeamPages": 101,
     "seniorTeamRows": 30,
-    "unknownMatchPages": 210,
-    "categoryZonePages": 50,
-    "clubPages": 424,
-    "addedMatches": 430,
-    "duplicateMatches": 1346,
+    "unknownMatchPages": 264,
+    "categoryZonePages": 52,
+    "clubPages": 476,
+    "addedMatches": 462,
+    "duplicateMatches": 1321,
     "filledMatches": 0,
-    "addedTeams": 196,
-    "addedClubs": 106,
-    "linkedTeamsToClubs": 109,
+    "addedTeams": 200,
+    "addedClubs": 137,
+    "linkedTeamsToClubs": 110,
     "unlinkedClubTeamSlugs": 523,
-    "conflicts": 214,
-    "unparsedPages": 111,
-    "candidateClubMerges": 55,
+    "conflicts": 253,
+    "unparsedPages": 165,
+    "candidateClubMerges": 70,
     "requests": {
-      "network": 1,
-      "cache": 799
+      "network": 469,
+      "cache": 428
+    }
+  },
+  "refresh20261218": {
+    "snapshotDate": "2026-12-18",
+    "previousSnapshotDate": "2026-12-15",
+    "method": "Full pipeline re-run in designed order (inventory --refresh, extract-batch1, extract-stages, extract-batch3, extract-news, verify). Changing page categories were force-refreshed by invalidating their .migration-cache entries before the run (sitemaps, senior/WBLA competition pages, standings/results/home aggregates, clubs index, all 263 stage pages, senior team pages, unknown match pages, category/zone pages, all Arabic news pages) - equivalent to --refresh for those categories. The 424 previously extracted club pages were served from cache; the 52 new club pages were fetched. No extraction script was modified.",
+    "requests": {
+      "network": 929,
+      "cache": 456,
+      "byScript": {
+        "inventory": {
+          "network": 6,
+          "cache": 0
+        },
+        "extract-batch1": {
+          "network": 38,
+          "cache": 1
+        },
+        "extract-stages": {
+          "network": 263,
+          "cache": 2
+        },
+        "extract-batch3": {
+          "network": 469,
+          "cache": 428
+        },
+        "extract-news": {
+          "network": 153,
+          "cache": 25
+        }
+      }
+    },
+    "httpErrors": {
+      "429/403": 0,
+      "404": 0,
+      "note": "st-119 and st-233 are new in the sitemap but return Redirect stub pages with no cards/tables; st-62/st-73 (previous 404s) were removed from the sitemap."
+    },
+    "sitemap": {
+      "before": 15819,
+      "after": 16151
+    },
+    "before": {
+      "competitions": 146,
+      "seasons": 146,
+      "stages": 319,
+      "groups": 589,
+      "teams": 1783,
+      "clubs": 444,
+      "clubIndex": 258,
+      "participations": 3746,
+      "matches": 5293,
+      "finished": 3168,
+      "scheduled": 1982,
+      "forfeit": 131,
+      "postponed": 12,
+      "publishedTables": 417,
+      "news": 171,
+      "latestFinishedMatch": "2026-12-14",
+      "latestNews": "2026-12-15"
+    },
+    "after": {
+      "competitions": 149,
+      "seasons": 149,
+      "stages": 324,
+      "groups": 591,
+      "teams": 1786,
+      "clubs": 477,
+      "clubIndex": 259,
+      "participations": 3767,
+      "matches": 5375,
+      "finished": 3478,
+      "scheduled": 1725,
+      "forfeit": 159,
+      "postponed": 13,
+      "publishedTables": 416,
+      "news": 177,
+      "latestFinishedMatch": "2026-12-17",
+      "latestNews": "2026-12-17"
     }
   }
 }

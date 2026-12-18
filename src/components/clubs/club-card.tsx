@@ -14,12 +14,31 @@ export function teamsCountLabel(count: number): string {
     return `${formatNumber(count)} فريق`;
 }
 
-/** "المدينة · المحافظة" from whatever location data exists, without repeating a name. */
-export function clubLocationLabel(club: Pick<ClubView, "city" | "governorate">): string | null {
-    const parts = [club.city, club.governorate?.name].filter(
-        (part, index, all): part is string => Boolean(part) && all.indexOf(part) === index,
+/** "المدينة · المنطقة" from whatever location data exists, without repeating a name. */
+export function clubLocationLabel(
+    club: Pick<ClubView, "city" | "governorate" | "regionLabel">,
+): string | null {
+    const parts = [club.city, club.regionLabel, club.governorate?.name].filter(
+        (part, index, all): part is string =>
+            Boolean(part) &&
+            all.indexOf(part) === index &&
+            // "الدقهلية ودمياط" already contains "الدقهلية": show the fuller label only.
+            !all.some((other) => other !== part && other?.includes(part as string)),
     );
     return parts.length > 0 ? parts.join(" · ") : null;
+}
+
+/**
+ * Teams line of a club card. When no team record is linked yet but the
+ * source card printed a count, that count is shown as source data — it is
+ * also what tells same-named club records apart without merging them.
+ */
+export function clubTeamsLabel(club: Pick<ClubView, "teams" | "declaredTeamCount">): string {
+    if (club.teams.length > 0) return teamsCountLabel(club.teams.length);
+    if (club.declaredTeamCount !== null && club.declaredTeamCount > 0) {
+        return `${teamsCountLabel(club.declaredTeamCount)} في المصدر — لم تُربط بعد`;
+    }
+    return teamsCountLabel(0);
 }
 
 // A club entry that links to the club page.
@@ -38,7 +57,7 @@ export function ClubCard({ club }: { club: ClubView }) {
                     <span className="block truncate text-sm text-ink-muted">{location}</span>
                 ) : null}
                 <span className="block truncate text-sm text-ink-muted">
-                    {teamsCountLabel(club.teams.length)}
+                    {clubTeamsLabel(club)}
                 </span>
             </span>
         </Link>

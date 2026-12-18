@@ -1,7 +1,7 @@
 [
   {
     "sourcePath": "/p/standings.html",
-    "title": "ترتيب الدوري المصري لكرة السلة ٢٠٢٦/٢٠٢٧ — الممتاز ب والمرتبط والدرجة الأولى | Egy Basketball",
+    "title": "ترتيب دوري السلة المصري 2026 — الممتاز ب والمرتبط والدرجة الأولى | Egy Basketball",
     "tables": [
       {
         "heading": "الممتاز (ب) رجال — المجموعة الأولى",
@@ -103,7 +103,7 @@
           },
           {
             "rank": 8,
-            "teamName": "الترام",
+            "teamName": "الترام السكندري",
             "teamHref": "t-sr-premier-b-el-tram.html",
             "played": 11,
             "won": 2,
@@ -252,226 +252,216 @@
         ]
       },
       {
-        "heading": "الممتاز (ب) سيدات — المجموعة الأولى (بعد الأسبوع 9)",
+        "heading": "الممتاز (ب) سيدات — المجموعة الأولى (بعد الأسبوع 11)",
         "header": [
           "#",
           "الفريق",
           "لعب",
-          "فوز",
-          "خسارة",
-          "له",
-          "عليه",
-          "الفارق",
           "النقاط"
         ],
         "rows": [
           {
             "rank": 1,
             "teamName": "وادي دجلة",
-            "teamHref": "club-alex-wadi-degla.html",
-            "played": 9,
-            "won": 9,
-            "lost": 0,
-            "scored": 578,
-            "conceded": 318,
-            "diff": 260,
-            "points": 18
+            "teamHref": "club-c42.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 22
           },
           {
             "rank": 2,
             "teamName": "6 أكتوبر",
-            "teamHref": "t-6th-of-october.html",
-            "played": 9,
-            "won": 7,
-            "lost": 2,
-            "scored": 580,
-            "conceded": 444,
-            "diff": 136,
-            "points": 16
+            "teamHref": "club-c125.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 20
           },
           {
             "rank": 3,
-            "teamName": "أصحاب الجياد",
-            "teamHref": "club-c204.html",
-            "played": 8,
-            "won": 5,
-            "lost": 3,
-            "scored": 413,
-            "conceded": 444,
-            "diff": -31,
-            "points": 13
+            "teamName": "مصر للبترول",
+            "teamHref": "club-c17.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 17
           },
           {
             "rank": 4,
-            "teamName": "مصر للبترول",
-            "teamHref": "t-misr-lel-betrol.html",
-            "played": 9,
-            "won": 4,
-            "lost": 5,
-            "scored": 477,
-            "conceded": 428,
-            "diff": 49,
-            "points": 12
+            "teamName": "الغابة",
+            "teamHref": "club-c48.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 16
           },
           {
             "rank": 5,
-            "teamName": "الترام",
-            "teamHref": "t-el-tram.html",
-            "played": 8,
-            "won": 4,
-            "lost": 4,
-            "scored": 311,
-            "conceded": 345,
-            "diff": -34,
-            "points": 12
+            "teamName": "الترام السكندري",
+            "teamHref": "club-c41.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 16
           },
           {
             "rank": 6,
-            "teamName": "القاهرة",
-            "teamHref": null,
-            "played": 8,
-            "won": 3,
-            "lost": 5,
-            "scored": 243,
-            "conceded": 280,
-            "diff": -37,
-            "points": 11
+            "teamName": "أصحاب الجياد",
+            "teamHref": "club-c204.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 15
           },
           {
             "rank": 7,
-            "teamName": "الغابة",
-            "teamHref": "t-el-ghaba.html",
-            "played": 8,
-            "won": 2,
-            "lost": 6,
-            "scored": 361,
-            "conceded": 430,
-            "diff": -69,
-            "points": 10
+            "teamName": "القاهرة",
+            "teamHref": null,
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
           },
           {
             "rank": 8,
             "teamName": "القناة",
             "teamHref": "club-c209.html",
-            "played": 9,
-            "won": 0,
-            "lost": 9,
-            "scored": 345,
-            "conceded": 619,
-            "diff": -274,
-            "points": 9
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 11
           }
         ]
       },
       {
-        "heading": "الممتاز (ب) سيدات — المجموعة الثانية (بعد الأسبوع 9)",
+        "heading": "الممتاز (ب) سيدات — المجموعة الثانية (بعد الأسبوع 11)",
         "header": [
           "#",
           "الفريق",
           "لعب",
-          "فوز",
-          "خسارة",
-          "له",
-          "عليه",
-          "الفارق",
           "النقاط"
         ],
         "rows": [
           {
             "rank": 1,
-            "teamName": "ريمو",
-            "teamHref": "t-remo.html",
-            "played": 9,
-            "won": 7,
-            "lost": 2,
-            "scored": 509,
-            "conceded": 377,
-            "diff": 132,
-            "points": 16
+            "teamName": "راية",
+            "teamHref": "club-c85.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 18
           },
           {
             "rank": 2,
-            "teamName": "راية",
-            "teamHref": "club-alex-raya.html",
-            "played": 9,
-            "won": 7,
-            "lost": 2,
-            "scored": 482,
-            "conceded": 379,
-            "diff": 103,
-            "points": 16
+            "teamName": "المعادي",
+            "teamHref": "club-c19.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 18
           },
           {
             "rank": 3,
-            "teamName": "المعادي",
-            "teamHref": "t-al-maadi.html",
-            "played": 9,
-            "won": 6,
-            "lost": 3,
-            "scored": 378,
-            "conceded": 308,
-            "diff": 70,
-            "points": 15
+            "teamName": "العبور",
+            "teamHref": "club-c106.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 18
           },
           {
             "rank": 4,
-            "teamName": "العبور",
-            "teamHref": "t-el-obour.html",
-            "played": 9,
-            "won": 6,
-            "lost": 3,
-            "scored": 366,
-            "conceded": 348,
-            "diff": 18,
-            "points": 14
+            "teamName": "ريمو",
+            "teamHref": "club-c161.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 17
           },
           {
             "rank": 5,
             "teamName": "مركز شباب سموحة",
-            "teamHref": "club-c213.html",
-            "played": 9,
-            "won": 4,
-            "lost": 5,
-            "scored": 421,
-            "conceded": 421,
-            "diff": 0,
-            "points": 13
+            "teamHref": "club-c70.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 17
           },
           {
             "rank": 6,
             "teamName": "الطيران",
-            "teamHref": "t-el-tayaran.html",
-            "played": 9,
-            "won": 4,
-            "lost": 5,
-            "scored": 416,
-            "conceded": 505,
-            "diff": -89,
-            "points": 13
+            "teamHref": "club-c8.html",
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 16
           },
           {
             "rank": 7,
             "teamName": "الرواد",
             "teamHref": "club-c143.html",
-            "played": 9,
-            "won": 1,
-            "lost": 8,
-            "scored": 406,
-            "conceded": 488,
-            "diff": -82,
-            "points": 10
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
           },
           {
             "rank": 8,
             "teamName": "الشيخ زايد",
             "teamHref": "club-c137.html",
-            "played": 9,
-            "won": 1,
-            "lost": 8,
-            "scored": 364,
-            "conceded": 516,
-            "diff": -152,
-            "points": 10
+            "played": 11,
+            "won": null,
+            "lost": null,
+            "scored": null,
+            "conceded": null,
+            "diff": null,
+            "points": 12
           }
         ]
       },
@@ -539,7 +529,7 @@
           },
           {
             "rank": 5,
-            "teamName": "كفرالشيخ",
+            "teamName": "كفر الشيخ",
             "teamHref": null,
             "played": 6,
             "won": 0,
@@ -1082,7 +1072,7 @@
           },
           {
             "rank": 3,
-            "teamName": "الترام",
+            "teamName": "الترام السكندري",
             "teamHref": "t-alex-tram-u16-boys.html",
             "played": 3,
             "won": 1,
@@ -1557,7 +1547,7 @@
           },
           {
             "rank": 7,
-            "teamName": "الترام",
+            "teamName": "الترام السكندري",
             "teamHref": "t-alex-tram-u18-girls.html",
             "played": 8,
             "won": 0,
@@ -1666,7 +1656,7 @@
           },
           {
             "rank": 7,
-            "teamName": "الترام",
+            "teamName": "الترام السكندري",
             "teamHref": "t-alex-tram-u20-boys.html",
             "played": 10,
             "won": 3,
@@ -1812,7 +1802,7 @@
           },
           {
             "rank": 3,
-            "teamName": "الترام",
+            "teamName": "الترام السكندري",
             "teamHref": "club-c41.html",
             "played": 2,
             "won": 0,
@@ -1897,7 +1887,7 @@
           },
           {
             "rank": 5,
-            "teamName": "الترام",
+            "teamName": "الترام السكندري",
             "teamHref": "club-c41.html",
             "played": 2,
             "won": 0,
@@ -3577,52 +3567,124 @@
     "resultTables": [],
     "cards": [
       {
-        "label": "منطقة القاهرة ناشئات تحت 18 سنة — نهائيات بطولة منطقة القاهرة — ١٨ سنة ناشئات | الأحد 13 ديسمبر 2026",
-        "date": "2026-12-13",
-        "home": "الشمس",
-        "away": "الزهور",
+        "label": "منطقة الغربية ناشئات تحت 18 سنة — الدور النهائي | الأربعاء 16 ديسمبر 2026",
+        "date": "2026-12-16",
+        "home": "طنطا أ",
+        "away": "سيتي كلوب طنطا",
         "homeScore": 60,
-        "awayScore": 51
+        "awayScore": 36
       },
       {
-        "label": "منطقة القاهرة ناشئات تحت 14 سنة — نهائي بطولة النخبة — منطقة القاهرة | الأحد 13 ديسمبر 2026",
-        "date": "2026-12-13",
-        "home": "الغابة",
+        "label": "منطقة الغربية ناشئات تحت 18 سنة — الدور النهائي | الأربعاء 16 ديسمبر 2026",
+        "date": "2026-12-16",
+        "home": "بلدية المحلة",
+        "away": "كفر الزيات",
+        "homeScore": 56,
+        "awayScore": 36
+      },
+      {
+        "label": "منطقة القاهرة ناشئات تحت 14 سنة — مرحلة تحديد المراكز (السوبر) | الأربعاء 16 ديسمبر 2026",
+        "date": "2026-12-16",
+        "home": "الشمس",
+        "away": "جرين هيلز (أ)",
+        "homeScore": 58,
+        "awayScore": 41
+      },
+      {
+        "label": "بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) — الأدوار الإقصائية | الخميس 17 ديسمبر 2026",
+        "date": "2026-12-17",
+        "home": "KPA Women´s Basketball Team (هيئة الموانئ الكينية)",
+        "away": "MFM Queens Basketball (إم إف إم كوينز)",
+        "homeScore": 69,
+        "awayScore": 59
+      },
+      {
+        "label": "بطولة الإسكندرية ناشئات تحت 14 سنة — النهائيات | الخميس 17 ديسمبر 2026",
+        "date": "2026-12-17",
+        "home": "سبورتنج أ",
+        "away": "الجيش أ",
+        "homeScore": 67,
+        "awayScore": 60
+      },
+      {
+        "label": "منطقة القاهرة شباب تحت 20 سنة — الدور النهائي | الخميس 17 ديسمبر 2026",
+        "date": "2026-12-17",
+        "home": "طلائع الجيش",
         "away": "بتروجيت",
-        "homeScore": 52,
-        "awayScore": 45
+        "homeScore": null,
+        "awayScore": null
       },
       {
-        "label": "منطقة القاهرة ناشئات تحت 18 سنة — نهائيات بطولة منطقة القاهرة — ١٨ سنة ناشئات | الأحد 13 ديسمبر 2026",
-        "date": "2026-12-13",
+        "label": "مهرجان تحت 10 سنة أولاد - منطقة الجيزة | الجمعة 18 ديسمبر 2026",
+        "date": "2026-12-18",
+        "home": "البطل الأولمبي",
+        "away": "وادي دجلة (الجيزة) 2",
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "label": "مهرجان تحت 10 سنة أولاد - منطقة الجيزة | الجمعة 18 ديسمبر 2026",
+        "date": "2026-12-18",
+        "home": "الزمالك (أزرق)",
+        "away": "وادي دجلة (الجيزة) 1",
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "label": "مهرجان تحت 10 سنة أولاد - منطقة الجيزة | الجمعة 18 ديسمبر 2026",
+        "date": "2026-12-18",
+        "home": "الشيخ زايد",
+        "away": "6 أكتوبر",
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "label": "بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) — الأدوار الإقصائية | السبت 19 ديسمبر 2026",
+        "date": "2026-12-19",
+        "home": "الخاسر من ربع النهائي: REG × CNSS",
+        "away": "الخاسر من ربع النهائي: FBA × فيروفياريو",
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "label": "بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) — الأدوار الإقصائية | السبت 19 ديسمبر 2026",
+        "date": "2026-12-19",
+        "home": "الخاسر من ربع النهائي: APR × FAP",
+        "away": "الخاسر من ربع النهائي: الأهلي × بريميرو",
+        "homeScore": null,
+        "awayScore": null
+      },
+      {
+        "label": "منطقة القاهرة ناشئين تحت 14 سنة — نهائي دوري النخبة | السبت 19 ديسمبر 2026",
+        "date": "2026-12-19",
         "home": "مدينة نصر",
-        "away": "مصر للتامين",
-        "homeScore": 77,
-        "awayScore": 46
+        "away": "الطيران",
+        "homeScore": null,
+        "awayScore": null
       },
       {
-        "label": "بطولة الإسكندرية شباب تحت 20 سنة — الدورة المجمعة الثانية | الاثنين 14 ديسمبر 2026",
-        "date": "2026-12-14",
-        "home": "الأوليمبي",
-        "away": "الجياد",
-        "homeScore": 61,
-        "awayScore": 89
+        "label": "بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) — الأدوار الإقصائية | الأحد 20 ديسمبر 2026",
+        "date": "2026-12-20",
+        "home": "الخاسر من تصفية المراكز ٥–٨ (١)",
+        "away": "الخاسر من تصفية المراكز ٥–٨ (٢)",
+        "homeScore": null,
+        "awayScore": null
       },
       {
-        "label": "منطقة القاهرة ناشئين تحت 18 سنة — نهائيات دوري السوبر | الاثنين 14 ديسمبر 2026",
-        "date": "2026-12-14",
-        "home": "مصر للتامين",
-        "away": "وادي دجلة المعادي",
-        "homeScore": 84,
-        "awayScore": 89
+        "label": "بطولة إفريقيا للأندية لكرة السلة سيدات 2026 (WBLA) — الأدوار الإقصائية | الأحد 20 ديسمبر 2026",
+        "date": "2026-12-20",
+        "home": "الفائز من تصفية المراكز ٥–٨ (١)",
+        "away": "الفائز من تصفية المراكز ٥–٨ (٢)",
+        "homeScore": null,
+        "awayScore": null
       },
       {
-        "label": "بطولة الإسكندرية شباب تحت 20 سنة — الدورة المجمعة الثانية | الاثنين 14 ديسمبر 2026",
-        "date": "2026-12-14",
-        "home": "سموحة",
-        "away": "الاتحاد السكندري",
-        "homeScore": 74,
-        "awayScore": 104
+        "label": "بطولة الدقهلية ودمياط تحت 18 (بنات) — الدور الثاني | الأحد 20 ديسمبر 2026",
+        "date": "2026-12-20",
+        "home": "جامعة المنصورة",
+        "away": "مركز شباب دمياط",
+        "homeScore": null,
+        "awayScore": null
       }
     ]
   }

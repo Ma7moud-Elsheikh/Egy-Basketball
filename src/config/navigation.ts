@@ -10,6 +10,7 @@ export const mainNav: readonly NavItem[] = [
     { label: "الرئيسية", href: routes.home },
     { label: "المباريات", href: routes.matches },
     { label: "البطولات", href: routes.competitions },
+    { label: "المناطق", href: routes.zones },
     { label: "الفرق", href: routes.teams },
     { label: "الأندية", href: routes.clubs },
     { label: "متابعاتي", href: routes.following },
@@ -51,6 +52,16 @@ export const aboutNav: readonly NavItem[] = [
     { label: "الأسئلة الشائعة", href: routes.faq },
     { label: "تواصل معنا", href: routes.contact },
 ];
+
+/**
+ * The contact link is hidden until the client supplies a real contact
+ * method (email/phone/WhatsApp in siteConfig): navigation must not lead
+ * to a page with no way to make contact. The page itself stays reachable
+ * by URL and says plainly that no contact data is published yet.
+ */
+export function filterAboutNav(hasContactMethod: boolean): NavItem[] {
+    return aboutNav.filter((item) => hasContactMethod || item.href !== routes.contact);
+}
 
 // Legal pages, shown in the bottom bar of the footer.
 export const legalNav: readonly NavItem[] = [

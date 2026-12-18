@@ -1,6 +1,6 @@
 import type { NewsCategory, NewsFilters, NewsView, Page, PageParams } from "@/types";
 import { paginate } from "./paginate";
-import { includesQuery } from "./query";
+import { scoreQuery } from "./query";
 import { buildNewsView, loadNews, newsCategories } from "./store";
 
 /** Lists news, newest first. */
@@ -8,14 +8,35 @@ export async function getNews(
     filters: NewsFilters = {},
     page: PageParams = {},
 ): Promise<Page<NewsView>> {
-    const items = (await loadNews()).filter(
-        (article) =>
-            (!filters.categoryId || article.categoryId === filters.categoryId) &&
-            (!filters.competitionId || article.competitionId === filters.competitionId) &&
-            (!filters.clubId || article.clubId === filters.clubId) &&
-            (!filters.teamId || article.teamId === filters.teamId) &&
-            includesQuery(filters.query, article.title, article.excerpt, article.body),
-    );
+    const scored = (await loadNews())
+        .filter(
+            (article) =>
+                (!filters.categoryId || article.categoryId === filters.categoryId) &&
+                (!filters.competitionId || article.competitionId === filters.competitionId) &&
+                (!filters.clubId || article.clubId === filters.clubId) &&
+                (!filters.teamId || article.teamId === filters.teamId),
+        )
+        .map((article) => ({
+            article,
+            // Title beats excerpt beats a passing mention in the body, so
+            // search stops surfacing unrelated articles first.
+            score:
+                scoreQuery(filters.query, [
+                    { text: article.title, weight: 3 },
+                    { text: article.excerpt, weight: 2 },
+                    { text: article.body, weight: 1 },
+                ]) ?? -1,
+        }))
+        .filter((entry) => entry.score >= 0);
+
+    if (filters.query) {
+        scored.sort(
+            (a, b) =>
+                b.score - a.score ||
+                Date.parse(b.article.publishedAt) - Date.parse(a.article.publishedAt),
+        );
+    }
+    const items = scored.map((entry) => entry.article);
 
     const result = paginate(items, page);
     return { items: result.items.map(buildNewsView), nextCursor: result.nextCursor };

@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { EmptyState } from "@/components/ui/states";
+import { getCompetitions, getZones } from "@/lib/data";
+import { getCompetitionFactLabels } from "@/lib/labels";
+import { routes } from "@/lib/routes";
+import type { CompetitionView } from "@/types";
+
+function CompetitionLinks({ competitions }: { competitions: readonly CompetitionView[] }) {
+    return (
+        <ul className="mt-3 flex flex-col gap-1">
+            {competitions.map((competition) => (
+                <li key={competition.id}>
+                    <Link
+                        href={routes.competition(competition.slug)}
+                        className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-chip px-3 py-2 transition-colors hover:bg-white/10"
+                    >
+                        <span className="font-medium">{competition.name}</span>
+                        <span className="text-sm text-ink-muted">
+                            {getCompetitionFactLabels(competition).join(" · ")}
+                        </span>
+                    </Link>
+                </li>
+            ))}
+        </ul>
+    );
+}
+
+// Zones (المناطق): regional competitions grouped by governorate, derived
+// from the imported data only. Zone officials/contacts and venues are not
+// shown because that data has not been supplied yet (see docs/GAP_VS_CLIENT.md).
+export async function ZonesView() {
+    const [zones, international] = await Promise.all([
+        getZones(),
+        getCompetitions({ scope: "international" }),
+    ]);
+
+    return (
+        <div className="mt-8 flex flex-col gap-12">
+            {zones.length === 0 ? (
+                <EmptyState
+                    title="لا توجد مناطق لعرضها حالياً"
+                    description="ستظهر هنا بطولات المناطق فور توفر بياناتها."
+                />
+            ) : (
+                <section aria-labelledby="zones-title">
+                    <SectionHeading id="zones-title" title="بطولات المناطق" />
+                    <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                        {zones.map((zone) => (
+                            <Card key={zone.governorate.id} variant="solid" className="p-5">
+                                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 className="text-xl font-bold">{zone.governorate.name}</h3>
+                                    <p className="text-sm text-ink-muted">
+                                        {zone.competitions.length} بطولة منطقة
+                                        {zone.clubsCount > 0
+                                            ? ` · ${zone.clubsCount} نادٍ مسجل`
+                                            : ""}
+                                    </p>
+                                </div>
+                                {zone.competitions.length > 0 ? (
+                                    <CompetitionLinks competitions={zone.competitions} />
+                                ) : (
+                                    <p className="mt-3 text-sm text-ink-muted">
+                                        لا توجد بطولات منطقة مسجلة حالياً.
+                                    </p>
+                                )}
+                                {zone.clubsCount > 0 ? (
+                                    <Link
+                                        href={`${routes.clubs}?governorate=${encodeURIComponent(zone.governorate.id)}`}
+                                        className="mt-3 inline-flex min-h-11 items-center rounded-chip bg-white/10 px-4 text-sm font-medium transition-colors hover:bg-white/15"
+                                    >
+                                        أندية {zone.governorate.name}
+                                    </Link>
+                                ) : null}
+                            </Card>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {international.length > 0 ? (
+                <section aria-labelledby="international-title">
+                    <SectionHeading id="international-title" title="بطولات دولية و3×3" />
+                    <Card variant="solid" className="mt-4 p-5">
+                        <CompetitionLinks competitions={international} />
+                    </Card>
+                </section>
+            ) : null}
+        </div>
+    );
+}

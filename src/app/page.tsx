@@ -45,12 +45,15 @@ export default function Home() {
 
                 {/* In a right-to-left layout the first column sits on the right */}
                 <div className="mt-12 grid gap-8 lg:grid-cols-5">
-                    <div className="lg:col-span-3">
+                    {/* min-w-0: without it the standings table's min-content
+                        widens the column past the viewport at 1280px and the
+                        table is clipped instead of scrolling inside its card */}
+                    <div className="min-w-0 lg:col-span-3">
                         <Suspense fallback={<SectionSkeleton />}>
                             <StandingsSection />
                         </Suspense>
                     </div>
-                    <div className="lg:col-span-2">
+                    <div className="min-w-0 lg:col-span-2">
                         <Suspense fallback={<SectionSkeleton />}>
                             <CompetitionsSection />
                         </Suspense>

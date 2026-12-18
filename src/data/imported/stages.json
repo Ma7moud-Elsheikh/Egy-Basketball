@@ -2129,7 +2129,7 @@
   {
     "id": "stage-st-85",
     "seasonId": "season-src-de30c49e",
-    "name": "المباريات القادمة",
+    "name": "الدورة المجمعة",
     "type": "league",
     "order": 4,
     "scoringRules": {
@@ -2249,8 +2249,8 @@
   {
     "id": "stage-st-90",
     "seasonId": "season-src-7bee0319",
-    "name": "المباريات القادمة",
-    "type": "league",
+    "name": "مرحلة تحديد المراكز",
+    "type": "placement",
     "order": 3,
     "scoringRules": {
       "winPoints": 2,
@@ -2917,6 +2917,30 @@
     ],
     "linkedStageId": null,
     "sourcePath": "/p/st-118.html"
+  },
+  {
+    "id": "stage-st-119",
+    "seasonId": "season-src-c50a71f5",
+    "name": "Redirect",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-119.html"
   },
   {
     "id": "stage-st-120",
@@ -5511,6 +5535,30 @@
     "sourcePath": "/p/st-232.html"
   },
   {
+    "id": "stage-st-233",
+    "seasonId": "season-src-c50a71f5",
+    "name": "Redirect",
+    "type": "league",
+    "order": 2,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-233.html"
+  },
+  {
     "id": "stage-st-234",
     "seasonId": "season-src-f633df6e",
     "name": "الدور النهائي",
@@ -6447,6 +6495,30 @@
     "sourcePath": "/p/st-275.html"
   },
   {
+    "id": "stage-st-276",
+    "seasonId": "season-premier-women-2026-2027",
+    "name": "تحديد المركز الثالث",
+    "type": "league",
+    "order": 4,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/st-276.html"
+  },
+  {
     "id": "stage-b3-c-u10-boys",
     "seasonId": "season-src-407b008a",
     "name": "مباريات القاهرة تحت 10 (أولاد) - مباريات فقط",
@@ -7095,6 +7167,30 @@
     "sourcePath": "/p/s-alexandria-u18g.html"
   },
   {
+    "id": "stage-b3-s-alexandria-u20-boys",
+    "seasonId": "season-b3-101bde37",
+    "name": "أولمبي/بطولة الإسكندرية تحت 20 سنة",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-alexandria-u20-boys.html"
+  },
+  {
     "id": "stage-b3-s-alexandria-u20",
     "seasonId": "season-b3-e0fedd68",
     "name": "الإسكندرية: تحت 20 سنة",
@@ -7237,6 +7333,30 @@
     ],
     "linkedStageId": null,
     "sourcePath": "/p/s-cairo-u14.html"
+  },
+  {
+    "id": "stage-b3-s-cairo-u14g-elite",
+    "seasonId": "season-b3-1f45e4eb",
+    "name": "ترتيب نهائي بطولة النخبة ناشئات تحت 14 سنة — منطقة القاهرة 2026-2027",
+    "type": "league",
+    "order": 1,
+    "scoringRules": {
+      "winPoints": 2,
+      "lossPoints": 1,
+      "forfeitPoints": 0,
+      "awardedWinPoints": 2,
+      "awardedLossPoints": 1
+    },
+    "tieBreakers": [
+      "league_points",
+      "head_to_head",
+      "wins",
+      "score_diff",
+      "scored",
+      "name"
+    ],
+    "linkedStageId": null,
+    "sourcePath": "/p/s-cairo-u14g-elite.html"
   },
   {
     "id": "stage-b3-s-cairo-u14g",

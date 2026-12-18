@@ -1,6 +1,7 @@
 import {
     clubs,
     coachAssignments,
+    competitionIdsWithContent,
     competitions,
     loadMatches,
     loadNews,
@@ -34,8 +35,10 @@ const unique = (values: readonly string[]): string[] => [...new Set(values)];
 export async function getSitemapEntries(): Promise<SitemapEntries> {
     const [matches, news] = await Promise.all([loadMatches(), loadNews()]);
     return {
-        competitions: competitions.map((item) => item.slug),
-        clubs: clubs.map((item) => item.slug),
+        competitions: competitions
+            .filter((item) => competitionIdsWithContent.has(item.id))
+            .map((item) => item.slug),
+        clubs: clubs.filter((item) => item.nameIsRecorded).map((item) => item.slug),
         teams: teams.map((item) => item.slug),
         venues: venues.map((item) => item.slug),
         coaches: unique(coachAssignments.map((item) => item.personId)),

@@ -648,6 +648,18 @@
     "description": null
   },
   {
+    "id": "comp-src-c34f0990",
+    "slug": "src-c34f0990",
+    "name": "Egy Basketball",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "national",
+    "ageGroup": null,
+    "governorateId": null,
+    "logoUrl": null,
+    "description": null
+  },
+  {
     "id": "comp-src-f4e070cb",
     "slug": "src-f4e070cb",
     "name": "دوري المرتبط ناشئين تحت 16 سنة",
@@ -1788,6 +1800,21 @@
     "description": null
   },
   {
+    "id": "comp-b3-b1be05b5",
+    "slug": "b3-b1be05b5",
+    "name": "أولمبي/بطولة الإسكندرية تحت 20 سنة",
+    "nameEn": null,
+    "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u20",
+      "label": "تحت 20 سنة"
+    },
+    "governorateId": "gov-a26da63f",
+    "logoUrl": null,
+    "description": null
+  },
+  {
     "id": "comp-b3-78f62c61",
     "slug": "b3-78f62c61",
     "name": "الإسكندرية: تحت 20 سنة",
@@ -1868,6 +1895,21 @@
     "name": "جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026: نتائج كل يوم والمجموعتين",
     "nameEn": null,
     "gender": "male",
+    "scope": "regional",
+    "ageGroup": {
+      "code": "u14",
+      "label": "تحت 14 سنة"
+    },
+    "governorateId": "gov-93019aa0",
+    "logoUrl": null,
+    "description": null
+  },
+  {
+    "id": "comp-b3-fc8447ba",
+    "slug": "b3-fc8447ba",
+    "name": "ترتيب نهائي بطولة النخبة ناشئات تحت 14 سنة — منطقة القاهرة 2026-2027",
+    "nameEn": null,
+    "gender": "female",
     "scope": "regional",
     "ageGroup": {
       "code": "u14",

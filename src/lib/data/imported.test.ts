@@ -20,12 +20,15 @@ describe("imported dataset wiring", () => {
     it("reports the real counts and the empty sections", () => {
         const availability = data.getDataAvailability();
         expect(availability.source).toBe("imported");
+        // Matches: 5,375 extracted minus 18 duplicate WBLA fixtures (the
+        // st-239 re-listing stage and three copies filed inside group B),
+        // dropped at display time only; source files keep all 5,375.
         expect(availability.counts).toEqual({
-            competitions: 146,
-            teams: 1783,
-            clubs: 444,
-            matches: 5293,
-            news: 171,
+            competitions: 149,
+            teams: 1786,
+            clubs: 477,
+            matches: 5357,
+            news: 177,
         });
         expect(availability.hasPlayers).toBe(false);
         expect(availability.hasCoaches).toBe(false);
@@ -40,10 +43,10 @@ describe("imported dataset wiring", () => {
 
     it("gives every team a unique slug", async () => {
         const entries = await data.getSitemapEntries();
-        expect(entries.teams).toHaveLength(1783);
-        expect(new Set(entries.teams).size).toBe(1783);
-        expect(entries.matches).toHaveLength(5293);
-        expect(entries.news).toHaveLength(171);
+        expect(entries.teams).toHaveLength(1786);
+        expect(new Set(entries.teams).size).toBe(1786);
+        expect(entries.matches).toHaveLength(5357);
+        expect(entries.news).toHaveLength(177);
         expect(entries.players).toEqual([]);
         expect(entries.venues).toEqual([]);
     });
@@ -61,11 +64,15 @@ describe("imported dataset wiring", () => {
         expect(await data.getTodayMatches(6)).toHaveLength(6);
     });
 
-    it("searches Arabic names without duplicate team cards", async () => {
+    it("searches Arabic names with ranked, context-distinguished team cards", async () => {
         const results = await data.searchAll("الأهلي", 6);
         expect(results.teams.length).toBeGreaterThan(0);
-        const names = results.teams.map((team) => team.name);
-        expect(new Set(names).size).toBe(names.length);
+        // Exact name first, and same-named squads are told apart by their
+        // competition context instead of collapsing into one card.
+        expect(results.teams[0].name).toContain("الأهلي");
+        const keys = results.teams.map((team) => `${team.name}|${team.contextLabel ?? ""}`);
+        expect(new Set(keys).size).toBe(keys.length);
+        expect(results.teams.every((team) => team.contextLabel)).toBe(true);
     });
 
     it("paginates beyond the first hundred matches", async () => {

@@ -1,5 +1,63 @@
 [
   {
+    "id": "club-c42",
+    "slug": "club-c42",
+    "name": "وادي دجلة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c42.html"
+  },
+  {
+    "id": "club-c125",
+    "slug": "club-c125",
+    "name": "6 أكتوبر",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c125.html"
+  },
+  {
+    "id": "club-c17",
+    "slug": "club-c17",
+    "name": "مصر للبترول",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c17.html"
+  },
+  {
+    "id": "club-c48",
+    "slug": "club-c48",
+    "name": "الغابة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c48.html"
+  },
+  {
+    "id": "club-c41",
+    "slug": "club-c41",
+    "name": "الترام السكندري",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c41.html",
+    "alternateNames": [
+      "الترام"
+    ]
+  },
+  {
     "id": "club-c204",
     "slug": "club-c204",
     "name": "أصحاب الجياد",
@@ -22,14 +80,70 @@
     "sourcePath": "/p/club-c209.html"
   },
   {
-    "id": "club-c213",
-    "slug": "club-c213",
+    "id": "club-c85",
+    "slug": "club-c85",
+    "name": "راية",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c85.html"
+  },
+  {
+    "id": "club-c19",
+    "slug": "club-c19",
+    "name": "المعادي",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c19.html"
+  },
+  {
+    "id": "club-c106",
+    "slug": "club-c106",
+    "name": "العبور",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c106.html"
+  },
+  {
+    "id": "club-c161",
+    "slug": "club-c161",
+    "name": "ريمو",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c161.html"
+  },
+  {
+    "id": "club-c70",
+    "slug": "club-c70",
     "name": "مركز شباب سموحة",
     "nameEn": null,
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c70.html"
+  },
+  {
+    "id": "club-c8",
+    "slug": "club-c8",
+    "name": "الطيران",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "sourcePath": "/p/club-c8.html"
   },
   {
     "id": "club-c143",
@@ -456,20 +570,6 @@
     ]
   },
   {
-    "id": "club-c106",
-    "slug": "club-c106",
-    "name": "العبور القاهرة 1 فريق",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "sourcePath": "/p/club-c106.html",
-    "alternateNames": [
-      "العبور"
-    ]
-  },
-  {
     "id": "club-el-ghaba-club",
     "slug": "club-el-ghaba-club",
     "name": "الغابة القاهرة 3 فريق",
@@ -892,7 +992,7 @@
   {
     "id": "club-kafr-el-sheikh-2",
     "slug": "club-kafr-el-sheikh-2",
-    "name": "كفرالشيخ كفرالشيخ 2 فريق",
+    "name": "كفر الشيخ كفر الشيخ 2 فريق",
     "nameEn": "Kafr El Sheikh",
     "governorateId": null,
     "city": null,
@@ -1060,7 +1160,7 @@
   {
     "id": "club-desouk-youth-center",
     "slug": "club-desouk-youth-center",
-    "name": "مركز شباب دسوق كفرالشيخ 1 فريق",
+    "name": "مركز شباب دسوق كفر الشيخ 1 فريق",
     "nameEn": "Desouk Youth Center",
     "governorateId": null,
     "city": null,
@@ -1200,7 +1300,7 @@
   {
     "id": "club-mit-alwan",
     "slug": "club-mit-alwan",
-    "name": "ميت علوان كفرالشيخ 2 فريق",
+    "name": "ميت علوان كفر الشيخ 2 فريق",
     "nameEn": "Mit Alwan",
     "governorateId": null,
     "city": null,
@@ -1214,7 +1314,7 @@
   {
     "id": "club-c252",
     "slug": "club-c252",
-    "name": "نادي دسوق كفرالشيخ 4 فريق",
+    "name": "نادي دسوق كفر الشيخ 4 فريق",
     "nameEn": null,
     "governorateId": null,
     "city": null,
@@ -1285,141 +1385,197 @@
     "id": "club-c235",
     "slug": "club-c235",
     "name": "التوفيقية للتنس غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "El Tawfiqiya Tennis",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c235.html",
+    "alternateNames": [
+      "التوفيقية للتنس"
+    ]
   },
   {
     "id": "club-c232",
     "slug": "club-c232",
     "name": "الجونة غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "El Gouna",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c232.html",
+    "alternateNames": [
+      "الجونة"
+    ]
   },
   {
     "id": "club-c236",
     "slug": "club-c236",
     "name": "الصيد المصري غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Egyptian Hunting (El Seid)",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c236.html",
+    "alternateNames": [
+      "الصيد المصري"
+    ]
   },
   {
     "id": "club-c227",
     "slug": "club-c227",
     "name": "المصري غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Masry",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c227.html",
+    "alternateNames": [
+      "المصري"
+    ]
   },
   {
     "id": "club-c238",
     "slug": "club-c238",
     "name": "المعادي الرياضي واليخت غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Maadi Sporting and Yacht",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c238.html",
+    "alternateNames": [
+      "المعادي الرياضي واليخت"
+    ]
   },
   {
     "id": "club-c229",
     "slug": "club-c229",
     "name": "المنيا غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Minya",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c229.html",
+    "alternateNames": [
+      "المنيا"
+    ]
   },
   {
     "id": "club-c237",
     "slug": "club-c237",
     "name": "اليخت المصري غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Egyptian Yacht",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c237.html",
+    "alternateNames": [
+      "اليخت المصري"
+    ]
   },
   {
     "id": "club-c243",
     "slug": "club-c243",
     "name": "بتروجت غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Petrojet",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c243.html",
+    "alternateNames": [
+      "بتروجت"
+    ]
   },
   {
     "id": "club-c242",
     "slug": "club-c242",
     "name": "بترول أسيوط غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Assiut Petroleum",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c242.html",
+    "alternateNames": [
+      "بترول أسيوط"
+    ]
   },
   {
     "id": "club-c234",
     "slug": "club-c234",
     "name": "حرس الحدود غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Border Guards",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c234.html",
+    "alternateNames": [
+      "حرس الحدود"
+    ]
   },
   {
     "id": "club-c241",
     "slug": "club-c241",
     "name": "سيراميكا كليوباترا غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Ceramica Cleopatra",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c241.html",
+    "alternateNames": [
+      "سيراميكا كليوباترا"
+    ]
   },
   {
     "id": "club-c239",
     "slug": "club-c239",
     "name": "قضاة مصر غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Egypt Judges",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c239.html",
+    "alternateNames": [
+      "قضاة مصر"
+    ]
   },
   {
     "id": "club-c231",
     "slug": "club-c231",
     "name": "مصر للمقاصة غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "Misr Clearing",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c231.html",
+    "alternateNames": [
+      "مصر للمقاصة"
+    ]
   },
   {
     "id": "club-c219",
     "slug": "club-c219",
     "name": "نادي الجمهورية بشبين الكوم غير محدد 0 فريق",
-    "nameEn": null,
+    "nameEn": "El Gomhouria Club Shebin El Kom",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c219.html",
+    "alternateNames": [
+      "الجمهورية بشبين الكوم"
+    ]
   },
   {
     "id": "club-c374",
@@ -1550,7 +1706,7 @@
   {
     "id": "club-c257",
     "slug": "club-c257",
-    "name": "أكاديمية زون كفرالشيخ 1 فريق",
+    "name": "أكاديمية زون كفر الشيخ 1 فريق",
     "nameEn": null,
     "governorateId": null,
     "city": null,
@@ -1621,16 +1777,20 @@
     "id": "club-c244",
     "slug": "club-c244",
     "name": "إنبي القاهرة 0 فريق",
-    "nameEn": null,
+    "nameEn": "ENPPI",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c244.html",
+    "alternateNames": [
+      "إنبي"
+    ]
   },
   {
     "id": "club-c259",
     "slug": "club-c259",
-    "name": "اتحاد دسوق كفرالشيخ 1 فريق",
+    "name": "اتحاد دسوق كفر الشيخ 1 فريق",
     "nameEn": null,
     "governorateId": null,
     "city": null,
@@ -1715,11 +1875,15 @@
     "id": "club-c245",
     "slug": "club-c245",
     "name": "الأهلي القاهرة 0 فريق",
-    "nameEn": null,
+    "nameEn": "Al Ahly (Sheikh Zayed Branch)",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c245.html",
+    "alternateNames": [
+      "الأهلي"
+    ]
   },
   {
     "id": "club-c284",
@@ -1739,11 +1903,15 @@
     "id": "club-c228",
     "slug": "club-c228",
     "name": "الإسماعيلي السويس والإسماعيلية 0 فريق",
-    "nameEn": null,
+    "nameEn": "Ismaily",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c228.html",
+    "alternateNames": [
+      "الإسماعيلي"
+    ]
   },
   {
     "id": "club-c174",
@@ -2040,6 +2208,16 @@
     ]
   },
   {
+    "id": "club-c376",
+    "slug": "club-c376",
+    "name": "الليثي الإسكندرية 1 فريق",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null
+  },
+  {
     "id": "club-c278",
     "slug": "club-c278",
     "name": "المدينة المنورة قنا والأقصر والبحر الأحمر 1 فريق",
@@ -2309,11 +2487,15 @@
     "id": "club-c233",
     "slug": "club-c233",
     "name": "بيراميدز القاهرة 0 فريق",
-    "nameEn": null,
+    "nameEn": "Pyramids",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c233.html",
+    "alternateNames": [
+      "بيراميدز"
+    ]
   },
   {
     "id": "club-c100",
@@ -2360,7 +2542,7 @@
   {
     "id": "club-c253",
     "slug": "club-c253",
-    "name": "تنمية شبابية دسوق كفرالشيخ 1 فريق",
+    "name": "تنمية شبابية دسوق كفر الشيخ 1 فريق",
     "nameEn": null,
     "governorateId": null,
     "city": null,
@@ -3410,7 +3592,7 @@
   {
     "id": "club-c258",
     "slug": "club-c258",
-    "name": "نادي بيلا كفرالشيخ 1 فريق",
+    "name": "نادي بيلا كفر الشيخ 1 فريق",
     "nameEn": null,
     "governorateId": null,
     "city": null,
@@ -3424,7 +3606,7 @@
   {
     "id": "club-c251",
     "slug": "club-c251",
-    "name": "نادي سيتي كفرالشيخ 1 فريق",
+    "name": "نادي سيتي كفر الشيخ 1 فريق",
     "nameEn": null,
     "governorateId": null,
     "city": null,
@@ -3481,11 +3663,15 @@
     "id": "club-c107",
     "slug": "club-c107",
     "name": "هليوبوليس ب القاهرة 1 فريق",
-    "nameEn": null,
+    "nameEn": "Heliopolis B",
     "governorateId": null,
     "city": null,
     "description": null,
-    "logoUrl": null
+    "logoUrl": null,
+    "sourcePath": "/p/club-c107.html",
+    "alternateNames": [
+      "هليوبوليس ب"
+    ]
   },
   {
     "id": "club-c355",
@@ -3528,318 +3714,6 @@
     "alternateNames": [
       "٢٣ يوليو"
     ]
-  },
-  {
-    "id": "club-c35",
-    "slug": "club-c35",
-    "name": "الاتحاد السكندري",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c35.html"
-  },
-  {
-    "id": "club-c36",
-    "slug": "club-c36",
-    "name": "سموحة",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c36.html"
-  },
-  {
-    "id": "club-c33",
-    "slug": "club-c33",
-    "name": "سبورتنج",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c33.html"
-  },
-  {
-    "id": "club-c26",
-    "slug": "club-c26",
-    "name": "الزهور",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c26.html"
-  },
-  {
-    "id": "club-c11",
-    "slug": "club-c11",
-    "name": "هليوبوليس",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c11.html"
-  },
-  {
-    "id": "club-c4",
-    "slug": "club-c4",
-    "name": "اتحاد الشرطة",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c4.html"
-  },
-  {
-    "id": "club-c16",
-    "slug": "club-c16",
-    "name": "الشمس",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c16.html"
-  },
-  {
-    "id": "club-c130",
-    "slug": "club-c130",
-    "name": "الترسانة",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c130.html"
-  },
-  {
-    "id": "club-c125",
-    "slug": "club-c125",
-    "name": "6 أكتوبر",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c125.html"
-  },
-  {
-    "id": "club-c41",
-    "slug": "club-c41",
-    "name": "الترام",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c41.html"
-  },
-  {
-    "id": "club-c222",
-    "slug": "club-c222",
-    "name": "طنطا",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c222.html"
-  },
-  {
-    "id": "club-c5",
-    "slug": "club-c5",
-    "name": "مصر للتأمين",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c5.html"
-  },
-  {
-    "id": "club-c10",
-    "slug": "club-c10",
-    "name": "السكة الحديد",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c10.html"
-  },
-  {
-    "id": "club-c85",
-    "slug": "club-c85",
-    "name": "راية",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c85.html"
-  },
-  {
-    "id": "club-c17",
-    "slug": "club-c17",
-    "name": "مصر للبترول",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c17.html"
-  },
-  {
-    "id": "club-c316",
-    "slug": "club-c316",
-    "name": "جزيرة الورد",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c316.html"
-  },
-  {
-    "id": "club-c15",
-    "slug": "club-c15",
-    "name": "الداخلية",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c15.html"
-  },
-  {
-    "id": "club-c8",
-    "slug": "club-c8",
-    "name": "الطيران",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c8.html"
-  },
-  {
-    "id": "club-c370",
-    "slug": "club-c370",
-    "name": "بنها",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c370.html"
-  },
-  {
-    "id": "club-c101",
-    "slug": "club-c101",
-    "name": "مركز شباب الجزيرة",
-    "nameEn": "Gezira Youth Center",
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c101.html"
-  },
-  {
-    "id": "club-c44",
-    "slug": "club-c44",
-    "name": "المنتصر",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c44.html"
-  },
-  {
-    "id": "club-c37",
-    "slug": "club-c37",
-    "name": "مركز شباب الحرمين",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c37.html"
-  },
-  {
-    "id": "club-c181",
-    "slug": "club-c181",
-    "name": "ميت علوان",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c181.html"
-  },
-  {
-    "id": "club-c52",
-    "slug": "club-c52",
-    "name": "الظاهر",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c52.html"
-  },
-  {
-    "id": "club-c201",
-    "slug": "club-c201",
-    "name": "سوهاج",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c201.html"
-  },
-  {
-    "id": "club-c268",
-    "slug": "club-c268",
-    "name": "الغردقة",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c268.html"
   },
   {
     "id": "club-c14",
@@ -3890,6 +3764,33 @@
     "sourcePath": "/p/club-c28.html"
   },
   {
+    "id": "club-c101",
+    "slug": "club-c101",
+    "name": "مركز شباب الجزيرة",
+    "nameEn": "Gezira Youth Center",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c101.html"
+  },
+  {
+    "id": "club-c26",
+    "slug": "club-c26",
+    "name": "الزهور التجمع",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c26.html",
+    "alternateNames": [
+      "الزهور"
+    ]
+  },
+  {
     "id": "club-c7",
     "slug": "club-c7",
     "name": "جرين هيلز",
@@ -3917,6 +3818,18 @@
     ]
   },
   {
+    "id": "club-c16",
+    "slug": "club-c16",
+    "name": "الشمس",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c16.html"
+  },
+  {
     "id": "club-c53",
     "slug": "club-c53",
     "name": "صيد القطامية",
@@ -3939,6 +3852,21 @@
     "logoUrl": null,
     "importBatch": 2,
     "sourcePath": "/p/club-c80.html"
+  },
+  {
+    "id": "club-c11",
+    "slug": "club-c11",
+    "name": "هليوبوليس (أ)",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c11.html",
+    "alternateNames": [
+      "هليوبوليس"
+    ]
   },
   {
     "id": "club-c160",
@@ -3989,6 +3917,18 @@
     "sourcePath": "/p/club-c87.html"
   },
   {
+    "id": "club-c5",
+    "slug": "club-c5",
+    "name": "مصر للتامين",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c5.html"
+  },
+  {
     "id": "club-c89",
     "slug": "club-c89",
     "name": "طوخ",
@@ -3999,18 +3939,6 @@
     "logoUrl": null,
     "importBatch": 2,
     "sourcePath": "/p/club-c89.html"
-  },
-  {
-    "id": "club-c48",
-    "slug": "club-c48",
-    "name": "الغابة",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c48.html"
   },
   {
     "id": "club-c96",
@@ -4049,6 +3977,18 @@
     "sourcePath": "/p/club-c102.html"
   },
   {
+    "id": "club-c10",
+    "slug": "club-c10",
+    "name": "السكة الحديد",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c10.html"
+  },
+  {
     "id": "club-c2",
     "slug": "club-c2",
     "name": "طلائع الجيش",
@@ -4083,18 +4023,6 @@
     "logoUrl": null,
     "importBatch": 2,
     "sourcePath": "/p/club-c25.html"
-  },
-  {
-    "id": "club-c19",
-    "slug": "club-c19",
-    "name": "المعادي",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c19.html"
   },
   {
     "id": "club-c30",
@@ -4214,6 +4142,18 @@
     "sourcePath": "/p/club-c112.html"
   },
   {
+    "id": "club-c52",
+    "slug": "club-c52",
+    "name": "الظاهر",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c52.html"
+  },
+  {
     "id": "club-c118",
     "slug": "club-c118",
     "name": "وادي دجلة للوتس",
@@ -4292,6 +4232,18 @@
     ]
   },
   {
+    "id": "club-c130",
+    "slug": "club-c130",
+    "name": "الترسانة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c130.html"
+  },
+  {
     "id": "club-c131",
     "slug": "club-c131",
     "name": "البطل الأولمبي",
@@ -4346,6 +4298,18 @@
     ]
   },
   {
+    "id": "club-c35",
+    "slug": "club-c35",
+    "name": "الاتحاد السكندري",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c35.html"
+  },
+  {
     "id": "club-c179",
     "slug": "club-c179",
     "name": "بلدية المحلة",
@@ -4356,6 +4320,18 @@
     "logoUrl": null,
     "importBatch": 2,
     "sourcePath": "/p/club-c179.html"
+  },
+  {
+    "id": "club-c36",
+    "slug": "club-c36",
+    "name": "سموحة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c36.html"
   },
   {
     "id": "club-c73",
@@ -4370,6 +4346,30 @@
     "sourcePath": "/p/club-c73.html"
   },
   {
+    "id": "club-c33",
+    "slug": "club-c33",
+    "name": "سبورتنج",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c33.html"
+  },
+  {
+    "id": "club-c316",
+    "slug": "club-c316",
+    "name": "جزيرة الورد",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c316.html"
+  },
+  {
     "id": "club-c39",
     "slug": "club-c39",
     "name": "الأوليمبي",
@@ -4380,18 +4380,6 @@
     "logoUrl": null,
     "importBatch": 2,
     "sourcePath": "/p/club-c39.html"
-  },
-  {
-    "id": "club-c42",
-    "slug": "club-c42",
-    "name": "وادي دجلة",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 2,
-    "sourcePath": "/p/club-c42.html"
   },
   {
     "id": "club-c315",
@@ -4428,6 +4416,90 @@
     "logoUrl": null,
     "importBatch": 2,
     "sourcePath": "/p/club-c330.html"
+  },
+  {
+    "id": "club-c222",
+    "slug": "club-c222",
+    "name": "طنطا",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c222.html"
+  },
+  {
+    "id": "club-c15",
+    "slug": "club-c15",
+    "name": "الداخلية",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c15.html"
+  },
+  {
+    "id": "club-c37",
+    "slug": "club-c37",
+    "name": "مركز شباب الحرمين",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c37.html"
+  },
+  {
+    "id": "club-c44",
+    "slug": "club-c44",
+    "name": "المنتصر",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c44.html"
+  },
+  {
+    "id": "club-c181",
+    "slug": "club-c181",
+    "name": "ميت علوان",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c181.html"
+  },
+  {
+    "id": "club-c268",
+    "slug": "club-c268",
+    "name": "الغردقة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c268.html"
+  },
+  {
+    "id": "club-c201",
+    "slug": "club-c201",
+    "name": "سوهاج",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c201.html"
   },
   {
     "id": "club-c267",
@@ -4469,6 +4541,30 @@
     "sourcePath": "/p/club-c194.html"
   },
   {
+    "id": "club-c370",
+    "slug": "club-c370",
+    "name": "بنها",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c370.html"
+  },
+  {
+    "id": "club-c4",
+    "slug": "club-c4",
+    "name": "اتحاد الشرطة",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 2,
+    "sourcePath": "/p/club-c4.html"
+  },
+  {
     "id": "club-c152",
     "slug": "club-c152",
     "name": "مركز شباب الحرية",
@@ -4491,6 +4587,18 @@
     "logoUrl": null,
     "importBatch": 2,
     "sourcePath": "/p/club-c170.html"
+  },
+  {
+    "id": "club-c43",
+    "slug": "club-c43",
+    "name": "سان مارك",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c43.html"
   },
   {
     "id": "club-al-ahly-club",
@@ -4574,33 +4682,6 @@
     ]
   },
   {
-    "id": "club-wadi-degla",
-    "slug": "club-wadi-degla",
-    "name": "وادي دجلة",
-    "nameEn": "Wadi Degla",
-    "governorateId": "gov-593d7ba1",
-    "city": "المنطقة الخريطة وادي دجلة (6 أكتوبر 1) 6 أكتوبر، الجيزة",
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 3,
-    "sourcePath": "/p/club-wadi-degla.html"
-  },
-  {
-    "id": "club-cairo-sporting-club",
-    "slug": "club-cairo-sporting-club",
-    "name": "القاهرة",
-    "nameEn": "Cairo Sporting Club",
-    "governorateId": "gov-93019aa0",
-    "city": "المنطقة الخريطة نادي القاهرة الرياضي وسط البلد، القاهرة",
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 3,
-    "sourcePath": "/p/club-cairo-sporting-club.html",
-    "alternateNames": [
-      "القاهرة الرياضي"
-    ]
-  },
-  {
     "id": "club-desouk",
     "slug": "club-desouk",
     "name": "دسوق",
@@ -4623,6 +4704,21 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-haramain-youth-center.html"
+  },
+  {
+    "id": "club-cairo-sporting-club",
+    "slug": "club-cairo-sporting-club",
+    "name": "القاهرة",
+    "nameEn": "Cairo Sporting Club",
+    "governorateId": "gov-93019aa0",
+    "city": "المنطقة الخريطة نادي القاهرة الرياضي وسط البلد، القاهرة",
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-cairo-sporting-club.html",
+    "alternateNames": [
+      "القاهرة الرياضي"
+    ]
   },
   {
     "id": "club-tagamoa-heights-club",
@@ -4715,18 +4811,6 @@
     "sourcePath": "/p/club-markaz-shabab-al-haramain.html"
   },
   {
-    "id": "club-kafr-el-sheikh",
-    "slug": "club-kafr-el-sheikh",
-    "name": "كفر الشيخ",
-    "nameEn": "Kafr El Sheikh",
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 3,
-    "sourcePath": "/p/club-kafr-el-sheikh.html"
-  },
-  {
     "id": "club-zohour-tagamoa",
     "slug": "club-zohour-tagamoa",
     "name": "الزهور (التجمع)",
@@ -4740,6 +4824,18 @@
     "alternateNames": [
       "الزهور"
     ]
+  },
+  {
+    "id": "club-wadi-degla",
+    "slug": "club-wadi-degla",
+    "name": "وادي دجلة",
+    "nameEn": "Wadi Degla",
+    "governorateId": "gov-593d7ba1",
+    "city": "المنطقة الخريطة وادي دجلة (6 أكتوبر 1) 6 أكتوبر، الجيزة",
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-wadi-degla.html"
   },
   {
     "id": "club-c45",
@@ -4838,6 +4934,54 @@
     "sourcePath": "/p/club-assiut-sporting-2.html"
   },
   {
+    "id": "club-c103",
+    "slug": "club-c103",
+    "name": "زد",
+    "nameEn": "Zed",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c103.html"
+  },
+  {
+    "id": "club-c105",
+    "slug": "club-c105",
+    "name": "الزهور",
+    "nameEn": "Zohour (Tagamoa)",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c105.html"
+  },
+  {
+    "id": "club-c108",
+    "slug": "club-c108",
+    "name": "هليوبوليس الشروق أ",
+    "nameEn": "Heliopolis Shorouk A",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c108.html"
+  },
+  {
+    "id": "club-c114",
+    "slug": "club-c114",
+    "name": "هليوبوليس الشروق ب",
+    "nameEn": "Heliopolis Shorouk B",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c114.html"
+  },
+  {
     "id": "club-c115",
     "slug": "club-c115",
     "name": "الصيد القطامية",
@@ -4934,16 +5078,16 @@
     "sourcePath": "/p/club-c149.html"
   },
   {
-    "id": "club-c161",
-    "slug": "club-c161",
-    "name": "ريمو",
-    "nameEn": null,
+    "id": "club-c151",
+    "slug": "club-c151",
+    "name": "راية",
+    "nameEn": "Raya",
     "governorateId": null,
     "city": null,
     "description": null,
     "logoUrl": null,
     "importBatch": 3,
-    "sourcePath": "/p/club-c161.html"
+    "sourcePath": "/p/club-c151.html"
   },
   {
     "id": "club-c162",
@@ -4982,6 +5126,18 @@
     "sourcePath": "/p/club-c172.html"
   },
   {
+    "id": "club-c177",
+    "slug": "club-c177",
+    "name": "الصفوه",
+    "nameEn": "El Safwa (Sharqia",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c177.html"
+  },
+  {
     "id": "club-c182",
     "slug": "club-c182",
     "name": "كفرالشيخ",
@@ -4992,6 +5148,18 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-c182.html"
+  },
+  {
+    "id": "club-c184",
+    "slug": "club-c184",
+    "name": "دسوق",
+    "nameEn": "Desouk",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c184.html"
   },
   {
     "id": "club-c185",
@@ -5114,6 +5282,42 @@
     "sourcePath": "/p/club-c200.html"
   },
   {
+    "id": "club-c202",
+    "slug": "club-c202",
+    "name": "وادي دجلة",
+    "nameEn": "Wadi Degla",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c202.html"
+  },
+  {
+    "id": "club-c210",
+    "slug": "club-c210",
+    "name": "راية",
+    "nameEn": "Raya",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c210.html"
+  },
+  {
+    "id": "club-c213",
+    "slug": "club-c213",
+    "name": "مركز شباب سموحة",
+    "nameEn": "M.Sh Smouha",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c213.html"
+  },
+  {
     "id": "club-c220",
     "slug": "club-c220",
     "name": "الرياضات البحرية",
@@ -5150,6 +5354,126 @@
     "sourcePath": "/p/club-c23.html"
   },
   {
+    "id": "club-c230",
+    "slug": "club-c230",
+    "name": "المنصورة",
+    "nameEn": "Mansoura",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c230.html"
+  },
+  {
+    "id": "club-c246",
+    "slug": "club-c246",
+    "name": "الأهلي",
+    "nameEn": "Al Ahly (Nasr City Branch)",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c246.html"
+  },
+  {
+    "id": "club-c254",
+    "slug": "club-c254",
+    "name": "كفر الشيخ",
+    "nameEn": "Kafr El Sheikh Club",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c254.html"
+  },
+  {
+    "id": "club-c255",
+    "slug": "club-c255",
+    "name": "المشروع القومي",
+    "nameEn": "National Project",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c255.html"
+  },
+  {
+    "id": "club-c256",
+    "slug": "club-c256",
+    "name": "مركز شباب الشمارقة",
+    "nameEn": "El Shamarka Youth Center",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c256.html"
+  },
+  {
+    "id": "club-c260",
+    "slug": "club-c260",
+    "name": "ميت علوان",
+    "nameEn": "Mit Alwan Club",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c260.html"
+  },
+  {
+    "id": "club-c283",
+    "slug": "club-c283",
+    "name": "القاهرة",
+    "nameEn": "Cairo",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c283.html"
+  },
+  {
+    "id": "club-c299",
+    "slug": "club-c299",
+    "name": "",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c299.html"
+  },
+  {
+    "id": "club-c314",
+    "slug": "club-c314",
+    "name": "وادي دجلة",
+    "nameEn": "Wadi Degla",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c314.html"
+  },
+  {
+    "id": "club-c328",
+    "slug": "club-c328",
+    "name": "الصيد",
+    "nameEn": "El Seid Club",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c328.html"
+  },
+  {
     "id": "club-c34",
     "slug": "club-c34",
     "name": "النوبي العام",
@@ -5160,6 +5484,18 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-c34.html"
+  },
+  {
+    "id": "club-c344",
+    "slug": "club-c344",
+    "name": "وادى دجلة",
+    "nameEn": "Wadi Degla",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c344.html"
   },
   {
     "id": "club-c345",
@@ -5174,6 +5510,18 @@
     "sourcePath": "/p/club-c345.html"
   },
   {
+    "id": "club-c349",
+    "slug": "club-c349",
+    "name": "الأهلي",
+    "nameEn": "Al Ahly",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c349.html"
+  },
+  {
     "id": "club-c361",
     "slug": "club-c361",
     "name": "زايد يونايتد",
@@ -5184,6 +5532,42 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-c361.html"
+  },
+  {
+    "id": "club-c362",
+    "slug": "club-c362",
+    "name": "",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c362.html"
+  },
+  {
+    "id": "club-c363",
+    "slug": "club-c363",
+    "name": "",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c363.html"
+  },
+  {
+    "id": "club-c364",
+    "slug": "club-c364",
+    "name": "",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c364.html"
   },
   {
     "id": "club-c365",
@@ -5246,18 +5630,6 @@
     "sourcePath": "/p/club-c40.html"
   },
   {
-    "id": "club-c43",
-    "slug": "club-c43",
-    "name": "سان مارك",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 3,
-    "sourcePath": "/p/club-c43.html"
-  },
-  {
     "id": "club-c46",
     "slug": "club-c46",
     "name": "نجوم النصر",
@@ -5268,6 +5640,18 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-c46.html"
+  },
+  {
+    "id": "club-c55",
+    "slug": "club-c55",
+    "name": "",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c55.html"
   },
   {
     "id": "club-c64",
@@ -5342,18 +5726,6 @@
     "sourcePath": "/p/club-c69.html"
   },
   {
-    "id": "club-c70",
-    "slug": "club-c70",
-    "name": "مركز شباب سموحة",
-    "nameEn": null,
-    "governorateId": null,
-    "city": null,
-    "description": null,
-    "logoUrl": null,
-    "importBatch": 3,
-    "sourcePath": "/p/club-c70.html"
-  },
-  {
     "id": "club-c71",
     "slug": "club-c71",
     "name": "الفتح",
@@ -5426,6 +5798,66 @@
     "sourcePath": "/p/club-c82.html"
   },
   {
+    "id": "club-c84",
+    "slug": "club-c84",
+    "name": "",
+    "nameEn": null,
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c84.html"
+  },
+  {
+    "id": "club-c90",
+    "slug": "club-c90",
+    "name": "زد",
+    "nameEn": "Zed (White",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c90.html"
+  },
+  {
+    "id": "club-c93",
+    "slug": "club-c93",
+    "name": "هليوبوليس الشروق",
+    "nameEn": "Heliopolis Shorouk B",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c93.html"
+  },
+  {
+    "id": "club-c94",
+    "slug": "club-c94",
+    "name": "ريباوند",
+    "nameEn": "Rebound (Red",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c94.html"
+  },
+  {
+    "id": "club-c95",
+    "slug": "club-c95",
+    "name": "هليوبوليس الشروق",
+    "nameEn": "Heliopolis Shorouk A",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c95.html"
+  },
+  {
     "id": "club-c97",
     "slug": "club-c97",
     "name": "هليوبوليس",
@@ -5436,6 +5868,18 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-c97.html"
+  },
+  {
+    "id": "club-c98",
+    "slug": "club-c98",
+    "name": "ريباوند",
+    "nameEn": "Rebound (White",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-c98.html"
   },
   {
     "id": "club-city-club-obour",
@@ -5484,6 +5928,18 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-egyptian-shooting-club-katameya.html"
+  },
+  {
+    "id": "club-el-daher",
+    "slug": "club-el-daher",
+    "name": "redirect",
+    "nameEn": "El Daher",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-el-daher.html"
   },
   {
     "id": "club-gezira-sporting-club",
@@ -5544,6 +6000,18 @@
     "logoUrl": null,
     "importBatch": 3,
     "sourcePath": "/p/club-indoor-hall.html"
+  },
+  {
+    "id": "club-kafr-el-sheikh",
+    "slug": "club-kafr-el-sheikh",
+    "name": "كفر الشيخ",
+    "nameEn": "Kafr El Sheikh",
+    "governorateId": null,
+    "city": null,
+    "description": null,
+    "logoUrl": null,
+    "importBatch": 3,
+    "sourcePath": "/p/club-kafr-el-sheikh.html"
   },
   {
     "id": "club-madinaty-sporting-club",

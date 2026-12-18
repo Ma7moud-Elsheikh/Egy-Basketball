@@ -1,44 +1,45 @@
 # جرد موقع العميل — egybasketball.com
 
-تاريخ الجرد: 2026-12-15 — المصدر: الخمس sitemaps العامة.
+تاريخ الجرد: 2026-12-18 — المصدر: الخمس sitemaps العامة.
 الطلبات: 6 من الشبكة، 0 من الكاش المحلي.
 لم تُطلب أي مسارات محجوبة في robots.txt ‏(/_gen/ و/scripts/ و/docs/).
 
-## الإجمالي: 15,819 رابط
+## الإجمالي: 16,151 رابط
 
 | Sitemap | الروابط | آخر تحديث |
 | --- | ---: | --- |
 | sitemap-players.xml | 45 | 2026-12-06 |
-| sitemap-matches.xml | 9,675 | 2026-12-14 |
-| sitemap-teams.xml | 2,391 | 2026-12-14 |
-| sitemap-news.xml | 306 | 2026-12-14 |
-| sitemap-pages.xml | 3,402 | 2026-12-14 |
+| sitemap-matches.xml | 9,758 | 2026-12-14 |
+| sitemap-teams.xml | 2,402 | 2026-12-14 |
+| sitemap-news.xml | 314 | 2026-12-14 |
+| sitemap-pages.xml | 3,632 | 2026-12-14 |
 
 ## التصنيف (النوع × اللغة/القسم)
 
 | النوع | العدد |
 | --- | ---: |
-| match (ar) | 4,967 |
-| match (en) | 4,731 |
-| team (ar) | 1,697 |
-| other-page (ar) | 1,268 |
-| other-page (en) | 814 |
-| team (en) | 694 |
-| club (en) | 424 |
-| club (ar) | 424 |
-| stage (ar) | 263 |
-| news (ar) | 181 |
-| news (en) | 148 |
-| stage-zone (ar) | 35 |
-| competition (ar) | 25 |
+| match (ar) | 5,069 |
+| match (en) | 4,744 |
+| team (ar) | 1,709 |
+| other-page (ar) | 1,298 |
+| other-page (en) | 843 |
+| team (en) | 693 |
+| club (ar) | 476 |
+| club (en) | 471 |
+| stage (ar) | 264 |
+| news (ar) | 187 |
+| news (en) | 150 |
+| competition (ar) | 53 |
+| stage-zone (ar) | 37 |
 | player (ar) | 22 |
 | player (en) | 22 |
-| other-page (fr) | 21 |
-| standings-page (en) | 16 |
-| standings-page (ar) | 16 |
+| standings-page (en) | 19 |
+| standings-page (ar) | 19 |
+| other-page (fr) | 17 |
 | other-page (alex-en) | 10 |
 | other-page (alex) | 10 |
 | competition (en) | 10 |
+| match (fr) | 7 |
 | results-page (ar) | 4 |
 | stage-zone (en) | 4 |
 | results-page (en) | 3 |

@@ -1,7 +1,7 @@
 import { getCairoDateKey, getNow } from "@/lib/time";
 import type { MatchFilters, MatchView, Page, PageParams } from "@/types";
 import { paginate } from "./paginate";
-import { includesQuery } from "./query";
+import { scoreQuery } from "./query";
 import {
     buildMatchView,
     groupContextById,
@@ -62,18 +62,40 @@ export async function getMatches(
             if (filters.to && dayKey > filters.to) return false;
         }
 
-        return includesQuery(
-            filters.query,
-            teamById.get(match.homeTeamId)?.name,
-            teamById.get(match.awayTeamId)?.name,
-            context?.competition.name,
-            match.venueId ? venueById.get(match.venueId)?.name : match.venueName,
-        );
+        return true;
     });
 
     if (filters.order === "desc") filtered.reverse();
 
-    const result = paginate(filtered, page);
+    // With a text query, relevance leads (a team-name match above a mere
+    // competition-name mention) and the chosen date order breaks ties.
+    const ranked = filters.query
+        ? filtered
+              .map((match, index) => {
+                  const context = groupContextById.get(match.groupId);
+                  return {
+                      match,
+                      index,
+                      score:
+                          scoreQuery(filters.query, [
+                              { text: teamById.get(match.homeTeamId)?.name, weight: 3 },
+                              { text: teamById.get(match.awayTeamId)?.name, weight: 3 },
+                              { text: context?.competition.name, weight: 1 },
+                              {
+                                  text: match.venueId
+                                      ? venueById.get(match.venueId)?.name
+                                      : match.venueName,
+                                  weight: 1,
+                              },
+                          ]) ?? -1,
+                  };
+              })
+              .filter((entry) => entry.score >= 0)
+              .sort((a, b) => b.score - a.score || a.index - b.index)
+              .map((entry) => entry.match)
+        : filtered;
+
+    const result = paginate(ranked, page);
     return { items: result.items.map(buildMatchView), nextCursor: result.nextCursor };
 }
 

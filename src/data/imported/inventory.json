@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-15T12:41:06.781Z",
+  "generatedAt": "2026-12-18T04:09:49.333Z",
   "source": "https://egybasketball.com/sitemap.xml",
-  "grandTotal": 15819,
+  "grandTotal": 16151,
   "perSitemap": {
     "sitemap-players.xml": {
       "lastmod": "2026-12-06",
@@ -14,26 +14,26 @@
     },
     "sitemap-matches.xml": {
       "lastmod": "2026-12-14",
-      "total": 9675,
+      "total": 9758,
       "counts": {
-        "match (ar)": 4944,
-        "match (en)": 4731
+        "match (ar)": 5030,
+        "match (en)": 4728
       }
     },
     "sitemap-teams.xml": {
       "lastmod": "2026-12-14",
-      "total": 2391,
+      "total": 2402,
       "counts": {
-        "team (en)": 694,
-        "team (ar)": 1697
+        "team (en)": 693,
+        "team (ar)": 1709
       }
     },
     "sitemap-news.xml": {
       "lastmod": "2026-12-14",
-      "total": 306,
+      "total": 314,
       "counts": {
-        "news (ar)": 171,
-        "news (en)": 63,
+        "news (ar)": 177,
+        "news (en)": 65,
         "other-page (ar)": 33,
         "other-page (en)": 36,
         "stage-zone (ar)": 3
@@ -41,66 +41,69 @@
     },
     "sitemap-pages.xml": {
       "lastmod": "2026-12-14",
-      "total": 3402,
+      "total": 3632,
       "counts": {
         "home (alex)": 1,
         "home (alex-en)": 1,
         "other-page (alex-en)": 10,
         "other-page (alex)": 10,
         "home (en)": 1,
-        "club (en)": 424,
-        "other-page (en)": 778,
+        "club (en)": 471,
+        "other-page (en)": 807,
         "news (en)": 85,
         "results-page (en)": 3,
-        "standings-page (en)": 16,
-        "other-page (ar)": 1235,
+        "standings-page (en)": 19,
+        "other-page (ar)": 1265,
         "results-page (ar)": 4,
-        "competition (ar)": 25,
-        "club (ar)": 424,
-        "stage-zone (ar)": 32,
-        "stage (ar)": 262,
-        "standings-page (ar)": 16,
+        "competition (ar)": 53,
+        "club (ar)": 476,
+        "stage-zone (ar)": 34,
+        "stage (ar)": 263,
+        "standings-page (ar)": 19,
         "fixtures-page (ar)": 3,
         "news (ar)": 10,
         "competition (en)": 10,
         "home (ar)": 1,
         "fixtures-page (en)": 3,
-        "match (ar)": 23,
-        "other-page (fr)": 21,
-        "stage-zone (en)": 4
+        "match (ar)": 39,
+        "other-page (fr)": 17,
+        "match (fr)": 7,
+        "stage-zone (en)": 4,
+        "match (en)": 16
       }
     }
   },
   "totals": {
     "player (ar)": 22,
     "player (en)": 22,
-    "stage (ar)": 263,
-    "match (ar)": 4967,
-    "match (en)": 4731,
-    "team (en)": 694,
-    "team (ar)": 1697,
-    "news (ar)": 181,
-    "news (en)": 148,
-    "other-page (ar)": 1268,
-    "other-page (en)": 814,
-    "stage-zone (ar)": 35,
+    "stage (ar)": 264,
+    "match (ar)": 5069,
+    "match (en)": 4744,
+    "team (en)": 693,
+    "team (ar)": 1709,
+    "news (ar)": 187,
+    "news (en)": 150,
+    "other-page (ar)": 1298,
+    "other-page (en)": 843,
+    "stage-zone (ar)": 37,
     "home (alex)": 1,
     "home (alex-en)": 1,
     "other-page (alex-en)": 10,
     "other-page (alex)": 10,
     "home (en)": 1,
-    "club (en)": 424,
+    "club (en)": 471,
     "results-page (en)": 3,
-    "standings-page (en)": 16,
+    "standings-page (en)": 19,
     "results-page (ar)": 4,
-    "competition (ar)": 25,
-    "club (ar)": 424,
-    "standings-page (ar)": 16,
+    "competition (ar)": 53,
+    "club (ar)": 476,
+    "standings-page (ar)": 19,
     "fixtures-page (ar)": 3,
     "competition (en)": 10,
     "home (ar)": 1,
     "fixtures-page (en)": 3,
-    "other-page (fr)": 21,
+    "other-page (fr)": 17,
+    "match (fr)": 7,
     "stage-zone (en)": 4
   }
 }

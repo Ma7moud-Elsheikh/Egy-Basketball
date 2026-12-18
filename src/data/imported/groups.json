@@ -42,7 +42,7 @@
   {
     "id": "group-premier-b-women-1",
     "stageId": "stage-premier-b-women-main",
-    "name": "الممتاز (ب) سيدات — المجموعة الأولى (بعد الأسبوع 9)",
+    "name": "الممتاز (ب) سيدات — المجموعة الأولى (بعد الأسبوع 11)",
     "order": 1,
     "zones": [],
     "isProvisional": true,
@@ -51,7 +51,7 @@
   {
     "id": "group-premier-b-women-2",
     "stageId": "stage-premier-b-women-main",
-    "name": "الممتاز (ب) سيدات — المجموعة الثانية (بعد الأسبوع 9)",
+    "name": "الممتاز (ب) سيدات — المجموعة الثانية (بعد الأسبوع 11)",
     "order": 2,
     "zones": [],
     "isProvisional": true,
@@ -2928,6 +2928,19 @@
     "sourceGroupHref": "g-216.html"
   },
   {
+    "id": "group-st-119-main",
+    "stageId": "stage-st-119",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على صفحة المرحلة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/st-119.html",
+    "sourceGroupHref": null
+  },
+  {
     "id": "group-st-120-main",
     "stageId": "stage-st-120",
     "name": "المجموعة الرئيسية",
@@ -4226,15 +4239,13 @@
     "sourceGroupHref": null
   },
   {
-    "id": "group-st-225-main",
+    "id": "group-st-225-1",
     "stageId": "stage-st-225",
-    "name": "المجموعة الرئيسية",
+    "name": "الترتيب النهائي للدور التمهيدي — المصدر: منطقة الغربية",
     "order": 1,
     "zones": [],
     "isProvisional": false,
-    "notes": [
-      "لا يوجد جدول ترتيب منشور على صفحة المرحلة وقت الاستخراج."
-    ],
+    "notes": [],
     "sourcePath": "/p/st-225.html",
     "sourceGroupHref": null
   },
@@ -4327,6 +4338,19 @@
       "لا يوجد جدول ترتيب منشور على صفحة المرحلة وقت الاستخراج."
     ],
     "sourcePath": "/p/st-232.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-st-233-main",
+    "stageId": "stage-st-233",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على صفحة المرحلة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/st-233.html",
     "sourceGroupHref": null
   },
   {
@@ -4865,6 +4889,19 @@
     "sourceGroupHref": null
   },
   {
+    "id": "group-st-276-main",
+    "stageId": "stage-st-276",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على صفحة المرحلة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/st-276.html",
+    "sourceGroupHref": null
+  },
+  {
     "id": "group-b3-c-u10-boys-main",
     "stageId": "stage-b3-c-u10-boys",
     "name": "المجموعة الرئيسية",
@@ -5160,39 +5197,6 @@
     "stageId": "stage-b3-c-u14-girls",
     "name": "المجموعة 10",
     "order": 10,
-    "zones": [],
-    "isProvisional": false,
-    "notes": [],
-    "sourcePath": "/p/c-u14-girls.html",
-    "sourceGroupHref": null
-  },
-  {
-    "id": "group-b3-c-u14-girls-11",
-    "stageId": "stage-b3-c-u14-girls",
-    "name": "تحديد المراكز من 1 إلى 4",
-    "order": 11,
-    "zones": [],
-    "isProvisional": false,
-    "notes": [],
-    "sourcePath": "/p/c-u14-girls.html",
-    "sourceGroupHref": null
-  },
-  {
-    "id": "group-b3-c-u14-girls-12",
-    "stageId": "stage-b3-c-u14-girls",
-    "name": "تحديد المراكز من 5 إلى 8",
-    "order": 12,
-    "zones": [],
-    "isProvisional": false,
-    "notes": [],
-    "sourcePath": "/p/c-u14-girls.html",
-    "sourceGroupHref": null
-  },
-  {
-    "id": "group-b3-c-u14-girls-13",
-    "stageId": "stage-b3-c-u14-girls",
-    "name": "مباريات اليوم والقادمة",
-    "order": 13,
     "zones": [],
     "isProvisional": false,
     "notes": [],
@@ -6346,6 +6350,19 @@
     "sourceGroupHref": null
   },
   {
+    "id": "group-b3-s-alexandria-u20-boys-main",
+    "stageId": "stage-b3-s-alexandria-u20-boys",
+    "name": "المجموعة الرئيسية",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [
+      "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج."
+    ],
+    "sourcePath": "/p/s-alexandria-u20-boys.html",
+    "sourceGroupHref": null
+  },
+  {
     "id": "group-b3-s-alexandria-u20-1",
     "stageId": "stage-b3-s-alexandria-u20",
     "name": "الدور التمهيدي الأول",
@@ -6505,6 +6522,17 @@
     "isProvisional": false,
     "notes": [],
     "sourcePath": "/p/s-cairo-u14.html",
+    "sourceGroupHref": null
+  },
+  {
+    "id": "group-b3-s-cairo-u14g-elite-1",
+    "stageId": "stage-b3-s-cairo-u14g-elite",
+    "name": "ترتيب نهائي بطولة النخبة — ناشئات تحت 14 منطقة القاهرة",
+    "order": 1,
+    "zones": [],
+    "isProvisional": false,
+    "notes": [],
+    "sourcePath": "/p/s-cairo-u14g-elite.html",
     "sourceGroupHref": null
   },
   {

@@ -32,8 +32,7 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
     const [clubs, teams, competitions, players, coaches, venues, matches, news] = await Promise.all([
         getClubs(filters, page),
         // Imported teams repeat per competition (same club, many squads):
-        // fetch a wider page and de-duplicate by name below, so search does
-        // not show six identical cards for one club.
+        // fetch a wider ranked page and de-duplicate by name+context below.
         getTeams(filters, { limit: 100 }),
         getCompetitions(filters, limitPerType),
         getPlayers(filters, page),
@@ -43,11 +42,14 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
         getNews(filters, page),
     ]);
 
-    const seenTeamNames = new Set<string>();
+    // Same-named teams are different squads (per competition/category), so
+    // they are told apart by their context label instead of collapsed into
+    // one unexplained card. Only true name+context duplicates are dropped.
+    const seenTeamKeys = new Set<string>();
     const uniqueTeams = teams.items.filter((team) => {
-        const key = normalizeSearchText(team.name);
-        if (seenTeamNames.has(key)) return false;
-        seenTeamNames.add(key);
+        const key = `${normalizeSearchText(team.name)}|${normalizeSearchText(team.contextLabel ?? "")}`;
+        if (seenTeamKeys.has(key)) return false;
+        seenTeamKeys.add(key);
         return true;
     });
 

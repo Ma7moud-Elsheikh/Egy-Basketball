@@ -17,7 +17,7 @@ import type {
     TeamView,
 } from "@/types";
 import { paginate } from "./paginate";
-import { compareNames, includesQuery } from "./query";
+import { byScoreThenName, compareNames, includesQuery, scoreQuery } from "./query";
 import {
     buildClubView,
     buildCoachView,
@@ -25,7 +25,6 @@ import {
     buildTeamView,
     clubById,
     clubs,
-    governorateById,
     governorates,
     coachAssignments,
     competitionById,
@@ -97,24 +96,47 @@ export async function getTeams(
         );
     }
 
-    const items = teams
-        .filter(
-            (team: Team) =>
-                (allowedTeamIds === null || allowedTeamIds.has(team.id)) &&
-                (!filters.clubId || team.clubId === filters.clubId) &&
-                (!filters.country || team.country === filters.country) &&
-                includesQuery(
-                    filters.query,
-                    team.name,
-                    team.nameEn,
-                    team.shortName,
-                    team.clubId ? clubById.get(team.clubId)?.name : null,
-                ),
-        )
-        .sort((a, b) => compareNames(a.name, b.name));
+    const candidates = teams.filter(
+        (team: Team) =>
+            (allowedTeamIds === null || allowedTeamIds.has(team.id)) &&
+            (!filters.clubId || team.clubId === filters.clubId) &&
+            (!filters.country || team.country === filters.country),
+    );
 
-    const result = paginate(items, page);
-    return { items: result.items.map(buildTeamView), nextCursor: result.nextCursor };
+    if (!filters.query) {
+        const items = [...candidates].sort(
+            (a, b) => compareNames(a.name, b.name) || compareNames(a.id, b.id),
+        );
+        const result = paginate(items, page);
+        return { items: result.items.map(buildTeamView), nextCursor: result.nextCursor };
+    }
+
+    // Ranked search: exact/prefix name matches first; the competition
+    // context is searchable too ("الأهلي تحت 16") and breaks ties between
+    // same-named records instead of hiding them.
+    const scored = candidates
+        .map(buildTeamView)
+        .map((team) => ({
+            team,
+            name: team.name,
+            score:
+                scoreQuery(filters.query, [
+                    { text: team.name, weight: 3 },
+                    { text: team.shortName, weight: 2 },
+                    { text: team.nameEn, weight: 2 },
+                    { text: team.club?.name, weight: 1 },
+                    { text: team.contextLabel, weight: 1 },
+                ]) ?? -1,
+        }))
+        .filter((entry) => entry.score >= 0)
+        .sort(
+            (a, b) =>
+                byScoreThenName(a, b) ||
+                compareNames(a.team.contextLabel ?? "", b.team.contextLabel ?? ""),
+        );
+
+    const result = paginate(scored, page);
+    return { items: result.items.map((entry) => entry.team), nextCursor: result.nextCursor };
 }
 
 export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
@@ -250,20 +272,32 @@ export async function getClubs(
     page: PageParams = {},
 ): Promise<Page<ClubView>> {
     const items = clubs
-        .filter(
-            (club) =>
-                (!filters.governorateId || club.governorateId === filters.governorateId) &&
-                includesQuery(
-                    filters.query,
-                    club.name,
-                    club.nameEn,
-                    club.city,
-                    club.governorateId ? governorateById.get(club.governorateId)?.name : null,
-                ),
-        )
+        // Nameless source records never appear as blank cards; their pages
+        // stay reachable by URL with a fallback label.
+        .filter((club) => club.nameIsRecorded)
+        .filter((club) => !filters.governorateId || club.governorateId === filters.governorateId)
         .map(buildClubView)
         .filter((club) => !filters.withTeams || club.teams.length > 0)
-        .sort((a, b) => compareNames(a.name, b.name));
+        .map((club) => ({
+            club,
+            name: club.name,
+            score:
+                scoreQuery(filters.query, [
+                    { text: club.name, weight: 3 },
+                    { text: club.nameEn, weight: 2 },
+                    { text: club.regionLabel, weight: 1 },
+                    { text: club.city, weight: 1 },
+                    { text: club.governorate?.name, weight: 1 },
+                ]) ?? -1,
+        }))
+        .filter((entry) => entry.score >= 0)
+        .sort(
+            (a, b) =>
+                byScoreThenName(a, b) ||
+                compareNames(a.club.regionLabel ?? "", b.club.regionLabel ?? "") ||
+                b.club.teams.length - a.club.teams.length,
+        )
+        .map((entry) => entry.club);
 
     return paginate(items, page);
 }

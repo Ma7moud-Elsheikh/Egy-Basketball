@@ -4,6 +4,20 @@ export type Club = {
     id: ID;
     slug: string;
     name: string;
+    /**
+     * False when the source record carries no name at all (12 imported club
+     * pages). Such clubs stay reachable by URL with a fallback label, but
+     * they are hidden from lists and search instead of showing blank cards.
+     */
+    nameIsRecorded: boolean;
+    /**
+     * Region wording recovered from the source club card ("الزمالك الجيزة 9 فريق"
+     * is name + region + team count, not a name). Null when unknown; the
+     * literal "غير محدد" of the source is stored as null, never displayed.
+     */
+    regionLabel: string | null;
+    /** Team count printed on the source club card, when it printed one. */
+    declaredTeamCount: number | null;
     /** Original/English name, when known. */
     nameEn: string | null;
     /** Home governorate/city, when known. */

@@ -100,8 +100,8 @@ export default function ContactPage() {
                     <EmptyState
                         className="mt-4"
                         icon={<ChatIcon className="size-7" />}
-                        title="وسائل التواصل قريباً"
-                        description="سنضيف هنا بيانات التواصل الرسمية قريباً. في الوقت الحالي يمكنك متابعة آخر التحديثات من الموقع."
+                        title="لا توجد وسيلة تواصل منشورة حالياً"
+                        description="بيانات التواصل الرسمية لم تُسلَّم بعد، لذلك لا نعرض هنا أي بريد أو رقم غير مؤكد. ستظهر وسائل التواصل في هذه الصفحة فور اعتمادها، وحتى ذلك الحين يمكنك متابعة آخر التحديثات من الموقع."
                     />
                 )}
             </section>
@@ -128,7 +128,10 @@ export default function ContactPage() {
             ) : null}
 
             <section aria-labelledby="contact-help" className="mt-12">
-                <SectionHeading id="contact-help" title="كيف يمكننا مساعدتك؟" />
+                <SectionHeading
+                    id="contact-help"
+                    title={methods.length > 0 ? "كيف يمكننا مساعدتك؟" : "موضوعات سنستقبلها عند فتح التواصل"}
+                />
                 <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                     {helpTopics.map((topic) => (
                         <li key={topic.title}>

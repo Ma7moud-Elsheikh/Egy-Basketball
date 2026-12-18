@@ -360,6 +360,14 @@
     "isCurrent": true
   },
   {
+    "id": "season-src-c50a71f5",
+    "competitionId": "comp-src-c34f0990",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
     "id": "season-src-da5fbadf",
     "competitionId": "comp-src-f4e070cb",
     "label": "2026/2027",
@@ -984,6 +992,14 @@
     "isCurrent": true
   },
   {
+    "id": "season-b3-101bde37",
+    "competitionId": "comp-b3-b1be05b5",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
     "id": "season-b3-e0fedd68",
     "competitionId": "comp-b3-78f62c61",
     "label": "2026/2027",
@@ -1026,6 +1042,14 @@
   {
     "id": "season-b3-dac200d3",
     "competitionId": "comp-b3-a4a9e0e0",
+    "label": "2026/2027",
+    "startDate": null,
+    "endDate": null,
+    "isCurrent": true
+  },
+  {
+    "id": "season-b3-1f45e4eb",
+    "competitionId": "comp-b3-fc8447ba",
     "label": "2026/2027",
     "startDate": null,
     "endDate": null,

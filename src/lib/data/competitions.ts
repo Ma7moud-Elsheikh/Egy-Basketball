@@ -10,10 +10,11 @@ import type {
     StageView,
     StandingView,
 } from "@/types";
-import { compareNames, includesQuery } from "./query";
+import { byScoreThenName, compareNames, scoreQuery } from "./query";
 import {
     buildCompetitionView,
     clubById,
+    competitionIdsWithContent,
     competitions,
     groupById,
     groups,
@@ -34,23 +35,35 @@ export async function getCompetitions(
     limit?: number,
 ): Promise<CompetitionView[]> {
     const items = competitions
+        // Empty shells (no teams, no matches — e.g. the phantom
+        // "Egy Basketball") never appear in lists or search.
+        .filter((competition) => competitionIdsWithContent.has(competition.id))
         .filter(
             (competition) =>
                 (!filters.scope || competition.scope === filters.scope) &&
                 (!filters.gender || competition.gender === filters.gender) &&
                 (!filters.ageGroupCode || competition.ageGroup?.code === filters.ageGroupCode) &&
-                (!filters.governorateId || competition.governorateId === filters.governorateId) &&
-                includesQuery(
-                    filters.query,
-                    competition.name,
-                    competition.nameEn,
-                    competition.ageGroup?.label,
-                    competition.governorateId
-                        ? governorateById.get(competition.governorateId)?.name
-                        : null,
-                ),
+                (!filters.governorateId || competition.governorateId === filters.governorateId),
         )
-        .sort((a, b) => compareNames(a.name, b.name));
+        .map((competition) => ({
+            competition,
+            name: competition.name,
+            score:
+                scoreQuery(filters.query, [
+                    { text: competition.name, weight: 3 },
+                    { text: competition.nameEn, weight: 2 },
+                    { text: competition.ageGroup?.label, weight: 1 },
+                    {
+                        text: competition.governorateId
+                            ? governorateById.get(competition.governorateId)?.name
+                            : null,
+                        weight: 1,
+                    },
+                ]) ?? -1,
+        }))
+        .filter((entry) => entry.score >= 0)
+        .sort(byScoreThenName)
+        .map((entry) => entry.competition);
 
     return (limit === undefined ? items : items.slice(0, limit)).map(buildCompetitionView);
 }

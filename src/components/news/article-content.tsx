@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { buttonClasses } from "@/components/ui/button";
+import { ShareLinkButton } from "@/components/share/share-link-button";
 import { Card } from "@/components/ui/card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Skeleton } from "@/components/ui/states";
@@ -58,10 +59,15 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                     <h1 className="font-display mt-4 text-3xl leading-tight sm:text-5xl">
                         {article.title}
                     </h1>
-                    <p className="mt-4 text-sm text-ink-muted">
-                        <time dateTime={article.publishedAt}>{formatFullDate(article.publishedAt)}</time>
-                        {article.sourceName ? ` · المصدر: ${article.sourceName}` : ""}
-                    </p>
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                        <p className="text-sm text-ink-muted">
+                            <time dateTime={article.publishedAt}>
+                                {formatFullDate(article.publishedAt)}
+                            </time>
+                            {article.sourceName ? ` · المصدر: ${article.sourceName}` : ""}
+                        </p>
+                        <ShareLinkButton shareText={`${article.title} — Egy Basketball`} />
+                    </div>
                 </header>
 
                 <NewsImage article={article} className="mt-6 w-full" />

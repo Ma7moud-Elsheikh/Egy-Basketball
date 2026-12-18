@@ -135,7 +135,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
 
     return (
         <>
-            <nav aria-label="تصنيف المباريات" className="my-6 flex flex-wrap gap-2">
+            <nav aria-label="تصنيف المباريات" className="mt-6 flex flex-wrap gap-2">
                 {MATCH_TABS.map((item) => {
                     const active = item.id === tab;
 

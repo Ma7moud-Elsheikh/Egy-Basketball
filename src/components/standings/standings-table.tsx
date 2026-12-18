@@ -53,7 +53,7 @@ function FormCell({ row }: { row: StandingView }) {
             </span>
             {row.streak && row.streak.count >= 2 ? (
                 <span
-                    className={`hidden text-xs font-medium xl:inline ${
+                    className={`hidden text-xs font-medium 2xl:inline ${
                         row.streak.type === "win" ? "text-status-scheduled" : "text-status-live"
                     }`}
                 >
@@ -94,7 +94,7 @@ export function StandingsTable({
                 </p>
             ) : null}
             <div className="overflow-x-auto">
-                <table className="w-full min-w-[36rem] border-collapse text-start">
+                <table className="w-full min-w-[21rem] border-collapse text-start sm:min-w-[26rem] md:min-w-[34rem]">
                     <caption className="sr-only">{caption}</caption>
                     <thead className="bg-white/5 text-sm text-ink-muted">
                         <tr>
@@ -121,7 +121,7 @@ export function StandingsTable({
                             </th>
                             <th
                                 scope="col"
-                                className="px-2 py-3 text-center font-medium"
+                                className="hidden px-2 py-3 text-center font-medium md:table-cell"
                             >
                                 آخر 5
                             </th>
@@ -170,7 +170,7 @@ export function StandingsTable({
                                     {/* Forced left to right so the plus or minus sign stays in front of the number */}
                                     <span dir="ltr">{formatDiff(row.scoreDiff)}</span>
                                 </td>
-                                <td className="px-2 py-3 text-center">
+                                <td className="hidden px-2 py-3 text-center md:table-cell">
                                     <FormCell row={row} />
                                 </td>
                                 <td className={`${numberCell} px-3 font-bold`}>{row.leaguePoints}</td>

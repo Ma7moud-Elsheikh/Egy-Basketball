@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { routes } from "@/lib/routes";
+import { normalizeSearchText } from "@/lib/text";
 import type { Club, Team } from "@/types";
 
 type TeamCardProps = {
-    /** The club is optional: when it is known, its name is shown under the team name. */
-    team: Team & { club?: Club | null };
+    /**
+     * The club and the competition context are optional: when known, they
+     * are shown under the team name so same-named squads (one per
+     * competition/category) are never identical unexplained cards.
+     */
+    team: Team & { club?: Club | null; contextLabel?: string | null };
     className?: string;
 };
 
@@ -19,9 +24,16 @@ export function TeamCard({ team, className = "" }: TeamCardProps) {
             <TeamLogo team={team} className="size-12" />
             <span className="min-w-0">
                 <span className="block truncate font-bold">{team.name}</span>
-                {team.club || team.squadLabel ? (
+                {team.contextLabel || team.club || team.squadLabel ? (
                     <span className="block truncate text-sm text-ink-muted">
-                        {[team.club?.name, team.squadLabel ? `فريق ${team.squadLabel}` : null]
+                        {[
+                            team.contextLabel,
+                            team.club &&
+                            normalizeSearchText(team.club.name) !== normalizeSearchText(team.name)
+                                ? team.club.name
+                                : null,
+                            team.squadLabel ? `فريق ${team.squadLabel}` : null,
+                        ]
                             .filter(Boolean)
                             .join(" · ")}
                     </span>

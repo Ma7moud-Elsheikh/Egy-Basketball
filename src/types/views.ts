@@ -47,6 +47,13 @@ export type CoachView = {
 
 export type TeamView = Team & {
     club: Club | null;
+    /**
+     * What distinguishes this record from same-named ones: the competition
+     * (category) it plays in, e.g. "منطقة القاهرة ناشئين تحت 16 سنة".
+     * Imported teams repeat per competition, so a bare name is ambiguous.
+     * Null when the team has no recorded participation.
+     */
+    contextLabel: string | null;
 };
 
 export type VenueView = Venue & {
