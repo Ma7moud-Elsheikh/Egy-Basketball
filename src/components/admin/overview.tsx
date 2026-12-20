@@ -1,0 +1,240 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/states";
+import { formatNumber, formatShortDate, formatMatchTime } from "@/lib/format";
+import { matchStatusLabels } from "@/lib/labels";
+import type { ActivityEntry } from "@/lib/admin/types";
+import { useAdmin } from "./admin-provider";
+import { ConfirmDialog, PageHeader } from "./ui";
+
+// Overview: dataset counts, latest local activity and the reset action.
+
+const COLLECTION_LABELS: Record<string, string> = {
+    governorates: "المحافظات",
+    competitions: "البطولات",
+    seasons: "المواسم",
+    stages: "المراحل",
+    groups: "المجموعات",
+    participations: "المشاركات",
+    clubs: "الأندية",
+    teams: "الفرق",
+    matches: "المباريات",
+    newsCategories: "تصنيفات الأخبار",
+    news: "الأخبار",
+};
+
+const ACTION_LABELS: Record<string, string> = {
+    create: "إضافة",
+    created: "إضافة",
+    add: "إضافة",
+    update: "تعديل",
+    updated: "تعديل",
+    edit: "تعديل",
+    upsert: "حفظ",
+    delete: "حذف",
+    deleted: "حذف",
+    remove: "حذف",
+    reset: "إعادة تعيين",
+};
+
+/** Render an activity entry without assuming more than the contract. */
+function activityText(entry: ActivityEntry): { title: string; when: string | null } {
+    const record = entry as unknown as Record<string, unknown>;
+    const pick = (...keys: string[]): string | null => {
+        for (const key of keys) {
+            const value = record[key];
+            if (typeof value === "string" && value.trim()) return value;
+        }
+        return null;
+    };
+
+    const message = pick("message", "description", "summary");
+    const label = pick("label", "entityLabel", "name", "title");
+    const action = pick("action", "type", "kind");
+    const collection = pick("collection");
+    const when = pick("at", "createdAt", "timestamp", "time");
+
+    const title =
+        message ??
+        [
+            action ? (ACTION_LABELS[action] ?? action) : null,
+            collection ? (COLLECTION_LABELS[collection] ?? collection) : null,
+            label ? `«${label}»` : null,
+        ]
+            .filter(Boolean)
+            .join(" ") ??
+        "نشاط محلي";
+
+    return { title: title || "نشاط محلي", when };
+}
+
+export function OverviewScreen() {
+    const { dataset, activity, reset, toast } = useAdmin();
+    const [confirmingReset, setConfirmingReset] = useState(false);
+
+    if (!dataset) return null;
+
+    const liveMatches = dataset.matches.filter(
+        (match) => match.status === "live",
+    ).length;
+    const upcomingMatches = dataset.matches.filter(
+        (match) => match.status === "scheduled",
+    ).length;
+    const finishedMatches = dataset.matches.filter(
+        (match) => match.status === "finished",
+    ).length;
+
+    const stats: { label: string; value: number; href?: string }[] = [
+        { label: "المباريات", value: dataset.matches.length, href: "/admin/matches" },
+        {
+            label: "البطولات",
+            value: dataset.competitions.length,
+            href: "/admin/competitions",
+        },
+        { label: "المواسم", value: dataset.seasons.length, href: "/admin/competitions" },
+        { label: "المراحل", value: dataset.stages.length, href: "/admin/competitions" },
+        { label: "المجموعات", value: dataset.groups.length, href: "/admin/competitions" },
+        {
+            label: "المشاركات",
+            value: dataset.participations.length,
+            href: "/admin/competitions",
+        },
+        { label: "الأندية", value: dataset.clubs.length, href: "/admin/clubs" },
+        { label: "الفرق", value: dataset.teams.length, href: "/admin/clubs" },
+        { label: "الأخبار", value: dataset.news.length, href: "/admin/news" },
+        { label: "المحافظات", value: dataset.governorates.length },
+    ];
+
+    // Activity is stored newest first (see ActivityEntry in the core types).
+    const recentActivity = activity.slice(0, 15);
+
+    function confirmReset() {
+        reset();
+        setConfirmingReset(false);
+        toast("رجعنا لبيانات الموقع الأصلية واتمسحت كل التعديلات المحلية.", "info");
+    }
+
+    return (
+        <div className="flex flex-col gap-8">
+            <PageHeader
+                title="النظرة العامة"
+                description="ملخص بيانات Egy Basketball كما هي معروضة في وضع العرض المحلي، مع آخر التعديلات اللي اتعملت على هذا الجهاز."
+                action={
+                    <Button
+                        variant="secondary"
+                        onClick={() => setConfirmingReset(true)}
+                    >
+                        إعادة تعيين البيانات
+                    </Button>
+                }
+            />
+
+            <section aria-label="أعداد البيانات">
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+                    {stats.map((stat) => {
+                        const content = (
+                            <>
+                                <span className="block font-score text-3xl font-bold tabular-nums text-brand">
+                                    {formatNumber(stat.value)}
+                                </span>
+                                <span className="mt-1 block text-sm text-ink-muted">
+                                    {stat.label}
+                                </span>
+                            </>
+                        );
+                        return stat.href ? (
+                            <Link
+                                key={stat.label}
+                                href={stat.href}
+                                className="surface-solid rounded-card p-4 transition-colors hover:border-brand/50"
+                            >
+                                {content}
+                            </Link>
+                        ) : (
+                            <div
+                                key={stat.label}
+                                className="surface-solid rounded-card p-4"
+                            >
+                                {content}
+                            </div>
+                        );
+                    })}
+                </div>
+                <p className="mt-4 text-sm text-ink-muted">
+                    حالة المباريات: {matchStatusLabels.live}{" "}
+                    <span className="font-score tabular-nums text-ink">
+                        {formatNumber(liveMatches)}
+                    </span>{" "}
+                    — {matchStatusLabels.scheduled}{" "}
+                    <span className="font-score tabular-nums text-ink">
+                        {formatNumber(upcomingMatches)}
+                    </span>{" "}
+                    — {matchStatusLabels.finished}{" "}
+                    <span className="font-score tabular-nums text-ink">
+                        {formatNumber(finishedMatches)}
+                    </span>
+                </p>
+            </section>
+
+            <section aria-label="آخر النشاط المحلي">
+                <h2 className="font-display text-2xl">آخر النشاط المحلي</h2>
+                <span
+                    aria-hidden="true"
+                    className="mt-2 block h-1 w-14 rounded-full bg-brand"
+                />
+                {recentActivity.length === 0 ? (
+                    <EmptyState
+                        className="mt-4"
+                        title="لسه مفيش تعديلات محلية"
+                        description="أي إضافة أو تعديل أو حذف هتعمله في الداشبورد هيظهر هنا، وبيفضل محفوظ على هذا الجهاز فقط."
+                    />
+                ) : (
+                    <Card variant="solid" className="mt-4 overflow-hidden">
+                        <ul className="divide-y divide-white/5">
+                            {recentActivity.map((entry, index) => {
+                                const { title, when } = activityText(entry);
+                                return (
+                                    <li
+                                        key={index}
+                                        className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
+                                    >
+                                        <span className="min-w-0 break-words">
+                                            {title}
+                                        </span>
+                                        {when ? (
+                                            <span className="shrink-0 text-sm text-ink-muted">
+                                                {formatShortDate(when)} —{" "}
+                                                {formatMatchTime(when)}
+                                            </span>
+                                        ) : null}
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </Card>
+                )}
+            </section>
+
+            {confirmingReset ? (
+                <ConfirmDialog
+                    title="إعادة تعيين البيانات؟"
+                    description={
+                        <p>
+                            كل الإضافات والتعديلات والحذف اللي اتعملت في وضع
+                            العرض المحلي على هذا الجهاز هتتمسح نهائيًا،
+                            والداشبورد هيرجع لبيانات الموقع الأصلية. الخطوة دي
+                            مش ممكن التراجع عنها.
+                        </p>
+                    }
+                    confirmLabel="أيوه، أعد التعيين"
+                    onConfirm={confirmReset}
+                    onCancel={() => setConfirmingReset(false)}
+                />
+            ) : null}
+        </div>
+    );
+}

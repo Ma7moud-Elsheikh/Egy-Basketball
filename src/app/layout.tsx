@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cairo, Lalezar, Oswald } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { SiteChrome } from "@/components/layout/site-chrome";
 import { siteConfig } from "@/config/site";
 import { OG_IMAGE_PATH } from "@/lib/seo";
 import "./globals.css";
@@ -80,14 +81,19 @@ export default function RootLayout({
                     انتقل إلى المحتوى
                 </a>
 
-                <Header />
+                {/* Public chrome is hidden on /admin (dashboard has its own) */}
+                <SiteChrome>
+                    <Header />
+                </SiteChrome>
 
                 {/* Each page renders its own <main> inside this wrapper */}
                 <div id="main-content" tabIndex={-1} className="flex-1 outline-none">
                     {children}
                 </div>
 
-                <Footer />
+                <SiteChrome>
+                    <Footer />
+                </SiteChrome>
             </body>
         </html>
     );

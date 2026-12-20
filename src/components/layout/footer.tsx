@@ -20,6 +20,7 @@ const socialLabels = {
     x: "إكس",
     instagram: "إنستغرام",
     youtube: "يوتيوب",
+    whatsapp: "قناة واتساب",
 } as const;
 
 const linkClasses =
@@ -73,7 +74,7 @@ export function Footer() {
                     </div>
 
                     <div className="lg:col-span-2">
-                        <LinkColumn title="المنصة" links={filterAboutNav(contactMethods.length > 0)} />
+                        <LinkColumn title="المنصة" links={filterAboutNav(true)} />
                     </div>
 
                     {/* Contact: real values appear here once they are set in src/config/site.ts */}
@@ -112,11 +113,9 @@ export function Footer() {
                             </p>
                         )}
 
-                        {contactMethods.length > 0 ? (
-                            <Button href={routes.contact} variant="secondary" className="mt-4">
-                                صفحة التواصل
-                            </Button>
-                        ) : null}
+                        <Button href={routes.contact} variant="secondary" className="mt-4">
+                            صفحة التواصل
+                        </Button>
 
                         {siteConfig.socialLinks.length > 0 ? (
                             <ul className="mt-5 flex flex-wrap gap-x-5">

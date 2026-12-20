@@ -9,9 +9,10 @@ export default function robots(): MetadataRoute.Robots {
         return { rules: [{ userAgent: "*", disallow: "/" }] };
     }
 
-    // /search shows result pages that should not be indexed.
+    // /search shows result pages that should not be indexed, and /admin
+    // is the local dashboard — never crawlable.
     return {
-        rules: [{ userAgent: "*", allow: "/", disallow: ["/search"] }],
+        rules: [{ userAgent: "*", allow: "/", disallow: ["/search", "/admin"] }],
         sitemap: absoluteUrl("/sitemap.xml"),
     };
 }

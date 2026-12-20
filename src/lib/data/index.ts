@@ -14,3 +14,4 @@ export * from "./sitemap";
 export * from "./featured";
 export * from "./stats";
 export { getDataAvailability, type DataAvailability } from "./store";
+export { getAdminSeed } from "./admin-seed";
