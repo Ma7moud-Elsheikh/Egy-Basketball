@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
+import { VisitTracker } from "./visitor-counter";
 
 // Hides the public site header/footer on /admin routes, where the
 // dashboard renders its own sidebar/top bar instead. The header and
@@ -24,5 +25,10 @@ function SiteChromeInner({ children }: { children: ReactNode }) {
     if (pathname === "/admin" || pathname.startsWith("/admin/")) {
         return null;
     }
-    return <>{children}</>;
+    return (
+        <>
+            <VisitTracker />
+            {children}
+        </>
+    );
 }

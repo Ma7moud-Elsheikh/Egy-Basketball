@@ -25,12 +25,24 @@ function getSnapshot(): number | null {
     return cachedCount;
 }
 
+function getStoredSnapshot(): number | null {
+    try {
+        return Number.parseInt(localStorage.getItem(STORAGE_KEY) ?? "0", 10) || 0;
+    } catch {
+        return null;
+    }
+}
+
 function subscribe(): () => void {
     return () => {};
 }
 
-export function VisitorCounter() {
-    const count = useSyncExternalStore(subscribe, getSnapshot, () => null);
+export function VisitorCounter({ readOnly = false }: { readOnly?: boolean }) {
+    const count = useSyncExternalStore(
+        subscribe,
+        readOnly ? getStoredSnapshot : getSnapshot,
+        () => null,
+    );
 
     if (count === null) return null;
 
@@ -40,4 +52,11 @@ export function VisitorCounter() {
             زياراتك من هذا الجهاز: {formatNumber(count)}
         </p>
     );
+}
+
+/** Silent visit tracker for the public site: increments the device count
+ * without rendering anything. The number itself lives in the dashboard. */
+export function VisitTracker() {
+    useSyncExternalStore(subscribe, getSnapshot, () => null);
+    return null;
 }

@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/states";
 import { formatNumber, formatShortDate, formatMatchTime } from "@/lib/format";
 import { matchStatusLabels } from "@/lib/labels";
 import type { ActivityEntry } from "@/lib/admin/types";
+import { VisitorCounter } from "@/components/layout/visitor-counter";
 import { useAdmin } from "./admin-provider";
 import { ConfirmDialog, PageHeader } from "./ui";
 
@@ -132,6 +133,7 @@ export function OverviewScreen() {
                     </Button>
                 }
             />
+            <VisitorCounter readOnly />
 
             <section aria-label="أعداد البيانات">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">

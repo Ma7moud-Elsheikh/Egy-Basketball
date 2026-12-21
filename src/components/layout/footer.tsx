@@ -16,7 +16,6 @@ import { getDataAvailability } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { Logo } from "./logo";
 import { SearchField } from "./search-field";
-import { VisitorCounter } from "./visitor-counter";
 
 const socialLabels = {
     facebook: "فيسبوك",
@@ -27,7 +26,7 @@ const socialLabels = {
 } as const;
 
 const linkClasses =
-    "inline-flex min-h-9 items-center text-sm text-ink-soft transition-colors hover:text-brand";
+    "inline-flex min-h-9 items-center text-sm text-ink-soft transition-all hover:-translate-x-0.5 hover:text-brand";
 
 // Official brand colours: Gmail red for email, phone green for calls.
 function EmailIcon({ className }: { className?: string }) {
@@ -49,7 +48,7 @@ function PhoneIcon({ className }: { className?: string }) {
 function LinkColumn({ title, links, twoColumns = false }: { title: string; links: readonly NavItem[]; twoColumns?: boolean }) {
     return (
         <nav aria-label={title}>
-            <h2 className="text-sm font-bold text-ink">{title}</h2>
+            <h2 className="text-sm font-bold text-ink"><span className="border-b-2 border-brand pb-1">{title}</span></h2>
             <ul
                 className={`mt-3 ${
                     twoColumns ? "grid grid-cols-2 gap-x-6" : "flex flex-col"
@@ -124,7 +123,7 @@ export function Footer() {
 
                     {/* Contact: real values appear here once they are set in src/config/site.ts */}
                     <div className="col-span-2 lg:col-span-2">
-                        <h2 className="text-sm font-bold text-ink">تواصل معنا</h2>
+                        <h2 className="text-sm font-bold text-ink"><span className="border-b-2 border-brand pb-1">تواصل معنا</span></h2>
 
                         {contactMethods.length > 0 ? (
                             <ul className="mt-3 flex flex-col">
@@ -151,7 +150,7 @@ export function Footer() {
                                                     <Icon className="size-5 shrink-0 text-brand" />
                                                 )}
                                                 <span className="sr-only">{method.label}: </span>
-                                                <span dir="ltr" className="min-w-0 break-all">{method.value}</span>
+                                                <span dir="ltr" className="whitespace-nowrap text-[13px]">{method.value}</span>
                                                 {isExternal ? (
                                                     <span className="sr-only"> (يفتح في تبويب جديد)</span>
                                                 ) : null}
@@ -176,7 +175,6 @@ export function Footer() {
 
             <div className="border-t border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-5 text-sm text-ink-muted sm:px-6 lg:flex-row lg:justify-between lg:px-8">
-                    <VisitorCounter />
                     <p>
                         <span dir="ltr" lang="en">
                             © {siteConfig.copyrightYear} {siteConfig.name}
