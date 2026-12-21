@@ -109,10 +109,10 @@ export function MatchDetailsSkeleton() {
         <div aria-hidden="true">
             <Card className="p-8">
                 <Skeleton className="h-5 w-1/3" />
-                <div className="mt-8 grid grid-cols-3 items-center gap-6">
-                    <Skeleton className="mx-auto h-24 w-24 rounded-full" />
-                    <Skeleton className="mx-auto h-14 w-40" />
-                    <Skeleton className="mx-auto h-24 w-24 rounded-full" />
+                <div className="mt-8 grid grid-cols-3 items-center gap-3 sm:gap-6">
+                    <Skeleton className="mx-auto h-16 w-16 rounded-full sm:h-24 sm:w-24" />
+                    <Skeleton className="mx-auto h-10 w-20 sm:h-14 sm:w-40" />
+                    <Skeleton className="mx-auto h-16 w-16 rounded-full sm:h-24 sm:w-24" />
                 </div>
             </Card>
             <div className="mt-8 flex gap-2">

@@ -2,8 +2,8 @@ import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
 
 type PageBannerProps = {
-    /** Background image, imported statically from src/assets/images. */
-    image: StaticImageData;
+    /** Background image: a static import, or a public/ path (category banners). */
+    image: StaticImageData | string;
     /** The page title. It is rendered as the <h1> of the page. */
     title: string;
     description?: string;

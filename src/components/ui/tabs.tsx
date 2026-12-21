@@ -56,7 +56,7 @@ export function Tabs({ tabs, label, defaultTabId, className = "" }: TabsProps) {
 
     return (
         <div className={className}>
-            <div role="tablist" aria-label={label} className="flex gap-2 overflow-x-auto pb-1">
+            <div role="tablist" aria-label={label} className="flex flex-wrap gap-2 pb-1">
                 {tabs.map((tab, index) => {
                     const isSelected = tab.id === selected.id;
 
@@ -74,7 +74,7 @@ export function Tabs({ tabs, label, defaultTabId, className = "" }: TabsProps) {
                             tabIndex={isSelected ? 0 : -1}
                             onClick={() => setSelectedId(tab.id)}
                             onKeyDown={(event) => handleKeyDown(event, index)}
-                            className={`min-h-11 shrink-0 whitespace-nowrap rounded-chip px-4 font-medium transition-colors ${
+                            className={`min-h-11 rounded-chip px-3 text-sm sm:px-4 sm:text-base font-medium transition-colors ${
                                 isSelected
                                     ? "bg-brand text-navy-900"
                                     : "bg-white/10 text-ink hover:bg-white/15"

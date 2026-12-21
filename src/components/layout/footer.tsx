@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { contactIcons } from "@/components/ui/contact-icons";
+import { socialIcons, WhatsAppIcon } from "@/components/ui/social-icons";
 import {
     filterAboutNav,
     filterNavByAvailability,
     footerNav,
     legalNav,
+    servicesNav,
     type NavItem,
 } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -14,6 +16,7 @@ import { getDataAvailability } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { Logo } from "./logo";
 import { SearchField } from "./search-field";
+import { VisitorCounter } from "./visitor-counter";
 
 const socialLabels = {
     facebook: "فيسبوك",
@@ -25,6 +28,23 @@ const socialLabels = {
 
 const linkClasses =
     "inline-flex min-h-9 items-center text-sm text-ink-soft transition-colors hover:text-brand";
+
+// Official brand colours: Gmail red for email, phone green for calls.
+function EmailIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="#EA4335" aria-hidden="true" className={className}>
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+    );
+}
+
+function PhoneIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="#34A853" aria-hidden="true" className={className}>
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" />
+        </svg>
+    );
+}
 
 function LinkColumn({ title, links, twoColumns = false }: { title: string; links: readonly NavItem[]; twoColumns?: boolean }) {
     return (
@@ -61,14 +81,15 @@ export function Footer() {
 
             <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
                 {/* Brand, slogan and search */}
-                <div className="lg:col-span-4">
+                <div className="lg:col-span-3">
                     <Logo showTagline />
                     <p className="font-display mt-6 text-xl">{siteConfig.footerSlogan}</p>
                     <span className="mt-2 block h-1 w-24 rounded-full bg-brand" aria-hidden="true" />
                     <SearchField id="footer-search" className="mt-6 max-w-sm" />
+                    <VisitorCounter />
                 </div>
 
-                <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:col-span-8 lg:grid-cols-8">
+                <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:col-span-9 lg:grid-cols-9">
                     <div className="lg:col-span-3">
                         <LinkColumn title="تصفّح" links={browseNav} twoColumns />
                     </div>
@@ -77,8 +98,12 @@ export function Footer() {
                         <LinkColumn title="المنصة" links={filterAboutNav(true)} />
                     </div>
 
+                    <div className="lg:col-span-2">
+                        <LinkColumn title="خدمات وتسجيل" links={servicesNav} />
+                    </div>
+
                     {/* Contact: real values appear here once they are set in src/config/site.ts */}
-                    <div className="col-span-2 lg:col-span-3">
+                    <div className="col-span-2 lg:col-span-2">
                         <h2 className="text-sm font-bold text-ink">تواصل معنا</h2>
 
                         {contactMethods.length > 0 ? (
@@ -96,7 +121,15 @@ export function Footer() {
                                                     : {})}
                                                 className={`${linkClasses} gap-2`}
                                             >
-                                                <Icon className="size-5 shrink-0 text-brand" />
+                                                {method.id === "whatsapp" ? (
+                                                    <WhatsAppIcon className="size-5 shrink-0" />
+                                                ) : method.id === "email" ? (
+                                                    <EmailIcon className="size-5 shrink-0" />
+                                                ) : method.id === "phone" ? (
+                                                    <PhoneIcon className="size-5 shrink-0" />
+                                                ) : (
+                                                    <Icon className="size-5 shrink-0 text-brand" />
+                                                )}
                                                 <span className="sr-only">{method.label}: </span>
                                                 <span dir="ltr">{method.value}</span>
                                                 {isExternal ? (
@@ -125,8 +158,12 @@ export function Footer() {
                                             href={link.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className={linkClasses}
+                                            className={`${linkClasses} gap-2`}
                                         >
+                                            {(() => {
+                                                const Icon = socialIcons[link.platform];
+                                                return <Icon className="size-5 shrink-0" />;
+                                            })()}
                                             {socialLabels[link.platform]}
                                             <span className="sr-only"> (يفتح في تبويب جديد)</span>
                                         </a>
@@ -165,7 +202,7 @@ export function Footer() {
                             href={siteConfig.credit.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-ink underline-offset-4 transition-colors hover:text-brand hover:underline"
+                            className="font-medium text-brand underline-offset-4 transition-colors hover:text-brand hover:underline"
                         >
                             {siteConfig.credit.name}
                             <span lang="ar" className="sr-only">

@@ -37,6 +37,17 @@ export const routes = {
 
     search: "/search",
 
+    opportunities: "/opportunities",
+    postOpportunity: "/opportunities/post",
+    learn: "/learn",
+    history: "/history",
+    alexandria: "/alexandria",
+
+    academy: "/register/academy",
+    returnToBasket: "/register/return-to-basket",
+    register: "/register",
+    registerVenue: "/register/venue",
+
     about: "/about",
     contact: "/contact",
     faq: "/faq",

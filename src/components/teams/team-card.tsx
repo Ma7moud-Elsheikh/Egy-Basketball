@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { routes } from "@/lib/routes";
 import { normalizeSearchText } from "@/lib/text";
 import type { Club, Team } from "@/types";
+import Link from "next/link";
 
 type TeamCardProps = {
     /**
@@ -23,9 +23,9 @@ export function TeamCard({ team, className = "" }: TeamCardProps) {
         >
             <TeamLogo team={team} className="size-12" />
             <span className="min-w-0">
-                <span className="block truncate font-bold">{team.name}</span>
+                <span className="block wrap-break-word font-bold leading-snug">{team.name}</span>
                 {team.contextLabel || team.club || team.squadLabel ? (
-                    <span className="block truncate text-sm text-ink-muted">
+                    <span className="block wrap-break-word text-sm leading-snug text-ink-muted">
                         {[
                             team.contextLabel,
                             team.club &&
@@ -41,4 +41,4 @@ export function TeamCard({ team, className = "" }: TeamCardProps) {
             </span>
         </Link>
     );
-}   
+}

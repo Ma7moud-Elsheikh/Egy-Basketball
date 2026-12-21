@@ -50,6 +50,7 @@ import type {
     TeamParticipation,
     Venue,
 } from "@/types";
+import { clubLogoByName, competitionLogoBySlug, newsImageBySlug } from "./image-map";
 import type { DataSource } from "./source";
 
 // ---------------------------------------------------------------------------
@@ -747,6 +748,16 @@ function repairStructure(raw: ImportedRaw, structure: Structure): Structure {
 
 export function adaptImportedData(raw: ImportedRaw): Dataset {
     const structure = repairStructure(raw, dropDuplicateStages(raw));
+    // Delivered image package (public/images/): a club's logo is looked up
+    // by its exact display name; a team first by its own name, then through
+    // its club record, so matches/standings show the club crest. Anything
+    // the delivery table does not cover keeps a null logo (initials badge).
+    const clubLogoById = new Map(
+        raw.clubs.map((club) => [
+            club.id,
+            club.logoUrl ?? clubLogoByName[parseClubCardName(club.name).name] ?? null,
+        ]),
+    );
     return {
         source: "imported",
         governorates: raw.governorates,
@@ -755,7 +766,11 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         venues: [],
         competitions: raw.competitions.map((competition) =>
             classifyCompetition(
-                { ...competition, name: cleanCompetitionName(competition.name) },
+                {
+                    ...competition,
+                    name: cleanCompetitionName(competition.name),
+                    logoUrl: competition.logoUrl ?? competitionLogoBySlug[competition.slug] ?? null,
+                },
                 raw.governorates,
             ),
         ),
@@ -792,21 +807,27 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
                     null,
                 city: club.city,
                 description: club.description,
-                logoUrl: club.logoUrl,
+                logoUrl: clubLogoById.get(club.id) ?? null,
             };
         }),
         teams: withUniqueTeamSlugs(
-            raw.teams.map((team) => ({
-                id: team.id,
-                slug: team.slug,
-                name: cleanTeamName(team.name),
-                nameEn: team.nameEn,
-                shortName: team.shortName,
-                clubId: team.clubId,
-                country: team.country,
-                squadLabel: team.squadLabel,
-                logoUrl: team.logoUrl,
-            })),
+            raw.teams.map((team) => {
+                const name = cleanTeamName(team.name);
+                return {
+                    id: team.id,
+                    slug: team.slug,
+                    name,
+                    nameEn: team.nameEn,
+                    shortName: team.shortName,
+                    clubId: team.clubId,
+                    country: team.country,
+                    squadLabel: team.squadLabel,
+                    logoUrl:
+                        team.logoUrl ??
+                        clubLogoByName[name] ??
+                        (team.clubId ? (clubLogoById.get(team.clubId) ?? null) : null),
+                };
+            }),
         ),
         participations: structure.participations,
         people: [],
@@ -815,11 +836,12 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         newsCategories: raw.newsCategories,
         matches: structure.matches.map(adaptImportedMatch).sort(byStartsAtThenId),
         matchFixtures: [],
-        // News images are references to the client's site only: they are not
-        // re-hosted or hot-linked in the demo, so cards use the designed
-        // placeholder and the article links to the original.
+        // The imported imageUrl points at the client's site and is never
+        // hot-linked; only articles covered by the delivered image package
+        // (matched by title in the delivery table) get a local image, the
+        // rest keep the designed placeholder.
         news: raw.news
-            .map((article) => ({ ...article, imageUrl: null }))
+            .map((article) => ({ ...article, imageUrl: newsImageBySlug[article.slug] ?? null }))
             .sort(byPublishedAtDescThenId),
         newsFixtures: [],
     };

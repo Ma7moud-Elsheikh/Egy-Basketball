@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { formatNumber } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import type { ClubView } from "@/types";
+import Link from "next/link";
 
 /** "فريق واحد" / "فريقان" / "5 فرق" / "12 فريقًا" — Arabic plural for a team count. */
 export function teamsCountLabel(count: number): string {
@@ -52,11 +52,13 @@ export function ClubCard({ club }: { club: ClubView }) {
         >
             <TeamLogo team={club} className="size-12" />
             <span className="min-w-0">
-                <span className="block truncate font-bold">{club.name}</span>
+                <span className="block wrap-break-word font-bold leading-snug">{club.name}</span>
                 {location ? (
-                    <span className="block truncate text-sm text-ink-muted">{location}</span>
+                    <span className="block wrap-break-word text-sm leading-snug text-ink-muted">
+                        {location}
+                    </span>
                 ) : null}
-                <span className="block truncate text-sm text-ink-muted">
+                <span className="block wrap-break-word text-sm leading-snug text-ink-muted">
                     {clubTeamsLabel(club)}
                 </span>
             </span>

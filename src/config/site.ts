@@ -53,24 +53,27 @@ export const siteConfig = {
         url: "https://mahmoud-elsheikh.vercel.app",
     },
 
-    // Contact details. Left empty on purpose: the real values must come from the client.
-    // Fill them in and they appear in the footer and on the contact page. Examples of the format:
-    // email: "info@example.com", phone: "+20 100 000 0000", whatsapp: "+20 100 000 0000"
+    // Contact details supplied by Mahmoud on 2026-12-18.
+    // They appear in the footer and on the contact page.
     contact: {
-        email: null as string | null,
-        phone: null as string | null,
-        whatsapp: null as string | null,
+        email: "elhossien@egybasketball.com" as string | null,
+        phone: "01019888736" as string | null,
+        whatsapp: "+201019888736" as string | null,
     },
 
-    // The client's WhatsApp channel. Deliberately null and not rendered anywhere:
-    // the project has not been presented to the client yet. Fill this in only
-    // after he accepts the project and gives permission to link his channel.
-    whatsappChannelUrl: null as string | null,
+    // The client's WhatsApp channel, supplied by Mahmoud on 2026-12-18.
+    // It is also listed in socialLinks below so it renders in the footer
+    // and on the contact page.
+    whatsappChannelUrl: "https://whatsapp.com/channel/0029VbEI2bnEAKWAJflsKr16" as string | null,
 
 
-    // Social links. Left empty on purpose: the real URLs must come from the client.
-    socialLinks: [] as ReadonlyArray<{
-        platform: "facebook" | "x" | "instagram" | "youtube";
+    // Social links supplied by Mahmoud on 2026-12-18.
+    socialLinks: [
+        { platform: "facebook", url: "https://www.facebook.com/EGYbasketballl" },
+        { platform: "whatsapp", url: "https://whatsapp.com/channel/0029VbEI2bnEAKWAJflsKr16" },
+        { platform: "x", url: "https://x.com/egy_basketball" },
+    ] as ReadonlyArray<{
+        platform: "facebook" | "x" | "instagram" | "youtube" | "whatsapp";
         url: string;
     }>,
 

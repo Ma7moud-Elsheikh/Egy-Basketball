@@ -2,6 +2,7 @@ import Image from "next/image";
 import bannerImage from "@/assets/images/banner.webp";
 import { Reveal } from "@/components/motion/reveal";
 import { Button } from "@/components/ui/button";
+import { competitionCategoryBanner } from "@/lib/competition-banner";
 import { routes } from "@/lib/routes";
 import { getFeaturedCompetition } from "./competition-overviews";
 
@@ -18,7 +19,7 @@ export async function TournamentBanner() {
             {/* `isolate` keeps the background layers below the text inside this banner */}
             <Reveal className="relative isolate overflow-hidden rounded-panel border border-white/10 bg-navy-800 p-6 sm:p-10">
                 <Image
-                    src={bannerImage}
+                    src={competitionCategoryBanner(competition) ?? bannerImage}
                     alt=""
                     fill
                     sizes="(min-width: 1280px) 1280px, 100vw"

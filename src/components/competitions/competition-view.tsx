@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import { ShareLinkButton } from "@/components/share/share-link-button";
 import { PageBanner } from "@/components/ui/page-banner";
 import { EmptyState, Skeleton } from "@/components/ui/states";
+import { competitionCategoryBanner } from "@/lib/competition-banner";
 import { getCompetitionDetails } from "@/lib/data";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { firstParam, type SearchParams } from "@/lib/params";
@@ -35,7 +36,7 @@ export async function CompetitionView({ params, searchParams }: CompetitionViewP
     return (
         <>
             <PageBanner
-                image={courtBanner}
+                image={competitionCategoryBanner(competition) ?? courtBanner}
                 title={competition.name}
                 description={competition.description ?? undefined}
             >

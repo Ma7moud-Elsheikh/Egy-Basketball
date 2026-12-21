@@ -53,15 +53,45 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
         return true;
     });
 
+    // Exact name+place duplicates (same record imported twice) are shown
+    // once. Same-named clubs in different places stay, told apart by their
+    // location label; merging identities is a client decision, not ours.
+    const seenClubKeys = new Set<string>();
+    const uniqueClubs = clubs.items.filter((club) => {
+        const key = [
+            normalizeSearchText(club.name),
+            normalizeSearchText(club.city ?? ""),
+            normalizeSearchText(club.governorate?.name ?? ""),
+            normalizeSearchText(club.regionLabel ?? ""),
+        ].join("|");
+        if (seenClubKeys.has(key)) return false;
+        seenClubKeys.add(key);
+        return true;
+    });
+    const seenCompetitionKeys = new Set<string>();
+    const uniqueCompetitions = competitions.filter((competition) => {
+        const key = `${normalizeSearchText(competition.name)}|${normalizeSearchText(competition.scope ?? "")}`;
+        if (seenCompetitionKeys.has(key)) return false;
+        seenCompetitionKeys.add(key);
+        return true;
+    });
+    const seenNewsKeys = new Set<string>();
+    const uniqueNews = news.items.filter((item) => {
+        const key = normalizeSearchText(item.title);
+        if (seenNewsKeys.has(key)) return false;
+        seenNewsKeys.add(key);
+        return true;
+    });
+
     return {
         query: trimmed,
-        clubs: clubs.items,
+        clubs: uniqueClubs,
         teams: uniqueTeams.slice(0, limitPerType),
-        competitions,
+        competitions: uniqueCompetitions,
         players: players.items,
         coaches: coaches.items,
         venues: venues.items,
         matches: matches.items,
-        news: news.items,
+        news: uniqueNews,
     };
 }

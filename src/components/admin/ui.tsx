@@ -1,17 +1,10 @@
 "use client";
 
-import {
-    useEffect,
-    useId,
-    useMemo,
-    useRef,
-    useState,
-    type ReactNode,
-} from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CloseIcon, SearchIcon } from "@/components/ui/icons";
 import type { AdminCollection } from "@/lib/admin/types";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useAdmin } from "./admin-provider";
 import { matchesSearch } from "./helpers";
 
@@ -34,16 +27,9 @@ export function PageHeader({
     return (
         <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-                <h1 className="font-display text-3xl leading-tight sm:text-4xl">
-                    {title}
-                </h1>
-                <span
-                    aria-hidden="true"
-                    className="mt-2 block h-1 w-20 rounded-full bg-brand"
-                />
-                {description ? (
-                    <p className="mt-3 max-w-2xl text-ink-soft">{description}</p>
-                ) : null}
+                <h1 className="font-display text-3xl leading-tight sm:text-4xl">{title}</h1>
+                <span aria-hidden="true" className="mt-2 block h-1 w-20 rounded-full bg-brand" />
+                {description ? <p className="mt-3 max-w-2xl text-ink-soft">{description}</p> : null}
             </div>
             {action ? <div className="shrink-0">{action}</div> : null}
         </div>
@@ -65,9 +51,7 @@ export function Field({
 }) {
     return (
         <div className={`min-w-0 ${className}`}>
-            <span className="mb-1.5 block text-sm font-bold text-ink-soft">
-                {label}
-            </span>
+            <span className="mb-1.5 block text-sm font-bold text-ink-soft">{label}</span>
             {children}
             {hint && !error ? (
                 <span className="mt-1 block text-xs text-ink-muted">{hint}</span>
@@ -118,9 +102,7 @@ export function SelectField({
                 onChange={(event) => onChange(event.target.value)}
                 className={inputClasses}
             >
-                {placeholder !== undefined ? (
-                    <option value="">{placeholder}</option>
-                ) : null}
+                {placeholder !== undefined ? <option value="">{placeholder}</option> : null}
                 {options.map((option) => (
                     <option key={option.value} value={option.value}>
                         {option.label}
@@ -242,9 +224,7 @@ export function SearchableSelect({
                                                 : "text-ink"
                                         }`}
                                     >
-                                        <span className="min-w-0 break-words">
-                                            {option.label}
-                                        </span>
+                                        <span className="min-w-0 break-words">{option.label}</span>
                                     </button>
                                 </li>
                             ))
@@ -272,20 +252,17 @@ export function SearchInput({
     const id = useId();
     return (
         <div className={`min-w-0 ${className}`}>
-            <label
-                htmlFor={id}
-                className="mb-1.5 block text-sm font-bold text-ink-soft"
-            >
+            <label htmlFor={id} className="mb-1.5 block text-sm font-bold text-ink-soft">
                 {label}
             </label>
             <div className="relative">
                 <SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
-            <input
-                id={id}
-                type="search"
-                value={value}
-                placeholder={placeholder}
-                onChange={(event) => onChange(event.target.value)}
+                <input
+                    id={id}
+                    type="search"
+                    value={value}
+                    placeholder={placeholder}
+                    onChange={(event) => onChange(event.target.value)}
                     className={`${inputClasses} ps-10`}
                 />
             </div>
@@ -333,9 +310,7 @@ export function Modal({
                 }`}
             >
                 <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-                    <h2 className="min-w-0 break-words font-display text-2xl">
-                        {title}
-                    </h2>
+                    <h2 className="min-w-0 wrap-break-word font-display text-2xl">{title}</h2>
                     <button
                         type="button"
                         onClick={onClose}
@@ -409,8 +384,7 @@ export function DeleteAction({
         const verdict = guard(collection, id);
         if (!verdict.ok) {
             toast(
-                verdict.reason ??
-                    "مش ممكن حذف العنصر ده دلوقتي لأنه مرتبط ببيانات تانية.",
+                verdict.reason ?? "مش ممكن حذف العنصر ده دلوقتي لأنه مرتبط ببيانات تانية.",
                 "error",
             );
             return;
@@ -422,10 +396,7 @@ export function DeleteAction({
         const verdict = remove(collection, id, label);
         setConfirming(false);
         if (!verdict.ok) {
-            toast(
-                verdict.reason ?? "تعذّر الحذف لأنه مرتبط ببيانات تانية.",
-                "error",
-            );
+            toast(verdict.reason ?? "تعذّر الحذف لأنه مرتبط ببيانات تانية.", "error");
             return;
         }
         toast(`اتحذف «${label}» من العرض المحلي.`);
@@ -448,9 +419,8 @@ export function DeleteAction({
                         <>
                             <p>{effect}</p>
                             <p className="mt-2">
-                                الحذف بيتم في وضع العرض المحلي على هذا الجهاز
-                                فقط، وتقدر ترجع كل حاجة من «إعادة تعيين
-                                البيانات» في النظرة العامة.
+                                الحذف بيتم في وضع العرض المحلي على هذا الجهاز فقط، وتقدر ترجع كل
+                                حاجة من «إعادة تعيين البيانات» في النظرة العامة.
                             </p>
                         </>
                     }
@@ -488,15 +458,11 @@ export function Pagination({
         >
             <p className="text-sm text-ink-muted">
                 صفحة <span className="font-score tabular-nums">{page}</span> من{" "}
-                <span className="font-score tabular-nums">{pageCount}</span> — إجمالي
-                النتائج: <span className="font-score tabular-nums">{total}</span>
+                <span className="font-score tabular-nums">{pageCount}</span> — إجمالي النتائج:{" "}
+                <span className="font-score tabular-nums">{total}</span>
             </p>
             <div className="flex gap-2">
-                <Button
-                    variant="secondary"
-                    disabled={page <= 1}
-                    onClick={() => onPage(page - 1)}
-                >
+                <Button variant="secondary" disabled={page <= 1} onClick={() => onPage(page - 1)}>
                     السابق
                 </Button>
                 <Button
@@ -532,13 +498,7 @@ export function ListCard({ children }: { children: ReactNode }) {
     );
 }
 
-export function RowActions({
-    onEdit,
-    children,
-}: {
-    onEdit: () => void;
-    children?: ReactNode;
-}) {
+export function RowActions({ onEdit, children }: { onEdit: () => void; children?: ReactNode }) {
     return (
         <div className="flex shrink-0 flex-wrap items-center gap-1">
             <button

@@ -46,6 +46,20 @@ export function filterNavByAvailability(
     });
 }
 
+// Community services mirrored from the client's site: registration forms,
+// opportunities, learning, history and the Alexandria section.
+export const servicesNav: readonly NavItem[] = [
+    { label: "أكاديمية العودة للسلة", href: routes.academy },
+    { label: "ارجع للباسكت", href: routes.returnToBasket },
+    { label: "سجّل نفسك في الدليل", href: routes.register },
+    { label: "سجّل ملعبك أو أكاديميتك", href: routes.registerVenue },
+    { label: "الفرص", href: routes.opportunities },
+    { label: "انشر فرصة", href: routes.postOpportunity },
+    { label: "تعلّم كرة السلة", href: routes.learn },
+    { label: "التاريخ والأساطير", href: routes.history },
+    { label: "إسكندرية", href: routes.alexandria },
+];
+
 // Information pages, shown in the footer.
 export const aboutNav: readonly NavItem[] = [
     { label: "من نحن", href: routes.about },

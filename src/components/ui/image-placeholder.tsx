@@ -21,7 +21,7 @@ export function ImagePlaceholder({ kind, className = "" }: ImagePlaceholderProps
     return (
         <div
             aria-hidden="true"
-            className={`flex items-center justify-center overflow-hidden border border-white/10 bg-navy-700 text-white/30 ${shapes[kind]} ${className}`}
+            className={`flex items-center justify-center overflow-hidden border border-white/10 bg-[linear-gradient(135deg,#13294b,#0b1a33_55%,#3a2410)] text-brand/70 ${shapes[kind]} ${className}`}
         >
             {kind === "team" ? <ShieldIcon className="w-1/2" /> : null}
             {kind === "news" ? <NewspaperIcon className="w-12" /> : null}

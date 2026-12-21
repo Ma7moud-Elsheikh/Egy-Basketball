@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Stagger } from "@/components/motion/stagger";
 import { ArrowLeftIcon, TrophyIcon } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { EmptyState } from "@/components/ui/states";
 import { getAgeGroupLabel } from "@/lib/labels";
 import { routes } from "@/lib/routes";
@@ -25,13 +26,16 @@ export async function CompetitionsSection() {
                                 href={routes.competition(competition.slug)}
                                 className="surface-solid rounded-card flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
                             >
-                                {/* Competition logo slot: replace with the real logo when available */}
-                                <span
-                                    aria-hidden="true"
-                                    className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
-                                >
-                                    <TrophyIcon className="size-6" />
-                                </span>
+                                {competition.logoUrl ? (
+                                    <TeamLogo team={competition} className="size-12" />
+                                ) : (
+                                    <span
+                                        aria-hidden="true"
+                                        className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
+                                    >
+                                        <TrophyIcon className="size-6" />
+                                    </span>
+                                )}
                                 <span className="min-w-0 flex-1">
                                     <span className="block font-bold">{competition.name}</span>
                                     <span className="block text-sm text-ink-muted">

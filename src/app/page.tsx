@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/hero";
 import { LatestNews } from "@/components/home/latest-news";
 import { LiveNow } from "@/components/home/live-now";
 import { PollSection } from "@/components/home/poll-section";
+import { ServicesSection } from "@/components/home/services-section";
 import { SectionSkeleton } from "@/components/home/section-skeleton";
 import { StandingsSection } from "@/components/home/standings-section";
 import { TodayMatches, TodayMatchesSkeleton } from "@/components/home/today-matches";
@@ -39,10 +40,6 @@ export default function Home() {
                     <TodayMatches />
                 </Suspense>
 
-                <Suspense fallback={null}>
-                    <PollSection />
-                </Suspense>
-
                 {/* In a right-to-left layout the first column sits on the right */}
                 <div className="mt-12 grid gap-8 lg:grid-cols-5">
                     {/* min-w-0: without it the standings table's min-content
@@ -60,6 +57,10 @@ export default function Home() {
                     </div>
                 </div>
 
+                <Suspense fallback={null}>
+                    <PollSection />
+                </Suspense>
+
                 <Suspense
                     fallback={
                         <SectionSkeleton
@@ -71,6 +72,8 @@ export default function Home() {
                 >
                     <LatestNews />
                 </Suspense>
+
+                <ServicesSection />
 
                 <Suspense fallback={null}>
                     <TournamentBanner />

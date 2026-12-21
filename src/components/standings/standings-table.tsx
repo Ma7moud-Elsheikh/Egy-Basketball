@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { standingZoneLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { Group, ID, StandingView, StandingZoneKind } from "@/types";
+import Link from "next/link";
 
 type StandingsTableProps = {
     rows: readonly StandingView[];
@@ -28,7 +28,7 @@ function formatDiff(value: number): string {
     return value > 0 ? `+${value}` : String(value);
 }
 
-const numberCell = "font-score px-2 py-3 text-center text-lg tabular-nums";
+const numberCell = "font-score px-1.5 py-3 text-center text-base tabular-nums sm:px-2 sm:text-lg";
 
 /** Last-five form dots, oldest first, with the current streak beside them. */
 function FormCell({ row }: { row: StandingView }) {
@@ -94,7 +94,7 @@ export function StandingsTable({
                 </p>
             ) : null}
             <div className="overflow-x-auto">
-                <table className="w-full min-w-[21rem] border-collapse text-start sm:min-w-[26rem] md:min-w-[34rem]">
+                <table className="w-full min-w-[19rem] border-collapse text-start sm:min-w-[24rem]">
                     <caption className="sr-only">{caption}</caption>
                     <thead className="bg-white/5 text-sm text-ink-muted">
                         <tr>
@@ -115,13 +115,13 @@ export function StandingsTable({
                             </th>
                             <th
                                 scope="col"
-                                className="hidden px-2 py-3 text-center font-medium sm:table-cell"
+                                className="hidden px-2 py-3 text-center font-medium lg:table-cell"
                             >
                                 الفارق
                             </th>
                             <th
                                 scope="col"
-                                className="hidden px-2 py-3 text-center font-medium md:table-cell"
+                                className="hidden px-2 py-3 text-center font-medium xl:table-cell"
                             >
                                 آخر 5
                             </th>
@@ -154,26 +154,30 @@ export function StandingsTable({
                                         ) : null}
                                     </span>
                                 </td>
-                                <td className="max-w-40 px-3 py-3 sm:max-w-none">
+                                <td className="px-2 py-3 sm:px-3">
                                     <Link
                                         href={routes.team(row.team.slug)}
                                         className="flex min-w-0 items-center gap-3 underline-offset-4 hover:underline"
                                     >
-                                        <TeamLogo team={row.team} className="size-8" />
-                                        <span className="truncate font-medium">{row.team.name}</span>
+                                        <TeamLogo team={row.team} className="size-7 sm:size-8" />
+                                        <span className="line-clamp-2 wrap-break-word font-medium leading-snug">
+                                            {row.team.name}
+                                        </span>
                                     </Link>
                                 </td>
                                 <td className={numberCell}>{row.played}</td>
                                 <td className={numberCell}>{row.won}</td>
                                 <td className={numberCell}>{row.lost}</td>
-                                <td className={`${numberCell} hidden sm:table-cell`}>
+                                <td className={`${numberCell} hidden lg:table-cell`}>
                                     {/* Forced left to right so the plus or minus sign stays in front of the number */}
                                     <span dir="ltr">{formatDiff(row.scoreDiff)}</span>
                                 </td>
-                                <td className="hidden px-2 py-3 text-center md:table-cell">
+                                <td className="hidden px-2 py-3 text-center xl:table-cell">
                                     <FormCell row={row} />
                                 </td>
-                                <td className={`${numberCell} px-3 font-bold`}>{row.leaguePoints}</td>
+                                <td className={`${numberCell} px-3 font-bold`}>
+                                    {row.leaguePoints}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -182,7 +186,10 @@ export function StandingsTable({
             {group && (group.zones.length > 0 || group.notes.length > 0) ? (
                 <div className="flex flex-col gap-1 border-t border-white/10 px-3 py-2 text-sm text-ink-muted">
                     {group.zones.map((zone) => (
-                        <p key={`${zone.kind}-${zone.fromRank}`} className="flex items-center gap-2">
+                        <p
+                            key={`${zone.kind}-${zone.fromRank}`}
+                            className="flex items-center gap-2"
+                        >
                             <span
                                 aria-hidden="true"
                                 className={`size-2 rounded-full ${zoneDotClasses[zone.kind]}`}

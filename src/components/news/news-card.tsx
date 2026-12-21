@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
@@ -17,16 +18,31 @@ export function NewsImage({ article, className = "w-full" }: NewsImageProps) {
         return <ImagePlaceholder kind="news" className={className} />;
     }
 
+    // Local images (the delivered package in public/images/) go through
+    // next/image for resized copies; a remote URL entered in the dashboard
+    // keeps a plain <img> because next/image needs its host configured.
+    if (!article.imageUrl.startsWith("/")) {
+        return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+                src={article.imageUrl}
+                alt=""
+                loading="lazy"
+                className={`aspect-video rounded-card object-cover ${className}`}
+            />
+        );
+    }
+
     return (
-        // A plain <img> is used because next/image needs the remote hosts to be configured,
-        // and where news images are hosted is a backend decision. Switch to next/image then.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-            src={article.imageUrl}
-            alt=""
-            loading="lazy"
-            className={`aspect-video rounded-card object-cover ${className}`}
-        />
+        <span className={`relative block aspect-video overflow-hidden rounded-card ${className}`}>
+            <Image
+                src={article.imageUrl}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 800px, 100vw"
+                className="object-cover"
+            />
+        </span>
     );
 }
 

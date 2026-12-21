@@ -38,7 +38,13 @@ const slug = z
     );
 
 const optionalUrl = z
-    .union([z.literal(""), z.url("أدخل رابطًا صحيحًا يبدأ بـ https://")])
+    .union([
+        z.literal(""),
+        z.url("أدخل رابطًا صحيحًا يبدأ بـ https://"),
+        // Local image paths from the delivered package (public/images/...),
+        // seeded into logo/image fields; they are site-relative, not URLs.
+        z.string().regex(/^\/images\/[\w./-]+$/, "أدخل رابطًا صحيحًا يبدأ بـ https://"),
+    ])
     .nullable()
     .optional();
 

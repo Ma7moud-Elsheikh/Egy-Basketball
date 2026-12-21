@@ -6,6 +6,7 @@ import { contactIcons } from "@/components/ui/contact-icons";
 import { ChatIcon } from "@/components/ui/icons";
 import { PageBanner } from "@/components/ui/page-banner";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { socialIcons, WhatsAppIcon } from "@/components/ui/social-icons";
 import { EmptyState } from "@/components/ui/states";
 import { siteConfig } from "@/config/site";
 import { getContactMethods } from "@/lib/contact";
@@ -24,7 +25,25 @@ const socialLabels = {
     x: "إكس",
     instagram: "إنستغرام",
     youtube: "يوتيوب",
+    whatsapp: "قناة واتساب",
 } as const;
+
+// Official brand colours: Gmail red for email, phone green for calls.
+function EmailIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="#EA4335" aria-hidden="true" className={className}>
+            <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+    );
+}
+
+function PhoneIcon({ className }: { className?: string }) {
+    return (
+        <svg viewBox="0 0 24 24" fill="#34A853" aria-hidden="true" className={className}>
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" />
+        </svg>
+    );
+}
 
 const helpTopics = [
     { title: "تصحيح معلومة", description: "وجدت خطأً في نتيجة أو موعد أو اسم؟ أخبرنا لنصحّحه." },
@@ -76,9 +95,17 @@ export default function ContactPage() {
                                     >
                                         <span
                                             aria-hidden="true"
-                                            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
+                                            className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white/10"
                                         >
-                                            <Icon className="size-6" />
+                                            {method.id === "whatsapp" ? (
+                                                <WhatsAppIcon className="size-6" />
+                                            ) : method.id === "email" ? (
+                                                <EmailIcon className="size-6" />
+                                            ) : method.id === "phone" ? (
+                                                <PhoneIcon className="size-6" />
+                                            ) : (
+                                                <Icon className="size-6 text-brand" />
+                                            )}
                                         </span>
                                         <span className="min-w-0">
                                             <span className="block text-sm text-ink-muted">
@@ -116,8 +143,12 @@ export default function ContactPage() {
                                     href={link.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="inline-flex min-h-11 items-center rounded-chip bg-white/10 px-5 font-medium transition-colors hover:bg-white/15"
+                                    className="inline-flex min-h-11 items-center gap-2.5 rounded-chip bg-white/10 px-5 font-medium transition-colors hover:bg-white/15"
                                 >
+                                    {(() => {
+                                        const Icon = socialIcons[link.platform];
+                                        return <Icon className="size-5 shrink-0" />;
+                                    })()}
                                     {socialLabels[link.platform]}
                                     <span className="sr-only"> (يفتح في تبويب جديد)</span>
                                 </a>

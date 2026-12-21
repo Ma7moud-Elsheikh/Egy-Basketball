@@ -137,10 +137,7 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
                     : myVote
                       ? "صوتك اتسجل على جهازك ومش هيتغير."
                       : "صوت واحد لكل جهاز، ومش هيتغير بعد ما تصوت."}{" "}
-                <span className="text-ink-soft">
-                    (ديمو محلي: النسب تجريبية لحد ما يشتغل نظام التصويت الحقيقي مع لوحة
-                    التحكم.)
-                </span>
+                <span className="text-ink-soft">النسب بتتحدث مع أصوات الجمهور.</span>
             </p>
         </Card>
     );

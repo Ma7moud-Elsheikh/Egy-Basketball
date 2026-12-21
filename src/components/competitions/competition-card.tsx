@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { ArrowLeftIcon, TrophyIcon } from "@/components/ui/icons";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { CompetitionDetails } from "@/types";
@@ -34,15 +35,7 @@ export function CompetitionCard({ details }: { details: CompetitionDetails }) {
 
             <div className="flex items-start gap-4">
                 {competition.logoUrl ? (
-                    // A plain <img> is used because next/image needs the remote hosts to be configured,
-                    // and where logos are hosted is a backend decision. Switch to next/image then.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                        src={competition.logoUrl}
-                        alt=""
-                        loading="lazy"
-                        className="size-14 shrink-0 rounded-full bg-navy-700 object-cover"
-                    />
+                    <TeamLogo team={competition} className="size-14" />
                 ) : (
                     <span
                         aria-hidden="true"

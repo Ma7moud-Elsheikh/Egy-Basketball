@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { PinIcon } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TeamLogo } from "@/components/ui/team-logo";
@@ -6,6 +5,7 @@ import { formatFullDate, formatMatchTime } from "@/lib/format";
 import { getPeriodLabel } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { MatchView } from "@/types";
+import Link from "next/link";
 
 function TeamColumn({ team }: { team: MatchView["homeTeam"] }) {
     return (
@@ -13,7 +13,7 @@ function TeamColumn({ team }: { team: MatchView["homeTeam"] }) {
             <TeamLogo team={team} className="size-16 sm:size-24" />
             <Link
                 href={routes.team(team.slug)}
-                className="line-clamp-2 w-full break-words text-base font-bold underline-offset-4 hover:underline sm:text-xl"
+                className="line-clamp-2 w-full wrap-break-word text-base font-bold underline-offset-4 hover:underline sm:text-xl"
             >
                 {team.name}
             </Link>
