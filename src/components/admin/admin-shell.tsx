@@ -15,6 +15,7 @@ import {
     ShareIcon,
     ShieldIcon,
     TrophyIcon,
+    UsersIcon,
 } from "@/components/ui/icons";
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { siteConfig } from "@/config/site";
@@ -30,6 +31,7 @@ const NAV_ITEMS = [
     { href: "/admin/competitions", label: "البطولات", icon: TrophyIcon },
     { href: "/admin/clubs", label: "الأندية والفرق", icon: ShieldIcon },
     { href: "/admin/news", label: "الأخبار", icon: NewspaperIcon },
+    { href: "/admin/registrations", label: "التسجيلات", icon: UsersIcon },
     { href: "/admin/tools", label: "التصويت والمشاركة", icon: ShareIcon },
 ] as const;
 

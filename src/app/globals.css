@@ -73,6 +73,7 @@
      * with soft glows. It is painted on the body, so it spans the whole page height.
      */
     body {
+        overflow-x: clip;
         background-color: var(--color-navy-900);
         background-image:
             radial-gradient(70rem 42rem at 92% 0%, rgb(242 106 27 / 0.24), transparent 62%),
@@ -174,4 +175,26 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+}
+
+/* Hero slogan entrance: crown drops in from above and settles, swoosh draws left to right. */
+@keyframes crown-drop {
+    0% { transform: translateY(-260%) rotate(-14deg); opacity: 0; }
+    55% { transform: translateY(-18%) rotate(16deg); opacity: 1; }
+    75% { transform: translateY(-42%) rotate(8deg); }
+    100% { transform: translateY(-33%) rotate(12deg); opacity: 1; }
+}
+@keyframes swoosh-draw {
+    from { stroke-dashoffset: 220; }
+    to { stroke-dashoffset: 0; }
+}
+.hero-crown {
+    animation: crown-drop 0.9s cubic-bezier(0.22, 1.4, 0.36, 1) 0.25s both;
+}
+.hero-swoosh path {
+    stroke-dasharray: 220;
+    animation: swoosh-draw 1.1s ease-out 0.7s both;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hero-crown, .hero-swoosh path { animation: none; }
 }

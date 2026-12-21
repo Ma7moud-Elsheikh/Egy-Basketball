@@ -30,7 +30,7 @@ export function HeroSlogan({ className = "" }: HeroSloganProps) {
                             strokeLinejoin="round"
                             aria-hidden="true"
                             focusable="false"
-                            className="absolute left-full top-0 ml-1 w-7 -translate-y-1/3 rotate-12 text-brand sm:w-9"
+                            className="hero-crown absolute left-full top-0 ml-1 w-7 -translate-y-1/3 rotate-12 text-brand sm:w-9"
                         >
                             <path d="M5 33 9 12l11 11 6-17 6 17 11-11 4 21z" />
                             <circle cx="9" cy="9" r="2.2" fill="currentColor" stroke="none" />
@@ -52,7 +52,7 @@ export function HeroSlogan({ className = "" }: HeroSloganProps) {
                 strokeLinecap="round"
                 aria-hidden="true"
                 focusable="false"
-                className="mt-1 w-full text-brand"
+                className="hero-swoosh mt-1 w-full text-brand"
             >
                 <path d="M3 15C45 4 120 3 197 12" />
             </svg>

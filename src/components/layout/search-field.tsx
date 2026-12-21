@@ -83,7 +83,7 @@ export function SearchField({
             {open && query.trim().length >= 2 && suggestions.length > 0 ? (
                 <ul
                     aria-label="اقتراحات البحث"
-                    className="absolute inset-x-0 top-full z-50 mt-2 max-h-96 overflow-y-auto rounded-card border border-white/10 bg-navy-800 p-2 shadow-xl"
+                    className="absolute inset-x-0 top-full z-50 mt-2 max-h-72 overflow-y-auto rounded-card border border-white/10 bg-navy-800 p-2 shadow-xl"
                 >
                     {suggestions.map((item) => (
                         <li key={`${item.kind}-${item.href}`}>

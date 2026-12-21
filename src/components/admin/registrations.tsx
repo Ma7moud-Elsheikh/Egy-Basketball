@@ -1,0 +1,448 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import {
+    AGE_BANDS,
+    academyToCsv,
+    countBy,
+    duplicateNameIds,
+    filterAcademy,
+    loadRegistrationsState,
+    minorNeedsConsent,
+    newRequestsCount,
+    playToCsv,
+    publicDisplayName,
+    saveRegistrationsState,
+    type AcademyRequest,
+    type PlayRegistration,
+    type RegistrationsState,
+} from "@/lib/admin/registrations";
+import { routes } from "@/lib/routes";
+import { PageHeader, inputClasses } from "./ui";
+
+// Registrations section: the client's three tabs (academy requests /
+// opportunities / stories-play) inside our dashboard under the same
+// password — no separate key. Demo storage only (see
+// lib/admin/registrations.ts); seed data is invented and labelled demo.
+
+type Tab = "academy" | "opportunities" | "play";
+const PAGE_SIZE = 10;
+
+function downloadCsv(filename: string, csv: string) {
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function Badge({ children, tone = "muted" }: { children: React.ReactNode; tone?: "muted" | "warn" | "brand" | "ok" }) {
+    const tones = {
+        muted: "border-white/15 text-ink-muted",
+        warn: "border-amber/50 bg-amber/10 text-amber",
+        brand: "border-brand/50 bg-brand/10 text-brand",
+        ok: "border-emerald-400/40 bg-emerald-400/10 text-emerald-300",
+    } as const;
+    return (
+        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${tones[tone]}`}>
+            {children}
+        </span>
+    );
+}
+
+function Field({ label, value }: { label: string; value?: string | number }) {
+    if (value === undefined || value === "") return null;
+    return (
+        <p className="text-sm text-ink-soft">
+            <span className="text-ink-muted">{label}: </span>
+            <span className="break-words font-medium text-ink">{value}</span>
+        </p>
+    );
+}
+
+export function RegistrationsScreen() {
+    const [state, setState] = useState<RegistrationsState | null>(null);
+    const [tab, setTab] = useState<Tab>("academy");
+    const [query, setQuery] = useState("");
+    const [area, setArea] = useState("");
+    const [level, setLevel] = useState("");
+    const [gender, setGender] = useState<"" | "male" | "female">("");
+    const [ageBandFilter, setAgeBandFilter] = useState("");
+    const [sortNewest, setSortNewest] = useState(true);
+    const [page, setPage] = useState(1);
+
+    useEffect(() => {
+        let cancelled = false;
+        Promise.resolve().then(() => {
+            if (!cancelled) setState(loadRegistrationsState());
+        });
+        return () => { cancelled = true; };
+    }, []);
+
+    function update(next: RegistrationsState) {
+        setState(next);
+        saveRegistrationsState(next);
+    }
+
+    const academy = useMemo(() => state?.academy ?? [], [state]);
+    const filtered = useMemo(() => {
+        const list = filterAcademy(academy, { query, area, level, gender, ageBand: ageBandFilter });
+        return [...list].sort((a, b) =>
+            sortNewest
+                ? b.requestedAt.localeCompare(a.requestedAt)
+                : a.requestedAt.localeCompare(b.requestedAt),
+        );
+    }, [academy, query, area, level, gender, ageBandFilter, sortNewest]);
+    const duplicates = useMemo(() => duplicateNameIds(academy), [academy]);
+    const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+    const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+    if (!state) return <p className="text-ink-muted">جارٍ التحميل…</p>;
+
+    const areas = countBy(academy, (r) => r.area);
+    const levels = countBy(academy, (r) => r.level);
+    const bands = countBy(academy, (r) => (r.age < 13 ? "تحت 13" : r.age < 18 ? "13-17" : r.age < 25 ? "18-24" : "25+"));
+    const legacyCount = state.play.filter((p) => p.missingFields.length > 0).length;
+
+    function setAcademyStatus(id: string, status: AcademyRequest["status"]) {
+        update({ ...state!, academy: state!.academy.map((r) => (r.id === id ? { ...r, status } : r)) });
+    }
+
+    function patchPlay(id: string, patch: Partial<PlayRegistration>, description: string) {
+        const before = state!.play.find((p) => p.id === id);
+        if (!before) return;
+        update({
+            ...state!,
+            play: state!.play.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+            editLog: [
+                { id: `log-${state!.editLog.length + 1}-${id}`, playerId: id, playerName: before.name, description, at: before.date, undoSnapshot: before },
+                ...state!.editLog,
+            ],
+        });
+    }
+
+    const tabs: { id: Tab; label: string; count: number }[] = [
+        { id: "academy", label: "طلبات الأكاديمية", count: state.academy.length },
+        { id: "opportunities", label: "الفرص", count: state.opportunities.length },
+        { id: "play", label: "القصص وتسجيلات اللعب", count: state.play.length },
+    ];
+
+    return (
+        <div className="flex flex-col gap-6">
+            <PageHeader
+                title="التسجيلات"
+                description="طلبات الأكاديمية والفرص وتسجيلات اللعب في مكان واحد. البيانات الحالية تجريبية للعرض، وطلبات استمارة الموقع على هذا الجهاز بتظهر هنا تلقائيًا. لا رقم موبايل ولا اسم كامل بيظهر علنًا أبدًا."
+                action={
+                    <div className="flex flex-wrap gap-2">
+                        <Button variant="ghost" onClick={() => setState(loadRegistrationsState())}>تحديث</Button>
+                        <Link href={routes.home} className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium">الرجوع للموقع</Link>
+                        <Link href={routes.academy} className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium">استمارة التسجيل</Link>
+                    </div>
+                }
+            />
+
+            {newRequestsCount(academy) > 0 ? (
+                <p role="status" className="rounded-card border border-brand/50 bg-brand/10 px-4 py-3 font-medium text-brand">
+                    فيه {newRequestsCount(academy)} طلب أكاديمية جديد لسه ما اتواصلتش معاه.
+                </p>
+            ) : null}
+
+            <div role="tablist" aria-label="تبويبات التسجيلات" className="flex flex-wrap gap-2">
+                {tabs.map((t) => (
+                    <button
+                        key={t.id}
+                        role="tab"
+                        aria-selected={tab === t.id}
+                        onClick={() => setTab(t.id)}
+                        className={`min-h-11 rounded-chip px-4 font-bold transition-colors ${tab === t.id ? "bg-brand text-navy-900" : "border border-white/15 text-ink-soft hover:bg-white/10"}`}
+                    >
+                        {t.label} ({t.count})
+                    </button>
+                ))}
+            </div>
+
+            {tab === "academy" ? (
+                <section aria-label="طلبات الأكاديمية" className="flex flex-col gap-4">
+                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        <Card variant="solid" className="p-4">
+                            <h2 className="font-bold">الطلبات حسب المنطقة</h2>
+                            <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-soft">
+                                {areas.map((a) => <li key={a.label} className="flex justify-between"><span>{a.label || "غير محددة"}</span><span className="font-bold text-ink">{a.count}</span></li>)}
+                            </ul>
+                        </Card>
+                        <Card variant="solid" className="p-4">
+                            <h2 className="font-bold">حسب السن</h2>
+                            <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-soft">
+                                {bands.map((a) => <li key={a.label} className="flex justify-between"><span>{a.label}</span><span className="font-bold text-ink">{a.count}</span></li>)}
+                            </ul>
+                        </Card>
+                        <Card variant="solid" className="p-4">
+                            <h2 className="font-bold">حسب المستوى</h2>
+                            <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-soft">
+                                {levels.map((a) => <li key={a.label} className="flex justify-between"><span>{a.label || "غير محدد"}</span><span className="font-bold text-ink">{a.count}</span></li>)}
+                            </ul>
+                        </Card>
+                    </div>
+
+                    <div className="flex flex-wrap items-end gap-3">
+                        <label className="flex min-w-56 flex-1 flex-col gap-1 text-sm">
+                            بحث فوري
+                            <input className={inputClasses} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="اسم، منطقة، موبايل…" />
+                        </label>
+                        <label className="flex flex-col gap-1 text-sm">المنطقة
+                            <select className={inputClasses} value={area} onChange={(e) => { setArea(e.target.value); setPage(1); }}>
+                                <option value="">الكل</option>
+                                {areas.map((a) => <option key={a.label} value={a.label}>{a.label} ({a.count})</option>)}
+                            </select>
+                        </label>
+                        <label className="flex flex-col gap-1 text-sm">المستوى
+                            <select className={inputClasses} value={level} onChange={(e) => { setLevel(e.target.value); setPage(1); }}>
+                                <option value="">الكل</option>
+                                {levels.map((a) => <option key={a.label} value={a.label}>{a.label}</option>)}
+                            </select>
+                        </label>
+                        <label className="flex flex-col gap-1 text-sm">النوع
+                            <select className={inputClasses} value={gender} onChange={(e) => { setGender(e.target.value as typeof gender); setPage(1); }}>
+                                <option value="">الكل</option>
+                                <option value="male">رجال / أولاد</option>
+                                <option value="female">سيدات / بنات</option>
+                            </select>
+                        </label>
+                        <label className="flex flex-col gap-1 text-sm">السن
+                            <select className={inputClasses} value={ageBandFilter} onChange={(e) => { setAgeBandFilter(e.target.value); setPage(1); }}>
+                                <option value="">الكل</option>
+                                {AGE_BANDS.map((b) => <option key={b} value={b}>{b}</option>)}
+                            </select>
+                        </label>
+                        <Button variant="ghost" onClick={() => setSortNewest(!sortNewest)}>{sortNewest ? "الأحدث أولًا" : "الأقدم أولًا"}</Button>
+                        <Button variant="ghost" onClick={() => downloadCsv("academy-requests.csv", academyToCsv(filtered))}>تنزيل CSV</Button>
+                    </div>
+
+                    <p className="text-sm text-ink-muted">ظاهر {filtered.length} من إجمالي {academy.length} طلب</p>
+
+                    <ul className="grid gap-4 lg:grid-cols-2">
+                        {pageItems.map((r) => (
+                            <li key={r.id}>
+                                <Card variant="solid" className="flex h-full flex-col gap-3 p-5">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <h3 className="break-words text-lg font-bold">{r.name}</h3>
+                                        <Badge tone={r.status === "new" ? "brand" : r.status === "contacted" ? "ok" : "muted"}>
+                                            {r.status === "new" ? "جديد" : r.status === "contacted" ? "تم التواصل" : "مرفوض"}
+                                        </Badge>
+                                        {duplicates.has(r.id) ? <Badge tone="warn">اسم مكرر</Badge> : null}
+                                        {minorNeedsConsent(r) ? <Badge tone="warn">قاصر — موافقة ولي الأمر غير مؤكدة</Badge> : null}
+                                        {r.fromPublicForm ? <Badge>من استمارة الموقع</Badge> : null}
+                                    </div>
+                                    <div className="grid gap-1 sm:grid-cols-2">
+                                        <Field label="السن" value={r.age || undefined} />
+                                        <Field label="المنطقة" value={r.area} />
+                                        <Field label="المجموعة" value={r.group} />
+                                        <Field label="الموبايل" value={r.phone} />
+                                        <Field label="الجدول" value={r.schedule} />
+                                        <Field label="النوع" value={r.kind} />
+                                        <Field label="المستوى" value={r.level} />
+                                        <Field label="اللغة" value={r.language} />
+                                        <Field label="الإيميل" value={r.email} />
+                                        <Field label="تاريخ الطلب" value={r.requestedAt} />
+                                        <Field label="الاسم العلني المسموح" value={publicDisplayName(r.name)} />
+                                    </div>
+                                    {r.notes ? <p className="break-words text-sm text-ink-soft">ملاحظات: {r.notes}</p> : null}
+                                    <div className="mt-auto flex flex-wrap gap-2">
+                                        <Button onClick={() => setAcademyStatus(r.id, "contacted")}>اتواصلت</Button>
+                                        <Button variant="ghost" onClick={() => setAcademyStatus(r.id, "rejected")}>ارفض</Button>
+                                        {r.phone ? (
+                                            <a className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium" href={`https://wa.me/2${r.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">واتساب</a>
+                                        ) : null}
+                                    </div>
+                                </Card>
+                            </li>
+                        ))}
+                    </ul>
+                    {filtered.length === 0 ? <p className="text-ink-muted">مفيش طلبات مطابقة للفلاتر دي.</p> : null}
+                    {pageCount > 1 ? (
+                        <div className="flex items-center gap-3">
+                            <Button variant="ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>السابق</Button>
+                            <span className="text-sm text-ink-muted">صفحة {page} من {pageCount}</span>
+                            <Button variant="ghost" disabled={page >= pageCount} onClick={() => setPage(page + 1)}>التالي</Button>
+                        </div>
+                    ) : null}
+                </section>
+            ) : null}
+
+            {tab === "opportunities" ? (
+                <section aria-label="الفرص" className="flex flex-col gap-4">
+                    <p className="text-ink-soft">فرص مقدمة من الجمهور، ما بتتنشرش غير بعد المراجعة والموافقة.</p>
+                    <ul className="grid gap-4 lg:grid-cols-2">
+                        {state.opportunities.map((o) => (
+                            <li key={o.id}>
+                                <Card variant="solid" className="flex h-full flex-col gap-3 p-5">
+                                    <div className="flex flex-wrap items-center gap-2">
+                                        <h3 className="break-words text-lg font-bold">{o.title}</h3>
+                                        <Badge tone={o.status === "pending" ? "warn" : o.status === "approved" ? "ok" : "muted"}>
+                                            {o.status === "pending" ? "مستنية مراجعة" : o.status === "approved" ? "منشورة" : "مرفوضة"}
+                                        </Badge>
+                                    </div>
+                                    <div className="grid gap-1 sm:grid-cols-2">
+                                        <Field label="النوع" value={o.kind} />
+                                        <Field label="المحافظة" value={o.governorate} />
+                                        <Field label="جهة التواصل" value={o.contactName} />
+                                        <Field label="الموبايل" value={o.phone} />
+                                        <Field label="الإيميل" value={o.email} />
+                                        <Field label="تاريخ التقديم" value={o.submittedAt} />
+                                    </div>
+                                    <p className="break-words text-sm text-ink-soft">{o.description}</p>
+                                    <div className="mt-auto flex flex-wrap gap-2">
+                                        <Button onClick={() => update({ ...state, opportunities: state.opportunities.map((x) => x.id === o.id ? { ...x, status: "approved" } : x) })}>وافق وانشر</Button>
+                                        <Button variant="ghost" onClick={() => update({ ...state, opportunities: state.opportunities.map((x) => x.id === o.id ? { ...x, status: "rejected" } : x) })}>ارفض</Button>
+                                    </div>
+                                </Card>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            ) : null}
+
+            {tab === "play" ? (
+                <section aria-label="القصص وتسجيلات اللعب" className="flex flex-col gap-6">
+                    <div>
+                        <h2 className="text-xl font-bold">حضور الأسبوع</h2>
+                        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                            {state.attendance.map((a) => (
+                                <li key={a.id}>
+                                    <Card variant="solid" className="p-4">
+                                        <p className="font-bold">{a.place}</p>
+                                        <p className="mt-1 text-sm text-ink-soft">{a.day} — {a.date}</p>
+                                        <p className="mt-2 text-sm"><span className="text-emerald-300">جاي: {a.coming}</span> · <span className="text-ink-muted">مش جاي: {a.notComing}</span></p>
+                                    </Card>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {legacyCount > 0 ? (
+                        <p role="status" className="rounded-card border border-amber/50 bg-amber/10 px-4 py-3 font-medium text-amber">
+                            تنبيه: {legacyCount} سجل قديم من {state.play.length} ناقص حقول جديدة.
+                        </p>
+                    ) : null}
+
+                    <div>
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                            <h2 className="text-xl font-bold">تسجيلات اللاعبين ({state.play.length})</h2>
+                            <Button variant="ghost" onClick={() => downloadCsv("play-registrations.csv", playToCsv(state.play))}>تنزيل CSV</Button>
+                        </div>
+                        <ul className="mt-3 grid gap-4 lg:grid-cols-2">
+                            {state.play.map((p) => (
+                                <li key={p.id}>
+                                    <Card variant="solid" className="flex h-full flex-col gap-3 p-5">
+                                        <div className="flex flex-wrap items-center gap-2">
+                                            <h3 className="break-words text-lg font-bold">{p.name}</h3>
+                                            <Badge tone={p.published ? "ok" : "muted"}>{p.published ? "منشور" : "غير منشور"}</Badge>
+                                            {p.missingFields.length > 0 ? <Badge tone="warn">ناقص: {p.missingFields.join("، ")}</Badge> : null}
+                                        </div>
+                                        <div className="grid gap-1 sm:grid-cols-2">
+                                            <Field label="التاريخ" value={p.date} />
+                                            <Field label="المكان" value={p.place} />
+                                            <Field label="الموبايل" value={p.phone} />
+                                            <Field label="الفئة العمرية" value={p.ageCategory} />
+                                            <Field label="المستوى" value={p.level} />
+                                            <Field label="الصورة" value={p.hasPhoto ? "موجودة" : "لا توجد"} />
+                                            <Field label="الطول" value={p.heightCm ? `${p.heightCm} سم` : undefined} />
+                                            <Field label="الوزن" value={p.weightKg ? `${p.weightKg} كجم` : undefined} />
+                                            <Field label="الأماكن" value={p.places.join("، ")} />
+                                            <Field label="الاسم العلني المسموح" value={publicDisplayName(p.name)} />
+                                        </div>
+                                        {p.note && !p.noteHidden ? <p className="break-words text-sm text-ink-soft">ملاحظة: {p.note}</p> : null}
+                                        <div className="mt-auto flex flex-wrap gap-2">
+                                            <Button variant="ghost" onClick={() => patchPlay(p.id, { level: p.level === "متقدم" ? "متوسط" : "متقدم" }, "تعديل المستوى")}>تعديل المستوى</Button>
+                                            <Button variant="ghost" onClick={() => patchPlay(p.id, { noteHidden: !p.noteHidden }, p.noteHidden ? "إظهار الملاحظة" : "إخفاء الملاحظة")}>{p.noteHidden ? "إظهار الملاحظة" : "إخفاء الملاحظة"}</Button>
+                                            <Button variant="ghost" onClick={() => patchPlay(p.id, { published: !p.published }, p.published ? "سحب من الموقع" : "نشر على الموقع")}>{p.published ? "سحب من الموقع" : "نشر"}</Button>
+                                            <Button variant="ghost" onClick={() => update({ ...state, play: state.play.filter((x) => x.id !== p.id) })}>حذف</Button>
+                                        </div>
+                                    </Card>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 className="text-xl font-bold">تعديلات مستنية موافقة ({state.pendingEdits.length})</h2>
+                        <p className="mt-1 text-sm text-ink-muted">مفيش تغيير بيتنفذ قبل الموافقة.</p>
+                        <ul className="mt-3 flex flex-col gap-3">
+                            {state.pendingEdits.map((e) => (
+                                <li key={e.id}>
+                                    <Card variant="solid" className="flex flex-wrap items-center justify-between gap-3 p-4">
+                                        <p className="break-words text-sm">
+                                            <span className="font-bold">{e.playerName}</span> — {e.field}: من «{e.oldValue}» إلى «{e.newValue}» <span className="text-ink-muted">({e.submittedAt})</span>
+                                        </p>
+                                        <span className="flex gap-2">
+                                            <Button onClick={() => {
+                                                const before = state.play.find((p) => p.id === e.playerId);
+                                                update({
+                                                    ...state,
+                                                    play: state.play.map((p) => p.id === e.playerId && e.field === "المستوى" ? { ...p, level: e.newValue } : p),
+                                                    pendingEdits: state.pendingEdits.filter((x) => x.id !== e.id),
+                                                    editLog: before ? [{ id: `log-${state.editLog.length + 1}-${e.playerId}`, playerId: e.playerId, playerName: e.playerName, description: `قبول تعديل ${e.field} إلى ${e.newValue}`, at: before.date, undoSnapshot: before }, ...state.editLog] : state.editLog,
+                                                });
+                                            }}>قبول</Button>
+                                            <Button variant="ghost" onClick={() => update({ ...state, pendingEdits: state.pendingEdits.filter((x) => x.id !== e.id) })}>رفض</Button>
+                                        </span>
+                                    </Card>
+                                </li>
+                            ))}
+                        </ul>
+                        {state.pendingEdits.length === 0 ? <p className="mt-2 text-ink-muted">مفيش تعديلات مستنية.</p> : null}
+                    </div>
+
+                    <div>
+                        <h2 className="text-xl font-bold">سجل التعديلات</h2>
+                        <ul className="mt-3 flex flex-col gap-3">
+                            {state.editLog.map((log) => (
+                                <li key={log.id}>
+                                    <Card variant="solid" className="flex flex-wrap items-center justify-between gap-3 p-4">
+                                        <p className="break-words text-sm"><span className="font-bold">{log.playerName}</span> — {log.description} <span className="text-ink-muted">({log.at})</span></p>
+                                        {log.undoSnapshot ? (
+                                            <Button variant="ghost" onClick={() => update({
+                                                ...state,
+                                                play: state.play.map((p) => p.id === log.playerId ? log.undoSnapshot! : p),
+                                                editLog: state.editLog.filter((x) => x.id !== log.id),
+                                            })}>تراجع</Button>
+                                        ) : null}
+                                    </Card>
+                                </li>
+                            ))}
+                        </ul>
+                        {state.editLog.length === 0 ? <p className="mt-2 text-ink-muted">لسه مفيش تعديلات مسجلة.</p> : null}
+                    </div>
+                </section>
+            ) : null}
+
+            <section aria-label="جدول التسجيلات العام" className="flex flex-col gap-3">
+                <h2 className="text-xl font-bold">جدول التسجيلات العام ({state.general.length})</h2>
+                <div className="overflow-x-auto rounded-card border border-white/10">
+                    <table className="w-full min-w-[42rem] text-right text-sm">
+                        <thead className="bg-white/5 text-ink-muted">
+                            <tr>{["التاريخ", "الاسم", "النوع", "المحافظة", "التواصل", "البريد", "النبذة"].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr>
+                        </thead>
+                        <tbody>
+                            {state.general.map((g) => (
+                                <tr key={g.id} className="border-t border-white/10">
+                                    <td className="px-4 py-3">{g.date}</td>
+                                    <td className="break-words px-4 py-3 font-medium">{g.name}</td>
+                                    <td className="px-4 py-3">{g.kind}</td>
+                                    <td className="px-4 py-3">{g.governorate}</td>
+                                    <td className="px-4 py-3" dir="ltr">{g.contact}</td>
+                                    <td className="break-words px-4 py-3" dir="ltr">{g.email}</td>
+                                    <td className="break-words px-4 py-3 text-ink-soft">{g.bio}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    );
+}

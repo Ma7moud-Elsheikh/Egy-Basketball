@@ -86,20 +86,40 @@ export function Footer() {
                     <p className="font-display mt-6 text-xl">{siteConfig.footerSlogan}</p>
                     <span className="mt-2 block h-1 w-24 rounded-full bg-brand" aria-hidden="true" />
                     <SearchField id="footer-search" className="mt-6 max-w-sm" />
-                    <VisitorCounter />
+                    {siteConfig.socialLinks.length > 0 ? (
+                        <ul className="mt-6 flex gap-3">
+                            {siteConfig.socialLinks.map((link) => {
+                                const Icon = socialIcons[link.platform];
+                                return (
+                                    <li key={link.platform}>
+                                        <a
+                                            href={link.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={socialLabels[link.platform]}
+                                            title={socialLabels[link.platform]}
+                                            className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:-translate-y-0.5 hover:border-brand/60 hover:bg-brand/15"
+                                        >
+                                            <Icon className="size-5" />
+                                        </a>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    ) : null}
                 </div>
 
                 <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:col-span-9 lg:grid-cols-9">
-                    <div className="lg:col-span-3">
-                        <LinkColumn title="تصفّح" links={browseNav} twoColumns />
+                    <div className="lg:col-span-2">
+                        <LinkColumn title="تصفّح" links={browseNav} />
                     </div>
 
                     <div className="lg:col-span-2">
                         <LinkColumn title="المنصة" links={filterAboutNav(true)} />
                     </div>
 
-                    <div className="lg:col-span-2">
-                        <LinkColumn title="خدمات وتسجيل" links={servicesNav} />
+                    <div className="lg:col-span-3">
+                        <LinkColumn title="خدمات وتسجيل" links={servicesNav} twoColumns />
                     </div>
 
                     {/* Contact: real values appear here once they are set in src/config/site.ts */}
@@ -131,7 +151,7 @@ export function Footer() {
                                                     <Icon className="size-5 shrink-0 text-brand" />
                                                 )}
                                                 <span className="sr-only">{method.label}: </span>
-                                                <span dir="ltr">{method.value}</span>
+                                                <span dir="ltr" className="min-w-0 break-all">{method.value}</span>
                                                 {isExternal ? (
                                                     <span className="sr-only"> (يفتح في تبويب جديد)</span>
                                                 ) : null}
@@ -150,33 +170,13 @@ export function Footer() {
                             صفحة التواصل
                         </Button>
 
-                        {siteConfig.socialLinks.length > 0 ? (
-                            <ul className="mt-5 flex flex-wrap gap-x-5">
-                                {siteConfig.socialLinks.map((link) => (
-                                    <li key={link.platform}>
-                                        <a
-                                            href={link.url}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className={`${linkClasses} gap-2`}
-                                        >
-                                            {(() => {
-                                                const Icon = socialIcons[link.platform];
-                                                return <Icon className="size-5 shrink-0" />;
-                                            })()}
-                                            {socialLabels[link.platform]}
-                                            <span className="sr-only"> (يفتح في تبويب جديد)</span>
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        ) : null}
                     </div>
                 </div>
             </div>
 
             <div className="border-t border-white/10">
                 <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-5 text-sm text-ink-muted sm:px-6 lg:flex-row lg:justify-between lg:px-8">
+                    <VisitorCounter />
                     <p>
                         <span dir="ltr" lang="en">
                             © {siteConfig.copyrightYear} {siteConfig.name}

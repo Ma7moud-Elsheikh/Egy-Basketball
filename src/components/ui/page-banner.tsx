@@ -20,7 +20,7 @@ export function PageBanner({ image, title, description, children, className = ""
     return (
         // `isolate` keeps the background layers below the text inside this banner
         <header
-            className={`relative isolate overflow-hidden rounded-panel border border-white/10 bg-navy-800 px-6 py-8 sm:px-10 sm:py-12 ${className}`}
+            className={`relative isolate overflow-hidden rounded-panel border border-white/10 bg-navy-800 px-5 py-5 sm:px-8 sm:py-7 ${className}`}
         >
             <Image
                 src={image}
