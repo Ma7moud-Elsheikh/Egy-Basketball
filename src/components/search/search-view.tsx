@@ -1,10 +1,13 @@
-import { clubLocationLabel, clubTeamsLabel } from "@/components/clubs/club-card";
-import { CoachList } from "@/components/coaches/coach-list";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import { MatchCard } from "@/components/matches/match-card";
 import { NewsCard } from "@/components/news/news-card";
+import { CoachList } from "@/components/coaches/coach-list";
 import { PlayerList } from "@/components/players/player-list";
+import { clubLocationLabel, clubTeamsLabel } from "@/components/clubs/club-card";
 import { TeamCard } from "@/components/teams/team-card";
-import { SearchIcon, TrophyIcon } from "@/components/ui/icons";
+import { SearchIcon } from "@/components/ui/icons";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { VenueCard } from "@/components/venues/venue-card";
@@ -14,8 +17,6 @@ import { firstParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { normalizeSearchText } from "@/lib/text";
 import { buildHref } from "@/lib/url";
-import Link from "next/link";
-import type { ReactNode } from "react";
 import { SearchForm } from "./search-form";
 
 // Results shown per type. Each section links to its full list page when there are more.
@@ -36,7 +37,12 @@ type ResultSectionProps = {
 function ResultSection({ id, title, viewAllHref, children }: ResultSectionProps) {
     return (
         <section aria-labelledby={id} className="mt-10">
-            <SectionHeading id={id} title={title} href={viewAllHref} linkLabel="عرض كل النتائج" />
+            <SectionHeading
+                id={id}
+                title={title}
+                href={viewAllHref}
+                linkLabel="عرض كل النتائج"
+            />
             <div className="mt-4">{children}</div>
         </section>
     );
@@ -58,7 +64,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                 <EmptyState
                     className="mt-8"
                     icon={<SearchIcon className="size-7" />}
-                    title="ابدأ البحث"
+                                        title="ابدأ البحث"
                     description={
                         getDataAvailability().hasPlayers
                             ? "اكتب اسم فريق أو لاعب أو مدرب أو بطولة أو ملعب أو خبر."
@@ -129,17 +135,20 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                                     href={routes.club(club.slug)}
                                     className="surface-solid rounded-card flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
                                 >
-                                    <span
-                                        aria-hidden="true"
-                                        className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
-                                    >
-                                        <TrophyIcon className="size-6" />
-                                    </span>
+                                    <TeamLogo team={club} className="size-12" />
                                     <span className="min-w-0">
-                                        <span className="block wrap-break-word font-bold leading-snug">
+                                        <span className="block break-words font-bold leading-snug">
                                             {club.name}
                                         </span>
-                                        <span className="block wrap-break-word text-sm leading-snug text-ink-muted">
+                                        {club.nameEn ? (
+                                            <span
+                                                dir="ltr"
+                                                className="block break-words text-right text-xs leading-snug text-ink-muted"
+                                            >
+                                                {club.nameEn}
+                                            </span>
+                                        ) : null}
+                                        <span className="block break-words text-sm leading-snug text-ink-muted">
                                             {[clubLocationLabel(club), clubTeamsLabel(club)]
                                                 .filter(Boolean)
                                                 .join(" · ")}
@@ -177,17 +186,12 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                                     href={routes.competition(competition.slug)}
                                     className="surface-solid rounded-card flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
                                 >
-                                    <span
-                                        aria-hidden="true"
-                                        className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
-                                    >
-                                        <TrophyIcon className="size-6" />
-                                    </span>
+                                    <TeamLogo team={competition} className="size-12" />
                                     <span className="min-w-0">
-                                        <span className="block wrap-break-word font-bold leading-snug">
+                                        <span className="block break-words font-bold leading-snug">
                                             {competition.name}
                                         </span>
-                                        <span className="block wrap-break-word text-sm leading-snug text-ink-muted">
+                                        <span className="block break-words text-sm leading-snug text-ink-muted">
                                             {getAgeGroupLabel(competition.ageGroup)} ·{" "}
                                             {getGenderLabel(
                                                 competition.gender,

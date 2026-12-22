@@ -1,5 +1,9 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
+import arenaBanner from "@/assets/images/banner-arena.webp";
+import courtBanner from "@/assets/images/banner-court.webp";
+import hoopBanner from "@/assets/images/banner.webp";
+import heroImage from "@/assets/images/hero.webp";
 import { Card } from "@/components/ui/card";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { formatShortDate } from "@/lib/format";
@@ -7,15 +11,77 @@ import { routes } from "@/lib/routes";
 import type { NewsView } from "@/types";
 
 type NewsImageProps = {
-    article: Pick<NewsView, "imageUrl">;
+    // Category is optional: the dashboard list passes bare articles and
+    // gets the branded placeholder instead of category artwork.
+    article: Pick<NewsView, "imageUrl" | "slug"> & { category?: NewsView["category"] };
     /** Sets the width and spacing, for example "w-full" or "mt-6 w-full". */
     className?: string;
 };
 
-// The article image, or a placeholder while there is no image yet.
+/**
+ * Category artwork for articles with no image of their own: existing
+ * project images (empty court / arena / hoop / ball — no people at all,
+ * so never a photo of women or girls, and never a specific match photo
+ * pretending to be this article). Two variants per category, picked
+ * deterministically by slug so cards do not all look identical.
+ * Unknown categories keep the branded placeholder with the category name.
+ */
+const categoryArtwork: Record<string, readonly StaticImageData[]> = {
+    results: [courtBanner, arenaBanner],
+    international: [arenaBanner, heroImage],
+    youth: [heroImage, courtBanner],
+    "pros-abroad": [hoopBanner, heroImage],
+    general: [hoopBanner, arenaBanner],
+    // Mock dataset categories
+    tournaments: [courtBanner, arenaBanner],
+    venues: [arenaBanner, courtBanner],
+    news: [hoopBanner, arenaBanner],
+};
+
+function artworkFor(article: NewsImageProps["article"]): StaticImageData | null {
+    if (!article.category) return null;
+    const variants = categoryArtwork[article.category.slug];
+    if (!variants) return null;
+    let hash = 0;
+    for (const char of article.slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+    return variants[hash % variants.length];
+}
+
+// The article image, category artwork while there is no image yet, or the
+// branded placeholder for a category with no artwork.
 export function NewsImage({ article, className = "w-full" }: NewsImageProps) {
     if (!article.imageUrl) {
-        return <ImagePlaceholder kind="news" className={className} />;
+        const artwork = artworkFor(article);
+        if (!artwork) {
+            return (
+                <ImagePlaceholder
+                    kind="news"
+                    className={className}
+                    label={
+                        article.category
+                            ? `Egy Basketball · ${article.category.name}`
+                            : "Egy Basketball"
+                    }
+                />
+            );
+        }
+        return (
+            <span className={`relative block aspect-video overflow-hidden rounded-card ${className}`}>
+                <Image
+                    src={artwork}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 800px, 100vw"
+                    className="object-cover"
+                />
+                <span
+                    aria-hidden="true"
+                    className="absolute bottom-2 start-2 rounded-chip bg-navy-950/75 px-2 py-0.5 text-xs font-bold text-ink"
+                >
+                    {article.category?.name}
+                </span>
+            </span>
+        );
     }
 
     // Local images (the delivered package in public/images/) go through

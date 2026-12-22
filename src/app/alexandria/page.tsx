@@ -1,14 +1,17 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 import { ClubCard } from "@/components/clubs/club-card";
 import { SectionSkeleton } from "@/components/home/section-skeleton";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { artworkForSeed } from "@/components/ui/entity-artwork";
+import { PageBanner } from "@/components/ui/page-banner";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { EmptyState } from "@/components/ui/states";
 import { getClubs, getGovernorates, getZones } from "@/lib/data";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
 
 export const metadata: Metadata = buildMetadata({
     title: "إسكندرية",
@@ -48,13 +51,16 @@ async function AlexandriaContent() {
                             <li key={competition.id}>
                                 <Link
                                     href={routes.competition(competition.slug)}
-                                    className="surface-solid rounded-card flex min-h-16 flex-col justify-center gap-1 p-4 transition-colors hover:bg-navy-700"
+                                    className="surface-solid rounded-card flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
                                 >
-                                    <span className="wrap-break-word font-bold leading-snug">
+                                    <TeamLogo team={competition} className="size-12" />
+                                    <span className="min-w-0">
+                                    <span className="block break-words font-bold leading-snug">
                                         {competition.name}
                                     </span>
-                                    <span className="text-sm text-ink-muted">
+                                    <span className="block text-sm text-ink-muted">
                                         {getCompetitionFactLabels(competition).join(" · ")}
+                                    </span>
                                     </span>
                                 </Link>
                             </li>
@@ -82,10 +88,11 @@ async function AlexandriaContent() {
 export default function AlexandriaPage() {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <h1 className="font-display text-4xl sm:text-5xl">إسكندرية</h1>
-            <p className="mt-2 max-w-3xl leading-8 text-ink-muted">
-                بطولات وأندية كرة السلة في الإسكندرية، من الناشئين إلى الرجال والسيدات.
-            </p>
+            <PageBanner
+                image={artworkForSeed("alexandria")}
+                title="إسكندرية"
+                description="بطولات وأندية كرة السلة في الإسكندرية، من الناشئين إلى الرجال والسيدات."
+            />
             <Suspense fallback={<SectionSkeleton cards={4} gridClassName="md:grid-cols-2" />}>
                 <AlexandriaContent />
             </Suspense>

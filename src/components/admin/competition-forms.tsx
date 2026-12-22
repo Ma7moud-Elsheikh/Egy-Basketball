@@ -788,7 +788,7 @@ export function StageForm({
                     <legend className="px-2 font-bold">
                         نقاط الترتيب حسب لائحة البطولة
                     </legend>
-                    <p className="mb-3 text-sm text-ink-muted">
+                    <p className="mb-3 text-sm text-ink-soft">
                         القيم دي هي اللي بيتحسب بيها جدول الترتيب — طابقها مع
                         لائحة البطولة الرسمية قبل الحفظ.
                     </p>
@@ -818,7 +818,7 @@ export function StageForm({
                     <legend className="px-2 font-bold">
                         معايير كسر التعادل في الترتيب
                     </legend>
-                    <p className="mb-3 text-sm text-ink-muted">
+                    <p className="mb-3 text-sm text-ink-soft">
                         اختر المعايير المستخدمة؛ أولويتها هي ترتيبها في القائمة
                         دي من الأعلى للأقل.
                     </p>
@@ -1031,7 +1031,7 @@ export function GroupForm({
                         مناطق الترتيب المميزة (صعود / هبوط / بلاي أوف)
                     </legend>
                     {zonesArray.fields.length === 0 ? (
-                        <p className="text-sm text-ink-muted">
+                        <p className="text-sm text-ink-soft">
                             مفيش مناطق مميزة في جدول المجموعة دي.
                         </p>
                     ) : (

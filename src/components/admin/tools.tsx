@@ -1,19 +1,25 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { EmptyState } from "@/components/ui/states";
 import { FanPoll } from "@/components/poll/fan-poll";
 import {
     generateShareCard,
     shareCardFileName,
     type ShareCardPayload,
 } from "@/components/share/share-card";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/states";
 import { formatMatchTime, formatShortDate } from "@/lib/format";
 import { computeStandings } from "@/lib/standings";
-import { useEffect, useMemo, useState } from "react";
 import { useAdmin } from "./admin-provider";
-import { competitionName, groupContextLabel, matchLabel, teamName, teamsOfGroup } from "./helpers";
+import {
+    competitionName,
+    groupContextLabel,
+    matchLabel,
+    teamName,
+    teamsOfGroup,
+} from "./helpers";
 import { PageHeader, SearchableSelect, SelectField } from "./ui";
 
 // Tools screen: pick an upcoming match to preview the fan poll exactly as
@@ -39,7 +45,9 @@ export function ToolsScreen() {
 
     const [now] = useState(() => Date.now());
     const defaultMatchId = useMemo(() => {
-        const future = upcoming.find((match) => Date.parse(match.startsAt) > now);
+        const future = upcoming.find(
+            (match) => Date.parse(match.startsAt) > now,
+        );
         return (future ?? upcoming[0])?.id ?? "";
     }, [upcoming, now]);
 
@@ -61,8 +69,13 @@ export function ToolsScreen() {
 
     const homeTeam = match ? indexes.teams.get(match.homeTeamId) : undefined;
     const awayTeam = match ? indexes.teams.get(match.awayTeamId) : undefined;
-    const competition = match ? indexes.competitionOfGroup.get(match.groupId) : undefined;
-    const hasResult = match !== undefined && match.homeScore !== null && match.awayScore !== null;
+    const competition = match
+        ? indexes.competitionOfGroup.get(match.groupId)
+        : undefined;
+    const hasResult =
+        match !== undefined &&
+        match.homeScore !== null &&
+        match.awayScore !== null;
 
     function buildPayload(): ShareCardPayload | null {
         if (!match || !dataset || !indexes) return null;
@@ -90,7 +103,9 @@ export function ToolsScreen() {
                 participations: dataset.participations.filter(
                     (participation) => participation.groupId === group.id,
                 ),
-                matches: dataset.matches.filter((item) => item.groupId === group.id),
+                matches: dataset.matches.filter(
+                    (item) => item.groupId === group.id,
+                ),
                 teams: teamsOfGroup(dataset, indexes, group.id),
             });
             if (rows.length === 0) return null;
@@ -111,7 +126,9 @@ export function ToolsScreen() {
             homeName: teamName(indexes, match.homeTeamId),
             awayName: teamName(indexes, match.awayTeamId),
             dateLabel,
-            timeLabel: match.startsAtIsDateOnly ? undefined : formatMatchTime(match.startsAt),
+            timeLabel: match.startsAtIsDateOnly
+                ? undefined
+                : formatMatchTime(match.startsAt),
         };
     }
 
@@ -170,7 +187,7 @@ export function ToolsScreen() {
                                 setCardUrl(null);
                             }}
                         />
-                        <p className="mt-3 wrap-break-word text-sm text-ink-muted">
+                        <p className="mt-3 break-words text-sm text-ink-soft">
                             {groupContextLabel(indexes, match.groupId)} —{" "}
                             {formatShortDate(match.startsAt)}
                             {match.startsAtIsDateOnly
@@ -180,7 +197,9 @@ export function ToolsScreen() {
                     </Card>
 
                     <section aria-label="معاينة تصويت الجمهور">
-                        <h2 className="font-display text-2xl">معاينة تصويت الجمهور</h2>
+                        <h2 className="font-display text-2xl">
+                            معاينة تصويت الجمهور
+                        </h2>
                         <span
                             aria-hidden="true"
                             className="mt-2 block h-1 w-14 rounded-full bg-brand"
@@ -193,9 +212,14 @@ export function ToolsScreen() {
                                         id: match.id,
                                         status: match.status,
                                         startsAt: match.startsAt,
-                                        startsAtIsDateOnly: match.startsAtIsDateOnly,
-                                        competitionName: competition?.name ?? "كرة السلة المصرية",
-                                        dateLabel: formatShortDate(match.startsAt),
+                                        startsAtIsDateOnly:
+                                            match.startsAtIsDateOnly,
+                                        competitionName:
+                                            competition?.name ??
+                                            "كرة السلة المصرية",
+                                        dateLabel: formatShortDate(
+                                            match.startsAt,
+                                        ),
                                         timeLabel: match.startsAtIsDateOnly
                                             ? null
                                             : formatMatchTime(match.startsAt),
@@ -214,7 +238,9 @@ export function ToolsScreen() {
                     </section>
 
                     <section aria-label="بطاقة المشاركة">
-                        <h2 className="font-display text-2xl">بطاقة مشاركة</h2>
+                        <h2 className="font-display text-2xl">
+                            بطاقة مشاركة
+                        </h2>
                         <span
                             aria-hidden="true"
                             className="mt-2 block h-1 w-14 rounded-full bg-brand"
@@ -245,8 +271,13 @@ export function ToolsScreen() {
                                         setCardUrl(null);
                                     }}
                                 />
-                                <Button onClick={() => void generate()} disabled={generating}>
-                                    {generating ? "جارٍ التوليد..." : "توليد البطاقة"}
+                                <Button
+                                    onClick={() => void generate()}
+                                    disabled={generating}
+                                >
+                                    {generating
+                                        ? "جارٍ التوليد..."
+                                        : "توليد البطاقة"}
                                 </Button>
                             </div>
 
@@ -263,7 +294,9 @@ export function ToolsScreen() {
                                         href={cardUrl}
                                         download={
                                             payloadForName
-                                                ? shareCardFileName(payloadForName)
+                                                ? shareCardFileName(
+                                                      payloadForName,
+                                                  )
                                                 : "egy-basketball-card.png"
                                         }
                                         className="inline-flex min-h-11 items-center justify-center rounded-chip bg-brand px-5 font-bold text-navy-900 transition-colors hover:bg-brand-hover"
@@ -272,9 +305,10 @@ export function ToolsScreen() {
                                     </a>
                                 </div>
                             ) : (
-                                <p className="mt-4 text-sm text-ink-muted">
-                                    البطاقة بتتولد من بيانات المباراة المختارة نفسها (1080×1350)
-                                    وتقدر تنزّلها وتنشرها يدويًا.
+                                <p className="mt-4 text-sm text-ink-soft">
+                                    البطاقة بتتولد من بيانات المباراة المختارة
+                                    نفسها (1080×1350) وتقدر تنزّلها وتنشرها
+                                    يدويًا.
                                 </p>
                             )}
                         </Card>

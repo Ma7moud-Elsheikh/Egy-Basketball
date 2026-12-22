@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { EntityArtwork } from "@/components/ui/entity-artwork";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
 import { getCompetitions, getZones } from "@/lib/data";
@@ -16,6 +18,7 @@ function CompetitionLinks({ competitions }: { competitions: readonly Competition
                         href={routes.competition(competition.slug)}
                         className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1 rounded-chip px-3 py-2 transition-colors hover:bg-white/10"
                     >
+                        <TeamLogo team={competition} className="size-9" />
                         <span className="font-medium">{competition.name}</span>
                         <span className="text-sm text-ink-muted">
                             {getCompetitionFactLabels(competition).join(" · ")}
@@ -49,6 +52,11 @@ export async function ZonesView() {
                     <div className="mt-4 grid gap-4 lg:grid-cols-2">
                         {zones.map((zone) => (
                             <Card key={zone.governorate.id} variant="solid" className="p-5">
+                                <EntityArtwork
+                                    seed={zone.governorate.name}
+                                    label={zone.governorate.name}
+                                    className="mb-4 h-28 w-full"
+                                />
                                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                                     <h3 className="text-xl font-bold">{zone.governorate.name}</h3>
                                     <p className="text-sm text-ink-muted">

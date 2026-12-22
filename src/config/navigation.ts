@@ -5,6 +5,31 @@ export type NavItem = {
     href: string;
 };
 
+/**
+ * The single active nav href for a pathname, or null when the page is not
+ * in the nav (contact, about, legal...). Longest match wins, so a parent
+ * section can never stay lit next to its child, and a page outside the
+ * nav lights nothing instead of leaving the previous section underlined.
+ */
+export function activeNavHref(
+    pathname: string | null | undefined,
+    items: readonly NavItem[],
+): string | null {
+    if (!pathname) return null;
+    const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+    let winner: string | null = null;
+    for (const item of items) {
+        const matches =
+            item.href === "/"
+                ? path === "/"
+                : path === item.href || path.startsWith(`${item.href}/`);
+        if (matches && (winner === null || item.href.length > winner.length)) {
+            winner = item.href;
+        }
+    }
+    return winner;
+}
+
 // Main navigation, in the same order as the approved design.
 export const mainNav: readonly NavItem[] = [
     { label: "الرئيسية", href: routes.home },

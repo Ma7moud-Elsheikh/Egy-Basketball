@@ -4,14 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
-import type { NavItem } from "@/config/navigation";
+import { activeNavHref, type NavItem } from "@/config/navigation";
 import { routes } from "@/lib/routes";
 import { SearchField } from "./search-field";
-
-function isActive(pathname: string, href: string): boolean {
-    if (href === routes.home) return pathname === routes.home;
-    return pathname === href || pathname.startsWith(`${href}/`);
-}
 
 // Desktop links, the search box, and the mobile menu (button and panel).
 // Rendered as a fragment so the header controls the layout. The items come
@@ -42,13 +37,15 @@ export function MainNav({
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [isOpen]);
 
-    const searchActive = isActive(pathname, routes.search);
+    const activeHref = activeNavHref(pathname, items);
+    const mobileActiveHref = activeNavHref(pathname, mobileItems);
+    const searchActive = pathname === routes.search;
 
     return (
         <>
             <nav aria-label="القائمة الرئيسية" className="hidden items-center gap-1 lg:flex">
                 {items.map((item) => {
-                    const active = isActive(pathname, item.href);
+                    const active = item.href === activeHref;
                     return (
                         <Link
                             key={item.href}
@@ -108,7 +105,7 @@ export function MainNav({
                     <nav aria-label="القائمة الرئيسية للموبايل">
                         <ul className="mx-auto flex max-w-7xl flex-col gap-1 p-4">
                             {mobileItems.map((item) => {
-                                const active = isActive(pathname, item.href);
+                                const active = item.href === mobileActiveHref;
                                 return (
                                     <li key={item.href}>
                                         <Link

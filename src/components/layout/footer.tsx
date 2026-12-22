@@ -45,18 +45,30 @@ function PhoneIcon({ className }: { className?: string }) {
     );
 }
 
-function LinkColumn({ title, links, twoColumns = false }: { title: string; links: readonly NavItem[]; twoColumns?: boolean }) {
+function LinkColumn({
+    title,
+    links,
+    nowrap = false,
+}: {
+    title: string;
+    links: readonly NavItem[];
+    /** Keep every link on one line (services: long labels, narrow column). */
+    nowrap?: boolean;
+}) {
     return (
         <nav aria-label={title}>
             <h2 className="text-sm font-bold text-ink"><span className="border-b-2 border-brand pb-1">{title}</span></h2>
-            <ul
-                className={`mt-3 ${
-                    twoColumns ? "grid grid-cols-2 gap-x-6" : "flex flex-col"
-                }`}
-            >
+            <ul className="mt-3 flex flex-col">
                 {links.map((item) => (
                     <li key={item.href}>
-                        <Link href={item.href} className={linkClasses}>
+                        <Link
+                            href={item.href}
+                            className={
+                                nowrap
+                                    ? `${linkClasses} whitespace-nowrap text-[13px] sm:text-sm`
+                                    : linkClasses
+                            }
+                        >
                             {item.label}
                         </Link>
                     </li>
@@ -118,7 +130,7 @@ export function Footer() {
                     </div>
 
                     <div className="lg:col-span-3">
-                        <LinkColumn title="خدمات وتسجيل" links={servicesNav} twoColumns />
+                        <LinkColumn title="خدمات وتسجيل" links={servicesNav} nowrap />
                     </div>
 
                     {/* Contact: real values appear here once they are set in src/config/site.ts */}

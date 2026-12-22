@@ -254,3 +254,24 @@ export function ShareIcon({ className }: IconProps) {
         </Svg>
     );
 }
+
+// Edit: pencil.
+export function PencilIcon({ className }: IconProps) {
+    return (
+        <Svg viewBox="0 0 24 24" className={className}>
+            <path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1 1-4Z" />
+            <path d="m14.5 6.5 3 3" />
+        </Svg>
+    );
+}
+
+// Delete: trash can.
+export function TrashIcon({ className }: IconProps) {
+    return (
+        <Svg viewBox="0 0 24 24" className={className}>
+            <path d="M4 7h16M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2" />
+            <path d="M6.5 7 7.4 19a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4L17.5 7" />
+            <path d="M10 11v6M14 11v6" />
+        </Svg>
+    );
+}

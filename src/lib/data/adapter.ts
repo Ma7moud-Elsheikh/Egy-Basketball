@@ -156,8 +156,24 @@ export type MockRaw = {
 // Presentation fixes (display only; source files are never modified)
 // ---------------------------------------------------------------------------
 
-const SEO_SUFFIXES = [" — النتائج والترتيب", " - النتائج والترتيب"] as const;
-const SEO_PREFIXES = ["ترتيب مجموعات "] as const;
+const SEO_SUFFIXES = [
+    " — النتائج والترتيب",
+    " - النتائج والترتيب",
+    " والنتائج الكاملة",
+    ": نتائج كل يوم والمجموعتين",
+    ": المراكز 1-4 والمراكز 5-8",
+] as const;
+// Article/page-title wording the extractor glued onto competition and
+// stage names ("نتائج وترتيب بطولة القاهرة...", "جدول ترتيب نهائيات...").
+// Display only: ids, slugs and the source files never change, and the
+// competition itself stays selectable in filters under its clean name.
+const SEO_PREFIXES = [
+    "نتائج وترتيب ",
+    "جدول ترتيب ",
+    "ترتيب مجموعات ",
+    "ترتيب نهائيات ",
+    "ترتيب نهائي ",
+] as const;
 
 /** Trims the client's page-title wording from a competition name for display. */
 export function cleanCompetitionName(name: string): string {
@@ -169,6 +185,16 @@ export function cleanCompetitionName(name: string): string {
         if (cleaned.startsWith(prefix)) cleaned = cleaned.slice(prefix.length).trim();
     }
     return cleaned || name;
+}
+
+/**
+ * Stage names get the same page-title trim; the import residue
+ * "بعد اللقطة" (matches recorded after the source snapshot) is shown
+ * with clean wording instead of extractor jargon.
+ */
+export function cleanStageName(name: string): string {
+    if (name.trim() === "بعد اللقطة") return "مباريات لاحقة";
+    return cleanCompetitionName(name);
 }
 
 const ARABIC_MONTHS =
@@ -778,7 +804,7 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         stages: structure.stages.map((stage) => ({
             id: stage.id,
             seasonId: stage.seasonId,
-            name: stage.name,
+            name: cleanStageName(stage.name),
             type: stage.type,
             order: stage.order,
             scoringRules: stage.scoringRules,

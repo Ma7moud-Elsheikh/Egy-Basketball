@@ -1,4 +1,7 @@
+"use client";
+
 import { Kaushan_Script } from "next/font/google";
+import { useEffect, useRef } from "react";
 
 // Handwritten brush font, used only for this slogan.
 const script = Kaushan_Script({ subsets: ["latin"], weight: "400", display: "swap" });
@@ -11,8 +14,33 @@ type HeroSloganProps = {
 // attached to the end of the first word, and an orange swoosh under the text.
 // The crown and the swoosh are drawn as SVG. Keep the lines in sync with `siteConfig.heroSlogan`.
 export function HeroSlogan({ className = "" }: HeroSloganProps) {
+    // Replay the crown/swoosh animation on EVERY page load and every
+    // return to the home page, not just the first mount: restarting the
+    // CSS animations through the Web Animations API covers client-side
+    // returns, and the pageshow listener covers back/forward-cache
+    // restores, where React does not remount at all.
+    const rootRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const replay = () => {
+            rootRef.current
+                ?.querySelectorAll(".hero-crown, .hero-swoosh path")
+                .forEach((element) => {
+                    element.getAnimations().forEach((animation) => {
+                        animation.cancel();
+                        animation.play();
+                    });
+                });
+        };
+        replay();
+        const onPageShow = (event: PageTransitionEvent) => {
+            if (event.persisted) replay();
+        };
+        window.addEventListener("pageshow", onPageShow);
+        return () => window.removeEventListener("pageshow", onPageShow);
+    }, []);
+
     return (
-        <div dir="ltr" lang="en" className={`relative w-fit -rotate-6 text-white ${className}`}>
+        <div ref={rootRef} dir="ltr" lang="en" className={`relative w-fit -rotate-6 text-white ${className}`}>
             <p
                 className={`${script.className} text-3xl leading-[1.05] drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:text-4xl lg:text-5xl`}
             >

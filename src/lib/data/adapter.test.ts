@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
     adaptImportedData,
     cleanCompetitionName,
+    cleanStageName,
     withUniqueTeamSlugs,
     type ImportedRaw,
 } from "./adapter";
@@ -29,6 +30,18 @@ describe("imported adapter presentation fixes", () => {
             cleanCompetitionName("ترتيب مجموعات بطولة إفريقيا للأندية لكرة السلة سيدات 2026"),
         ).toBe("بطولة إفريقيا للأندية لكرة السلة سيدات 2026");
         expect(cleanCompetitionName("الدرجة الأولى رجال")).toBe("الدرجة الأولى رجال");
+        // Article titles glued onto competition names (2026-12-22 review):
+        // the filter/list shows the competition, not the article title.
+        expect(cleanCompetitionName("نتائج وترتيب بطولة القاهرة ناشئين تحت 16 سنة")).toBe(
+            "بطولة القاهرة ناشئين تحت 16 سنة",
+        );
+        expect(
+            cleanCompetitionName(
+                "جدول ترتيب نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026 والنتائج الكاملة",
+            ),
+        ).toBe("نهائيات منطقة القاهرة لكرة السلة تحت 14 سنة 2026");
+        expect(cleanStageName("بعد اللقطة")).toBe("مباريات لاحقة");
+        expect(cleanStageName("الدور الأول")).toBe("الدور الأول");
     });
 
     it("makes repeated team slugs unique by falling back to the team id", () => {

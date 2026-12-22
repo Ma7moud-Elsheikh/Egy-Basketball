@@ -36,7 +36,7 @@ export function MatchInfo({ match }: { match: MatchView }) {
                 <Row label="التاريخ">{formatFullDate(match.startsAt)}</Row>
                 <Row label="الوقت">
                     {match.startsAtIsDateOnly
-                        ? "غير محدد"
+                        ? "يُعلن لاحقًا"
                         : formatMatchTime(match.startsAt)}
                 </Row>
                 <Row label="الملعب">
@@ -48,7 +48,7 @@ export function MatchInfo({ match }: { match: MatchView }) {
                             {match.venue.name}
                         </Link>
                     ) : (
-                        (match.venueName ?? "غير محدد")
+                        (match.venueName ?? "يُعلن لاحقًا")
                     )}
                 </Row>
                 {match.sourceUrl ? (

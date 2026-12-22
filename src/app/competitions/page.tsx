@@ -4,6 +4,8 @@ import {
     CompetitionsSkeleton,
     CompetitionsView,
 } from "@/components/competitions/competitions-view";
+import { artworkForSeed } from "@/components/ui/entity-artwork";
+import { PageBanner } from "@/components/ui/page-banner";
 import type { SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
@@ -21,10 +23,11 @@ export default function CompetitionsPage({
 }) {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <h1 className="font-display text-4xl sm:text-5xl">البطولات</h1>
-            <p className="mt-2 text-ink-muted">
-                تصفح كل البطولات، وادخل على أي بطولة لمتابعة الترتيب والمباريات والفرق.
-            </p>
+            <PageBanner
+                image={artworkForSeed("competitions")}
+                title="البطولات"
+                description="تصفح كل البطولات، وادخل على أي بطولة لمتابعة الترتيب والمباريات والفرق."
+            />
 
             <Suspense fallback={<CompetitionsSkeleton />}>
                 <CompetitionsView searchParams={searchParams} />

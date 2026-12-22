@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { coachRoleLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { CoachView } from "@/types";
@@ -21,6 +22,7 @@ export function CoachList({ coaches, showTeam = false }: CoachListProps) {
                             href={routes.coach(coach.personId)}
                             className="flex min-h-14 items-center gap-4 px-5 py-3 transition-colors hover:bg-white/5"
                         >
+                            <TeamLogo team={{ name: coach.fullName }} className="size-10" />
                             <span className="min-w-0 flex-1">
                                 <span className="block truncate font-medium">{coach.fullName}</span>
                                 {showTeam ? (

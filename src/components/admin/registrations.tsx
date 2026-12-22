@@ -42,7 +42,7 @@ function downloadCsv(filename: string, csv: string) {
 
 function Badge({ children, tone = "muted" }: { children: React.ReactNode; tone?: "muted" | "warn" | "brand" | "ok" }) {
     const tones = {
-        muted: "border-white/15 text-ink-muted",
+        muted: "border-white/15 text-ink-soft",
         warn: "border-amber/50 bg-amber/10 text-amber",
         brand: "border-brand/50 bg-brand/10 text-brand",
         ok: "border-emerald-400/40 bg-emerald-400/10 text-emerald-300",
@@ -58,7 +58,7 @@ function Field({ label, value }: { label: string; value?: string | number }) {
     if (value === undefined || value === "") return null;
     return (
         <p className="text-sm text-ink-soft">
-            <span className="text-ink-muted">{label}: </span>
+            <span className="text-ink-soft">{label}: </span>
             <span className="break-words font-medium text-ink">{value}</span>
         </p>
     );
@@ -101,7 +101,7 @@ export function RegistrationsScreen() {
     const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
     const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
 
-    if (!state) return <p className="text-ink-muted">جارٍ التحميل…</p>;
+    if (!state) return <p className="text-ink-soft">جارٍ التحميل…</p>;
 
     const areas = countBy(academy, (r) => r.area);
     const levels = countBy(academy, (r) => r.level);
@@ -222,7 +222,7 @@ export function RegistrationsScreen() {
                         <Button variant="ghost" onClick={() => downloadCsv("academy-requests.csv", academyToCsv(filtered))}>تنزيل CSV</Button>
                     </div>
 
-                    <p className="text-sm text-ink-muted">ظاهر {filtered.length} من إجمالي {academy.length} طلب</p>
+                    <p className="text-sm text-ink-soft">ظاهر {filtered.length} من إجمالي {academy.length} طلب</p>
 
                     <ul className="grid gap-4 lg:grid-cols-2">
                         {pageItems.map((r) => (
@@ -262,11 +262,11 @@ export function RegistrationsScreen() {
                             </li>
                         ))}
                     </ul>
-                    {filtered.length === 0 ? <p className="text-ink-muted">مفيش طلبات مطابقة للفلاتر دي.</p> : null}
+                    {filtered.length === 0 ? <p className="text-ink-soft">مفيش طلبات مطابقة للفلاتر دي.</p> : null}
                     {pageCount > 1 ? (
                         <div className="flex items-center gap-3">
                             <Button variant="ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>السابق</Button>
-                            <span className="text-sm text-ink-muted">صفحة {page} من {pageCount}</span>
+                            <span className="text-sm text-ink-soft">صفحة {page} من {pageCount}</span>
                             <Button variant="ghost" disabled={page >= pageCount} onClick={() => setPage(page + 1)}>التالي</Button>
                         </div>
                     ) : null}
@@ -316,7 +316,7 @@ export function RegistrationsScreen() {
                                     <Card variant="solid" className="p-4">
                                         <p className="font-bold">{a.place}</p>
                                         <p className="mt-1 text-sm text-ink-soft">{a.day} — {a.date}</p>
-                                        <p className="mt-2 text-sm"><span className="text-emerald-300">جاي: {a.coming}</span> · <span className="text-ink-muted">مش جاي: {a.notComing}</span></p>
+                                        <p className="mt-2 text-sm"><span className="text-emerald-300">جاي: {a.coming}</span> · <span className="text-ink-soft">مش جاي: {a.notComing}</span></p>
                                     </Card>
                                 </li>
                             ))}
@@ -370,13 +370,13 @@ export function RegistrationsScreen() {
 
                     <div>
                         <h2 className="text-xl font-bold">تعديلات مستنية موافقة ({state.pendingEdits.length})</h2>
-                        <p className="mt-1 text-sm text-ink-muted">مفيش تغيير بيتنفذ قبل الموافقة.</p>
+                        <p className="mt-1 text-sm text-ink-soft">مفيش تغيير بيتنفذ قبل الموافقة.</p>
                         <ul className="mt-3 flex flex-col gap-3">
                             {state.pendingEdits.map((e) => (
                                 <li key={e.id}>
                                     <Card variant="solid" className="flex flex-wrap items-center justify-between gap-3 p-4">
                                         <p className="break-words text-sm">
-                                            <span className="font-bold">{e.playerName}</span> — {e.field}: من «{e.oldValue}» إلى «{e.newValue}» <span className="text-ink-muted">({e.submittedAt})</span>
+                                            <span className="font-bold">{e.playerName}</span> — {e.field}: من «{e.oldValue}» إلى «{e.newValue}» <span className="text-ink-soft">({e.submittedAt})</span>
                                         </p>
                                         <span className="flex gap-2">
                                             <Button onClick={() => {
@@ -394,7 +394,7 @@ export function RegistrationsScreen() {
                                 </li>
                             ))}
                         </ul>
-                        {state.pendingEdits.length === 0 ? <p className="mt-2 text-ink-muted">مفيش تعديلات مستنية.</p> : null}
+                        {state.pendingEdits.length === 0 ? <p className="mt-2 text-ink-soft">مفيش تعديلات مستنية.</p> : null}
                     </div>
 
                     <div>
@@ -403,7 +403,7 @@ export function RegistrationsScreen() {
                             {state.editLog.map((log) => (
                                 <li key={log.id}>
                                     <Card variant="solid" className="flex flex-wrap items-center justify-between gap-3 p-4">
-                                        <p className="break-words text-sm"><span className="font-bold">{log.playerName}</span> — {log.description} <span className="text-ink-muted">({log.at})</span></p>
+                                        <p className="break-words text-sm"><span className="font-bold">{log.playerName}</span> — {log.description} <span className="text-ink-soft">({log.at})</span></p>
                                         {log.undoSnapshot ? (
                                             <Button variant="ghost" onClick={() => update({
                                                 ...state,
@@ -415,7 +415,7 @@ export function RegistrationsScreen() {
                                 </li>
                             ))}
                         </ul>
-                        {state.editLog.length === 0 ? <p className="mt-2 text-ink-muted">لسه مفيش تعديلات مسجلة.</p> : null}
+                        {state.editLog.length === 0 ? <p className="mt-2 text-ink-soft">لسه مفيش تعديلات مسجلة.</p> : null}
                     </div>
                 </section>
             ) : null}
@@ -423,20 +423,20 @@ export function RegistrationsScreen() {
             <section aria-label="جدول التسجيلات العام" className="flex flex-col gap-3">
                 <h2 className="text-xl font-bold">جدول التسجيلات العام ({state.general.length})</h2>
                 <div className="overflow-x-auto rounded-card border border-white/10">
-                    <table className="w-full min-w-[42rem] text-right text-sm">
-                        <thead className="bg-white/5 text-ink-muted">
+                    <table className="w-full min-w-[48rem] text-right text-sm">
+                        <thead className="bg-white/5 text-ink-soft">
                             <tr>{["التاريخ", "الاسم", "النوع", "المحافظة", "التواصل", "البريد", "النبذة"].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr>
                         </thead>
                         <tbody>
                             {state.general.map((g) => (
                                 <tr key={g.id} className="border-t border-white/10">
                                     <td className="px-4 py-3">{g.date}</td>
-                                    <td className="break-words px-4 py-3 font-medium">{g.name}</td>
+                                    <td className="min-w-44 break-words px-4 py-3 align-top font-medium">{g.name}</td>
                                     <td className="px-4 py-3">{g.kind}</td>
                                     <td className="px-4 py-3">{g.governorate}</td>
                                     <td className="px-4 py-3" dir="ltr">{g.contact}</td>
                                     <td className="break-words px-4 py-3" dir="ltr">{g.email}</td>
-                                    <td className="break-words px-4 py-3 text-ink-soft">{g.bio}</td>
+                                    <td className="min-w-56 break-words px-4 py-3 align-top text-ink-soft">{g.bio}</td>
                                 </tr>
                             ))}
                         </tbody>

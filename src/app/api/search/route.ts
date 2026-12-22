@@ -22,7 +22,16 @@ export async function GET(request: Request) {
             (club): SearchSuggestion => ({
                 kind: "club",
                 label: club.name,
-                hint: `نادي · ${club.teams.length} فريق`,
+                // Place/branch in the hint: same-named club records must
+                // not read as identical duplicate rows.
+                hint: [
+                    "نادي",
+                    club.nameEn,
+                    club.regionLabel ?? club.governorate?.name,
+                    `${club.teams.length} فريق`,
+                ]
+                    .filter(Boolean)
+                    .join(" · "),
                 href: routes.club(club.slug),
             }),
         ),
@@ -30,7 +39,8 @@ export async function GET(request: Request) {
             (team): SearchSuggestion => ({
                 kind: "team",
                 label: team.name,
-                hint: team.club ? `فريق · ${team.club.name}` : "فريق",
+                // Competition context distinguishes same-named squads.
+                hint: team.contextLabel ? `فريق · ${team.contextLabel}` : "فريق",
                 href: routes.team(team.slug),
             }),
         ),

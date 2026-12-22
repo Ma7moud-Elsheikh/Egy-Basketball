@@ -54,7 +54,7 @@ export async function TodayMatches() {
                                     match.homeScore !== null && match.awayScore !== null
                                         ? `${match.homeScore} - ${match.awayScore}`
                                         : match.startsAtIsDateOnly
-                                          ? "الوقت غير محدد"
+                                          ? "الوقت يُعلن لاحقًا"
                                           : formatMatchTime(match.startsAt),
                             })),
                         }}

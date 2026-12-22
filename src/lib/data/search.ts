@@ -1,5 +1,6 @@
 import { normalizeSearchText } from "@/lib/text";
 import type { SearchResults } from "@/types";
+import { dedupeByKey, dedupeClubs, dedupeTeams } from "./dedupe";
 import { getClubs, getCoaches, getPlayers, getTeams } from "./teams";
 import { getCompetitions } from "./competitions";
 import { getMatches } from "./matches";
@@ -29,69 +30,42 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
     const page = { limit: limitPerType };
     const filters = { query: trimmed };
 
+    // Clubs, teams, competitions and news repeat in the source, so fetch a
+    // wider ranked page for them and de-duplicate for display below BEFORE
+    // cutting to the per-type limit; otherwise duplicates fill the slots.
+    const widePage = { limit: 100 };
     const [clubs, teams, competitions, players, coaches, venues, matches, news] = await Promise.all([
-        getClubs(filters, page),
-        // Imported teams repeat per competition (same club, many squads):
-        // fetch a wider ranked page and de-duplicate by name+context below.
-        getTeams(filters, { limit: 100 }),
-        getCompetitions(filters, limitPerType),
+        getClubs(filters, widePage),
+        getTeams(filters, widePage),
+        getCompetitions(filters, 100),
         getPlayers(filters, page),
         getCoaches(filters, page),
         getVenues(filters, page),
         getMatches(filters, page),
-        getNews(filters, page),
+        getNews(filters, widePage),
     ]);
 
-    // Same-named teams are different squads (per competition/category), so
-    // they are told apart by their context label instead of collapsed into
-    // one unexplained card. Only true name+context duplicates are dropped.
-    const seenTeamKeys = new Set<string>();
-    const uniqueTeams = teams.items.filter((team) => {
-        const key = `${normalizeSearchText(team.name)}|${normalizeSearchText(team.contextLabel ?? "")}`;
-        if (seenTeamKeys.has(key)) return false;
-        seenTeamKeys.add(key);
-        return true;
-    });
-
-    // Exact name+place duplicates (same record imported twice) are shown
-    // once. Same-named clubs in different places stay, told apart by their
-    // location label; merging identities is a client decision, not ours.
-    const seenClubKeys = new Set<string>();
-    const uniqueClubs = clubs.items.filter((club) => {
-        const key = [
-            normalizeSearchText(club.name),
-            normalizeSearchText(club.city ?? ""),
-            normalizeSearchText(club.governorate?.name ?? ""),
-            normalizeSearchText(club.regionLabel ?? ""),
-        ].join("|");
-        if (seenClubKeys.has(key)) return false;
-        seenClubKeys.add(key);
-        return true;
-    });
-    const seenCompetitionKeys = new Set<string>();
-    const uniqueCompetitions = competitions.filter((competition) => {
-        const key = `${normalizeSearchText(competition.name)}|${normalizeSearchText(competition.scope ?? "")}`;
-        if (seenCompetitionKeys.has(key)) return false;
-        seenCompetitionKeys.add(key);
-        return true;
-    });
-    const seenNewsKeys = new Set<string>();
-    const uniqueNews = news.items.filter((item) => {
-        const key = normalizeSearchText(item.title);
-        if (seenNewsKeys.has(key)) return false;
-        seenNewsKeys.add(key);
-        return true;
-    });
+    // Display de-duplication only (see dedupe.ts for the limits): cards
+    // that would render indistinguishable are shown once, while same-named
+    // records told apart by place, branch or competition context stay.
+    const uniqueTeams = dedupeTeams(teams.items);
+    const uniqueClubs = dedupeClubs(clubs.items);
+    const uniqueCompetitions = dedupeByKey(
+        competitions,
+        (competition) =>
+            `${normalizeSearchText(competition.name)}|${normalizeSearchText(competition.scope ?? "")}`,
+    );
+    const uniqueNews = dedupeByKey(news.items, (item) => normalizeSearchText(item.title));
 
     return {
         query: trimmed,
-        clubs: uniqueClubs,
+        clubs: uniqueClubs.slice(0, limitPerType),
         teams: uniqueTeams.slice(0, limitPerType),
-        competitions: uniqueCompetitions,
+        competitions: uniqueCompetitions.slice(0, limitPerType),
         players: players.items,
         coaches: coaches.items,
         venues: venues.items,
         matches: matches.items,
-        news: uniqueNews,
+        news: uniqueNews.slice(0, limitPerType),
     };
 }

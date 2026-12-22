@@ -111,7 +111,10 @@ export default function ContactPage() {
                                             <span className="block text-sm text-ink-muted">
                                                 {method.label}
                                             </span>
-                                            <span dir="ltr" className="block break-all text-right font-bold">
+                                            <span
+                                                dir="ltr"
+                                                className="block whitespace-nowrap text-right text-sm font-bold tracking-tight sm:text-base"
+                                            >
                                                 {method.value}
                                             </span>
                                             {isExternal ? (

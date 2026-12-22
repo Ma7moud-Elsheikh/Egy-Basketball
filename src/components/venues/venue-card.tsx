@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PinIcon } from "@/components/ui/icons";
+import { EntityArtwork } from "@/components/ui/entity-artwork";
 import { routes } from "@/lib/routes";
 import type { VenueView } from "@/types";
 
@@ -12,12 +12,7 @@ export function VenueCard({ venue }: { venue: VenueView }) {
             href={routes.venue(venue.slug)}
             className="surface-solid rounded-card flex min-h-20 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
         >
-            <span
-                aria-hidden="true"
-                className="flex size-12 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
-            >
-                <PinIcon className="size-6" />
-            </span>
+            <EntityArtwork seed={venue.name} className="h-14 w-20 shrink-0" />
             <span className="min-w-0">
                 <span className="block truncate font-bold">{venue.name}</span>
                 <span className="block truncate text-sm text-ink-muted">{venue.address}</span>

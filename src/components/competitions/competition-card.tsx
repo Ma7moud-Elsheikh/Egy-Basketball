@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Card } from "@/components/ui/card";
-import { ArrowLeftIcon, TrophyIcon } from "@/components/ui/icons";
+import { ArrowLeftIcon } from "@/components/ui/icons";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
@@ -34,16 +34,8 @@ export function CompetitionCard({ details }: { details: CompetitionDetails }) {
             </Link>
 
             <div className="flex items-start gap-4">
-                {competition.logoUrl ? (
-                    <TeamLogo team={competition} className="size-14" />
-                ) : (
-                    <span
-                        aria-hidden="true"
-                        className="flex size-14 shrink-0 items-center justify-center rounded-full bg-brand/15 text-brand"
-                    >
-                        <TrophyIcon className="size-7" />
-                    </span>
-                )}
+                {/* Real logo, or a branded initials badge when none exists */}
+                <TeamLogo team={competition} className="size-14" />
                 <h3 className="min-w-0 flex-1 text-lg font-bold leading-snug">{competition.name}</h3>
                 <ArrowLeftIcon className="size-5 shrink-0 text-ink-muted" />
             </div>

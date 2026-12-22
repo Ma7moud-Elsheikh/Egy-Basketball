@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { artworkForSeed, EntityArtwork } from "@/components/ui/entity-artwork";
+import { PageBanner } from "@/components/ui/page-banner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
@@ -36,10 +38,11 @@ const gateways = [
 export default function HistoryPage() {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <h1 className="font-display text-4xl sm:text-5xl">التاريخ والأساطير</h1>
-            <p className="mt-2 max-w-3xl leading-8 text-ink-muted">
-                قصص كرة السلة المصرية وأساطيرها، تُنشر هنا موثقة من مصادرها فقط.
-            </p>
+            <PageBanner
+                image={artworkForSeed("history")}
+                title="التاريخ والأساطير"
+                description="قصص كرة السلة المصرية وأساطيرها، تُنشر هنا موثقة من مصادرها فقط."
+            />
 
             <EmptyState
                 className="mt-10"
@@ -50,6 +53,7 @@ export default function HistoryPage() {
             <div className="mt-8 grid gap-4 md:grid-cols-3">
                 {gateways.map((gateway) => (
                     <Card key={gateway.href} variant="solid" className="flex flex-col p-6">
+                        <EntityArtwork seed={gateway.title} label={gateway.title} className="mb-4 h-28 w-full" />
                         <h2 className="font-display text-2xl">{gateway.title}</h2>
                         <p className="mt-2 flex-1 leading-8 text-ink-soft">{gateway.description}</p>
                         <div className="mt-4">

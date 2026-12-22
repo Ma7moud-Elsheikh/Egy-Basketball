@@ -1,4 +1,6 @@
+import { normalizeSearchText } from "@/lib/text";
 import type { NewsCategory, NewsFilters, NewsView, Page, PageParams } from "@/types";
+import { dedupeByKey } from "./dedupe";
 import { paginate } from "./paginate";
 import { scoreQuery } from "./query";
 import { buildNewsView, loadNews, newsCategories } from "./store";
@@ -36,7 +38,13 @@ export async function getNews(
                 Date.parse(b.article.publishedAt) - Date.parse(a.article.publishedAt),
         );
     }
-    const items = scored.map((entry) => entry.article);
+    // A duplicated article (same title imported twice) is shown once;
+    // both records keep their own page by slug. Newest copy wins because
+    // the list is already newest-first / relevance-ranked here.
+    const items = dedupeByKey(
+        scored.map((entry) => entry.article),
+        (article) => normalizeSearchText(article.title),
+    );
 
     const result = paginate(items, page);
     return { items: result.items.map(buildNewsView), nextCursor: result.nextCursor };

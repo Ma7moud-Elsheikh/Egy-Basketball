@@ -18,6 +18,7 @@ import {
     UsersIcon,
 } from "@/components/ui/icons";
 import { ErrorState, LoadingState } from "@/components/ui/states";
+import { activeNavHref } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { useAdmin } from "./admin-provider";
 
@@ -35,12 +36,6 @@ const NAV_ITEMS = [
     { href: "/admin/tools", label: "التصويت والمشاركة", icon: ShareIcon },
 ] as const;
 
-function isActive(pathname: string, href: string): boolean {
-    return href === "/admin"
-        ? pathname === "/admin"
-        : pathname === href || pathname.startsWith(`${href}/`);
-}
-
 function LocalModeBadge() {
     return (
         <div className="rounded-card border border-amber/40 bg-amber/10 px-4 py-3">
@@ -55,21 +50,24 @@ function LocalModeBadge() {
 
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
     const pathname = usePathname() ?? "/admin";
+    // Exactly one section is highlighted (longest match wins), so two
+    // sidebar items can never look active at the same time.
+    const activeHref = activeNavHref(pathname, NAV_ITEMS);
     return (
         <nav aria-label="أقسام الداشبورد" className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
-                const active = isActive(pathname, item.href);
+                const active = item.href === activeHref;
                 return (
                     <Link
                         key={item.href}
                         href={item.href}
                         onClick={onNavigate}
                         aria-current={active ? "page" : undefined}
-                        className={`flex min-h-11 items-center gap-3 rounded-chip px-3 font-medium transition-colors ${
+                        className={`flex min-h-11 items-center gap-3 rounded-chip border-s-4 px-3 font-medium transition-colors ${
                             active
-                                ? "bg-brand font-bold text-navy-900"
-                                : "text-ink-soft hover:bg-white/10 hover:text-ink"
+                                ? "border-brand bg-brand font-bold text-navy-900"
+                                : "border-transparent text-ink-soft hover:text-ink"
                         }`}
                     >
                         <Icon className="size-5 shrink-0" />
@@ -102,7 +100,7 @@ function Brand() {
                 >
                     EGY <span className="text-brand">BASKETBALL</span>
                 </span>
-                <span className="block text-sm text-ink-muted">
+                <span className="block text-sm text-ink-soft">
                     داشبورد الإدارة
                 </span>
             </span>
@@ -133,7 +131,7 @@ function LogoutButton({ className = "" }: { className?: string }) {
             type="button"
             onClick={logout}
             disabled={loggingOut}
-            className={`inline-flex min-h-11 items-center rounded-chip px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-white/10 hover:text-ink disabled:opacity-50 ${className}`}
+            className={`inline-flex min-h-11 items-center rounded-chip px-3 text-sm font-medium text-ink-soft transition-colors hover:bg-white/10 hover:text-ink disabled:opacity-50 ${className}`}
         >
             {loggingOut ? "جارٍ الخروج..." : "تسجيل الخروج"}
         </button>
@@ -156,7 +154,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                 <div className="mt-auto flex flex-col items-start gap-1">
                     <Link
                         href="/"
-                        className="inline-flex min-h-11 items-center rounded-chip px-3 text-sm font-medium text-ink-muted transition-colors hover:bg-white/10 hover:text-ink"
+                        className="inline-flex min-h-11 items-center rounded-chip px-3 text-sm font-medium text-ink-soft transition-colors hover:bg-white/10 hover:text-ink"
                     >
                         العودة للموقع العام
                     </Link>
@@ -196,7 +194,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                             <div className="mt-3 flex flex-wrap items-center gap-1">
                                 <Link
                                     href="/"
-                                    className="inline-flex min-h-11 items-center rounded-chip px-3 text-sm font-medium text-ink-muted hover:bg-white/10 hover:text-ink"
+                                    className="inline-flex min-h-11 items-center rounded-chip px-3 text-sm font-medium text-ink-soft hover:bg-white/10 hover:text-ink"
                                 >
                                     العودة للموقع العام
                                 </Link>

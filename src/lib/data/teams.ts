@@ -16,6 +16,7 @@ import type {
     TeamParticipationView,
     TeamView,
 } from "@/types";
+import { dedupeClubs, dedupeTeams } from "./dedupe";
 import { paginate } from "./paginate";
 import { byScoreThenName, compareNames, includesQuery, scoreQuery } from "./query";
 import {
@@ -107,8 +108,11 @@ export async function getTeams(
         const items = [...candidates].sort(
             (a, b) => compareNames(a.name, b.name) || compareNames(a.id, b.id),
         );
-        const result = paginate(items, page);
-        return { items: result.items.map(buildTeamView), nextCursor: result.nextCursor };
+        // Display de-duplication before pagination (see dedupe.ts): cards
+        // that would render identically are shown once; the records and
+        // their pages stay untouched.
+        const result = paginate(dedupeTeams(items.map(buildTeamView)), page);
+        return { items: result.items, nextCursor: result.nextCursor };
     }
 
     // Ranked search: exact/prefix name matches first; the competition
@@ -135,8 +139,9 @@ export async function getTeams(
                 compareNames(a.team.contextLabel ?? "", b.team.contextLabel ?? ""),
         );
 
-    const result = paginate(scored, page);
-    return { items: result.items.map((entry) => entry.team), nextCursor: result.nextCursor };
+    const ranked = dedupeTeams(scored.map((entry) => entry.team));
+    const result = paginate(ranked, page);
+    return { items: result.items, nextCursor: result.nextCursor };
 }
 
 export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
@@ -264,8 +269,9 @@ export async function getGovernorates() {
 /**
  * Lists clubs with their governorate and all their teams, sorted by name.
  * Paginated: the imported dataset has 444 clubs, so list pages must page.
- * Clubs are never merged here — the 55 identity-merge candidates documented
- * in docs/migration stay separate records until a human decides.
+ * Clubs are never merged here — the identity-merge candidates documented
+ * in docs/migration stay separate records until a human decides. Only
+ * cards that would render indistinguishable are shown once (dedupe.ts).
  */
 export async function getClubs(
     filters: ClubFilters = {},
@@ -299,7 +305,7 @@ export async function getClubs(
         )
         .map((entry) => entry.club);
 
-    return paginate(items, page);
+    return paginate(dedupeClubs(items), page);
 }
 
 export async function getClubBySlug(slug: string): Promise<ClubView | null> {

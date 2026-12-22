@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { artworkForSeed, EntityArtwork } from "@/components/ui/entity-artwork";
+import { PageBanner } from "@/components/ui/page-banner";
 import { Card } from "@/components/ui/card";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
@@ -54,14 +56,16 @@ const topics = [
 export default function LearnPage() {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <h1 className="font-display text-4xl sm:text-5xl">تعلّم كرة السلة</h1>
-            <p className="mt-2 max-w-3xl leading-8 text-ink-muted">
-                أساسيات ومهارات وقوانين وسلامة، للمبتدئين وللعائدين إلى الملعب بعد انقطاع.
-            </p>
+            <PageBanner
+                image={artworkForSeed("learn")}
+                title="تعلّم كرة السلة"
+                description="أساسيات ومهارات وقوانين وسلامة، للمبتدئين وللعائدين إلى الملعب بعد انقطاع."
+            />
 
             <div className="mt-8 grid gap-4 md:grid-cols-2">
                 {topics.map((topic) => (
                     <Card key={topic.title} variant="solid" className="p-6">
+                        <EntityArtwork seed={topic.title} label={topic.title} className="mb-4 h-28 w-full" />
                         <h2 className="font-display text-2xl">{topic.title}</h2>
                         <ul className="mt-4 flex flex-col gap-3 leading-8 text-ink-soft">
                             {topic.points.map((point) => (

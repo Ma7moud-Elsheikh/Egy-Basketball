@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
     ArrowLeftIcon,
     BasketballIcon,
@@ -7,9 +8,9 @@ import {
     UserIcon,
     UsersIcon,
 } from "@/components/ui/icons";
+import { EntityArtwork } from "@/components/ui/entity-artwork";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { routes } from "@/lib/routes";
-import Link from "next/link";
 
 // Community services mirrored from the client's home page banners:
 // academy training, return to basket, directory/venue registration,
@@ -68,16 +69,15 @@ export function ServicesSection() {
                                 aria-hidden="true"
                                 className="absolute inset-x-0 top-0 h-1 origin-right scale-x-0 bg-[linear-gradient(to_left,#f26a1b,#ffb347)] transition-transform duration-300 group-hover:scale-x-100"
                             />
+                            <EntityArtwork seed={title} label={title} className="h-28 w-full" />
                             <span className="flex items-center justify-between">
                                 <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/15 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
                                     <Icon className="size-6" />
                                 </span>
                                 <ArrowLeftIcon className="size-5 text-ink-muted transition-all duration-300 group-hover:-translate-x-1 group-hover:text-brand" />
                             </span>
-                            <span className="wrap-break-word text-lg font-bold leading-snug">
-                                {title}
-                            </span>
-                            <span className="wrap-break-word text-sm leading-7 text-ink-muted">
+                            <span className="break-words text-lg font-bold leading-snug">{title}</span>
+                            <span className="break-words text-sm leading-7 text-ink-muted">
                                 {description}
                             </span>
                         </Link>

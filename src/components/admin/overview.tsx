@@ -10,6 +10,7 @@ import { matchStatusLabels } from "@/lib/labels";
 import type { ActivityEntry } from "@/lib/admin/types";
 import { VisitorCounter } from "@/components/layout/visitor-counter";
 import { useAdmin } from "./admin-provider";
+import { DashboardCharts } from "./charts";
 import { ConfirmDialog, PageHeader } from "./ui";
 
 // Overview: dataset counts, latest local activity and the reset action.
@@ -181,6 +182,8 @@ export function OverviewScreen() {
                     </span>
                 </p>
             </section>
+
+            <DashboardCharts dataset={dataset} />
 
             <section aria-label="آخر النشاط المحلي">
                 <h2 className="font-display text-2xl">آخر النشاط المحلي</h2>
