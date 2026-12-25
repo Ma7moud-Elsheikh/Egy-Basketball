@@ -4,7 +4,9 @@ import {
     ADMIN_SESSION_COOKIE,
     adminRateLimitMessage,
     authorizeAdminRequest,
+    ADMIN_REMEMBER_TTL_MS,
     createAdminSessionToken,
+    readAdminSessionPayload,
     createLoginRateLimiter,
     getAdminAuthConfig,
     getClientIp,
@@ -269,5 +271,20 @@ describe("request helpers", () => {
         expect(isSameOriginRequest(new Headers({ host: "example.com", origin: "not a url" }))).toBe(
             false,
         );
+    });
+});
+
+describe("remember this device (sliding 3-day inactivity)", () => {
+    it("remember token lives 3 days and reports remember=true", () => {
+        const token = createAdminSessionToken(TEST_SECRET, NOW, ADMIN_REMEMBER_TTL_MS, true);
+        const payload = readAdminSessionPayload(token, TEST_SECRET, NOW + 2 * 24 * 3600_000);
+        expect(payload?.remember).toBe(true);
+        expect(payload?.exp).toBe(NOW + ADMIN_REMEMBER_TTL_MS);
+    });
+    it("expires after 3 days without renewal, plain session is not remembered", () => {
+        const token = createAdminSessionToken(TEST_SECRET, NOW, ADMIN_REMEMBER_TTL_MS, true);
+        expect(readAdminSessionPayload(token, TEST_SECRET, NOW + ADMIN_REMEMBER_TTL_MS + 1)).toBeNull();
+        const plain = createAdminSessionToken(TEST_SECRET, NOW);
+        expect(readAdminSessionPayload(plain, TEST_SECRET, NOW)?.remember).toBe(false);
     });
 });

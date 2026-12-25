@@ -84,3 +84,16 @@
 الخطوة الجاية المخططة: حسابات حقيقية وصلاحيات بـ**Auth.js +
 Postgres**، مع نقل التعديلات لقاعدة بيانات، وساعتها تتشال بوابة
 كلمة المرور الواحدة دي.
+
+## Remember this device + image uploads (2026-12-25)
+
+- Login checkbox «حفظ تسجيل هذا الجهاز»: signed httpOnly cookie with a
+  sliding 3-day inactivity window; every dashboard visit re-issues it
+  (proxy), so daily use never expires and 3 days away asks again.
+  Password is never stored. Without the checkbox: 12-hour session.
+- Dashboard image upload (news/clubs/teams/competitions, zone/service
+  banners): validated type/size, downscaled in-browser, stored as a
+  data URL on this device (demo storage). It shows in the dashboard and
+  on this device's public pages; global publishing needs the planned
+  backend + object storage. No women/girls images — uploader's duty,
+  warned in the UI.

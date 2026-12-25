@@ -16,6 +16,13 @@ export const ADMIN_SESSION_COOKIE = "egy_admin_session";
 /** Session lifetime: 12 hours, then the admin signs in again. */
 export const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
+/**
+ * "Remember this device": sliding inactivity window of 3 days. Every
+ * dashboard visit re-issues the signed cookie (proxy), so daily use
+ * never expires; 3 days without opening the dashboard asks again.
+ */
+export const ADMIN_REMEMBER_TTL_MS = 3 * 24 * 60 * 60 * 1000;
+
 const MIN_PASSWORD_LENGTH = 8;
 const MIN_SECRET_LENGTH = 16;
 
@@ -63,7 +70,7 @@ export function verifyAdminPassword(candidate: string, expected: string): boolea
 // Session token: base64url(JSON payload) + "." + base64url(HMAC-SHA256)
 // ---------------------------------------------------------------------------
 
-type SessionPayload = { v: 1; iat: number; exp: number; jti: string };
+type SessionPayload = { v: 1; iat: number; exp: number; jti: string; remember?: boolean };
 
 function sign(payloadPart: string, secret: string): string {
     return createHmac("sha256", secret).update(payloadPart, "utf8").digest("base64url");
@@ -73,11 +80,13 @@ export function createAdminSessionToken(
     secret: string,
     now: number = Date.now(),
     ttlMs: number = ADMIN_SESSION_TTL_MS,
+    remember = false,
 ): string {
     const payload: SessionPayload = {
         v: 1,
         iat: now,
         exp: now + ttlMs,
+        ...(remember ? { remember: true } : {}),
         jti: randomBytes(16).toString("base64url"),
     };
     const payloadPart = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
@@ -111,6 +120,27 @@ export function verifyAdminSessionToken(
     // Reject expired tokens and tokens "issued" implausibly far in the
     // future (60s of clock skew is allowed).
     return exp > now && iat <= now + 60_000 && exp > iat;
+}
+
+/** Verified payload reader (signature + expiry), for sliding renewal. */
+export function readAdminSessionPayload(
+    token: string | null,
+    secret: string,
+    now: number = Date.now(),
+): { iat: number; exp: number; remember: boolean } | null {
+    if (!verifyAdminSessionToken(token, secret, now) || !token) return null;
+    try {
+        const payload = JSON.parse(
+            Buffer.from(token.split(".")[0], "base64url").toString("utf8"),
+        ) as Partial<SessionPayload>;
+        return {
+            iat: payload.iat as number,
+            exp: payload.exp as number,
+            remember: payload.remember === true,
+        };
+    } catch {
+        return null;
+    }
 }
 
 // ---------------------------------------------------------------------------

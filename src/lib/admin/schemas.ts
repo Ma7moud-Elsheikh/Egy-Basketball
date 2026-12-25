@@ -40,10 +40,23 @@ const slug = z
 const optionalUrl = z
     .union([
         z.literal(""),
-        z.url("أدخل رابطًا صحيحًا يبدأ بـ https://"),
+        z
+            .url("أدخل رابطًا صحيحًا يبدأ بـ https://")
+            .refine(
+                (value) => value.startsWith("https://") || value.startsWith("http://"),
+                "أدخل رابطًا صحيحًا يبدأ بـ https://",
+            ),
         // Local image paths from the delivered package (public/images/...),
         // seeded into logo/image fields; they are site-relative, not URLs.
         z.string().regex(/^\/images\/[\w./-]+$/, "أدخل رابطًا صحيحًا يبدأ بـ https://"),
+        // Device upload (demo): downscaled data URL stored on this device.
+        z
+            .string()
+            .max(2_500_000, "الصورة المرفوعة كبيرة جدًا.")
+            .regex(
+                /^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/,
+                "صورة مرفوعة غير صالحة.",
+            ),
     ])
     .nullable()
     .optional();

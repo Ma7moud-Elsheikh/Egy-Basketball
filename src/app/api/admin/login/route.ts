@@ -3,6 +3,7 @@ import {
     ADMIN_WRONG_PASSWORD_MESSAGE,
     adminLoginRateLimiter,
     adminRateLimitMessage,
+    ADMIN_REMEMBER_TTL_MS,
     createAdminSessionToken,
     getAdminAuthConfig,
     getClientIp,
@@ -41,7 +42,11 @@ export async function POST(request: Request) {
     } catch {
         return jsonError("طلب غير صالح.", 400);
     }
-    const { password, next } = (body ?? {}) as { password?: unknown; next?: unknown };
+    const { password, next, remember } = (body ?? {}) as {
+        password?: unknown;
+        next?: unknown;
+        remember?: unknown;
+    };
     if (typeof password !== "string" || password.length === 0 || password.length > 1024) {
         return jsonError(ADMIN_WRONG_PASSWORD_MESSAGE, 401);
     }
@@ -60,13 +65,24 @@ export async function POST(request: Request) {
     }
 
     adminLoginRateLimiter.recordSuccess(ip);
-    const token = createAdminSessionToken(config.secret);
+    const rememberDevice = remember === true;
+    const token = createAdminSessionToken(
+        config.secret,
+        Date.now(),
+        rememberDevice ? ADMIN_REMEMBER_TTL_MS : undefined,
+        rememberDevice,
+    );
     return Response.json(
         { ok: true, next: safeAdminNextPath(typeof next === "string" ? next : null) },
         {
             headers: {
                 "Cache-Control": "no-store",
-                "Set-Cookie": serializeAdminSessionCookie(token, { secure: isProduction() }),
+                "Set-Cookie": serializeAdminSessionCookie(token, {
+                    secure: isProduction(),
+                    ...(rememberDevice
+                        ? { maxAgeSeconds: Math.floor(ADMIN_REMEMBER_TTL_MS / 1000) }
+                        : {}),
+                }),
             },
         },
     );

@@ -10,6 +10,7 @@ import {
     type Resolver,
 } from "react-hook-form";
 import { Button } from "@/components/ui/button";
+import { ImageUploadField } from "./image-upload";
 import {
     competitionFormSchema,
     groupFormSchema,
@@ -393,13 +394,11 @@ export function CompetitionForm({
                     control={control}
                     name="logoUrl"
                     render={({ field }) => (
-                        <TextInput
-                            label="رابط الشعار (اختياري)"
+                        <ImageUploadField
+                            label="شعار البطولة — ارفع من جهازك أو رابط"
                             value={field.value}
-                            dir="ltr"
-                            type="url"
-                            error={errors.logoUrl?.message}
                             onChange={field.onChange}
+                            error={errors.logoUrl?.message}
                         />
                     )}
                 />

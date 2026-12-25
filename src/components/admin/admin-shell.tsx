@@ -14,6 +14,7 @@ import {
     NewspaperIcon,
     ShareIcon,
     ShieldIcon,
+    StarIcon,
     TrophyIcon,
     UsersIcon,
 } from "@/components/ui/icons";
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
     { href: "/admin/news", label: "الأخبار", icon: NewspaperIcon },
     { href: "/admin/registrations", label: "التسجيلات", icon: UsersIcon },
     { href: "/admin/tools", label: "التصويت والمشاركة", icon: ShareIcon },
+    { href: "/admin/banners", label: "بانرات المناطق والخدمات", icon: StarIcon },
 ] as const;
 
 function LocalModeBadge() {

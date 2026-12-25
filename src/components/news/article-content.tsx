@@ -77,7 +77,7 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                     text. Nothing is added beyond what the source published. */}
                 <section aria-labelledby="article-summary-title" className="mt-6">
                     <h2 id="article-summary-title" className="font-display text-xl">
-                        مختصر الخبر
+                        {paragraphs.length > 0 ? "تلخيص الخبر الكامل" : "مختصر الخبر"}
                     </h2>
                     <p className="mt-2 border-s-4 border-brand ps-4 text-lg leading-8">
                         {article.excerpt}
@@ -100,7 +100,7 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                         <p className="text-ink-muted">
                             {paragraphs.length === 0
                                 ? "هذا مختصر الخبر كما نشره المصدر. لقراءة النص الكامل بتفاصيله، تفضل بزيارة المصدر الأصلي:"
-                                : "المصدر الأصلي لهذا الخبر:"}
+                                : "هذا تلخيص كامل للخبر، وللنص الأصلي بتفاصيله تفضل بزيارة المصدر:"}
                             {article.sourceName ? (
                                 <span className="mt-1 block text-sm">
                                     المصدر: {article.sourceName}

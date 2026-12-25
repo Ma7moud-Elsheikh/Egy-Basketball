@@ -87,9 +87,9 @@ describe("imported dataset wiring", () => {
         expect(page.nextCursor).not.toBeNull();
     });
 
-    it("keeps news as excerpt plus original source link", async () => {
+    it("keeps news as full summary plus original source link", async () => {
         const [latest] = await data.getLatestNews(1);
-        expect(latest.body).toBeNull();
+        expect(latest.body).toBeTruthy();
         expect(latest.sourceUrl).toContain("egybasketball.com");
     });
 });

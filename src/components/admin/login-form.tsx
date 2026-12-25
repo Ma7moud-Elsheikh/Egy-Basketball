@@ -11,6 +11,7 @@ import { inputClasses } from "./ui";
 export function AdminLoginForm({ next }: { next: string }) {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [remember, setRemember] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
 
@@ -23,7 +24,7 @@ export function AdminLoginForm({ next }: { next: string }) {
             const response = await fetch("/api/admin/login", {
                 method: "POST",
                 headers: { "content-type": "application/json" },
-                body: JSON.stringify({ password, next }),
+                body: JSON.stringify({ password, next, remember }),
             });
             const payload: unknown = await response.json().catch(() => null);
             const record =
@@ -76,6 +77,22 @@ export function AdminLoginForm({ next }: { next: string }) {
                     </button>
                 </div>
             </div>
+
+            <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-muted">
+                <input
+                    type="checkbox"
+                    checked={remember}
+                    onChange={(event) => setRemember(event.target.checked)}
+                    className="mt-1 size-5 accent-brand"
+                />
+                <span>
+                    <span className="font-bold text-ink">حفظ تسجيل هذا الجهاز</span>
+                    <span className="block">
+                        لن نطلب كلمة السر على هذا الجهاز إلا بعد 3 أيام من عدم فتح
+                        الداشبورد، وكل فتح يجدد المدة.
+                    </span>
+                </span>
+            </label>
 
             {error ? (
                 <p

@@ -9,6 +9,7 @@ import {
     UsersIcon,
 } from "@/components/ui/icons";
 import { EntityArtwork } from "@/components/ui/entity-artwork";
+import { BannerOverride } from "@/components/ui/banner-override";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { routes } from "@/lib/routes";
 
@@ -75,12 +76,17 @@ export function ServicesSection() {
                                 aria-hidden="true"
                                 className="absolute inset-x-0 top-0 h-1 origin-right scale-x-0 bg-[linear-gradient(to_left,#f26a1b,#ffb347)] transition-transform duration-300 group-hover:scale-x-100"
                             />
-                            <EntityArtwork
-                                seed={title}
-                                src={image}
-                                label={title}
-                                className="h-36 w-full"
-                            />
+                            <BannerOverride
+                                overrideKey={`service:${title}`}
+                                className="h-36 w-full rounded-card"
+                            >
+                                <EntityArtwork
+                                    seed={title}
+                                    src={image}
+                                    label={title}
+                                    className="h-36 w-full"
+                                />
+                            </BannerOverride>
                             <span className="flex items-center justify-between">
                                 <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/15 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
                                     <Icon className="size-6" />

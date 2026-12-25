@@ -1,6 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import {
+    ADMIN_REMEMBER_TTL_MS,
     ADMIN_SESSION_COOKIE,
+    createAdminSessionToken,
+    isProduction,
+    readAdminSessionPayload,
+    serializeAdminSessionCookie,
     authorizeAdminRequest,
     getAdminAuthConfig,
     readCookie,
@@ -45,7 +50,33 @@ export function proxy(request: NextRequest) {
     }
 
     const verdict = authorizeAdminRequest(cookieHeader);
-    if (verdict.ok) return withNoStore(NextResponse.next());
+    if (verdict.ok) {
+        const response = withNoStore(NextResponse.next());
+        // Sliding renewal: a remembered device re-issues its signed
+        // cookie on every dashboard visit, so the 3-day window counts
+        // from the last opening, never from the original login.
+        const config = getAdminAuthConfig();
+        const token = readCookie(cookieHeader, ADMIN_SESSION_COOKIE);
+        const payload = config.configured
+            ? readAdminSessionPayload(token, config.secret)
+            : null;
+        if (config.configured && payload?.remember) {
+            const renewed = createAdminSessionToken(
+                config.secret,
+                Date.now(),
+                ADMIN_REMEMBER_TTL_MS,
+                true,
+            );
+            response.headers.set(
+                "Set-Cookie",
+                serializeAdminSessionCookie(renewed, {
+                    secure: isProduction(),
+                    maxAgeSeconds: Math.floor(ADMIN_REMEMBER_TTL_MS / 1000),
+                }),
+            );
+        }
+        return response;
+    }
 
     if (pathname.startsWith("/api/")) {
         return withNoStore(NextResponse.json({ error: verdict.error }, { status: verdict.status }));

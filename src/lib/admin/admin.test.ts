@@ -11,7 +11,7 @@ import {
     mergeDataset,
     resetOverlay,
 } from "./repository";
-import { matchFormSchema } from "./schemas";
+import { clubFormSchema, matchFormSchema } from "./schemas";
 import type { AdminDataset } from "./types";
 
 // Small hand-built fixture (not real data): three teams in one group.
@@ -416,5 +416,16 @@ describe("getAdminSeed", () => {
         );
         expect(seed.teams.length).toBeGreaterThan(0);
         expect(seed.matches.length).toBeGreaterThan(0);
+    });
+});
+
+describe("device image upload values", () => {
+    it("accepts a downscaled data-url logo and rejects junk", () => {
+        const base = { name: "نادي", slug: "club-x" };
+        expect(
+            clubFormSchema.safeParse({ ...base, logoUrl: "data:image/webp;base64,UklGRg==" })
+                .success,
+        ).toBe(true);
+        expect(clubFormSchema.safeParse({ ...base, logoUrl: "data:text/html;base64,PHNjcmlwdD4=" }).success).toBe(false);
     });
 });
