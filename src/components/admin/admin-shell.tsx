@@ -36,6 +36,7 @@ const NAV_ITEMS = [
     { href: "/admin/registrations", label: "التسجيلات", icon: UsersIcon },
     { href: "/admin/tools", label: "التصويت والمشاركة", icon: ShareIcon },
     { href: "/admin/banners", label: "بانرات المناطق والخدمات", icon: StarIcon },
+    { href: "/admin/stats", label: "الإحصائيات", icon: TrophyIcon },
 ] as const;
 
 function LocalModeBadge() {

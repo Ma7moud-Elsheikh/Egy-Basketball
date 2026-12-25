@@ -1,0 +1,15 @@
+import type { Metadata } from "next";
+import { StatsPageView } from "@/components/stats/stats-page-view";
+import { routes } from "@/lib/routes";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+    title: "إحصائيات نهائيات منطقة القاهرة — ناشئين تحت 14 (26/27)",
+    description:
+        "إحصائيات لاعبي نهائيات منطقة القاهرة تحت 14 ناشئين 2026/2027 — كل فريق في جدوله: نقاط، ريباوند، أسيست، كفاءة (EF) وترتيب اللاعبين داخل الفريق — من كشوف لجنة الإحصاء الرسمية.",
+    path: routes.u14CairoFinalsStats,
+});
+
+export default function U14CairoFinalsStatsPage() {
+    return <StatsPageView slug="u14-cairo-finals" />;
+}

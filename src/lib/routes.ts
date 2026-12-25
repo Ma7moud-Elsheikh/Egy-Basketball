@@ -37,6 +37,8 @@ export const routes = {
 
     search: "/search",
 
+    u14CairoFinalsStats: "/stats/u14-cairo-finals",
+
     opportunities: "/opportunities",
     postOpportunity: "/opportunities/post",
     learn: "/learn",

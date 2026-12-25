@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...(availability.hasCoaches ? [routes.coaches] : []),
         ...(availability.hasVenues ? [routes.venues] : []),
         routes.news,
+        routes.u14CairoFinalsStats,
         routes.zones,
         routes.opportunities,
         routes.learn,
