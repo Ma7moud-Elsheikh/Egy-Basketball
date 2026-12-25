@@ -18,6 +18,7 @@ import importedPublishedStandingsJson from "@/data/imported/published-standings.
 import importedSeasonsJson from "@/data/imported/seasons.json";
 import importedStagesJson from "@/data/imported/stages.json";
 import importedTeamsJson from "@/data/imported/teams.json";
+import importedVenuesJson from "@/data/imported/venues.json";
 import mockClubsJson from "@/data/mock/clubs.json";
 import mockCoachesJson from "@/data/mock/coaches.json";
 import mockCompetitionsJson from "@/data/mock/competitions.json";
@@ -92,6 +93,7 @@ const dataset: Dataset =
         : adaptImportedData(
               fromJson<ImportedRaw>({
                   governorates: importedGovernoratesJson,
+                  venues: importedVenuesJson,
                   competitions: importedCompetitionsJson,
                   seasons: importedSeasonsJson,
                   stages: importedStagesJson,
@@ -389,11 +391,16 @@ export function buildVenueView(venue: Venue): VenueView {
 }
 
 export function buildCompetitionView(competition: Competition): CompetitionView {
+    const competitionSeasons = seasonsByCompetitionId.get(competition.id) ?? [];
+    const season =
+        competitionSeasons.find((item) => item.isCurrent) ??
+        [...competitionSeasons].sort((a, b) => b.label.localeCompare(a.label))[0];
     return {
         ...competition,
         governorate: competition.governorateId
             ? must(governorateById, competition.governorateId, "governorate")
             : null,
+        seasonLabel: season?.label ?? null,
     };
 }
 

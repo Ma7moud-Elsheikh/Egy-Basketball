@@ -8,7 +8,7 @@ import { getCompetitions, getMatches, getVenues } from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { getCairoDateKey, getNow } from "@/lib/time";
-import { matchStatusLabels } from "@/lib/labels";
+import { competitionFilterOptions, matchStatusLabels } from "@/lib/labels";
 import type { CompetitionScope, Gender, MatchFilters, MatchStatus, MatchView } from "@/types";
 import { MatchesFilters } from "./matches-filters";
 import { buildMatchesHref, MATCH_TABS, parseTab, type MatchesTab } from "./matches-tabs";
@@ -167,7 +167,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                 scope={scope}
                 age={age}
                 status={status}
-                competitions={competitions.map((item) => ({ value: item.id, label: item.name }))}
+                competitions={competitionFilterOptions(competitions)}
                 venues={venuesPage.items.map((item) => ({ value: item.id, label: item.name }))}
                 ageGroups={ageGroups}
                 statuses={statusOptions}

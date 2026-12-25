@@ -38,10 +38,12 @@ export const mainNav: readonly NavItem[] = [
     { label: "المناطق", href: routes.zones },
     { label: "الفرق", href: routes.teams },
     { label: "الأندية", href: routes.clubs },
+    // Venues sit before the hidden-until-data sections so the page is
+    // visible in the header, not buried at the end (2026-12-23 review).
+    { label: "الملاعب", href: routes.venues },
     { label: "متابعاتي", href: routes.following },
     { label: "اللاعبين", href: routes.players },
     { label: "المدربين", href: routes.coaches },
-    { label: "الملاعب", href: routes.venues },
 ];
 
 // Browse links: the main links plus the news page. Used by the footer and the mobile menu.

@@ -127,3 +127,30 @@ export function getCompetitionFactLabels(competition: {
         competition.governorate?.name ?? competitionScopeLabels[competition.scope],
     ];
 }
+
+/**
+ * Competition filter options without indistinguishable duplicates
+ * (2026-12-23 review: the Cairo U18/U20 finals option appeared twice).
+ * Same-named records are told apart by season; a remaining exact
+ * name+season duplicate is shown once. Data records are untouched.
+ */
+export function competitionFilterOptions(
+    competitions: readonly { id: string; name: string; seasonLabel: string | null }[],
+): { value: string; label: string }[] {
+    const nameCounts = new Map<string, number>();
+    for (const item of competitions) {
+        nameCounts.set(item.name, (nameCounts.get(item.name) ?? 0) + 1);
+    }
+    const seen = new Set<string>();
+    const options: { value: string; label: string }[] = [];
+    for (const item of competitions) {
+        const label =
+            (nameCounts.get(item.name) ?? 0) > 1 && item.seasonLabel
+                ? `${item.name} — ${item.seasonLabel}`
+                : item.name;
+        if (seen.has(label)) continue;
+        seen.add(label);
+        options.push({ value: item.id, label });
+    }
+    return options;
+}

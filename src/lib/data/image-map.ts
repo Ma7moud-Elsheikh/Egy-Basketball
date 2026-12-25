@@ -26,6 +26,8 @@ export const clubLogoByName: Readonly<Record<string, string>> = {
     "أكاديمية فيبا ستارز": "/images/clubs/fiba-stars-academy-logo.png",
     أكتوبر: "/images/clubs/6th-of-october-logo.png",
     "ألعاب دمنهور": "/images/clubs/damanhour-games-logo.png",
+    "م ش دمياط": "/images/clubs/damietta-youth-center-logo.png",
+    "م ش ستاد المنصورة": "/images/clubs/mansoura-stadium-logo.png",
     "أول أغسطس": "/images/teams/primeiro-de-agosto-logo.png",
     "إم إف إم كوينز": "/images/teams/mfm-queens-logo.png",
     إنبي: "/images/clubs/enppi-logo.png",

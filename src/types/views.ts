@@ -63,6 +63,8 @@ export type VenueView = Venue & {
 export type CompetitionView = Competition & {
     /** Null for national/international competitions. */
     governorate: Governorate | null;
+    /** Current (else newest) season label, e.g. "2026/2027"; null if none. */
+    seasonLabel: string | null;
 };
 
 // A club with its governorate and every team it fields (all age groups/squads).

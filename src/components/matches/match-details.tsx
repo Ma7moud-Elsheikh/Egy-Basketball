@@ -45,7 +45,7 @@ export async function MatchDetails({ params }: { params: Promise<{ id: string }>
               ]
             : []),
         ...(match.venue
-            ? [{ id: "venue", label: "الملعب", content: <MatchVenue venue={match.venue} /> }]
+            ? [{ id: "venue", label: "الملعب", content: <MatchVenue venue={match.venue} venueName={match.venueName} /> }]
             : []),
         {
             id: "h2h",

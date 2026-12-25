@@ -22,20 +22,21 @@ type NewsImageProps = {
  * Category artwork for articles with no image of their own: existing
  * project images (empty court / arena / hoop / ball — no people at all,
  * so never a photo of women or girls, and never a specific match photo
- * pretending to be this article). Two variants per category, picked
- * deterministically by slug so cards do not all look identical.
+ * pretending to be this article). All four existing banners rotate per
+ * category, picked deterministically by slug so the same hall image does
+ * not repeat across a list (2026-12-23 review).
  * Unknown categories keep the branded placeholder with the category name.
  */
 const categoryArtwork: Record<string, readonly StaticImageData[]> = {
-    results: [courtBanner, arenaBanner],
-    international: [arenaBanner, heroImage],
-    youth: [heroImage, courtBanner],
-    "pros-abroad": [hoopBanner, heroImage],
-    general: [hoopBanner, arenaBanner],
+    results: [courtBanner, arenaBanner, hoopBanner, heroImage],
+    international: [arenaBanner, heroImage, courtBanner, hoopBanner],
+    youth: [heroImage, courtBanner, arenaBanner, hoopBanner],
+    "pros-abroad": [hoopBanner, heroImage, arenaBanner, courtBanner],
+    general: [hoopBanner, arenaBanner, heroImage, courtBanner],
     // Mock dataset categories
-    tournaments: [courtBanner, arenaBanner],
-    venues: [arenaBanner, courtBanner],
-    news: [hoopBanner, arenaBanner],
+    tournaments: [courtBanner, arenaBanner, hoopBanner, heroImage],
+    venues: [arenaBanner, courtBanner, heroImage, hoopBanner],
+    news: [hoopBanner, arenaBanner, courtBanner, heroImage],
 };
 
 function artworkFor(article: NewsImageProps["article"]): StaticImageData | null {

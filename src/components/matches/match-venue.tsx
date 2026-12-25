@@ -8,9 +8,28 @@ import { routes } from "@/lib/routes";
 import type { Venue } from "@/types";
 import { getMapLink, hasCoordinates } from "@/lib/maps";
 
-// "Venue" tab: where the match is played.
-export function MatchVenue({ venue }: { venue: Venue | null }) {
+// "Venue" tab: where the match is played. A published venue name with no
+// venue record yet is still shown as documented text (2026-12-23 review:
+// today's matches read "to be announced" although the name was known).
+export function MatchVenue({
+    venue,
+    venueName,
+}: {
+    venue: Venue | null;
+    venueName?: string | null;
+}) {
     if (!venue) {
+        if (venueName) {
+            return (
+                <Card variant="solid" className="flex flex-col gap-2 p-5">
+                    <h3 className="text-lg font-bold">{venueName}</h3>
+                    <p className="text-ink-muted">
+                        اسم الملعب كما هو منشور مع المباراة؛ صفحة الملعب وخريطته
+                        ستظهران فور توفر بياناتهما.
+                    </p>
+                </Card>
+            );
+        }
         return (
             <EmptyState
                 icon={<PinIcon className="size-7" />}

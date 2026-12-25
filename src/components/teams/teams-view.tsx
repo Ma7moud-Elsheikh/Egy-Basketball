@@ -4,6 +4,7 @@ import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { getCompetitions, getTeams } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
+import { competitionFilterOptions } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import { TeamCard } from "./team-card";
 import { TeamsFilters } from "./teams-filters";
@@ -46,7 +47,7 @@ export async function TeamsView({ searchParams }: { searchParams: Promise<Search
                 key={`${query ?? ""}|${competition ?? ""}`}
                 query={query}
                 competition={competition}
-                competitions={competitions.map((item) => ({ value: item.id, label: item.name }))}
+                competitions={competitionFilterOptions(competitions)}
             />
 
             {page.items.length === 0 ? (

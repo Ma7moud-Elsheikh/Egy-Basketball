@@ -2,36 +2,28 @@ import { normalizeSearchText } from "@/lib/text";
 import type { ClubView, TeamView } from "@/types";
 
 /**
- * Display/search de-duplication ONLY (2026-12-22 live review: the same club
- * showing twice, e.g. "6 أكتوبر", and a wall of identical "الأهلي" rows).
+ * Display/search de-duplication ONLY (2026-12-22/23 live reviews: the same
+ * club showing twice, e.g. "6 أكتوبر", and "الأهلي" repeated with 0 teams).
  *
  * Limits, on purpose:
  * - Nothing is merged in the data. Every source record keeps its own page
  *   (reachable by URL and listed in the sitemap); only list/search cards
- *   that would render indistinguishable are shown once.
- * - Records that differ in anything a visitor can be told apart by — city,
- *   governorate, region, English/branch name for clubs; competition
- *   context or squad for teams — are NEVER collapsed, even when the Arabic
- *   name is identical. Whether two such records are really one club (the
- *   identity-merge candidates in the source) is a client/data decision,
- *   not something display code may guess.
- * - The representative card is the record with the most linked teams
- *   (clubs), so the surviving card leads to the richest page.
+ *   with the same display name are shown once (Mahmoud's order 2026-12-23:
+ *   display-merge same-name records without guessing identity in the data).
+ *   Whether two same-named records are really one club stays a client/data
+ *   decision — the data records are untouched.
+ * - Teams still keep competition context/squad in their key, so different
+ *   squads of one club never collapse into one card.
+ * - The representative club card is the record with the most linked teams,
+ *   so the surviving card leads to the richest page and a 0-team duplicate
+ *   never represents the club.
  */
 
 const part = (value: string | null | undefined): string => normalizeSearchText(value ?? "");
 
-/** What tells one club card apart from another in lists and search. */
-export function clubDisplayKey(
-    club: Pick<ClubView, "name" | "nameEn" | "city" | "regionLabel" | "governorate">,
-): string {
-    return [
-        part(club.name),
-        part(club.nameEn),
-        part(club.city),
-        part(club.regionLabel),
-        part(club.governorate?.name),
-    ].join("|");
+/** Same display name = one club card in lists and search. */
+export function clubDisplayKey(club: Pick<ClubView, "name">): string {
+    return part(club.name);
 }
 
 /**

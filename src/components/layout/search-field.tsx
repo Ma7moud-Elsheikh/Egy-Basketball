@@ -31,7 +31,13 @@ export function SearchField({
     placeholder = "ابحث عن نادي أو فريق أو بطولة...",
 }: SearchFieldProps) {
     const [query, setQuery] = useState("");
-    const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
+    // Suggestions carry the query they answer, so a previous query's
+    // suggestions can never linger while typing (2026-12-23 review).
+    const [result, setResult] = useState<{ forQuery: string; items: Suggestion[] }>({
+        forQuery: "",
+        items: [],
+    });
+    const suggestions = result.forQuery === query.trim() ? result.items : [];
     const [open, setOpen] = useState(false);
     const abortRef = useRef<AbortController | null>(null);
 
@@ -49,7 +55,7 @@ export function SearchField({
                 );
                 if (!response.ok) return;
                 const data = (await response.json()) as { suggestions?: Suggestion[] };
-                setSuggestions(data.suggestions ?? []);
+                setResult({ forQuery: trimmed, items: data.suggestions ?? [] });
                 setOpen(true);
             } catch {
                 // Aborted or offline: suggestions just stay hidden.
@@ -92,8 +98,8 @@ export function SearchField({
                                 onClick={() => setOpen(false)}
                                 className="flex min-h-11 flex-col justify-center rounded-chip px-3 py-2 transition-colors hover:bg-white/10"
                             >
-                                <span className="truncate font-medium">{item.label}</span>
-                                <span className="truncate text-xs text-ink-muted">
+                                <span className="font-medium leading-6">{item.label}</span>
+                                <span className="text-xs leading-5 text-ink-muted">
                                     {item.hint}
                                 </span>
                             </Link>

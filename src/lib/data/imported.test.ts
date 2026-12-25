@@ -20,40 +20,41 @@ describe("imported dataset wiring", () => {
     it("reports the real counts and the empty sections", () => {
         const availability = data.getDataAvailability();
         expect(availability.source).toBe("imported");
-        // Matches: 5,375 extracted minus 18 duplicate WBLA fixtures (the
-        // st-239 re-listing stage and three copies filed inside group B),
-        // dropped at display time only; source files keep all 5,375.
+        // After the 2026-12-25 client-site refresh (40 matches added,
+        // 117 updated, 6 news, 1 competition, 14 teams; duplicate
+        // fixtures dropped at display time only, source files keep
+        // all 7,168).
         expect(availability.counts).toEqual({
-            competitions: 149,
-            teams: 1786,
-            clubs: 477,
-            matches: 5357,
-            news: 177,
+            competitions: 158,
+            teams: 2207,
+            clubs: 574,
+            matches: 7146,
+            news: 191,
         });
         expect(availability.hasPlayers).toBe(false);
         expect(availability.hasCoaches).toBe(false);
-        expect(availability.hasVenues).toBe(false);
+        expect(availability.hasVenues).toBe(true);
     });
 
-    it("never mixes mock people or venues into the imported data", async () => {
+    it("never mixes mock people into the imported data; venues are the client files", async () => {
         expect((await data.getPlayers({}, { limit: 5 })).items).toEqual([]);
         expect((await data.getCoaches({}, { limit: 5 })).items).toEqual([]);
-        expect((await data.getVenues({}, { limit: 5 })).items).toEqual([]);
+        expect((await data.getVenues({}, { limit: 5 })).items).toHaveLength(5);
     });
 
     it("gives every team a unique slug", async () => {
         const entries = await data.getSitemapEntries();
-        expect(entries.teams).toHaveLength(1786);
-        expect(new Set(entries.teams).size).toBe(1786);
-        expect(entries.matches).toHaveLength(5357);
-        expect(entries.news).toHaveLength(177);
+        expect(entries.teams).toHaveLength(2207);
+        expect(new Set(entries.teams).size).toBe(2207);
+        expect(entries.matches).toHaveLength(7146);
+        expect(entries.news).toHaveLength(191);
         expect(entries.players).toEqual([]);
-        expect(entries.venues).toEqual([]);
+        expect(entries.venues).toHaveLength(108);
     });
 
-    it("features the most recently active senior competition (WBLA)", async () => {
+    it("features the most recently active senior competition (Premier B, 22 Dec results)", async () => {
         const featured = await data.getFeaturedCompetitionDetails();
-        expect(featured?.competition.slug).toBe("wbla-2026");
+        expect(featured?.competition.slug).toBe("premier-b-men");
         expect(featured?.competition.name).not.toContain("ترتيب مجموعات");
     });
 

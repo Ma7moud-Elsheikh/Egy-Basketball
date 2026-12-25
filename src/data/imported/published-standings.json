@@ -12,116 +12,117 @@
       "له",
       "عليه",
       "الفارق",
-      "النقاط"
+      "النقاط",
+      "الصعود"
     ],
     "rows": [
       {
         "rank": 1,
         "teamName": "العبور",
         "teamHref": "t-sr-premier-b-el-obour.html",
-        "played": 11,
-        "won": 8,
-        "lost": 3,
-        "scored": 769,
-        "conceded": 643,
-        "diff": 126,
-        "points": 19
+        "played": 13,
+        "won": 9,
+        "lost": 4,
+        "scored": 927,
+        "conceded": 795,
+        "diff": 132,
+        "points": 22
       },
       {
         "rank": 2,
-        "teamName": "اتحاد الشرطة",
-        "teamHref": "t-sr-premier-b-ittihad-el-shorta.html",
-        "played": 11,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-sr-premier-b-nasr-city.html",
+        "played": 13,
         "won": 8,
-        "lost": 3,
-        "scored": 743,
-        "conceded": 649,
-        "diff": 94,
-        "points": 19
+        "lost": 5,
+        "scored": 912,
+        "conceded": 855,
+        "diff": 57,
+        "points": 21
       },
       {
         "rank": 3,
         "teamName": "الشمس",
         "teamHref": "t-sr-premier-b-el-shams.html",
-        "played": 10,
-        "won": 8,
+        "played": 11,
+        "won": 9,
         "lost": 2,
-        "scored": 740,
-        "conceded": 589,
-        "diff": 151,
-        "points": 18
+        "scored": 826,
+        "conceded": 653,
+        "diff": 173,
+        "points": 20
       },
       {
         "rank": 4,
-        "teamName": "مدينة نصر",
-        "teamHref": "t-sr-premier-b-nasr-city.html",
-        "played": 11,
-        "won": 7,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "club-c4.html",
+        "played": 12,
+        "won": 8,
         "lost": 4,
-        "scored": 736,
-        "conceded": 704,
-        "diff": 32,
-        "points": 18
+        "scored": 809,
+        "conceded": 727,
+        "diff": 82,
+        "points": 20
       },
       {
         "rank": 5,
         "teamName": "سان مارك",
         "teamHref": "t-sr-premier-b-san-marc.html",
-        "played": 10,
-        "won": 6,
+        "played": 12,
+        "won": 8,
         "lost": 4,
-        "scored": 645,
-        "conceded": 634,
-        "diff": 11,
-        "points": 16
+        "scored": 811,
+        "conceded": 781,
+        "diff": 30,
+        "points": 20
       },
       {
         "rank": 6,
         "teamName": "الترسانة",
         "teamHref": "t-sr-premier-b-el-tersana.html",
-        "played": 11,
-        "won": 5,
-        "lost": 6,
-        "scored": 672,
-        "conceded": 701,
-        "diff": -29,
-        "points": 16
+        "played": 14,
+        "won": 6,
+        "lost": 8,
+        "scored": 874,
+        "conceded": 942,
+        "diff": -68,
+        "points": 20
       },
       {
         "rank": 7,
         "teamName": "6 أكتوبر",
         "teamHref": "t-sr-premier-b-6th-of-october.html",
-        "played": 10,
-        "won": 3,
-        "lost": 7,
-        "scored": 569,
-        "conceded": 618,
-        "diff": -49,
-        "points": 13
+        "played": 13,
+        "won": 5,
+        "lost": 8,
+        "scored": 783,
+        "conceded": 831,
+        "diff": -48,
+        "points": 18
       },
       {
         "rank": 8,
-        "teamName": "الترام",
-        "teamHref": "t-sr-premier-b-el-tram.html",
-        "played": 11,
+        "teamName": "الترام السكندري",
+        "teamHref": "club-c41.html",
+        "played": 12,
         "won": 2,
-        "lost": 9,
-        "scored": 625,
-        "conceded": 758,
-        "diff": -133,
-        "points": 13
+        "lost": 10,
+        "scored": 688,
+        "conceded": 836,
+        "diff": -148,
+        "points": 14
       },
       {
         "rank": 9,
         "teamName": "طنطا",
         "teamHref": "t-sr-premier-b-tanta.html",
-        "played": 11,
+        "played": 12,
         "won": 1,
-        "lost": 10,
-        "scored": 571,
-        "conceded": 774,
-        "diff": -203,
-        "points": 12
+        "lost": 11,
+        "scored": 629,
+        "conceded": 839,
+        "diff": -210,
+        "points": 13
       }
     ]
   },
@@ -138,116 +139,117 @@
       "له",
       "عليه",
       "الفارق",
-      "النقاط"
+      "النقاط",
+      "الصعود"
     ],
     "rows": [
       {
         "rank": 1,
         "teamName": "مصر للتأمين",
         "teamHref": "t-sr-premier-b-misr-lel-tameen.html",
-        "played": 12,
-        "won": 12,
+        "played": 13,
+        "won": 13,
         "lost": 0,
-        "scored": 856,
-        "conceded": 640,
-        "diff": 216,
-        "points": 24
+        "scored": 935,
+        "conceded": 683,
+        "diff": 252,
+        "points": 26
       },
       {
         "rank": 2,
         "teamName": "السكة الحديد",
         "teamHref": "t-sr-premier-b-el-sekka-el-hadid-el-sekka-el-hadid.html",
-        "played": 12,
-        "won": 9,
-        "lost": 3,
-        "scored": 755,
-        "conceded": 700,
-        "diff": 55,
-        "points": 21
+        "played": 14,
+        "won": 10,
+        "lost": 4,
+        "scored": 902,
+        "conceded": 832,
+        "diff": 70,
+        "points": 24
       },
       {
         "rank": 3,
         "teamName": "راية",
         "teamHref": "t-sr-premier-b-raya.html",
-        "played": 11,
-        "won": 8,
+        "played": 13,
+        "won": 10,
         "lost": 3,
-        "scored": 642,
-        "conceded": 562,
-        "diff": 80,
-        "points": 19
+        "scored": 778,
+        "conceded": 687,
+        "diff": 91,
+        "points": 23
       },
       {
         "rank": 4,
         "teamName": "مصر للبترول",
         "teamHref": "t-sr-premier-b-misr-lel-betrol.html",
-        "played": 12,
-        "won": 7,
+        "played": 14,
+        "won": 9,
         "lost": 5,
-        "scored": 736,
-        "conceded": 709,
-        "diff": 27,
-        "points": 19
+        "scored": 888,
+        "conceded": 838,
+        "diff": 50,
+        "points": 23
       },
       {
         "rank": 5,
         "teamName": "جزيرة الورد",
         "teamHref": "t-sr-premier-b-gezirat-el-ward.html",
-        "played": 12,
+        "played": 14,
         "won": 5,
-        "lost": 7,
-        "scored": 732,
-        "conceded": 739,
-        "diff": -7,
-        "points": 17
+        "lost": 9,
+        "scored": 866,
+        "conceded": 889,
+        "diff": -23,
+        "points": 19
       },
       {
         "rank": 6,
         "teamName": "الداخلية",
         "teamHref": "t-sr-premier-b-el-dakhleya.html",
-        "played": 11,
-        "won": 5,
-        "lost": 6,
-        "scored": 650,
-        "conceded": 688,
-        "diff": -38,
-        "points": 16
+        "played": 13,
+        "won": 6,
+        "lost": 7,
+        "scored": 778,
+        "conceded": 820,
+        "diff": -42,
+        "points": 19
       },
       {
         "rank": 7,
         "teamName": "الطيران",
         "teamHref": "t-sr-premier-b-el-tayaran.html",
-        "played": 11,
-        "won": 4,
-        "lost": 7,
-        "scored": 626,
-        "conceded": 652,
-        "diff": -26,
-        "points": 15
+        "played": 13,
+        "won": 5,
+        "lost": 8,
+        "scored": 774,
+        "conceded": 796,
+        "diff": -22,
+        "points": 18
       },
       {
         "rank": 8,
         "teamName": "بنها",
         "teamHref": "t-sr-premier-b-banha.html",
-        "played": 11,
+        "played": 13,
         "won": 2,
-        "lost": 9,
-        "scored": 712,
-        "conceded": 812,
-        "diff": -100,
-        "points": 13
+        "lost": 11,
+        "scored": 828,
+        "conceded": 968,
+        "diff": -140,
+        "points": 15
       },
       {
         "rank": 9,
         "teamName": "الكهرباء",
         "teamHref": "t-sr-premier-b-el-kahraba.html",
-        "played": 12,
+        "played": 13,
         "won": 0,
-        "lost": 12,
-        "scored": 612,
-        "conceded": 819,
-        "diff": -207,
-        "points": 12
+        "lost": 13,
+        "scored": 666,
+        "conceded": 902,
+        "diff": -236,
+        "points": 13
       }
     ]
   },
@@ -39841,6 +39843,3252 @@
         "conceded": 516,
         "diff": -152,
         "points": 10
+      }
+    ]
+  },
+  {
+    "competitionSlug": "news-u14-elite-champion-2026-12-19",
+    "sourcePath": "/p/news-u14-elite-champion-2026-12-19.html",
+    "heading": "جدول الترتيب النهائي",
+    "header": [
+      "الترتيب",
+      "الفريق",
+      "فوز",
+      "خسارة",
+      "النقاط",
+      "له",
+      "عليه",
+      "الفارق"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "ريباوند",
+        "teamHref": "st-270.html",
+        "won": 3,
+        "lost": 0,
+        "points": 6,
+        "scored": 139,
+        "conceded": 95,
+        "diff": 44,
+        "played": 3
+      },
+      {
+        "rank": 2,
+        "teamName": "مدينة نصر",
+        "teamHref": "club-c3.html",
+        "won": 2,
+        "lost": 1,
+        "points": 5,
+        "scored": 120,
+        "conceded": 88,
+        "diff": 32,
+        "played": 3
+      },
+      {
+        "rank": 3,
+        "teamName": "وادي دجلة شيراتون",
+        "teamHref": "club-c18.html",
+        "won": 1,
+        "lost": 2,
+        "points": 4,
+        "scored": 126,
+        "conceded": 115,
+        "diff": 11,
+        "played": 3
+      },
+      {
+        "rank": 4,
+        "teamName": "الطيران",
+        "teamHref": "club-c8.html",
+        "won": 0,
+        "lost": 3,
+        "points": 3,
+        "scored": 68,
+        "conceded": 155,
+        "diff": -87,
+        "played": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "news-u14g-final-day-2026-12-20",
+    "sourcePath": "/p/news-u14g-final-day-2026-12-20.html",
+    "heading": "جدول الترتيب قبل الجولة الأخيرة",
+    "header": [
+      "الترتيب",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الغابة",
+        "teamHref": "club-c48.html",
+        "played": 2,
+        "won": 2,
+        "lost": 0,
+        "points": 4
+      },
+      {
+        "rank": 2,
+        "teamName": "ريباوند",
+        "teamHref": "club-c27.html",
+        "played": 2,
+        "won": 1,
+        "lost": 1,
+        "points": 3
+      },
+      {
+        "rank": 3,
+        "teamName": "بتروجيت",
+        "teamHref": "club-c25.html",
+        "played": 2,
+        "won": 1,
+        "lost": 1,
+        "points": 3
+      },
+      {
+        "rank": 4,
+        "teamName": "بلاتينيوم",
+        "teamHref": "club-c24.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "الدور الأول — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u20-girls.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "السكة الحديد",
+        "teamHref": "t-el-sekka-el-hadid-el-sekka-el-hadid-u20-girls.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "جرين هيلز",
+        "teamHref": "t-green-hills-u20-girls.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "الطيران",
+        "teamHref": "t-el-tayaran-u20-girls.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "الغابة",
+        "teamHref": "t-el-ghaba-u20-girls.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "الدور الأول — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u20-girls.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-misr-lel-betrol-u20-girls.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u20-girls.html",
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u20-girls.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 5,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "t-ittihad-el-shorta-u20-girls.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 6
+      },
+      {
+        "rank": 6,
+        "teamName": "الظاهر",
+        "teamHref": "t-el-daher-2-u20-girls.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "الدور الأول — المجموعة 3",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u20-girls.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "وادي دجلة المعادي",
+        "teamHref": "t-wadi-degla-maadi-u20-girls.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "القاهرة",
+        "teamHref": "t-el-qahera-u20-girls.html",
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "التجمع هايتس",
+        "teamHref": "t-tagamoa-heights-u20-girls.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 6
+      },
+      {
+        "rank": 5,
+        "teamName": "مركز شباب التجمع الاول",
+        "teamHref": "t-markaz-shabab-el-tagamoa-el-awal-u20-girls.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 6
+      },
+      {
+        "rank": 6,
+        "teamName": "هليوليدو",
+        "teamHref": "t-heliolido-u20-girls.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "الدور الأول — المجموعة 4",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-nasr-city-u20-girls.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u20-girls.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "مركز شباب الجزيرة",
+        "teamHref": "t-markaz-shabab-el-gezira-u20-girls.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 4,
+        "teamName": "المعادي",
+        "teamHref": "t-al-maadi-u20-girls.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 5,
+        "teamName": "رويال",
+        "teamHref": "t-royal-u20-girls.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 6,
+        "teamName": "ايروسبورت",
+        "teamHref": "t-aerosport-u20-girls.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "الدور الثاني — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u20-girls.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u20-girls.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "القاهرة",
+        "teamHref": "t-el-qahera-u20-girls.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 4,
+        "teamName": "السكة الحديد",
+        "teamHref": "t-el-sekka-el-hadid-el-sekka-el-hadid-u20-girls.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 5,
+        "teamName": "وادي دجلة",
+        "teamHref": "t-wadi-degla-u20-girls.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 6,
+        "teamName": "جرين هيلز",
+        "teamHref": "t-green-hills-u20-girls.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "الدور الثاني — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u20-girls.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-misr-lel-betrol-u20-girls.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 3,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-nasr-city-u20-girls.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u20-girls.html",
+        "played": 2,
+        "won": 1,
+        "lost": 1,
+        "points": 3
+      },
+      {
+        "rank": 5,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u20-girls.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "points": 2
+      },
+      {
+        "rank": 6,
+        "teamName": "مركز شباب الجزيرة",
+        "teamHref": "t-markaz-shabab-el-gezira-u20-girls.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "الدور قبل النهائي — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u20-girls.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-nasr-city-u20-girls.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u20-girls.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 4,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u20-girls.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 5,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-misr-lel-betrol-u20-girls.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 6,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u20-girls.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 7,
+        "teamName": "وادي دجلة",
+        "teamHref": "t-wadi-degla-u20-girls.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 6
+      },
+      {
+        "rank": 8,
+        "teamName": "القاهرة",
+        "teamHref": "t-el-qahera-u20-girls.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "المراكز ١–٤",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-tm-00006.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "scored": 221,
+        "conceded": 170,
+        "diff": 51,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الاهلي",
+        "teamHref": "t-tm-00001.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 220,
+        "conceded": 153,
+        "diff": 67,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-tm-00003.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "scored": 167,
+        "conceded": 198,
+        "diff": -31,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-tm-00011.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 124,
+        "conceded": 211,
+        "diff": -87,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-girls",
+    "sourcePath": "/p/c-cairo-u20-girls.html",
+    "heading": "المراكز ٥–٨",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 5,
+        "teamName": "الشمس",
+        "teamHref": "t-tm-00016.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 208,
+        "conceded": 152,
+        "diff": 56,
+        "points": 5
+      },
+      {
+        "rank": 6,
+        "teamName": "وادي دجلة المعادي",
+        "teamHref": "t-tm-00021.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 167,
+        "conceded": 152,
+        "diff": 15,
+        "points": 5
+      },
+      {
+        "rank": 7,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-tm-00017.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 161,
+        "conceded": 162,
+        "diff": -1,
+        "points": 5
+      },
+      {
+        "rank": 8,
+        "teamName": "القاهرة",
+        "teamHref": "t-tm-00013.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 115,
+        "conceded": 185,
+        "diff": -70,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "alex-u20-boys-final",
+    "sourcePath": "/p/alex-u20-boys-final.html",
+    "heading": "ترتيب الدورة الأولى",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "أصحاب الجياد",
+        "teamHref": "club-c45.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "scored": 267,
+        "conceded": 229,
+        "diff": 38,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الاتحاد السكندري",
+        "teamHref": "club-c35.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 258,
+        "conceded": 245,
+        "diff": 13,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "سموحة",
+        "teamHref": "club-c36.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "scored": 234,
+        "conceded": 197,
+        "diff": 37,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "الأوليمبي",
+        "teamHref": "club-c39.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 171,
+        "conceded": 259,
+        "diff": 88,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "alex-u20-boys-final",
+    "sourcePath": "/p/alex-u20-boys-final.html",
+    "heading": "ترتيب الدورة الثانية",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاتحاد السكندري",
+        "teamHref": "club-c35.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "scored": 278,
+        "conceded": 212,
+        "diff": 66,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "أصحاب الجياد",
+        "teamHref": "club-c204.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 243,
+        "conceded": 218,
+        "diff": 25,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "سموحة",
+        "teamHref": "club-c36.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "scored": 232,
+        "conceded": 256,
+        "diff": 24,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "الأوليمبي",
+        "teamHref": "club-c39.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 197,
+        "conceded": 264,
+        "diff": 67,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "alex-u20-boys-final",
+    "sourcePath": "/p/alex-u20-boys-final.html",
+    "heading": "الترتيب الإجمالي",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "نقاط",
+      "مؤهل للفاصلة"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاتحاد السكندري",
+        "teamHref": "club-c35.html",
+        "played": 6,
+        "won": 5,
+        "lost": 1,
+        "scored": 536,
+        "conceded": 457,
+        "diff": 79,
+        "points": 11
+      },
+      {
+        "rank": 2,
+        "teamName": "أصحاب الجياد",
+        "teamHref": "club-c204.html",
+        "played": 6,
+        "won": 5,
+        "lost": 1,
+        "scored": 510,
+        "conceded": 447,
+        "diff": 63,
+        "points": 11
+      },
+      {
+        "rank": 3,
+        "teamName": "سموحة",
+        "teamHref": "club-c36.html",
+        "played": 6,
+        "won": 2,
+        "lost": 4,
+        "scored": 466,
+        "conceded": 453,
+        "diff": 13,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "الأوليمبي",
+        "teamHref": "club-c39.html",
+        "played": 6,
+        "won": 0,
+        "lost": 6,
+        "scored": 368,
+        "conceded": 523,
+        "diff": 155,
+        "points": 6
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور الأول — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u14-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "طلائع الجيش",
+        "teamHref": "t-talaea-el-gaish-u14-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-nasr-city-u14-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "t-ittihad-el-shorta-u14-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u14-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور الأول — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u14-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "جرين هيلز",
+        "teamHref": "t-green-hills-u14-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "الطيران",
+        "teamHref": "t-el-tayaran-u14-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "بتروسبورت",
+        "teamHref": "t-petrosport-u14-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "السكة الحديد",
+        "teamHref": "t-el-sekka-el-hadid-el-sekka-el-hadid-u14-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور الأول — المجموعة 3",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u14-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "النصر",
+        "teamHref": "t-el-nasr-u14-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "القاهرة",
+        "teamHref": "t-el-qahera-u14-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "وادي دجلة النخيل",
+        "teamHref": "t-wadi-degla-el-nakheel-u14-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "الداخلية",
+        "teamHref": "t-el-dakhleya-u14-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور الأول — المجموعة 4",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u14-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-misr-lel-betrol-u14-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "وادي دجلة شيراتون",
+        "teamHref": "t-wadi-degla-sheraton-u14-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "المعادي",
+        "teamHref": "t-al-maadi-u14-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "المقاولون العرب",
+        "teamHref": "t-arab-contractors-u14-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور الأول — المجموعة 5",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "وادي دجلة المعادي",
+        "teamHref": "t-wadi-degla-maadi-u14-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "المصرية للاتصالات",
+        "teamHref": "t-telecom-egypt-u14-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "الزهور التجمع",
+        "teamHref": "club-c26.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "بلاتينيوم",
+        "teamHref": "t-platinum-u14-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور الأول — المجموعة 6",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u14-boys.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u14-boys.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "ريباوند",
+        "teamHref": "t-rebound-u14-boys.html",
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "مركز شباب الجزيرة",
+        "teamHref": "t-markaz-shabab-el-gezira-u14-boys.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 5,
+        "teamName": "وادي دجلة لوتس",
+        "teamHref": "t-wadi-degla-lotus-2-u14-boys.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 6
+      },
+      {
+        "rank": 6,
+        "teamName": "هليوليدو",
+        "teamHref": "t-heliolido-u14-boys.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "تمهيدي السوبر — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u14-boys.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u14-boys.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u14-boys.html",
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "وادي دجلة المعادي",
+        "teamHref": "t-wadi-degla-maadi-u14-boys.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 5,
+        "teamName": "جرين هيلز",
+        "teamHref": "t-green-hills-u14-boys.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 6
+      },
+      {
+        "rank": 6,
+        "teamName": "النصر",
+        "teamHref": "t-el-nasr-u14-boys.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "تمهيدي السوبر — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u14-boys.html",
+        "played": 5,
+        "won": 5,
+        "lost": 0,
+        "points": 10
+      },
+      {
+        "rank": 2,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u14-boys.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "المصرية للاتصالات",
+        "teamHref": "t-telecom-egypt-u14-boys.html",
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u14-boys.html",
+        "played": 5,
+        "won": 2,
+        "lost": 3,
+        "points": 7
+      },
+      {
+        "rank": 5,
+        "teamName": "طلائع الجيش",
+        "teamHref": "t-talaea-el-gaish-u14-boys.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "points": 6
+      },
+      {
+        "rank": 6,
+        "teamName": "مصر للبترول",
+        "teamHref": "t-misr-lel-betrol-u14-boys.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "تمهيدي النخبة — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "ريباوند",
+        "teamHref": "t-rebound-u14-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "وادي دجلة لوتس",
+        "teamHref": "t-wadi-degla-lotus-2-u14-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "وادي دجلة النخيل",
+        "teamHref": "t-wadi-degla-el-nakheel-u14-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "بتروسبورت",
+        "teamHref": "t-petrosport-u14-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "المقاولون العرب",
+        "teamHref": "t-arab-contractors-u14-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "تمهيدي النخبة — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الزهور التجمع",
+        "teamHref": "club-c26.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "المعادي",
+        "teamHref": "t-al-maadi-u14-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "الداخلية",
+        "teamHref": "t-el-dakhleya-u14-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "t-ittihad-el-shorta-u14-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "هليوليدو",
+        "teamHref": "t-heliolido-u14-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 1
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "تمهيدي النخبة — المجموعة 3",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-nasr-city-u14-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "وادي دجلة شيراتون",
+        "teamHref": "t-wadi-degla-sheraton-u14-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "بلاتينيوم",
+        "teamHref": "t-platinum-u14-boys.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 3
+      },
+      {
+        "rank": 4,
+        "teamName": "السكة الحديد",
+        "teamHref": "t-el-sekka-el-hadid-el-sekka-el-hadid-u14-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "تمهيدي النخبة — المجموعة 4",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الطيران",
+        "teamHref": "t-el-tayaran-u14-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 2,
+        "teamName": "مركز شباب الجزيرة",
+        "teamHref": "t-markaz-shabab-el-gezira-u14-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 4
+      },
+      {
+        "rank": 3,
+        "teamName": "القاهرة",
+        "teamHref": "t-el-qahera-u14-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u14-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 1
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "قبل نهائي السوبر — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u14-boys.html",
+        "played": 7,
+        "won": 7,
+        "lost": 0,
+        "points": 14
+      },
+      {
+        "rank": 2,
+        "teamName": "المصرية الاتصالات",
+        "teamHref": "t-telecom-egypt-2-u14-boys.html",
+        "played": 7,
+        "won": 5,
+        "lost": 2,
+        "points": 12
+      },
+      {
+        "rank": 3,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u14-boys.html",
+        "played": 6,
+        "won": 5,
+        "lost": 1,
+        "points": 11
+      },
+      {
+        "rank": 4,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u14-boys.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "points": 11
+      },
+      {
+        "rank": 5,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u14-boys.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "points": 9
+      },
+      {
+        "rank": 6,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u14-boys.html",
+        "played": 6,
+        "won": 2,
+        "lost": 4,
+        "points": 8
+      },
+      {
+        "rank": 7,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u14-boys.html",
+        "played": 7,
+        "won": 1,
+        "lost": 6,
+        "points": 8
+      },
+      {
+        "rank": 8,
+        "teamName": "دجلة المعادي",
+        "teamHref": null,
+        "played": 7,
+        "won": 1,
+        "lost": 6,
+        "points": 8
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور النهائي — الترتيب من الأول إلى الرابع",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u14-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u14-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "المصرية الاتصالات",
+        "teamHref": "t-telecom-egypt-2-u14-boys.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u14-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "الدور النهائي — الترتيب من الخامس إلى الثامن",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u14-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u14-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "دجلة المعادي",
+        "teamHref": null,
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u14-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "المراكز ١–٤",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "club-c1.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "scored": 249,
+        "conceded": 156,
+        "diff": 93,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الشمس",
+        "teamHref": "club-c16.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 230,
+        "conceded": 199,
+        "diff": 31,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "المصرية الاتصالات",
+        "teamHref": "club-c31.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "scored": 176,
+        "conceded": 216,
+        "diff": -40,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "بتروجيت",
+        "teamHref": "club-c25.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 141,
+        "conceded": 225,
+        "diff": -84,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u14-boys",
+    "sourcePath": "/p/c-cairo-u14-boys.html",
+    "heading": "المراكز ٥–٨",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الزهور",
+        "teamHref": "club-c26.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "scored": 214,
+        "conceded": 139,
+        "diff": 75,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الجزيرة",
+        "teamHref": "club-c6.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 186,
+        "conceded": 170,
+        "diff": 16,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "وادي دجلة المعادي",
+        "teamHref": "club-c21.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "scored": 168,
+        "conceded": 183,
+        "diff": -15,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "هليوبوليس",
+        "teamHref": "club-c11.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 136,
+        "conceded": 212,
+        "diff": -76,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور الأول — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u20-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u20-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u20-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "t-ittihad-el-shorta-u20-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "التجمع هايتس",
+        "teamHref": "t-tagamoa-heights-u20-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور الأول — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u20-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "وادي دجلة المعادي",
+        "teamHref": "t-wadi-degla-maadi-u20-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-nasr-city-u20-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "الطيران",
+        "teamHref": "t-el-tayaran-u20-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "السكة الحديد",
+        "teamHref": "t-el-sekka-el-hadid-el-sekka-el-hadid-u20-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور الأول — المجموعة 3",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "المصرية للاتصالات",
+        "teamHref": "t-telecom-egypt-u20-boys.html",
+        "played": 4,
+        "won": 4,
+        "lost": 0,
+        "points": 8
+      },
+      {
+        "rank": 2,
+        "teamName": "طلائع الجيش",
+        "teamHref": "t-talaea-el-gaish-u20-boys.html",
+        "played": 4,
+        "won": 3,
+        "lost": 1,
+        "points": 7
+      },
+      {
+        "rank": 3,
+        "teamName": "المعادي",
+        "teamHref": "t-al-maadi-u20-boys.html",
+        "played": 4,
+        "won": 2,
+        "lost": 2,
+        "points": 6
+      },
+      {
+        "rank": 4,
+        "teamName": "هليوليدو",
+        "teamHref": "t-heliolido-u20-boys.html",
+        "played": 4,
+        "won": 1,
+        "lost": 3,
+        "points": 4
+      },
+      {
+        "rank": 5,
+        "teamName": "الظاهر",
+        "teamHref": "t-el-daher-2-u20-boys.html",
+        "played": 4,
+        "won": 0,
+        "lost": 4,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور الأول — المجموعة 4",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u20-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u20-boys.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "الغابة",
+        "teamHref": "t-el-ghaba-u20-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور الثاني — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u20-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "طلائع الجيش",
+        "teamHref": "t-talaea-el-gaish-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 4,
+        "teamName": "المصرية للاتصالات",
+        "teamHref": "t-telecom-egypt-u20-boys.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 5,
+        "teamName": "هليوبوليس",
+        "teamHref": "t-heliopolis-u20-boys.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 6,
+        "teamName": "المعادي",
+        "teamHref": "t-al-maadi-u20-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور الثاني — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u20-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 4,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "وادي دجلة",
+        "teamHref": "t-wadi-degla-u20-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      },
+      {
+        "rank": 6,
+        "teamName": "مدينة نصر",
+        "teamHref": "t-nasr-city-u20-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور قبل النهائي — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u20-boys.html",
+        "played": 7,
+        "won": 7,
+        "lost": 0,
+        "points": 14
+      },
+      {
+        "rank": 2,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u20-boys.html",
+        "played": 7,
+        "won": 6,
+        "lost": 1,
+        "points": 13
+      },
+      {
+        "rank": 3,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u20-boys.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "points": 11
+      },
+      {
+        "rank": 4,
+        "teamName": "المصرية للاتصالات",
+        "teamHref": "t-telecom-egypt-u20-boys.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "points": 11
+      },
+      {
+        "rank": 5,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u20-boys.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "points": 9
+      },
+      {
+        "rank": 6,
+        "teamName": "طلائع الجيش",
+        "teamHref": "t-talaea-el-gaish-u20-boys.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "points": 9
+      },
+      {
+        "rank": 7,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u20-boys.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "points": 9
+      },
+      {
+        "rank": 8,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u20-boys.html",
+        "played": 7,
+        "won": 1,
+        "lost": 6,
+        "points": 8
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور النهائي — المراكز 1-4",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الجزيرة",
+        "teamHref": "t-gezira-club-u20-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الاهلي",
+        "teamHref": "t-al-ahly-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "مصر للتامين",
+        "teamHref": "t-misr-lel-tameen-u20-boys.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "المصرية للاتصالات",
+        "teamHref": "t-telecom-egypt-u20-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "الدور النهائي — المراكز 5-8",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "بتروجيت",
+        "teamHref": "t-petrojet-u20-boys.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الزهور",
+        "teamHref": "t-zohour-u20-boys.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "points": 5
+      },
+      {
+        "rank": 3,
+        "teamName": "الشمس",
+        "teamHref": "t-el-shams-u20-boys.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "points": 4
+      },
+      {
+        "rank": 4,
+        "teamName": "طلائع الجيش",
+        "teamHref": "t-talaea-el-gaish-u20-boys.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "c-cairo-u20-boys",
+    "sourcePath": "/p/c-cairo-u20-boys.html",
+    "heading": "المباريات والنتائج",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "بتروجيت",
+        "teamHref": "club-c25.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "scored": 242,
+        "conceded": 187,
+        "diff": 55,
+        "points": 6
+      },
+      {
+        "rank": 2,
+        "teamName": "الجزيرة",
+        "teamHref": "club-c6.html",
+        "played": 3,
+        "won": 3,
+        "lost": 0,
+        "scored": 276,
+        "conceded": 262,
+        "diff": 14,
+        "points": 6
+      },
+      {
+        "rank": 3,
+        "teamName": "الاهلي",
+        "teamHref": "club-c1.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 287,
+        "conceded": 219,
+        "diff": 68,
+        "points": 5
+      },
+      {
+        "rank": 4,
+        "teamName": "الزهور",
+        "teamHref": "club-c26.html",
+        "played": 3,
+        "won": 2,
+        "lost": 1,
+        "scored": 242,
+        "conceded": 211,
+        "diff": 31,
+        "points": 5
+      },
+      {
+        "rank": 5,
+        "teamName": "مصر للتامين",
+        "teamHref": "club-c5.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "scored": 247,
+        "conceded": 252,
+        "diff": -5,
+        "points": 4
+      },
+      {
+        "rank": 6,
+        "teamName": "الشمس",
+        "teamHref": "club-c16.html",
+        "played": 3,
+        "won": 1,
+        "lost": 2,
+        "scored": 228,
+        "conceded": 246,
+        "diff": -18,
+        "points": 4
+      },
+      {
+        "rank": 7,
+        "teamName": "طلائع الجيش",
+        "teamHref": "club-c2.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 194,
+        "conceded": 262,
+        "diff": -68,
+        "points": 3
+      },
+      {
+        "rank": 8,
+        "teamName": "المصرية للاتصالات",
+        "teamHref": "club-c22.html",
+        "played": 3,
+        "won": 0,
+        "lost": 3,
+        "scored": 179,
+        "conceded": 256,
+        "diff": -77,
+        "points": 3
+      }
+    ]
+  },
+  {
+    "competitionSlug": "standings-first-division-women",
+    "sourcePath": "/p/standings-first-division-women.html",
+    "heading": "الدور الأول — المجموعة 1",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "زايد يونايتد",
+        "teamHref": "club-c361.html",
+        "played": 8,
+        "won": 6,
+        "lost": 2,
+        "scored": 423,
+        "conceded": 310,
+        "diff": 113,
+        "points": 14
+      },
+      {
+        "rank": 2,
+        "teamName": "مركز شباب الجزيرة",
+        "teamHref": "t-tm-00290.html",
+        "played": 8,
+        "won": 6,
+        "lost": 2,
+        "scored": 419,
+        "conceded": 273,
+        "diff": 146,
+        "points": 14
+      },
+      {
+        "rank": 3,
+        "teamName": "جرين هيلز",
+        "teamHref": "t-tm-00007.html",
+        "played": 7,
+        "won": 5,
+        "lost": 2,
+        "scored": 323,
+        "conceded": 247,
+        "diff": 76,
+        "points": 12
+      },
+      {
+        "rank": 4,
+        "teamName": "حدائق الأهرام",
+        "teamHref": "t-tm-00217.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "scored": 259,
+        "conceded": 220,
+        "diff": 39,
+        "points": 11
+      },
+      {
+        "rank": 5,
+        "teamName": "اتحاد الشرطة",
+        "teamHref": "t-tm-00004.html",
+        "played": 8,
+        "won": 2,
+        "lost": 6,
+        "scored": 199,
+        "conceded": 347,
+        "diff": -148,
+        "points": 10
+      },
+      {
+        "rank": 6,
+        "teamName": "البطل الأولمبي",
+        "teamHref": "t-tm-00213.html",
+        "played": 8,
+        "won": 0,
+        "lost": 8,
+        "scored": 96,
+        "conceded": 322,
+        "diff": -226,
+        "points": 5
+      }
+    ]
+  },
+  {
+    "competitionSlug": "standings-first-division-women",
+    "sourcePath": "/p/standings-first-division-women.html",
+    "heading": "الدور الأول — المجموعة 2",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "هليوليدو",
+        "teamHref": "t-tm-00030.html",
+        "played": 8,
+        "won": 6,
+        "lost": 2,
+        "scored": 280,
+        "conceded": 235,
+        "diff": 45,
+        "points": 14
+      },
+      {
+        "rank": 2,
+        "teamName": "مركز شباب العبور",
+        "teamHref": "club-c68.html",
+        "played": 8,
+        "won": 5,
+        "lost": 3,
+        "scored": 303,
+        "conceded": 272,
+        "diff": 31,
+        "points": 13
+      },
+      {
+        "rank": 3,
+        "teamName": "التجمع هايتس",
+        "teamHref": "t-tm-00063.html",
+        "played": 7,
+        "won": 5,
+        "lost": 2,
+        "scored": 288,
+        "conceded": 246,
+        "diff": 42,
+        "points": 12
+      },
+      {
+        "rank": 4,
+        "teamName": "القطامية بتروسبورت",
+        "teamHref": "club-c9.html",
+        "played": 7,
+        "won": 3,
+        "lost": 4,
+        "scored": 239,
+        "conceded": 220,
+        "diff": 19,
+        "points": 10
+      },
+      {
+        "rank": 5,
+        "teamName": "النصر",
+        "teamHref": "t-tm-00012.html",
+        "played": 7,
+        "won": 3,
+        "lost": 4,
+        "scored": 228,
+        "conceded": 227,
+        "diff": 1,
+        "points": 10
+      },
+      {
+        "rank": 6,
+        "teamName": "مركز شباب التجمع الأول",
+        "teamHref": null,
+        "played": 7,
+        "won": 0,
+        "lost": 7,
+        "scored": 172,
+        "conceded": 310,
+        "diff": -138,
+        "points": 7
+      }
+    ]
+  },
+  {
+    "competitionSlug": "standings-first-division-women",
+    "sourcePath": "/p/standings-first-division-women.html",
+    "heading": "الدور الأول — المجموعة 3",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "طنطا",
+        "teamHref": "club-c222.html",
+        "played": 8,
+        "won": 7,
+        "lost": 1,
+        "scored": 398,
+        "conceded": 223,
+        "diff": 175,
+        "points": 15
+      },
+      {
+        "rank": 2,
+        "teamName": "مسلمين بنها",
+        "teamHref": "club-c365.html",
+        "played": 8,
+        "won": 7,
+        "lost": 1,
+        "scored": 439,
+        "conceded": 311,
+        "diff": 128,
+        "points": 15
+      },
+      {
+        "rank": 3,
+        "teamName": "الحوار",
+        "teamHref": "t-tm-00527.html",
+        "played": 8,
+        "won": 5,
+        "lost": 3,
+        "scored": 401,
+        "conceded": 310,
+        "diff": 91,
+        "points": 13
+      },
+      {
+        "rank": 4,
+        "teamName": "بلدية المحلة",
+        "teamHref": "t-t-baladeyet-el-mahalla.html",
+        "played": 8,
+        "won": 3,
+        "lost": 5,
+        "scored": 293,
+        "conceded": 316,
+        "diff": -23,
+        "points": 11
+      },
+      {
+        "rank": 5,
+        "teamName": "سيتي كلوب بنها",
+        "teamHref": "t-tm-00193.html",
+        "played": 8,
+        "won": 2,
+        "lost": 6,
+        "scored": 313,
+        "conceded": 432,
+        "diff": -119,
+        "points": 10
+      },
+      {
+        "rank": 6,
+        "teamName": "مركز شباب حي قبلي",
+        "teamHref": "club-c366.html",
+        "played": 8,
+        "won": 0,
+        "lost": 8,
+        "scored": 162,
+        "conceded": 414,
+        "diff": -252,
+        "points": 7
+      }
+    ]
+  },
+  {
+    "competitionSlug": "standings-first-division-women",
+    "sourcePath": "/p/standings-first-division-women.html",
+    "heading": "الدور الأول — المجموعة 4",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "المنتصر",
+        "teamHref": "t-tm-00159.html",
+        "played": 7,
+        "won": 6,
+        "lost": 1,
+        "scored": 222,
+        "conceded": 151,
+        "diff": 71,
+        "points": 13
+      },
+      {
+        "rank": 2,
+        "teamName": "الاتحاد السكندري",
+        "teamHref": "t-tm-00161.html",
+        "played": 6,
+        "won": 6,
+        "lost": 0,
+        "scored": 355,
+        "conceded": 100,
+        "diff": 255,
+        "points": 12
+      },
+      {
+        "rank": 3,
+        "teamName": "مركز شباب الحرمين",
+        "teamHref": "t-t-haramain-youth-center.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "scored": 325,
+        "conceded": 194,
+        "diff": 131,
+        "points": 11
+      },
+      {
+        "rank": 4,
+        "teamName": "ميت علوان",
+        "teamHref": "t-t-mit-alwan.html",
+        "played": 6,
+        "won": 2,
+        "lost": 4,
+        "scored": 231,
+        "conceded": 287,
+        "diff": -56,
+        "points": 8
+      },
+      {
+        "rank": 5,
+        "teamName": "الظاهر",
+        "teamHref": "t-tm-00059.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "scored": 19,
+        "conceded": 246,
+        "diff": -227,
+        "points": 3
+      },
+      {
+        "rank": 6,
+        "teamName": "دسوق",
+        "teamHref": "t-t-desouk.html",
+        "played": 5,
+        "won": 0,
+        "lost": 5,
+        "scored": 27,
+        "conceded": 201,
+        "diff": -174,
+        "points": 2
+      }
+    ]
+  },
+  {
+    "competitionSlug": "standings-first-division-women",
+    "sourcePath": "/p/standings-first-division-women.html",
+    "heading": "الدور الأول — المجموعة 5",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "الصفوة",
+        "teamHref": "t-tm-00169.html",
+        "played": 8,
+        "won": 8,
+        "lost": 0,
+        "scored": 422,
+        "conceded": 224,
+        "diff": 198,
+        "points": 16
+      },
+      {
+        "rank": 2,
+        "teamName": "المريخ",
+        "teamHref": "t-tm-00229.html",
+        "played": 8,
+        "won": 6,
+        "lost": 2,
+        "scored": 419,
+        "conceded": 378,
+        "diff": 41,
+        "points": 14
+      },
+      {
+        "rank": 3,
+        "teamName": "المستقبل",
+        "teamHref": "t-tm-00272.html",
+        "played": 8,
+        "won": 3,
+        "lost": 5,
+        "scored": 320,
+        "conceded": 350,
+        "diff": -30,
+        "points": 11
+      },
+      {
+        "rank": 4,
+        "teamName": "كابسي",
+        "teamHref": "t-tm-00231.html",
+        "played": 7,
+        "won": 4,
+        "lost": 3,
+        "scored": 296,
+        "conceded": 283,
+        "diff": 13,
+        "points": 11
+      },
+      {
+        "rank": 5,
+        "teamName": "منتخب السويس",
+        "teamHref": "t-tm-00552.html",
+        "played": 7,
+        "won": 2,
+        "lost": 5,
+        "scored": 329,
+        "conceded": 383,
+        "diff": -54,
+        "points": 9
+      },
+      {
+        "rank": 6,
+        "teamName": "رمسيس",
+        "teamHref": "t-tm-00232.html",
+        "played": 8,
+        "won": 0,
+        "lost": 8,
+        "scored": 197,
+        "conceded": 365,
+        "diff": -168,
+        "points": 7
+      }
+    ]
+  },
+  {
+    "competitionSlug": "standings-first-division-women",
+    "sourcePath": "/p/standings-first-division-women.html",
+    "heading": "الدور الأول — المجموعة 6",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "النقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "اسيوط الرياضي",
+        "teamHref": "t-t-assiut-sporting.html",
+        "played": 6,
+        "won": 5,
+        "lost": 1,
+        "scored": 237,
+        "conceded": 181,
+        "diff": 56,
+        "points": 11
+      },
+      {
+        "rank": 2,
+        "teamName": "سوهاج",
+        "teamHref": "t-t-sohag.html",
+        "played": 5,
+        "won": 4,
+        "lost": 1,
+        "scored": 256,
+        "conceded": 153,
+        "diff": 103,
+        "points": 9
+      },
+      {
+        "rank": 3,
+        "teamName": "مركز شباب سيدي عبد الرحيم",
+        "teamHref": "club-c277.html",
+        "played": 5,
+        "won": 3,
+        "lost": 2,
+        "scored": 216,
+        "conceded": 177,
+        "diff": 39,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "teamName": "الغردقة",
+        "teamHref": "club-c268.html",
+        "played": 7,
+        "won": 1,
+        "lost": 6,
+        "scored": 170,
+        "conceded": 275,
+        "diff": -105,
+        "points": 7
+      },
+      {
+        "rank": 5,
+        "teamName": "قارون",
+        "teamHref": "club-c267.html",
+        "played": 5,
+        "won": 1,
+        "lost": 4,
+        "scored": 79,
+        "conceded": 172,
+        "diff": -93,
+        "points": 4
+      }
+    ]
+  },
+  {
+    "competitionSlug": "st-316",
+    "sourcePath": "/p/st-316.html",
+    "heading": "جدول الترتيب",
+    "header": [
+      "#",
+      "الفريق",
+      "لعب",
+      "فوز",
+      "خسارة",
+      "له",
+      "عليه",
+      "الفارق",
+      "نقاط"
+    ],
+    "rows": [
+      {
+        "rank": 1,
+        "teamName": "سموحة أ",
+        "teamHref": "t-tm-00039.html",
+        "played": 2,
+        "won": 2,
+        "lost": 0,
+        "scored": 161,
+        "conceded": 71,
+        "diff": 90,
+        "points": 4
+      },
+      {
+        "rank": 2,
+        "teamName": "سبورتنج أ",
+        "teamHref": "t-tm-00033.html",
+        "played": 2,
+        "won": 2,
+        "lost": 0,
+        "scored": 139,
+        "conceded": 105,
+        "diff": 34,
+        "points": 4
+      },
+      {
+        "rank": 3,
+        "teamName": "الاتحاد السكندري أ",
+        "teamHref": "t-tm-00044.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "scored": 103,
+        "conceded": 159,
+        "diff": -56,
+        "points": 2
+      },
+      {
+        "rank": 4,
+        "teamName": "الجيش أ",
+        "teamHref": "t-tm-00038.html",
+        "played": 2,
+        "won": 0,
+        "lost": 2,
+        "scored": 73,
+        "conceded": 141,
+        "diff": -68,
+        "points": 2
       }
     ]
   }

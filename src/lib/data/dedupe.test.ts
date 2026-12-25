@@ -2,8 +2,9 @@ import { describe, expect, it } from "vitest";
 import type { ClubView, TeamView } from "@/types";
 import { clubDisplayKey, dedupeClubs, dedupeTeams, teamDisplayKey } from "./dedupe";
 
-// Display de-duplication must collapse only indistinguishable cards and
-// never guess that two distinguishable records are the same club/team.
+// Display de-duplication collapses same-name club cards (2026-12-23 order)
+// without merging records in the data; team squads stay distinguished by
+// competition context.
 
 function club(overrides: Partial<ClubView>): ClubView {
     return {
@@ -52,14 +53,27 @@ describe("club display de-duplication", () => {
         expect(dedupeClubs([empty, rich]).map((item) => item.id)).toEqual(["b"]);
     });
 
-    it("keeps same-named clubs that differ by place or branch name", () => {
+    it("shows same-named clubs once, keeping the record with most teams", () => {
         const records = [
             club({ id: "october-blank", name: "6 أكتوبر" }),
-            club({ id: "october-giza", name: "6 أكتوبر", regionLabel: "الجيزة" }),
-            club({ id: "ahly-zayed", nameEn: "Al Ahly (Sheikh Zayed Branch)" }),
-            club({ id: "ahly-nasr", nameEn: "Al Ahly (Nasr City Branch)" }),
+            club({
+                id: "october-giza",
+                name: "6 أكتوبر",
+                regionLabel: "الجيزة",
+                teams: [team({})],
+            }),
+            club({ id: "ahly-empty", name: "الأهلي" }),
+            club({
+                id: "ahly-rich",
+                name: "الأهلي",
+                regionLabel: "القاهرة",
+                teams: [team({}), team({ id: "t2" })],
+            }),
         ];
-        expect(dedupeClubs(records)).toHaveLength(4);
+        expect(dedupeClubs(records).map((item) => item.id)).toEqual([
+            "october-giza",
+            "ahly-rich",
+        ]);
     });
 
     it("treats Arabic spelling variants of the same display name as one card", () => {

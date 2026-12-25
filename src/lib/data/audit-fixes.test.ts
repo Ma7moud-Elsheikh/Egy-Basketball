@@ -158,7 +158,7 @@ describe("audit fixes on the imported snapshot", () => {
     it("hides empty competitions (incl. the phantom Egy Basketball) from lists", async () => {
         const competitions = await data.getCompetitions();
         expect(competitions.some((item) => item.name === "Egy Basketball")).toBe(false);
-        expect(competitions.length).toBe(149 - 17);
+        expect(competitions.length).toBe(158 - 17);
         const search = await data.searchAll("Egy Basketball", 5);
         expect(search.competitions).toEqual([]);
     });
@@ -192,13 +192,20 @@ describe("audit fixes on the imported snapshot", () => {
         // Published table: every group-B team played 3 (not 5 with duplicates).
         expect(standings.every((row) => row.played === 3)).toBe(true);
 
-        // KPA x MFM belongs to neither group: shown as unlinked, not in group A.
+        // KPA x MFM was filed under group A; the 2026-12-23 merge added
+        // the same fixture in its real knockout stage, so the misplaced
+        // copy is dropped as a duplicate and no unlinked group remains.
         const unlinked = details!.stages.flatMap((stage) => stage.groups)
             .find((group) => group.name.includes("غير مربوطة"));
-        expect(unlinked).toBeDefined();
-        const matches = await data.getMatches({ groupId: unlinked!.id }, { limit: 10 });
-        expect(matches.items).toHaveLength(1);
-        expect(matches.items[0].homeTeam.name).toContain("KPA");
+        expect(unlinked).toBeUndefined();
+        const knockout = details!.stages.flatMap((stage) => stage.groups)
+            .find((group) => group.id === "group-st-277-main")!;
+        const matches = await data.getMatches({ groupId: knockout.id }, { limit: 50 });
+        const kpaMfm = matches.items.filter(
+            (match) =>
+                match.homeTeam.name.includes("KPA") && match.awayTeam.name.includes("MFM"),
+        );
+        expect(kpaMfm).toHaveLength(1);
     });
 
     it("gives دوري المرتبط a real standings table from its recorded matches", async () => {

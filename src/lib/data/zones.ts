@@ -25,15 +25,20 @@ export async function getZones(): Promise<ZoneView[]> {
     return governorates
         .map((governorate) => ({
             governorate,
-            competitions: competitions
-                .filter(
-                    (competition) =>
-                        competition.scope === "regional" &&
-                        competition.governorateId === governorate.id &&
-                        competitionIdsWithContent.has(competition.id),
-                )
-                .sort((a, b) => compareNames(a.name, b.name))
-                .map(buildCompetitionView),
+            // Same-name records (site competition + client-file seasons)
+            // show once per zone, current season first — display only,
+            // no record is merged (2026-12-23 review: duplicated Cairo line).
+            competitions: dedupeZoneCompetitions(
+                competitions
+                    .filter(
+                        (competition) =>
+                            competition.scope === "regional" &&
+                            competition.governorateId === governorate.id &&
+                            competitionIdsWithContent.has(competition.id),
+                    )
+                    .sort((a, b) => compareNames(a.name, b.name))
+                    .map(buildCompetitionView),
+            ),
             clubsCount: clubs.filter(
                 (club) => club.nameIsRecorded && club.governorateId === governorate.id,
             ).length,
@@ -44,4 +49,16 @@ export async function getZones(): Promise<ZoneView[]> {
                 b.competitions.length - a.competitions.length ||
                 compareNames(a.governorate.name, b.governorate.name),
         );
+}
+
+/** One card per competition name in a zone; newest season represents it. */
+function dedupeZoneCompetitions(items: CompetitionView[]): CompetitionView[] {
+    const byName = new Map<string, CompetitionView>();
+    for (const item of items) {
+        const current = byName.get(item.name);
+        if (!current || (item.seasonLabel ?? "") > (current.seasonLabel ?? "")) {
+            byName.set(item.name, item);
+        }
+    }
+    return [...byName.values()].sort((a, b) => compareNames(a.name, b.name));
 }

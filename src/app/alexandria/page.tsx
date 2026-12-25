@@ -1,17 +1,17 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
 import { ClubCard } from "@/components/clubs/club-card";
 import { SectionSkeleton } from "@/components/home/section-skeleton";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { artworkForSeed } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
-import { TeamLogo } from "@/components/ui/team-logo";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { getClubs, getGovernorates, getZones } from "@/lib/data";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 
 export const metadata: Metadata = buildMetadata({
     title: "إسكندرية",
@@ -55,12 +55,12 @@ async function AlexandriaContent() {
                                 >
                                     <TeamLogo team={competition} className="size-12" />
                                     <span className="min-w-0">
-                                    <span className="block break-words font-bold leading-snug">
-                                        {competition.name}
-                                    </span>
-                                    <span className="block text-sm text-ink-muted">
-                                        {getCompetitionFactLabels(competition).join(" · ")}
-                                    </span>
+                                        <span className="block wrap-break-word font-bold leading-snug">
+                                            {competition.name}
+                                        </span>
+                                        <span className="block text-sm text-ink-muted">
+                                            {getCompetitionFactLabels(competition).join(" · ")}
+                                        </span>
                                     </span>
                                 </Link>
                             </li>
