@@ -51,6 +51,13 @@ import type {
     Venue,
 } from "@/types";
 import { clubLogoByName, competitionLogoBySlug, newsImageBySlug } from "./image-map";
+import {
+    generatedClubLogoBySlug,
+    generatedCompetitionImageBySlug,
+    generatedNewsImageBySlug,
+    generatedTeamLogoBySlug,
+    generatedVenueImageBySlug,
+} from "./generated-image-map";
 import type { DataSource } from "./source";
 
 // ---------------------------------------------------------------------------
@@ -121,6 +128,7 @@ export type PublishedStandingsTable = {
 
 export type ImportedRaw = {
     governorates: Governorate[];
+    venues: Venue[];
     competitions: Competition[];
     seasons: Season[];
     stages: RawStage[];
@@ -781,21 +789,31 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
     const clubLogoById = new Map(
         raw.clubs.map((club) => [
             club.id,
-            club.logoUrl ?? clubLogoByName[parseClubCardName(club.name).name] ?? null,
+            club.logoUrl ??
+                clubLogoByName[parseClubCardName(club.name).name] ??
+                generatedClubLogoBySlug[club.slug] ??
+                null,
         ]),
     );
     return {
         source: "imported",
         governorates: raw.governorates,
-        // No venue, player or coach records were imported. They stay empty:
-        // the UI hides those sections instead of mixing in mock data.
-        venues: [],
+        // Venues come from the client's files (merged 2026-12-22); players
+        // and coaches still have no records and stay empty.
+        venues: (raw.venues ?? []).map((venue) => ({
+            ...venue,
+            imageUrl: venue.imageUrl ?? generatedVenueImageBySlug[venue.slug] ?? null,
+        })),
         competitions: raw.competitions.map((competition) =>
             classifyCompetition(
                 {
                     ...competition,
                     name: cleanCompetitionName(competition.name),
-                    logoUrl: competition.logoUrl ?? competitionLogoBySlug[competition.slug] ?? null,
+                    logoUrl:
+                        competition.logoUrl ??
+                        competitionLogoBySlug[competition.slug] ??
+                        generatedCompetitionImageBySlug[competition.slug] ??
+                        null,
                 },
                 raw.governorates,
             ),
@@ -851,6 +869,7 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
                     logoUrl:
                         team.logoUrl ??
                         clubLogoByName[name] ??
+                        generatedTeamLogoBySlug[team.slug] ??
                         (team.clubId ? (clubLogoById.get(team.clubId) ?? null) : null),
                 };
             }),
@@ -867,7 +886,13 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         // (matched by title in the delivery table) get a local image, the
         // rest keep the designed placeholder.
         news: raw.news
-            .map((article) => ({ ...article, imageUrl: newsImageBySlug[article.slug] ?? null }))
+            .map((article) => ({
+                ...article,
+                imageUrl:
+                    newsImageBySlug[article.slug] ??
+                    generatedNewsImageBySlug[article.slug] ??
+                    null,
+            }))
             .sort(byPublishedAtDescThenId),
         newsFixtures: [],
     };
@@ -877,7 +902,7 @@ export function adaptMockData(raw: MockRaw): Dataset {
     return {
         source: "mock",
         governorates: raw.governorates,
-        venues: raw.venues,
+        venues: raw.venues ?? [],
         competitions: raw.competitions,
         seasons: raw.seasons,
         stages: raw.stages,

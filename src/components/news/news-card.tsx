@@ -1,9 +1,5 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
-import arenaBanner from "@/assets/images/banner-arena.webp";
-import courtBanner from "@/assets/images/banner-court.webp";
-import hoopBanner from "@/assets/images/banner.webp";
-import heroImage from "@/assets/images/hero.webp";
 import { Card } from "@/components/ui/card";
 import { ImagePlaceholder } from "@/components/ui/image-placeholder";
 import { formatShortDate } from "@/lib/format";
@@ -18,70 +14,24 @@ type NewsImageProps = {
     className?: string;
 };
 
-/**
- * Category artwork for articles with no image of their own: existing
- * project images (empty court / arena / hoop / ball — no people at all,
- * so never a photo of women or girls, and never a specific match photo
- * pretending to be this article). All four existing banners rotate per
- * category, picked deterministically by slug so the same hall image does
- * not repeat across a list (2026-12-23 review).
- * Unknown categories keep the branded placeholder with the category name.
- */
-const categoryArtwork: Record<string, readonly StaticImageData[]> = {
-    results: [courtBanner, arenaBanner, hoopBanner, heroImage],
-    international: [arenaBanner, heroImage, courtBanner, hoopBanner],
-    youth: [heroImage, courtBanner, arenaBanner, hoopBanner],
-    "pros-abroad": [hoopBanner, heroImage, arenaBanner, courtBanner],
-    general: [hoopBanner, arenaBanner, heroImage, courtBanner],
-    // Mock dataset categories
-    tournaments: [courtBanner, arenaBanner, hoopBanner, heroImage],
-    venues: [arenaBanner, courtBanner, heroImage, hoopBanner],
-    news: [hoopBanner, arenaBanner, courtBanner, heroImage],
-};
-
-function artworkFor(article: NewsImageProps["article"]): StaticImageData | null {
-    if (!article.category) return null;
-    const variants = categoryArtwork[article.category.slug];
-    if (!variants) return null;
-    let hash = 0;
-    for (const char of article.slug) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-    return variants[hash % variants.length];
-}
 
 // The article image, category artwork while there is no image yet, or the
 // branded placeholder for a category with no artwork.
 export function NewsImage({ article, className = "w-full" }: NewsImageProps) {
     if (!article.imageUrl) {
-        const artwork = artworkFor(article);
-        if (!artwork) {
-            return (
-                <ImagePlaceholder
-                    kind="news"
-                    className={className}
-                    label={
-                        article.category
-                            ? `Egy Basketball · ${article.category.name}`
-                            : "Egy Basketball"
-                    }
-                />
-            );
-        }
+        // Site banners are for site sections only — never reused as a
+        // news banner. Imported articles all carry a real or generated
+        // image; this placeholder is only for dashboard/mock rows.
         return (
-            <span className={`relative block aspect-video overflow-hidden rounded-card ${className}`}>
-                <Image
-                    src={artwork}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 800px, 100vw"
-                    className="object-cover"
-                />
-                <span
-                    aria-hidden="true"
-                    className="absolute bottom-2 start-2 rounded-chip bg-navy-950/75 px-2 py-0.5 text-xs font-bold text-ink"
-                >
-                    {article.category?.name}
-                </span>
-            </span>
+            <ImagePlaceholder
+                kind="news"
+                className={className}
+                label={
+                    article.category
+                        ? `Egy Basketball · ${article.category.name}`
+                        : "Egy Basketball"
+                }
+            />
         );
     }
 

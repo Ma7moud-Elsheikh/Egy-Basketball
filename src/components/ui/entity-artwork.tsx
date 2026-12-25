@@ -3,6 +3,7 @@ import arenaBanner from "@/assets/images/banner-arena.webp";
 import courtBanner from "@/assets/images/banner-court.webp";
 import hoopBanner from "@/assets/images/banner.webp";
 import heroImage from "@/assets/images/hero.webp";
+import { generatedSectionImageByTitle } from "@/lib/data/generated-image-map";
 
 /**
  * Existing project artwork for entities with no image of their own
@@ -23,17 +24,22 @@ export function artworkForSeed(seed: string): StaticImageData {
 export function EntityArtwork({
     seed,
     label,
+    src,
     className = "h-32 w-full",
 }: {
     seed: string;
     /** Optional caption chip, e.g. the zone or service name. */
     label?: string;
+    /** The entity's own (real or generated) image; site banners are
+     *  only a last resort for section artwork, never an entity image. */
+    src?: string | null;
     className?: string;
 }) {
+    const image = src ?? (label ? generatedSectionImageByTitle[label] : undefined);
     return (
         <span className={`relative block overflow-hidden rounded-card ${className}`}>
             <Image
-                src={artworkForSeed(seed)}
+                src={image ?? artworkForSeed(seed)}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 640px, 100vw"

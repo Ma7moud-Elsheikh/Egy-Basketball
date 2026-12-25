@@ -5,6 +5,7 @@ import { TeamLogo } from "@/components/ui/team-logo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
 import { getCompetitions, getZones } from "@/lib/data";
+import { generatedZoneImageBySlug } from "@/lib/data/generated-image-map";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { CompetitionView } from "@/types";
@@ -54,6 +55,7 @@ export async function ZonesView() {
                             <Card key={zone.governorate.id} variant="solid" className="p-5">
                                 <EntityArtwork
                                     seed={zone.governorate.name}
+                                    src={generatedZoneImageBySlug[zone.governorate.slug]}
                                     label={zone.governorate.name}
                                     className="mb-4 h-28 w-full"
                                 />

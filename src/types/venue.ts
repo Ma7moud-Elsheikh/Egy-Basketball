@@ -24,6 +24,8 @@ export type Venue = {
     longitude: number | null;
     /** Optional direct link to the location on Google Maps. */
     mapUrl: string | null;
+    /** Real photo, or the generated branded venue image. */
+    imageUrl?: string | null;
 
     // Optional details. A backend that does not have them can omit them or return null:
     // the venue page simply hides what is missing.
