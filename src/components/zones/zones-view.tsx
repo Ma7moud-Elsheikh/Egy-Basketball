@@ -4,6 +4,7 @@ import { EntityArtwork } from "@/components/ui/entity-artwork";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
+import { zoneBannerByGovernorateName } from "@/lib/cinematic-banners";
 import { getCompetitions, getZones } from "@/lib/data";
 import { generatedZoneImageBySlug } from "@/lib/data/generated-image-map";
 import { getCompetitionFactLabels } from "@/lib/labels";
@@ -55,9 +56,12 @@ export async function ZonesView() {
                             <Card key={zone.governorate.id} variant="solid" className="p-5">
                                 <EntityArtwork
                                     seed={zone.governorate.name}
-                                    src={generatedZoneImageBySlug[zone.governorate.slug]}
+                                    src={
+                                        zoneBannerByGovernorateName[zone.governorate.name] ??
+                                        generatedZoneImageBySlug[zone.governorate.slug]
+                                    }
                                     label={zone.governorate.name}
-                                    className="mb-4 h-28 w-full"
+                                    className="mb-4 h-36 w-full"
                                 />
                                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                                     <h3 className="text-xl font-bold">{zone.governorate.name}</h3>

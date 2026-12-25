@@ -22,6 +22,17 @@ export async function getMatches(
     const all = await loadMatches();
 
     const filtered = all.filter((match) => {
+        // One record with a broken reference or an unparseable date must
+        // never take the whole list down (2026-12-25: the results tab
+        // showed the server error page live). buildMatchView throws on a
+        // missing team/group/venue, and the day grouping throws on an
+        // invalid date, so such a record is skipped here instead of
+        // failing every tab that surfaces it. Valid records are untouched.
+        if (!teamById.has(match.homeTeamId) || !teamById.has(match.awayTeamId)) return false;
+        if (!groupContextById.has(match.groupId)) return false;
+        if (match.venueId && !venueById.has(match.venueId)) return false;
+        if (!Number.isFinite(Date.parse(match.startsAt))) return false;
+
         if (filters.status && filters.status.length > 0 && !filters.status.includes(match.status)) {
             return false;
         }

@@ -54,10 +54,10 @@ import { clubLogoByName, competitionLogoBySlug, newsImageBySlug } from "./image-
 import {
     generatedClubLogoBySlug,
     generatedCompetitionImageBySlug,
-    generatedNewsImageBySlug,
     generatedTeamLogoBySlug,
     generatedVenueImageBySlug,
 } from "./generated-image-map";
+import { newsBannerImageBySlug } from "./news-banner-map";
 import type { DataSource } from "./source";
 
 // ---------------------------------------------------------------------------
@@ -882,15 +882,17 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         matches: structure.matches.map(adaptImportedMatch).sort(byStartsAtThenId),
         matchFixtures: [],
         // The imported imageUrl points at the client's site and is never
-        // hot-linked; only articles covered by the delivered image package
-        // (matched by title in the delivery table) get a local image, the
-        // rest keep the designed placeholder.
+        // hot-linked. Articles covered by the delivered image package keep
+        // their real image; every other article gets its own realistic
+        // press-style banner (scripts/news-banners/). The old pale
+        // generated artwork and the site section banners are never used
+        // for news, and no banner shows people.
         news: raw.news
             .map((article) => ({
                 ...article,
                 imageUrl:
                     newsImageBySlug[article.slug] ??
-                    generatedNewsImageBySlug[article.slug] ??
+                    newsBannerImageBySlug[article.slug] ??
                     null,
             }))
             .sort(byPublishedAtDescThenId),

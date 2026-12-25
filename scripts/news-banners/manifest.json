@@ -1,0 +1,1354 @@
+{
+ "news-wbla-fir-kpa-2026-12-15": {
+  "base": "base-hoop",
+  "big": "57 - 96",
+  "secondary": "بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 15 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-fir-kpa-2026-12-15.webp",
+  "bytes": 79770
+ },
+ "news-wbla-2026-12-15": {
+  "base": "base-official-arena",
+  "big": "فوز",
+  "secondary": "بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 15 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-2026-12-15.webp",
+  "bytes": 127878
+ },
+ "news-gharbia-u18-boys-second-round-preview-2026-12-15": {
+  "base": "base-scoreboard",
+  "big": "تحت 18 سنة",
+  "secondary": "النهائي - منطقة الغربية - أولاد",
+  "tertiary": "ناشئون - 15 ديسمبر 2026",
+  "file": "/images/news-banners/news-gharbia-u18-boys-second-round-preview-2026-12-15.webp",
+  "bytes": 170838
+ },
+ "news-wbla-cnss-fba-2026-12-15": {
+  "base": "base-scoreboard",
+  "big": "60 - 45",
+  "secondary": "بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 15 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-cnss-fba-2026-12-15.webp",
+  "bytes": 170942
+ },
+ "news-wbla-reg-cfm-2026-12-15": {
+  "base": "base-scoreboard",
+  "big": "81 - 72",
+  "secondary": "الختام",
+  "tertiary": "بطولات دولية - 15 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-reg-cfm-2026-12-15.webp",
+  "bytes": 175630
+ },
+ "news-news-wbla-cfm-kpa-2026-12-13": {
+  "base": "base-hoop",
+  "big": "89 - 86",
+  "secondary": "بطولة إفريقيا للأندية",
+  "tertiary": "بطولات دولية - 13 ديسمبر 2026",
+  "file": "/images/news-banners/news-news-wbla-cfm-kpa-2026-12-13.webp",
+  "bytes": 76952
+ },
+ "news-u20-boys-cairo-results-2026-12-09": {
+  "base": "base-official-arena",
+  "big": "52 - 47",
+  "secondary": "قبل النهائي",
+  "tertiary": "ناشئون - 10 ديسمبر 2026",
+  "file": "/images/news-banners/news-u20-boys-cairo-results-2026-12-09.webp",
+  "bytes": 123918
+ },
+ "news-petrojet-cairo-premier-final-2026-12-10": {
+  "base": "base-trophy",
+  "big": "95 - 61",
+  "secondary": "بطل - الدوري الممتاز - رجال",
+  "tertiary": "نتائج - 10 ديسمبر 2026",
+  "file": "/images/news-banners/news-petrojet-cairo-premier-final-2026-12-10.webp",
+  "bytes": 104354
+ },
+ "news-matchday-alexandria-u20g-2026-12-09": {
+  "base": "base-scoreboard",
+  "big": "تحت 20 سنة",
+  "secondary": "مواجهة مرتقبة - منطقة الإسكندرية - شابات",
+  "tertiary": "ناشئون - 9 ديسمبر 2026",
+  "file": "/images/news-banners/news-matchday-alexandria-u20g-2026-12-09.webp",
+  "bytes": 168194
+ },
+ "news-matchday-cairo-u20-2026-12-09": {
+  "base": "base-official-arena",
+  "big": "تحت 20 سنة",
+  "secondary": "مواجهة مرتقبة - منطقة القاهرة - شباب",
+  "tertiary": "ناشئون - 9 ديسمبر 2026",
+  "file": "/images/news-banners/news-matchday-cairo-u20-2026-12-09.webp",
+  "bytes": 127562
+ },
+ "news-matchday-giza-u18-2026-12-09": {
+  "base": "base-scoreboard",
+  "big": "تحت 18 سنة",
+  "secondary": "منطقة الجيزة - ناشئين",
+  "tertiary": "ناشئون - 9 ديسمبر 2026",
+  "file": "/images/news-banners/news-matchday-giza-u18-2026-12-09.webp",
+  "bytes": 172498
+ },
+ "news-matchday-sharqia-u16g-2026-12-09": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "مواجهة مرتقبة - منطقة الشرقية - ناشئات",
+  "tertiary": "ناشئون - 9 ديسمبر 2026",
+  "file": "/images/news-banners/news-matchday-sharqia-u16g-2026-12-09.webp",
+  "bytes": 176848
+ },
+ "news-matchday-dakahlia-u16-2026-12-09": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "الصدارة - منطقة الدقهلية ودمياط",
+  "tertiary": "ناشئون - 9 ديسمبر 2026",
+  "file": "/images/news-banners/news-matchday-dakahlia-u16-2026-12-09.webp",
+  "bytes": 172562
+ },
+ "news-matchday-suez-u14g-2026-12-09": {
+  "base": "base-hoop",
+  "big": "تحت 14 سنة",
+  "secondary": "مواجهة مرتقبة - السويس والإسماعيلية - ناشئات",
+  "tertiary": "ناشئون - 9 ديسمبر 2026",
+  "file": "/images/news-banners/news-matchday-suez-u14g-2026-12-09.webp",
+  "bytes": 83016
+ },
+ "news-cairo-u16g-qualifiers-2026-12-08": {
+  "base": "base-hoop",
+  "big": "تحت 16 سنة",
+  "secondary": "قبل النهائي - منطقة القاهرة - ناشئات",
+  "tertiary": "ناشئون - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u16g-qualifiers-2026-12-08.webp",
+  "bytes": 79660
+ },
+ "news-dakahlia-u20-boys-standings-2026-12-08": {
+  "base": "base-official-arena",
+  "big": "تحت 20 سنة",
+  "secondary": "الصدارة - منطقة الدقهلية ودمياط",
+  "tertiary": "ناشئون - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-dakahlia-u20-boys-standings-2026-12-08.webp",
+  "bytes": 123202
+ },
+ "news-dakahlia-u20-boys-2026-12-08": {
+  "base": "base-hoop",
+  "big": "47 - 70",
+  "secondary": "منطقة الدقهلية ودمياط - تحت 20 سنة - شباب",
+  "tertiary": "ناشئون - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-dakahlia-u20-boys-2026-12-08.webp",
+  "bytes": 81382
+ },
+ "news-cairo-u16g-round2-results-2026-12-08": {
+  "base": "base-official-arena",
+  "big": "تحت 16 سنة",
+  "secondary": "جدول الترتيب - دوري السوبر - ناشئات",
+  "tertiary": "ناشئون - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u16g-round2-results-2026-12-08.webp",
+  "bytes": 125316
+ },
+ "news-wbla-cfm-kpa-result-2026-12-13": {
+  "base": "base-official-arena",
+  "big": "89 - 86",
+  "secondary": "الصدارة",
+  "tertiary": "بطولات دولية - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-cfm-kpa-result-2026-12-13.webp",
+  "bytes": 127668
+ },
+ "news-wbla-ahly-fba-result-2026-12-13": {
+  "base": "base-hoop",
+  "big": "85 - 68",
+  "secondary": "منطقة القاهرة",
+  "tertiary": "بطولات دولية - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-ahly-fba-result-2026-12-13.webp",
+  "bytes": 82538
+ },
+ "news-wbla-ahly-cnss-result-2026-12-11": {
+  "base": "base-scoreboard",
+  "big": "93 - 64",
+  "secondary": "بطولة إفريقيا للأندية",
+  "tertiary": "بطولات دولية - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-ahly-cnss-result-2026-12-11.webp",
+  "bytes": 176078
+ },
+ "news-cairo-minibasket-winter-break-2026-12-13": {
+  "base": "base-outdoor-3x3",
+  "big": "ناشئون",
+  "secondary": "الميني باسكت - براعم",
+  "tertiary": "ناشئون - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-minibasket-winter-break-2026-12-13.webp",
+  "bytes": 82394
+ },
+ "news-wbla-2026-draw-groups": {
+  "base": "base-scoreboard",
+  "big": "القرعة",
+  "secondary": "بطولة إفريقيا للأندية",
+  "tertiary": "بطولات دولية - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-2026-draw-groups.webp",
+  "bytes": 174866
+ },
+ "news-allianz-premier-men-2026-27-format-2026-12-08": {
+  "base": "base-official-arena",
+  "big": "النهائي",
+  "secondary": "الدوري الممتاز - رجال",
+  "tertiary": "نتائج - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-allianz-premier-men-2026-27-format-2026-12-08.webp",
+  "bytes": 118386
+ },
+ "news-wbla-2026-draw-2026-12-09": {
+  "base": "base-official-arena",
+  "big": "القرعة",
+  "secondary": "بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-2026-draw-2026-12-09.webp",
+  "bytes": 124858
+ },
+ "news-cairo-u14g-super-finals-2026-12-07": {
+  "base": "base-official-arena",
+  "big": "تحت 14 سنة",
+  "secondary": "النهائي - دوري السوبر - ناشئات",
+  "tertiary": "ناشئون - 7 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14g-super-finals-2026-12-07.webp",
+  "bytes": 124520
+ },
+ "news-u14g-final-crowd-2026-12-07": {
+  "base": "base-trophy",
+  "big": "تحت 14 سنة",
+  "secondary": "النهائي - ناشئات",
+  "tertiary": "ناشئون - 7 ديسمبر 2026",
+  "file": "/images/news-banners/news-u14g-final-crowd-2026-12-07.webp",
+  "bytes": 103800
+ },
+ "news-assem-marei-lg-sk-2026-12-07": {
+  "base": "base-hoop",
+  "big": "فوز",
+  "secondary": "",
+  "tertiary": "محترفون بالخارج - 7 ديسمبر 2026",
+  "file": "/images/news-banners/news-assem-marei-lg-sk-2026-12-07.webp",
+  "bytes": 73554
+ },
+ "news-tanta-university-league-2026-12-07": {
+  "base": "base-scoreboard",
+  "big": "الختام",
+  "secondary": "جامعة طنطا",
+  "tertiary": "نتائج - 7 ديسمبر 2026",
+  "file": "/images/news-banners/news-tanta-university-league-2026-12-07.webp",
+  "bytes": 168556
+ },
+ "news-ahly-cairo-u14g-champion-2026-12-07": {
+  "base": "base-trophy",
+  "big": "تحت 14 سنة",
+  "secondary": "بطل - منطقة القاهرة - بنات",
+  "tertiary": "ناشئون - 7 ديسمبر 2026",
+  "file": "/images/news-banners/news-ahly-cairo-u14g-champion-2026-12-07.webp",
+  "bytes": 104530
+ },
+ "news-cairo-u16b-stage2-round-2026-12-07": {
+  "base": "base-official-arena",
+  "big": "تحت 16 سنة",
+  "secondary": "النتائج - منطقة القاهرة - ناشئين",
+  "tertiary": "ناشئون - 7 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u16b-stage2-round-2026-12-07.webp",
+  "bytes": 127100
+ },
+ "news-3x3-africa-cup-2026-men-final-result-2026-12-06": {
+  "base": "base-outdoor-3x3",
+  "big": "21 - 17",
+  "secondary": "النهائي - كأس أفريقيا",
+  "tertiary": "بطولات دولية - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-3x3-africa-cup-2026-men-final-result-2026-12-06.webp",
+  "bytes": 78510
+ },
+ "news-3x3-africa-cup-2026-women-final-result-2026-12-06": {
+  "base": "base-outdoor-3x3",
+  "big": "12 - 11",
+  "secondary": "بطل - كأس أفريقيا - سيدات",
+  "tertiary": "بطولات دولية - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-3x3-africa-cup-2026-women-final-result-2026-12-06.webp",
+  "bytes": 81304
+ },
+ "news-3x3-africa-cup-2026-egypt-final-2026-12-06": {
+  "base": "base-outdoor-3x3",
+  "big": "3x3",
+  "secondary": "النهائي - كأس أفريقيا - رجال",
+  "tertiary": "بطولات دولية - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-3x3-africa-cup-2026-egypt-final-2026-12-06.webp",
+  "bytes": 83634
+ },
+ "news-raneem-elgedawy-celje-eurocup-2026-12-06": {
+  "base": "base-hoop",
+  "big": "التأهل",
+  "secondary": "سيدات",
+  "tertiary": "نتائج - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-raneem-elgedawy-celje-eurocup-2026-12-06.webp",
+  "bytes": 77886
+ },
+ "news-3x3-africa-cup-2026-egypt-men-final-2026-12-06": {
+  "base": "base-outdoor-3x3",
+  "big": "3x3",
+  "secondary": "النهائي - كأس أفريقيا - رجال",
+  "tertiary": "بطولات دولية - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-3x3-africa-cup-2026-egypt-men-final-2026-12-06.webp",
+  "bytes": 84336
+ },
+ "news-3x3-africa-cup-2026-egypt-women-quarterfinal-2026-12-06": {
+  "base": "base-outdoor-3x3",
+  "big": "3x3",
+  "secondary": "النهائي - كأس أفريقيا - سيدات",
+  "tertiary": "بطولات دولية - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-3x3-africa-cup-2026-egypt-women-quarterfinal-2026-12-06.webp",
+  "bytes": 83946
+ },
+ "news-prembw-week9-results-2026-12-06": {
+  "base": "base-official-arena",
+  "big": "الصدارة",
+  "secondary": "الدوري الممتاز (ب) - سيدات",
+  "tertiary": "نتائج - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-prembw-week9-results-2026-12-06.webp",
+  "bytes": 125892
+ },
+ "news-tanta-university-basketball-league-2026-12-06": {
+  "base": "base-outdoor-3x3",
+  "big": "الانطلاق",
+  "secondary": "جامعة طنطا",
+  "tertiary": "نتائج - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-tanta-university-basketball-league-2026-12-06.webp",
+  "bytes": 79578
+ },
+ "news-allianz-super-league-2026-27-groups-2026-12-06": {
+  "base": "base-official-arena",
+  "big": "نتائج",
+  "secondary": "الدوري الممتاز - رجال",
+  "tertiary": "نتائج - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-allianz-super-league-2026-27-groups-2026-12-06.webp",
+  "bytes": 123498
+ },
+ "news-cairo-u14-placement-roundup-2026-12-06": {
+  "base": "base-official-arena",
+  "big": "تحت 14 سنة",
+  "secondary": "الصدارة - منطقة القاهرة - أولاد",
+  "tertiary": "ناشئون - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14-placement-roundup-2026-12-06.webp",
+  "bytes": 125638
+ },
+ "news-giza-results-2026-12-05": {
+  "base": "base-trophy",
+  "big": "قبل النهائي",
+  "secondary": "منطقة الجيزة",
+  "tertiary": "نتائج - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-giza-results-2026-12-05.webp",
+  "bytes": 105602
+ },
+ "news-alex-u18-cluster1-results-2026-12-05": {
+  "base": "base-scoreboard",
+  "big": "تحت 18 سنة",
+  "secondary": "النتائج - منطقة الإسكندرية",
+  "tertiary": "ناشئون - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-u18-cluster1-results-2026-12-05.webp",
+  "bytes": 175152
+ },
+ "news-cairo-u14-finals-petrojet-telecom-2026-12-06": {
+  "base": "base-trophy",
+  "big": "43 - 65",
+  "secondary": "النهائي - منطقة القاهرة",
+  "tertiary": "ناشئون - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14-finals-petrojet-telecom-2026-12-06.webp",
+  "bytes": 107374
+ },
+ "news-cairo-u14-finals-ahly-shams-2026-12-06": {
+  "base": "base-trophy",
+  "big": "84 - 54",
+  "secondary": "النهائي - منطقة القاهرة - تحت 14 سنة - بنين",
+  "tertiary": "ناشئون - 6 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14-finals-ahly-shams-2026-12-06.webp",
+  "bytes": 110806
+ },
+ "news-ahly-women-soraya-mohamed-acl": {
+  "base": "base-official-arena",
+  "big": "إصابة",
+  "secondary": "",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-ahly-women-soraya-mohamed-acl.webp",
+  "bytes": 120898
+ },
+ "news-alex-minibasket-cancelled-2026-12-05": {
+  "base": "base-outdoor-3x3",
+  "big": "إلغاء المباريات",
+  "secondary": "الميني باسكت",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-minibasket-cancelled-2026-12-05.webp",
+  "bytes": 82174
+ },
+ "news-anas-osama-role-ittihad-title-murtabit-final-2026": {
+  "base": "base-hoop",
+  "big": "النهائي",
+  "secondary": "",
+  "tertiary": "نتائج - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-anas-osama-role-ittihad-title-murtabit-final-2026.webp",
+  "bytes": 81110
+ },
+ "news-cairo-aviation-dec-matches-heliopolis-u14-girls": {
+  "base": "base-hoop",
+  "big": "44 - 40",
+  "secondary": "منطقة القاهرة - تحت 14 سنة - بنات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-aviation-dec-matches-heliopolis-u14-girls.webp",
+  "bytes": 77648
+ },
+ "news-cairo-u16b-matches-moved-zohour-2026-12-05": {
+  "base": "base-scoreboard",
+  "big": "تأجيل المباريات",
+  "secondary": "منطقة القاهرة",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u16b-matches-moved-zohour-2026-12-05.webp",
+  "bytes": 172444
+ },
+ "news-gezira-third-murtabit-men-2026": {
+  "base": "base-trophy",
+  "big": "أخبار عامة",
+  "secondary": "دوري المرتبط - رجال",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-gezira-third-murtabit-men-2026.webp",
+  "bytes": 108232
+ },
+ "news-gharbia-u14g-final-round-preview-2026-12-05": {
+  "base": "base-scoreboard",
+  "big": "45 - 30",
+  "secondary": "منطقة الغربية - تحت 14 سنة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-gharbia-u14g-final-round-preview-2026-12-05.webp",
+  "bytes": 178542
+ },
+ "news-ittihad-alex-murtabit-champion-2026": {
+  "base": "base-trophy",
+  "big": "بطل",
+  "secondary": "دوري المرتبط",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-ittihad-alex-murtabit-champion-2026.webp",
+  "bytes": 106024
+ },
+ "news-jp12-egypt-point-guards": {
+  "base": "base-official-arena",
+  "big": "أخبار عامة",
+  "secondary": "رجال",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-jp12-egypt-point-guards.webp",
+  "bytes": 123190
+ },
+ "news-nasr-city-zohour-murtabit-women-9-12-2026": {
+  "base": "base-scoreboard",
+  "big": "فوز",
+  "secondary": "",
+  "tertiary": "نتائج - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nasr-city-zohour-murtabit-women-9-12-2026.webp",
+  "bytes": 169038
+ },
+ "news-nataej-men-senior": {
+  "base": "base-official-arena",
+  "big": "الصدارة",
+  "secondary": "رجال",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-men-senior.webp",
+  "bytes": 123622
+ },
+ "news-nataej-u14-boys": {
+  "base": "base-official-arena",
+  "big": "تحت 14 سنة",
+  "secondary": "الصدارة - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u14-boys.webp",
+  "bytes": 123916
+ },
+ "news-nataej-u14-girls": {
+  "base": "base-official-arena",
+  "big": "تحت 14 سنة",
+  "secondary": "الصدارة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u14-girls.webp",
+  "bytes": 120998
+ },
+ "news-nataej-u16-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "الصدارة - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u16-boys.webp",
+  "bytes": 168254
+ },
+ "news-nataej-u16-girls": {
+  "base": "base-official-arena",
+  "big": "تحت 16 سنة",
+  "secondary": "الصدارة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u16-girls.webp",
+  "bytes": 124442
+ },
+ "news-nataej-u18-boys": {
+  "base": "base-official-arena",
+  "big": "تحت 18 سنة",
+  "secondary": "الصدارة - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u18-boys.webp",
+  "bytes": 119222
+ },
+ "news-nataej-u18-girls": {
+  "base": "base-official-arena",
+  "big": "تحت 18 سنة",
+  "secondary": "الصدارة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u18-girls.webp",
+  "bytes": 127358
+ },
+ "news-nataej-u20-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 20 سنة",
+  "secondary": "الصدارة - شباب",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u20-boys.webp",
+  "bytes": 171686
+ },
+ "news-nataej-u20-girls": {
+  "base": "base-scoreboard",
+  "big": "تحت 20 سنة",
+  "secondary": "الصدارة - شابات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-u20-girls.webp",
+  "bytes": 172292
+ },
+ "news-nataej-women-senior": {
+  "base": "base-official-arena",
+  "big": "الصدارة",
+  "secondary": "سيدات",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-nataej-women-senior.webp",
+  "bytes": 121520
+ },
+ "news-prembw-6oct-petrol-2026-12-05": {
+  "base": "base-hoop",
+  "big": "68 - 67",
+  "secondary": "فوز - الدوري الممتاز (ب) - سيدات",
+  "tertiary": "نتائج - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-prembw-6oct-petrol-2026-12-05.webp",
+  "bytes": 77406
+ },
+ "news-qadema-men-senior": {
+  "base": "base-scoreboard",
+  "big": "مواعيد المباريات",
+  "secondary": "رجال",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-men-senior.webp",
+  "bytes": 175414
+ },
+ "news-qadema-u10-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 10 سنة",
+  "secondary": "مواعيد المباريات - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u10-boys.webp",
+  "bytes": 170664
+ },
+ "news-qadema-u10-girls": {
+  "base": "base-official-arena",
+  "big": "تحت 10 سنة",
+  "secondary": "مواعيد المباريات - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u10-girls.webp",
+  "bytes": 127630
+ },
+ "news-qadema-u11-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 11 سنة",
+  "secondary": "مواعيد المباريات - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u11-boys.webp",
+  "bytes": 177988
+ },
+ "news-qadema-u11-girls": {
+  "base": "base-official-arena",
+  "big": "تحت 11 سنة",
+  "secondary": "مواعيد المباريات - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u11-girls.webp",
+  "bytes": 129100
+ },
+ "news-qadema-u12-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 12 سنة",
+  "secondary": "مواعيد المباريات - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u12-boys.webp",
+  "bytes": 174898
+ },
+ "news-qadema-u12-girls": {
+  "base": "base-official-arena",
+  "big": "تحت 12 سنة",
+  "secondary": "مواعيد المباريات - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u12-girls.webp",
+  "bytes": 127010
+ },
+ "news-qadema-u13-boys": {
+  "base": "base-official-arena",
+  "big": "تحت 13 سنة",
+  "secondary": "مواعيد المباريات - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u13-boys.webp",
+  "bytes": 124076
+ },
+ "news-qadema-u13-girls": {
+  "base": "base-scoreboard",
+  "big": "تحت 13 سنة",
+  "secondary": "مواعيد المباريات - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u13-girls.webp",
+  "bytes": 176956
+ },
+ "news-qadema-u14-boys": {
+  "base": "base-official-arena",
+  "big": "تحت 14 سنة",
+  "secondary": "مواعيد المباريات - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u14-boys.webp",
+  "bytes": 122316
+ },
+ "news-qadema-u14-girls": {
+  "base": "base-scoreboard",
+  "big": "تحت 14 سنة",
+  "secondary": "مواعيد المباريات - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u14-girls.webp",
+  "bytes": 173432
+ },
+ "news-qadema-u16-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "مواعيد المباريات - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u16-boys.webp",
+  "bytes": 178714
+ },
+ "news-qadema-u16-girls": {
+  "base": "base-official-arena",
+  "big": "تحت 16 سنة",
+  "secondary": "مواعيد المباريات - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u16-girls.webp",
+  "bytes": 127520
+ },
+ "news-qadema-u18-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 18 سنة",
+  "secondary": "مواعيد المباريات - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u18-boys.webp",
+  "bytes": 172976
+ },
+ "news-qadema-u18-girls": {
+  "base": "base-scoreboard",
+  "big": "تحت 18 سنة",
+  "secondary": "مواعيد المباريات - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u18-girls.webp",
+  "bytes": 174894
+ },
+ "news-qadema-u20-boys": {
+  "base": "base-scoreboard",
+  "big": "تحت 20 سنة",
+  "secondary": "مواعيد المباريات - شباب",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-u20-boys.webp",
+  "bytes": 173524
+ },
+ "news-qadema-women-senior": {
+  "base": "base-scoreboard",
+  "big": "مواعيد المباريات",
+  "secondary": "سيدات",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-qadema-women-senior.webp",
+  "bytes": 170236
+ },
+ "news-sekka-u16-super": {
+  "base": "base-scoreboard",
+  "big": "التأهل",
+  "secondary": "",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-sekka-u16-super.webp",
+  "bytes": 172386
+ },
+ "news-sporting-ahly-final-murtabit-women-2026": {
+  "base": "base-trophy",
+  "big": "النهائي",
+  "secondary": "دوري المرتبط - سيدات",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-sporting-ahly-final-murtabit-women-2026.webp",
+  "bytes": 108952
+ },
+ "news-stars-anas-osama-ehab-amin-murtabit-final-2026": {
+  "base": "base-trophy",
+  "big": "النهائي",
+  "secondary": "دوري المرتبط",
+  "tertiary": "أخبار عامة - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-stars-anas-osama-ehab-amin-murtabit-final-2026.webp",
+  "bytes": 104558
+ },
+ "news-wbla-2026-ahly-women-signings": {
+  "base": "base-scoreboard",
+  "big": "تدعيم جديد",
+  "secondary": "بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-2026-ahly-women-signings.webp",
+  "bytes": 170234
+ },
+ "news-zamalek-sporting-76-52-murtabit-2026": {
+  "base": "base-scoreboard",
+  "big": "76 - 52",
+  "secondary": "فوز - دوري المرتبط",
+  "tertiary": "نتائج - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-zamalek-sporting-76-52-murtabit-2026.webp",
+  "bytes": 173176
+ },
+ "news-3x3-africa-cup-2026-egypt-day3-results": {
+  "base": "base-outdoor-3x3",
+  "big": "3x3",
+  "secondary": "الصدارة - كأس أفريقيا - سيدات",
+  "tertiary": "بطولات دولية - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-3x3-africa-cup-2026-egypt-day3-results.webp",
+  "bytes": 84596
+ },
+ "news-3x3-africa-cup-2026-egypt-full-story": {
+  "base": "base-outdoor-3x3",
+  "big": "3x3",
+  "secondary": "كأس أفريقيا - سيدات",
+  "tertiary": "بطولات دولية - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-3x3-africa-cup-2026-egypt-full-story.webp",
+  "bytes": 78344
+ },
+ "news-cairo-u14g-final-ahly-2026-12-05": {
+  "base": "base-trophy",
+  "big": "97 - 25",
+  "secondary": "النهائي - منطقة القاهرة - تحت 14 سنة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14g-final-ahly-2026-12-05.webp",
+  "bytes": 110988
+ },
+ "news-cairo-u14g-heliopolis-greenhills-59-44-2026-12-05": {
+  "base": "base-trophy",
+  "big": "59 - 44",
+  "secondary": "النهائي - منطقة القاهرة - تحت 14 سنة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14g-heliopolis-greenhills-59-44-2026-12-05.webp",
+  "bytes": 104472
+ },
+ "news-cairo-u14g-jezira-zohour-69-32-2026-12-05": {
+  "base": "base-hoop",
+  "big": "69 - 32",
+  "secondary": "النهائي - منطقة القاهرة - تحت 14 سنة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14g-jezira-zohour-69-32-2026-12-05.webp",
+  "bytes": 80074
+ },
+ "news-gharbia-u14b-semifinals-2026-12-11": {
+  "base": "base-hoop",
+  "big": "تحت 14 سنة",
+  "secondary": "قبل النهائي - منطقة الغربية - ناشئين",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-gharbia-u14b-semifinals-2026-12-11.webp",
+  "bytes": 80976
+ },
+ "news-giza-03dec-u16-boys-girls-semifinal-results-2026-12-03": {
+  "base": "base-trophy",
+  "big": "قبل النهائي",
+  "secondary": "منطقة الجيزة - ناشئات",
+  "tertiary": "ناشئون - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-giza-03dec-u16-boys-girls-semifinal-results-2026-12-03.webp",
+  "bytes": 108852
+ },
+ "news-giza-schedule-2026-12-05": {
+  "base": "base-official-arena",
+  "big": "مواعيد المباريات",
+  "secondary": "منطقة الجيزة",
+  "tertiary": "نتائج - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-giza-schedule-2026-12-05.webp",
+  "bytes": 124314
+ },
+ "news-super-cup-referees-2026-12-05": {
+  "base": "base-trophy",
+  "big": "نتائج",
+  "secondary": "كأس السوبر",
+  "tertiary": "نتائج - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-super-cup-referees-2026-12-05.webp",
+  "bytes": 107878
+ },
+ "news-zamalek-pierre-jackson-2026-12-05": {
+  "base": "base-trophy",
+  "big": "تدعيم جديد",
+  "secondary": "كأس السوبر",
+  "tertiary": "نتائج - 5 ديسمبر 2026",
+  "file": "/images/news-banners/news-zamalek-pierre-jackson-2026-12-05.webp",
+  "bytes": 108280
+ },
+ "news-alex-u20g-olympic-final-round-2026-12-03": {
+  "base": "base-hoop",
+  "big": "79 - 59",
+  "secondary": "النهائي - تحت 20 سنة - شابات",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-u20g-olympic-final-round-2026-12-03.webp",
+  "bytes": 81770
+ },
+ "news-cairo-u16g-round2-results-2026-12-04": {
+  "base": "base-official-arena",
+  "big": "تحت 16 سنة",
+  "secondary": "النتائج - منطقة القاهرة - ناشئات",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u16g-round2-results-2026-12-04.webp",
+  "bytes": 125234
+ },
+ "news-cairo-u14-ahly-telecom-66-27-2026-12-04": {
+  "base": "base-hoop",
+  "big": "66 - 27",
+  "secondary": "فوز - منطقة القاهرة - تحت 14 سنة",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14-ahly-telecom-66-27-2026-12-04.webp",
+  "bytes": 84562
+ },
+ "news-gharbia-u16b-final-round-2026-12-03": {
+  "base": "base-hoop",
+  "big": "فوز",
+  "secondary": "منطقة الغربية - أولاد",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-gharbia-u16b-final-round-2026-12-03.webp",
+  "bytes": 82428
+ },
+ "news-beheira-u16g-prelim-results-2026-12-02-03": {
+  "base": "base-scoreboard",
+  "big": "35 - 29",
+  "secondary": "فوز - منطقة البحيرة - تحت 16 سنة - بنات",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-beheira-u16g-prelim-results-2026-12-02-03.webp",
+  "bytes": 170660
+ },
+ "news-beheira-postponed-all-matches-sat-2026-12-05": {
+  "base": "base-official-arena",
+  "big": "تأجيل المباريات",
+  "secondary": "منطقة البحيرة",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-beheira-postponed-all-matches-sat-2026-12-05.webp",
+  "bytes": 118532
+ },
+ "news-u16-boys-misr-taamin-october-sayd-october-43-40-2026-12-04": {
+  "base": "base-hoop",
+  "big": "43 - 40",
+  "secondary": "فوز - تحت 16 سنة - أولاد",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-u16-boys-misr-taamin-october-sayd-october-43-40-2026-12-04.webp",
+  "bytes": 80040
+ },
+ "news-cairo-u14-super-final-gezira-heliopolis-2026-12-04": {
+  "base": "base-scoreboard",
+  "big": "66 - 42",
+  "secondary": "فوز - منطقة القاهرة",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14-super-final-gezira-heliopolis-2026-12-04.webp",
+  "bytes": 173356
+ },
+ "news-giza-u16g-sayd-dokki-bank-ahly-2026-12-04": {
+  "base": "base-hoop",
+  "big": "48 - 15",
+  "secondary": "فوز - منطقة الجيزة - بنات",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-giza-u16g-sayd-dokki-bank-ahly-2026-12-04.webp",
+  "bytes": 78434
+ },
+ "news-africa-cup-3x3-2026-egypt-schedule-dec5": {
+  "base": "base-outdoor-3x3",
+  "big": "3x3",
+  "secondary": "الانطلاق - كأس أفريقيا",
+  "tertiary": "بطولات دولية - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-africa-cup-3x3-2026-egypt-schedule-dec5.webp",
+  "bytes": 82942
+ },
+ "news-cairo-zone-finals-regulations-2026-2027": {
+  "base": "base-official-arena",
+  "big": "النهائي",
+  "secondary": "منطقة القاهرة",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-zone-finals-regulations-2026-2027.webp",
+  "bytes": 122446
+ },
+ "news-iwbf-3x3-open-world-cup-2026-egypt": {
+  "base": "base-outdoor-3x3",
+  "big": "3x3",
+  "secondary": "بطل - كأس العالم",
+  "tertiary": "بطولات دولية - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-iwbf-3x3-open-world-cup-2026-egypt.webp",
+  "bytes": 81150
+ },
+ "news-alex-minibasket-cancelled-2026-12-04": {
+  "base": "base-outdoor-3x3",
+  "big": "تأجيل المباريات",
+  "secondary": "منطقة الإسكندرية",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-minibasket-cancelled-2026-12-04.webp",
+  "bytes": 79108
+ },
+ "news-cairo-u14-boys-2026-12-04": {
+  "base": "base-scoreboard",
+  "big": "تحت 14 سنة",
+  "secondary": "دوري السوبر - ناشئين",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14-boys-2026-12-04.webp",
+  "bytes": 173596
+ },
+ "news-cairo-u14b-shams-petrojet-65-38-2026-12-04": {
+  "base": "base-hoop",
+  "big": "65 - 38",
+  "secondary": "النهائي - منطقة القاهرة - تحت 14 سنة - ناشئين",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14b-shams-petrojet-65-38-2026-12-04.webp",
+  "bytes": 84692
+ },
+ "news-dakahlia-minibasket-postponed-2026-12-04": {
+  "base": "base-outdoor-3x3",
+  "big": "تأجيل المباريات",
+  "secondary": "الميني باسكت",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-dakahlia-minibasket-postponed-2026-12-04.webp",
+  "bytes": 81810
+ },
+ "news-gharbia-u14b-results-2026-12-04": {
+  "base": "base-hoop",
+  "big": "تحت 14 سنة",
+  "secondary": "فوز - منطقة الغربية - ناشئين",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-gharbia-u14b-results-2026-12-04.webp",
+  "bytes": 80564
+ },
+ "news-gharbia-u16g-final-round-2026-12-04": {
+  "base": "base-hoop",
+  "big": "61 - 30",
+  "secondary": "فوز - منطقة القاهرة - تحت 16 سنة - ناشئات",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-gharbia-u16g-final-round-2026-12-04.webp",
+  "bytes": 81188
+ },
+ "news-premb-men-group1-three-way-lead-2026-12-04": {
+  "base": "base-official-arena",
+  "big": "الصدارة",
+  "secondary": "",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-premb-men-group1-three-way-lead-2026-12-04.webp",
+  "bytes": 116218
+ },
+ "news-premb-men-round2-results-2026-12-04": {
+  "base": "base-scoreboard",
+  "big": "النتائج",
+  "secondary": "الدوري الممتاز (ب) - رجال",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-premb-men-round2-results-2026-12-04.webp",
+  "bytes": 172436
+ },
+ "news-premb-men-sekka-hadid-chases-misr-tameen-2026-12-04": {
+  "base": "base-scoreboard",
+  "big": "الصدارة",
+  "secondary": "",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-premb-men-sekka-hadid-chases-misr-tameen-2026-12-04.webp",
+  "bytes": 169340
+ },
+ "news-wbla-2026-cairo-ahly-host": {
+  "base": "base-scoreboard",
+  "big": "بطولات دولية",
+  "secondary": "بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-2026-cairo-ahly-host.webp",
+  "bytes": 172682
+ },
+ "news-alex-open-courts-postponed-2026-12-04": {
+  "base": "base-outdoor-3x3",
+  "big": "تأجيل المباريات",
+  "secondary": "منطقة الإسكندرية",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-open-courts-postponed-2026-12-04.webp",
+  "bytes": 79012
+ },
+ "news-ahly-zamalek-2026-27-results": {
+  "base": "base-official-arena",
+  "big": "النتائج",
+  "secondary": "دوري المرتبط",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-ahly-zamalek-2026-27-results.webp",
+  "bytes": 121994
+ },
+ "news-ahly-zamalek-meetings-2026": {
+  "base": "base-official-arena",
+  "big": "النتائج",
+  "secondary": "",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-ahly-zamalek-meetings-2026.webp",
+  "bytes": 119444
+ },
+ "news-ahly-zamalek-road-to-super-cup-2026": {
+  "base": "base-trophy",
+  "big": "نتائج",
+  "secondary": "كأس السوبر",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-ahly-zamalek-road-to-super-cup-2026.webp",
+  "bytes": 106888
+ },
+ "news-ahly-zamalek-super-cup-guide-2026": {
+  "base": "base-trophy",
+  "big": "أخبار عامة",
+  "secondary": "كأس السوبر",
+  "tertiary": "أخبار عامة - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-ahly-zamalek-super-cup-guide-2026.webp",
+  "bytes": 105844
+ },
+ "news-ahly-letitia-amihere-2026-12-04": {
+  "base": "base-official-arena",
+  "big": "تدعيم جديد",
+  "secondary": "بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-ahly-letitia-amihere-2026-12-04.webp",
+  "bytes": 128370
+ },
+ "news-giza-u14g-bank-ahly-6october-30-28-2026-12-04": {
+  "base": "base-trophy",
+  "big": "قبل النهائي",
+  "secondary": "منطقة الجيزة - ناشئات",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-giza-u14g-bank-ahly-6october-30-28-2026-12-04.webp",
+  "bytes": 108198
+ },
+ "news-murtabit-final-sanctions-2026-12-04": {
+  "base": "base-official-arena",
+  "big": "عقوبات انضباطية",
+  "secondary": "دوري المرتبط",
+  "tertiary": "نتائج - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-murtabit-final-sanctions-2026-12-04.webp",
+  "bytes": 122144
+ },
+ "news-giza-u14-boys-final-awards-2026-12-14": {
+  "base": "base-trophy",
+  "big": "تحت 14 سنة",
+  "secondary": "بطل - منطقة الجيزة - أولاد",
+  "tertiary": "ناشئون - 4 ديسمبر 2026",
+  "file": "/images/news-banners/news-giza-u14-boys-final-awards-2026-12-14.webp",
+  "bytes": 106806
+ },
+ "news-bhr-u16g-2026-12-03": {
+  "base": "base-official-arena",
+  "big": "تحت 16 سنة",
+  "secondary": "فوز - منطقة البحيرة - ناشئات",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-bhr-u16g-2026-12-03.webp",
+  "bytes": 126724
+ },
+ "news-giza-u16g-semi-round-results-2026-12-03": {
+  "base": "base-trophy",
+  "big": "قبل النهائي",
+  "secondary": "منطقة الجيزة - بنات",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-giza-u16g-semi-round-results-2026-12-03.webp",
+  "bytes": 109582
+ },
+ "news-luxor-u16g-qena-2026-12-03": {
+  "base": "base-scoreboard",
+  "big": "46 - 31",
+  "secondary": "فوز - قنا والأقصر والبحر الأحمر - تحت 16 سنة - ناشئات",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-luxor-u16g-qena-2026-12-03.webp",
+  "bytes": 168252
+ },
+ "news-alex-u14g-placement-2026-12-03": {
+  "base": "base-scoreboard",
+  "big": "28 - 16",
+  "secondary": "فوز - تحت 14 سنة - ناشئات",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-u14g-placement-2026-12-03.webp",
+  "bytes": 164564
+ },
+ "news-alex-u16g-pre-round1-2026-12-03": {
+  "base": "base-hoop",
+  "big": "64 - 60",
+  "secondary": "قبل النهائي - منطقة الإسكندرية - تحت 16 سنة - ناشئات",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-u16g-pre-round1-2026-12-03.webp",
+  "bytes": 82338
+ },
+ "news-alex-u18b-cluster1-day1-2026-12-03": {
+  "base": "base-official-arena",
+  "big": "108 - 56",
+  "secondary": "فوز - تحت 18 سنة - ناشئين",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-u18b-cluster1-day1-2026-12-03.webp",
+  "bytes": 125440
+ },
+ "news-alex-u20g-cluster1-2026-12-03": {
+  "base": "base-official-arena",
+  "big": "تحت 20 سنة",
+  "secondary": "الصدارة - منطقة الإسكندرية - شابات",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-u20g-cluster1-2026-12-03.webp",
+  "bytes": 126734
+ },
+ "news-aluminium-u16g-qena-2026-12-02": {
+  "base": "base-hoop",
+  "big": "تحت 16 سنة",
+  "secondary": "فوز - قنا والأقصر والبحر الأحمر - ناشئات",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-aluminium-u16g-qena-2026-12-02.webp",
+  "bytes": 84476
+ },
+ "news-cairo-u14-sun-telecom-2026-12-02": {
+  "base": "base-trophy",
+  "big": "77 - 63",
+  "secondary": "النهائي - منطقة القاهرة - تحت 14 سنة",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u14-sun-telecom-2026-12-02.webp",
+  "bytes": 106484
+ },
+ "news-eru-women-badr-rifai54-2026-12-02": {
+  "base": "base-official-arena",
+  "big": "فوز",
+  "secondary": "أولمبياد الجامعات",
+  "tertiary": "نتائج - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-eru-women-badr-rifai54-2026-12-02.webp",
+  "bytes": 126252
+ },
+ "news-ittihad-players-summoned-2026-12-02": {
+  "base": "base-official-arena",
+  "big": "تحقيق رسمي",
+  "secondary": "دوري المرتبط",
+  "tertiary": "نتائج - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-ittihad-players-summoned-2026-12-02.webp",
+  "bytes": 123890
+ },
+ "news-murtabit-final-investigation-2026-12-02": {
+  "base": "base-official-arena",
+  "big": "تحقيق رسمي",
+  "secondary": "دوري المرتبط",
+  "tertiary": "نتائج - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-murtabit-final-investigation-2026-12-02.webp",
+  "bytes": 127272
+ },
+ "news-murtabit-final-referees-2026-12-02": {
+  "base": "base-scoreboard",
+  "big": "نتائج",
+  "secondary": "اتحاد كرة السلة",
+  "tertiary": "نتائج - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-murtabit-final-referees-2026-12-02.webp",
+  "bytes": 172298
+ },
+ "news-tanta-rifai54-results-2026-12-02": {
+  "base": "base-official-arena",
+  "big": "فوز",
+  "secondary": "جامعة طنطا",
+  "tertiary": "نتائج - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-tanta-rifai54-results-2026-12-02.webp",
+  "bytes": 117480
+ },
+ "news-alex-u16g-2026-12-02": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "منطقة الإسكندرية - ناشئات",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-alex-u16g-2026-12-02.webp",
+  "bytes": 174924
+ },
+ "news-cairo-postponed-2026-12-02": {
+  "base": "base-scoreboard",
+  "big": "تأجيل المباريات",
+  "secondary": "منطقة القاهرة",
+  "tertiary": "نتائج - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-postponed-2026-12-02.webp",
+  "bytes": 170874
+ },
+ "news-cairo-u18-results-2026-12-02": {
+  "base": "base-hoop",
+  "big": "تحت 18 سنة",
+  "secondary": "قبل النهائي - منطقة القاهرة - ناشئات",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-cairo-u18-results-2026-12-02.webp",
+  "bytes": 79736
+ },
+ "news-minis-schedule-update-2026-12-02": {
+  "base": "base-outdoor-3x3",
+  "big": "تحت 13 سنة",
+  "secondary": "مواعيد المباريات - الميني باسكت - براعم",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-minis-schedule-update-2026-12-02.webp",
+  "bytes": 82114
+ },
+ "news-ps-u14-boys-standings-2026-12-02": {
+  "base": "base-scoreboard",
+  "big": "تحت 14 سنة",
+  "secondary": "الصدارة - فرع بورسعيد - ناشئين",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-ps-u14-boys-standings-2026-12-02.webp",
+  "bytes": 180684
+ },
+ "news-ps-u14-girls-standings-2026-12-02": {
+  "base": "base-official-arena",
+  "big": "تحت 14 سنة",
+  "secondary": "الصدارة - فرع بورسعيد - ناشئات",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-ps-u14-girls-standings-2026-12-02.webp",
+  "bytes": 121064
+ },
+ "news-ps-u16-boys-standings-2026-12-02": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "الصدارة - فرع بورسعيد - ناشئين",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-ps-u16-boys-standings-2026-12-02.webp",
+  "bytes": 174918
+ },
+ "news-ps-u16-girls-standings-2026-12-02": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "الصدارة - فرع بورسعيد - ناشئات",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-ps-u16-girls-standings-2026-12-02.webp",
+  "bytes": 169420
+ },
+ "news-ps-u18-boys-standings-2026-12-02": {
+  "base": "base-official-arena",
+  "big": "تحت 18 سنة",
+  "secondary": "الصدارة - فرع بورسعيد - ناشئين",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-ps-u18-boys-standings-2026-12-02.webp",
+  "bytes": 122954
+ },
+ "news-ps-u18-girls-standings-2026-12-02": {
+  "base": "base-official-arena",
+  "big": "تحت 18 سنة",
+  "secondary": "الصدارة - فرع بورسعيد - ناشئات",
+  "tertiary": "ناشئون - 2 ديسمبر 2026",
+  "file": "/images/news-banners/news-ps-u18-girls-standings-2026-12-02.webp",
+  "bytes": 126432
+ },
+ "news-u20g-day1-2026-12-01": {
+  "base": "base-scoreboard",
+  "big": "تحت 20 سنة",
+  "secondary": "بطل - منطقة الإسكندرية - شابات",
+  "tertiary": "ناشئون - 1 ديسمبر 2026",
+  "file": "/images/news-banners/news-u20g-day1-2026-12-01.webp",
+  "bytes": 172576
+ },
+ "news-ittihad-murtabit-champion-2026-11-30": {
+  "base": "base-trophy",
+  "big": "بطل",
+  "secondary": "دوري المرتبط",
+  "tertiary": "نتائج - 30 نوفمبر 2026",
+  "file": "/images/news-banners/news-ittihad-murtabit-champion-2026-11-30.webp",
+  "bytes": 106602
+ },
+ "news-u14-elite-champion-2026-12-19": {
+  "base": "base-trophy",
+  "big": "تحت 14 سنة",
+  "secondary": "بطل",
+  "tertiary": "ناشئون - 19 ديسمبر 2026",
+  "file": "/images/news-banners/news-u14-elite-champion-2026-12-19.webp",
+  "bytes": 105618
+ },
+ "news-u14g-final-day-2026-12-20": {
+  "base": "base-scoreboard",
+  "big": "تحت 14 سنة",
+  "secondary": "منطقة القاهرة - بنات",
+  "tertiary": "ناشئون - 20 ديسمبر 2026",
+  "file": "/images/news-banners/news-u14g-final-day-2026-12-20.webp",
+  "bytes": 171922
+ },
+ "news-wbla-sf-ferroviario-final-2026-12-19": {
+  "base": "base-trophy",
+  "big": "93 - 87",
+  "secondary": "النهائي - بطولة إفريقيا للأندية - سيدات",
+  "tertiary": "بطولات دولية - 19 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-sf-ferroviario-final-2026-12-19.webp",
+  "bytes": 112582
+ },
+ "news-petrojet-u20-super-league-2026-12-19": {
+  "base": "base-trophy",
+  "big": "86 - 61",
+  "secondary": "النهائي - دوري السوبر - تحت 20 سنة",
+  "tertiary": "ناشئون - 19 ديسمبر 2026",
+  "file": "/images/news-banners/news-petrojet-u20-super-league-2026-12-19.webp",
+  "bytes": 108034
+ },
+ "news-wbla-final-ahly-ferroviario-2026-12-20": {
+  "base": "base-trophy",
+  "big": "111 - 82",
+  "secondary": "بطل",
+  "tertiary": "بطولات دولية - 20 ديسمبر 2026",
+  "file": "/images/news-banners/news-wbla-final-ahly-ferroviario-2026-12-20.webp",
+  "bytes": 108578
+ },
+ "news-news-super-league-2026-12-18-opener": {
+  "base": "base-hoop",
+  "big": "الانطلاق",
+  "secondary": "دوري السوبر",
+  "tertiary": "نتائج - 18 ديسمبر 2026",
+  "file": "/images/news-banners/news-news-super-league-2026-12-18-opener.webp",
+  "bytes": 77032
+ },
+ "news-qatar-2027-volunteering": {
+  "base": "base-official-arena",
+  "big": "باب التطوع",
+  "secondary": "كأس العالم",
+  "tertiary": "بطولات دولية - 22 ديسمبر 2026",
+  "file": "/images/news-banners/news-qatar-2027-volunteering.webp",
+  "bytes": 119728
+ },
+ "news-super-league-launch-2026-12-18": {
+  "base": "base-official-arena",
+  "big": "الانطلاق",
+  "secondary": "دوري السوبر - رجال",
+  "tertiary": "نتائج - 17 ديسمبر 2026",
+  "file": "/images/news-banners/news-super-league-launch-2026-12-18.webp",
+  "bytes": 123998
+ },
+ "news-abc-training-course-2027": {
+  "base": "base-scoreboard",
+  "big": "دورة تدريبية",
+  "secondary": "الاتحاد العربي",
+  "tertiary": "بطولات دولية - 25 ديسمبر 2026",
+  "file": "/images/news-banners/news-abc-training-course-2027.webp",
+  "bytes": 173590
+ },
+ "news-dk-u18-girls-leaders-2026-12-23": {
+  "base": "base-official-arena",
+  "big": "تحت 18 سنة",
+  "secondary": "الصدارة - منطقة الدقهلية ودمياط - بنات",
+  "tertiary": "بطولات دولية - 23 ديسمبر 2026",
+  "file": "/images/news-banners/news-dk-u18-girls-leaders-2026-12-23.webp",
+  "bytes": 124422
+ },
+ "news-ebf-players-committee-2026-12-23": {
+  "base": "base-official-arena",
+  "big": "بطولات دولية",
+  "secondary": "الدوري الممتاز",
+  "tertiary": "بطولات دولية - 23 ديسمبر 2026",
+  "file": "/images/news-banners/news-ebf-players-committee-2026-12-23.webp",
+  "bytes": 128038
+ },
+ "news-match-4466": {
+  "base": "base-scoreboard",
+  "big": "100 - 43",
+  "secondary": "فوز",
+  "tertiary": "ناشئون - 3 ديسمبر 2026",
+  "file": "/images/news-banners/news-match-4466.webp",
+  "bytes": 175102
+ },
+ "news-rd-228-271-2026-12-08": {
+  "base": "base-scoreboard",
+  "big": "تحت 16 سنة",
+  "secondary": "النتائج - دوري السوبر - ناشئات",
+  "tertiary": "ناشئون - 8 ديسمبر 2026",
+  "file": "/images/news-banners/news-rd-228-271-2026-12-08.webp",
+  "bytes": 165058
+ },
+ "news-super-cup-video-2026-12-14": {
+  "base": "base-hoop",
+  "big": "تحليل",
+  "secondary": "كأس السوبر",
+  "tertiary": "نتائج - 14 ديسمبر 2026",
+  "file": "/images/news-banners/news-super-cup-video-2026-12-14.webp",
+  "bytes": 78602
+ }
+}

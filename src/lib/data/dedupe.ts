@@ -21,22 +21,36 @@ import type { ClubView, TeamView } from "@/types";
 
 const part = (value: string | null | undefined): string => normalizeSearchText(value ?? "");
 
-/** Same display name = one club card in lists and search. */
+/**
+ * Same display name = one club card in lists and search. Spelling variants
+ * of the same name are one card too (2026-12-25 live review: "الأهلي" in two
+ * spellings with different team counts): normalizeSearchText already folds
+ * alef/ta-marbuta variants, and a leading "نادي"/"النادي" or stray
+ * punctuation does not make a different club ("نادي الصيد" = "الصيد",
+ * "نادي دسوق" = "دسوق", "نادي المنصورة" = "المنصورة" in the real data).
+ * Display only — records are never merged in the data.
+ */
 export function clubDisplayKey(club: Pick<ClubView, "name">): string {
-    return part(club.name);
+    const normalized = part(club.name).replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
+    const withoutPrefix = normalized.replace(/^(النادي|نادي)\s+/, "");
+    return withoutPrefix || normalized;
 }
 
 /**
  * What tells one team card apart from another. The "(+N بطولة أخرى)" tail
  * of the context label is dropped from the key: two records of the same
  * squad in the same headline competition are one card, not two cards that
- * differ only by that counter.
+ * differ only by that counter. The linked club is deliberately NOT part of
+ * the key (2026-12-25): the same squad appears once linked to its club and
+ * once with no club at all (e.g. two "الأهلي · الدوري الممتاز سيدات" search
+ * suggestions), and the card does not show a club name that repeats the
+ * team name, so those two rows read as exact duplicates.
  */
 export function teamDisplayKey(
     team: Pick<TeamView, "name" | "squadLabel" | "contextLabel" | "club">,
 ): string {
     const context = (team.contextLabel ?? "").replace(/\s*\(\+\d+ بطولة أخرى\)\s*$/, "");
-    return [part(team.name), part(team.squadLabel), part(context), part(team.club?.name)].join("|");
+    return [part(team.name), part(team.squadLabel), part(context)].join("|");
 }
 
 /**

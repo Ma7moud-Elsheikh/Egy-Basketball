@@ -4,7 +4,7 @@ import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getCompetitions, getMatches, getVenues } from "@/lib/data";
+import { getAllVenues, getCompetitions, getMatches } from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { getCairoDateKey, getNow } from "@/lib/time";
@@ -95,7 +95,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
 
     const today = getCairoDateKey(await getNow());
 
-    const [page, competitions, venuesPage] = await Promise.all([
+    const [page, competitions, allVenues] = await Promise.all([
         getMatches(
             {
                 ...getTabFilters(tab, today),
@@ -111,7 +111,8 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
             { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
         ),
         getCompetitions(),
-        getVenues({}, { limit: 100 }),
+        // All 108 venues, not a 100-item page: every venue must be selectable.
+        getAllVenues(),
     ]);
 
     const groups = groupByDay(page.items);
@@ -168,7 +169,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                 age={age}
                 status={status}
                 competitions={competitionFilterOptions(competitions)}
-                venues={venuesPage.items.map((item) => ({ value: item.id, label: item.name }))}
+                venues={allVenues.map((item) => ({ value: item.id, label: item.name }))}
                 ageGroups={ageGroups}
                 statuses={statusOptions}
             />

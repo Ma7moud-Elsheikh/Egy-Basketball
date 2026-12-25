@@ -56,8 +56,9 @@ type NavAvailability = {
 };
 
 /**
- * Hides sections that have no data in the selected dataset (players, coaches
- * and venues are empty in the imported data), so navigation never leads to
+ * Hides sections that have no data in the selected dataset (players and
+ * coaches are empty in the imported data; venues have 108 records and show
+ * in the header and footer), so navigation never leads to
  * an empty page. The pages themselves stay reachable by URL and explain the
  * empty state gracefully.
  */

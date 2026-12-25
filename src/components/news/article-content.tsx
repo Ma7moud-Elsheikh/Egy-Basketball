@@ -72,7 +72,17 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
 
                 <NewsImage article={article} className="mt-6 w-full" />
 
-                <p className="mt-6 text-lg leading-8">{article.excerpt}</p>
+                {/* The summary is the article's own excerpt, shown in full
+                    so the reader only needs the source for the complete
+                    text. Nothing is added beyond what the source published. */}
+                <section aria-labelledby="article-summary-title" className="mt-6">
+                    <h2 id="article-summary-title" className="font-display text-xl">
+                        مختصر الخبر
+                    </h2>
+                    <p className="mt-2 border-s-4 border-brand ps-4 text-lg leading-8">
+                        {article.excerpt}
+                    </p>
+                </section>
 
                 {paragraphs.length > 0 ? (
                     <div className="mt-4 flex flex-col gap-4 leading-8 text-ink-muted">
@@ -89,7 +99,7 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                     <Card variant="solid" className="mt-8 flex flex-col gap-4 p-5">
                         <p className="text-ink-muted">
                             {paragraphs.length === 0
-                                ? "هذا ملخص الخبر كما هو منشور. النص الكامل متاح في مصدره الأصلي عند العميل."
+                                ? "هذا مختصر الخبر كما نشره المصدر. لقراءة النص الكامل بتفاصيله، تفضل بزيارة المصدر الأصلي:"
                                 : "المصدر الأصلي لهذا الخبر:"}
                             {article.sourceName ? (
                                 <span className="mt-1 block text-sm">

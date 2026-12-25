@@ -1,3 +1,4 @@
+import { normalizeSearchText } from "@/lib/text";
 import type {
     CompetitionScope,
     CoachRole,
@@ -130,26 +131,36 @@ export function getCompetitionFactLabels(competition: {
 
 /**
  * Competition filter options without indistinguishable duplicates
- * (2026-12-23 review: the Cairo U18/U20 finals option appeared twice).
- * Same-named records are told apart by season; a remaining exact
- * name+season duplicate is shown once. Data records are untouched.
+ * (2026-12-23 review: the Cairo U18/U20 finals option appeared twice;
+ * 2026-12-25: near-duplicate options differing only in spelling or
+ * punctuation). Names are compared normalized (alef/ta-marbuta variants
+ * and punctuation folded), so "بطولة القاهرة تحت 18 سنة" and a spelling
+ * variant of it are one option, while genuinely different competitions
+ * (another age group, gender or zone) keep their own option because
+ * those words/numbers differ. Same-named records are told apart by
+ * season; a remaining normalized name+season duplicate is shown once.
+ * Data records are untouched.
  */
 export function competitionFilterOptions(
     competitions: readonly { id: string; name: string; seasonLabel: string | null }[],
 ): { value: string; label: string }[] {
+    const nameKey = (name: string): string =>
+        normalizeSearchText(name).replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
     const nameCounts = new Map<string, number>();
     for (const item of competitions) {
-        nameCounts.set(item.name, (nameCounts.get(item.name) ?? 0) + 1);
+        const key = nameKey(item.name);
+        nameCounts.set(key, (nameCounts.get(key) ?? 0) + 1);
     }
     const seen = new Set<string>();
     const options: { value: string; label: string }[] = [];
     for (const item of competitions) {
         const label =
-            (nameCounts.get(item.name) ?? 0) > 1 && item.seasonLabel
+            (nameCounts.get(nameKey(item.name)) ?? 0) > 1 && item.seasonLabel
                 ? `${item.name} — ${item.seasonLabel}`
                 : item.name;
-        if (seen.has(label)) continue;
-        seen.add(label);
+        const key = nameKey(label);
+        if (seen.has(key)) continue;
+        seen.add(key);
         options.push({ value: item.id, label });
     }
     return options;

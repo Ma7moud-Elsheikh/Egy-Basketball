@@ -40,6 +40,8 @@ describe("imported dataset wiring", () => {
         expect((await data.getPlayers({}, { limit: 5 })).items).toEqual([]);
         expect((await data.getCoaches({}, { limit: 5 })).items).toEqual([]);
         expect((await data.getVenues({}, { limit: 5 })).items).toHaveLength(5);
+        // All 108 venues are reachable, past the 100-item page cap.
+        expect(await data.getAllVenues()).toHaveLength(108);
     });
 
     it("gives every team a unique slug", async () => {

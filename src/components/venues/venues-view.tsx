@@ -1,7 +1,7 @@
 import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getDataAvailability, getVenues } from "@/lib/data";
+import { getAllVenues, getDataAvailability } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildHref } from "@/lib/url";
@@ -9,13 +9,15 @@ import { VenueCard } from "./venue-card";
 import { VenuesFilters } from "./venues-filters";
 
 const PAGE_SIZE = 24;
-// The data layer never returns more than 100 items per request.
-const MAX_LIMIT = 96;
+// 108 venues in the imported data: the load-more ceiling must stay above
+// the real total, or the last venues can never be reached (the old 96 cap
+// hid 12 of them). getAllVenues has no page cap; this only bounds the URL.
+const MAX_LIMIT = 240;
 
 // Content of the venues page. It reads the URL, so the page wraps it in <Suspense>.
 export async function VenuesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
-    // Imported matches keep their published venue name as text, but there are
-    // no venue records (address/map) to list yet.
+    // Only a dataset with no venue records at all shows the empty state;
+    // the imported data has 108 venues and lists them all below.
     if (!getDataAvailability().hasVenues) {
         return (
             <EmptyState
@@ -32,22 +34,23 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
     const governorate = firstParam(params.governorate);
     const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
 
-    const [page, everything] = await Promise.all([
-        getVenues({ query, governorateId: governorate }, { limit }),
-        getVenues({}, { limit: 100 }),
+    const [matching, everything] = await Promise.all([
+        getAllVenues({ query, governorateId: governorate }),
+        getAllVenues(),
     ]);
+    const page = { items: matching.slice(0, limit) };
 
     // Filter options come from ALL venues, so they do not disappear after filtering
     const governorates = [
         ...new Map(
-            everything.items.map((venue) => [venue.governorate.id, venue.governorate.name] as const),
+            everything.map((venue) => [venue.governorate.id, venue.governorate.name] as const),
         ).entries(),
     ]
         .map(([value, label]) => ({ value, label }))
         .sort((a, b) => a.label.localeCompare(b.label, "ar"));
 
     const hasFilters = Boolean(query || governorate);
-    const canLoadMore = page.nextCursor !== null && limit < MAX_LIMIT;
+    const canLoadMore = matching.length > limit && limit < MAX_LIMIT;
 
     return (
         <>

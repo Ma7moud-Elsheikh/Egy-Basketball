@@ -1,4 +1,4 @@
-import { EntityArtwork } from "@/components/ui/entity-artwork";
+import Link from "next/link";
 import {
     ArrowLeftIcon,
     BasketballIcon,
@@ -8,9 +8,9 @@ import {
     UserIcon,
     UsersIcon,
 } from "@/components/ui/icons";
+import { EntityArtwork } from "@/components/ui/entity-artwork";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { routes } from "@/lib/routes";
-import Link from "next/link";
 
 // Community services mirrored from the client's home page banners:
 // academy training, return to basket, directory/venue registration,
@@ -20,36 +20,42 @@ const services = [
         title: "أكاديمية العودة للسلة",
         description: "احجز تقييمك المجاني وابدأ التدريب الخاص أو في مجموعات صغيرة.",
         href: routes.academy,
+        image: "/images/services/academy.webp",
         Icon: BasketballIcon,
     },
     {
         title: "ارجع للباسكت",
         description: "سجّل للعب المجتمعي مع لاعبين في منطقتك ومستواك.",
         href: routes.returnToBasket,
+        image: "/images/services/return-to-basket.webp",
         Icon: UsersIcon,
     },
     {
         title: "سجّل نفسك في الدليل",
         description: "مدرب، حكم، إداري، نادٍ أو أكاديمية — التسجيل يُراجَع قبل النشر.",
         href: routes.register,
+        image: "/images/services/register-directory.webp",
         Icon: UserIcon,
     },
     {
         title: "سجّل ملعبك أو أكاديميتك",
         description: "أضف مكانك إلى الدليل ليصل إليه اللاعبون والفرق.",
         href: routes.registerVenue,
+        image: "/images/services/register-venue.webp",
         Icon: PinIcon,
     },
     {
         title: "الفرص",
         description: "اختبارات وتجارب أداء ووظائف في كرة السلة المصرية.",
         href: routes.opportunities,
+        image: "/images/services/opportunities.webp",
         Icon: TrophyIcon,
     },
     {
         title: "تعلّم كرة السلة",
         description: "أساسيات ومهارات وقوانين وسلامة للمبتدئين والعائدين.",
         href: routes.learn,
+        image: "/images/services/learn.webp",
         Icon: StarIcon,
     },
 ] as const;
@@ -59,7 +65,7 @@ export function ServicesSection() {
         <section aria-labelledby="home-services" className="mt-14">
             <SectionHeading id="home-services" title="خدمات المجتمع والتسجيل" />
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {services.map(({ title, description, href, Icon }) => (
+                {services.map(({ title, description, href, image, Icon }) => (
                     <li key={href}>
                         <Link
                             href={href}
@@ -69,17 +75,22 @@ export function ServicesSection() {
                                 aria-hidden="true"
                                 className="absolute inset-x-0 top-0 h-1 origin-right scale-x-0 bg-[linear-gradient(to_left,#f26a1b,#ffb347)] transition-transform duration-300 group-hover:scale-x-100"
                             />
-                            <EntityArtwork seed={title} label={title} className="h-28 w-full" />
+                            <EntityArtwork
+                                seed={title}
+                                src={image}
+                                label={title}
+                                className="h-36 w-full"
+                            />
                             <span className="flex items-center justify-between">
                                 <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/15 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
                                     <Icon className="size-6" />
                                 </span>
                                 <ArrowLeftIcon className="size-5 text-ink-muted transition-all duration-300 group-hover:-translate-x-1 group-hover:text-brand" />
                             </span>
-                            <span className="wrap-break-word text-lg font-bold leading-snug">
+                            <span className="break-words text-lg font-bold leading-snug">
                                 {title}
                             </span>
-                            <span className="wrap-break-word text-sm leading-7 text-ink-muted">
+                            <span className="break-words text-sm leading-7 text-ink-muted">
                                 {description}
                             </span>
                         </Link>

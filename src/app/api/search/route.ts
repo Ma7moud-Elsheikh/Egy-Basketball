@@ -1,5 +1,6 @@
 import { searchAll } from "@/lib/data";
 import { routes } from "@/lib/routes";
+import { normalizeSearchText } from "@/lib/text";
 
 // Instant-search suggestions for the header box. Returns small grouped
 // results (clubs, teams, competitions, news) as plain links; the full
@@ -62,5 +63,17 @@ export async function GET(request: Request) {
         ),
     ];
 
-    return Response.json({ suggestions: suggestions.slice(0, 10) });
+    // No indistinguishable duplicate rows (2026-12-25 live review): two
+    // records whose label and hint read the same — apart from spelling
+    // variants or a "(+N بطولة أخرى)" counter — are suggested once.
+    const seen = new Set<string>();
+    const unique = suggestions.filter((suggestion) => {
+        const hint = suggestion.hint.replace(/\s*\(\+\d+ بطولة أخرى\)/g, "");
+        const key = `${suggestion.kind}|${normalizeSearchText(suggestion.label)}|${normalizeSearchText(hint)}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+
+    return Response.json({ suggestions: unique.slice(0, 10) });
 }

@@ -16,11 +16,16 @@ type PageBannerProps = {
 // right-to-left layout), where the banner images are intentionally dark and empty.
 // A dark fade keeps the text readable, and a stronger one is added on small screens,
 // where the text spans the whole width.
+//
+// Mahmoud's 2026-12-25 edit: the banner area was too small on the matches page
+// and every page sharing this section. The banner now has a real minimum
+// height and generous padding on every page; each page keeps its own image
+// untouched — only the size/shape/gradient live here.
 export function PageBanner({ image, title, description, children, className = "" }: PageBannerProps) {
     return (
         // `isolate` keeps the background layers below the text inside this banner
         <header
-            className={`relative isolate overflow-hidden rounded-panel border border-white/10 bg-navy-800 px-5 py-5 sm:px-8 sm:py-7 ${className}`}
+            className={`relative isolate flex min-h-56 items-center overflow-hidden rounded-panel border border-white/10 bg-navy-800 px-6 py-10 shadow-lg shadow-navy-900/40 sm:min-h-72 sm:px-10 sm:py-14 lg:min-h-80 lg:px-14 ${className}`}
         >
             <Image
                 src={image}
@@ -31,14 +36,27 @@ export function PageBanner({ image, title, description, children, className = ""
                 className="-z-10 object-cover"
             />
             <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy-900/55 sm:bg-transparent" />
+            {/* Start-side fade for text, plus a bottom fade so the banner
+                settles into the page instead of ending on a hard edge. */}
             <div
                 aria-hidden="true"
-                className="absolute inset-0 -z-10 bg-[linear-gradient(to_left,rgba(11,18,32,0.92),rgba(11,18,32,0.6)_55%,rgba(11,18,32,0.2))]"
+                className="absolute inset-0 -z-10 bg-[linear-gradient(to_left,rgba(11,18,32,0.94),rgba(11,18,32,0.62)_52%,rgba(11,18,32,0.18)_82%,rgba(11,18,32,0.08)),linear-gradient(to_top,rgba(11,18,32,0.55),rgba(11,18,32,0)_45%)]"
+            />
+            {/* Brand accent along the bottom edge, same on every page. */}
+            <div
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 -z-10 h-1 bg-[linear-gradient(to_left,#f26a1b,rgba(242,106,27,0.25)_55%,transparent)]"
             />
 
             <div className="relative max-w-3xl">
-                <h1 className="font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
-                {description ? <p className="mt-3 text-ink-muted">{description}</p> : null}
+                <h1 className="font-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
+                    {title}
+                </h1>
+                {description ? (
+                    <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+                        {description}
+                    </p>
+                ) : null}
                 {children}
             </div>
         </header>

@@ -1,13 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import courtBanner from "@/assets/images/banner-court.webp";
 import { SectionSkeleton } from "@/components/home/section-skeleton";
 import { Card } from "@/components/ui/card";
 import { ShareLinkButton } from "@/components/share/share-link-button";
 import { PageBanner } from "@/components/ui/page-banner";
 import { EmptyState, Skeleton } from "@/components/ui/states";
-import { competitionCategoryBanner } from "@/lib/competition-banner";
+import { competitionDetailBanner } from "@/lib/cinematic-banners";
 import { getCompetitionDetails } from "@/lib/data";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { firstParam, type SearchParams } from "@/lib/params";
@@ -36,7 +35,7 @@ export async function CompetitionView({ params, searchParams }: CompetitionViewP
     return (
         <>
             <PageBanner
-                image={competitionCategoryBanner(competition) ?? courtBanner}
+                image={competitionDetailBanner(competition)}
                 title={competition.name}
                 description={competition.description ?? undefined}
             >

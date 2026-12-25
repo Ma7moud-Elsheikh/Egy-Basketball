@@ -84,6 +84,16 @@ describe("club display de-duplication", () => {
         expect(clubDisplayKey(records[0])).toBe(clubDisplayKey(records[1]));
         expect(dedupeClubs(records)).toHaveLength(1);
     });
+
+    it("treats a leading نادي/النادي and punctuation as the same club", () => {
+        const records = [
+            club({ id: "a", name: "نادي الصيد" }),
+            club({ id: "b", name: "الصيد", teams: [team({})] }),
+            club({ id: "c", name: "نادي دسوق" }),
+            club({ id: "d", name: "دسوق" }),
+        ];
+        expect(dedupeClubs(records).map((item) => item.id)).toEqual(["b", "c"]);
+    });
 });
 
 describe("team display de-duplication", () => {
@@ -94,6 +104,18 @@ describe("team display de-duplication", () => {
         ];
         expect(teamDisplayKey(records[0])).toBe(teamDisplayKey(records[1]));
         expect(dedupeTeams(records).map((item) => item.id)).toEqual(["a"]);
+    });
+
+    it("collapses the same squad whether or not it is linked to its club", () => {
+        const records = [
+            team({ id: "unlinked", contextLabel: "الدوري الممتاز سيدات" }),
+            team({
+                id: "linked",
+                contextLabel: "الدوري الممتاز سيدات (+1 بطولة أخرى)",
+                club: club({ name: "الاهلي" }),
+            }),
+        ];
+        expect(dedupeTeams(records).map((item) => item.id)).toEqual(["unlinked"]);
     });
 
     it("keeps same-named squads from different competitions or squads", () => {

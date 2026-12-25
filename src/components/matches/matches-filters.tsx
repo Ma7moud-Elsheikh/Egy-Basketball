@@ -43,7 +43,7 @@ export function MatchesFilters({
         <Form
             action={routes.matches}
             aria-label="فلاتر المباريات"
-            className="surface-solid rounded-card grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
+            className="surface-solid rounded-card mt-6 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
         >
             <input type="hidden" name="tab" value={tab} />
 

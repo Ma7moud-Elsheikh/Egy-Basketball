@@ -20,8 +20,9 @@ type NewsImageProps = {
 export function NewsImage({ article, className = "w-full" }: NewsImageProps) {
     if (!article.imageUrl) {
         // Site banners are for site sections only — never reused as a
-        // news banner. Imported articles all carry a real or generated
-        // image; this placeholder is only for dashboard/mock rows.
+        // news banner. Imported articles all carry a real image or their
+        // own press-style banner; this placeholder is only for
+        // dashboard/mock rows.
         return (
             <ImagePlaceholder
                 kind="news"
@@ -88,6 +89,9 @@ export function NewsCard({ article, className = "" }: NewsCardProps) {
                     {article.category.name}
                 </span>
                 <h3 className="line-clamp-2 font-bold">{article.title}</h3>
+                <p className="line-clamp-2 text-sm leading-6 text-ink-muted">
+                    {article.excerpt}
+                </p>
                 <p className="truncate text-sm text-ink-muted">
                     {formatShortDate(article.publishedAt)}
                     {article.sourceName ? ` · المصدر: ${article.sourceName}` : ""}

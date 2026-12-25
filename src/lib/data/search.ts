@@ -56,6 +56,7 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
             `${normalizeSearchText(competition.name)}|${normalizeSearchText(competition.scope ?? "")}`,
     );
     const uniqueNews = dedupeByKey(news.items, (item) => normalizeSearchText(item.title));
+    const uniqueVenues = dedupeByKey(venues.items, (venue) => normalizeSearchText(venue.name));
 
     return {
         query: trimmed,
@@ -64,7 +65,7 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
         competitions: uniqueCompetitions.slice(0, limitPerType),
         players: players.items,
         coaches: coaches.items,
-        venues: venues.items,
+        venues: uniqueVenues.slice(0, limitPerType),
         matches: matches.items,
         news: uniqueNews.slice(0, limitPerType),
     };
