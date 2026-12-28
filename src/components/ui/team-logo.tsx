@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { TeamLogoImage } from "./team-logo-image";
 
 type TeamLogoProps = {
     team: { logoUrl?: string | null; name?: string };
@@ -47,28 +47,12 @@ export function TeamLogo({ team, className = "size-12" }: TeamLogoProps) {
         );
     }
 
-    // Local logos (the delivered package in public/images/) go through
-    // next/image so list pages download a small resized copy, not the
-    // full-size file. A remote URL can still be entered in the dashboard;
-    // it keeps a plain <img> because next/image needs its host configured.
-    if (!team.logoUrl.startsWith("/")) {
-        return (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-                src={team.logoUrl}
-                alt=""
-                loading="lazy"
-                className={`shrink-0 rounded-full bg-navy-700 object-cover ${className}`}
-            />
-        );
-    }
-
     return (
-        <span
-            aria-hidden="true"
-            className={`relative shrink-0 overflow-hidden rounded-full bg-navy-700 ${className}`}
-        >
-            <Image src={team.logoUrl} alt="" fill sizes="112px" className="object-cover" />
-        </span>
+        <TeamLogoImage
+            src={team.logoUrl}
+            className={className}
+            initials={teamInitials(team.name ?? "")}
+            hue={teamHue(team.name ?? "")}
+        />
     );
 }

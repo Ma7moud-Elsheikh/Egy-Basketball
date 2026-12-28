@@ -17,13 +17,16 @@ export function PaginationNav({ page, hasNext, hrefForPage, label }: PaginationN
     if (page <= 1 && !hasNext) return null;
 
     return (
-        <nav aria-label={label} className="mt-10 flex items-center justify-center gap-3">
+        <nav aria-label={label} className="mt-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
             {page > 1 ? (
                 <Button href={hrefForPage(page - 1)} variant="secondary" scroll={false}>
                     السابق
                 </Button>
             ) : null}
-            <span className="text-sm text-ink-muted" aria-current="page">
+            <span
+                className="whitespace-nowrap px-1 text-sm tabular-nums text-ink-muted"
+                aria-current="page"
+            >
                 صفحة {page}
             </span>
             {hasNext ? (

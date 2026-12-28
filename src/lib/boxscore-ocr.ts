@@ -12,7 +12,7 @@ function nums(text: string): number[] {
 
 /** Parse one player line; returns null when it does not look like a row. */
 export function parsePlayerLine(line: string): StatPlayer | null {
-    const clean = line.replace(/[|[\]{}“”‘’"`]/g, " ").replace(/\s+/g, " ").trim();
+    const clean = line.replace(/[|[\]{}_“”‘’"`]/g, " ").replace(/\s+/g, " ").trim();
     const m = clean.match(/^\*?\s*(\d{1,2})\s+(.+)$/);
     if (!m) return null;
     const [, jersey, afterJersey] = m;
@@ -26,14 +26,18 @@ export function parsePlayerLine(line: string): StatPlayer | null {
     const minMatch = rest.match(/(\d{1,2})[:;](\d{2})/) ?? rest.match(/\b(\d{2})(\d{2})\b/);
     const minutes = dnp ? "0:00" : minMatch ? `${minMatch[1]}:${minMatch[2]}` : "0:00";
     const afterMin = minMatch ? rest.slice(rest.indexOf(minMatch[0]) + minMatch[0].length) : rest;
-    const shootingMatch = afterMin.match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
+    const shootingMatch = afterMin.replace(/[oO](?=\s*\/)/g, "0").match(/(\d{1,2})\s*\/\s*(\d{1,2})/);
     const shooting = shootingMatch ? `${shootingMatch[1]}/${shootingMatch[2]}` : "0/0";
     const tail = nums(afterMin.replace(/\d+\s*\/\s*\d+/g, " "));
     // FIBA order after FG%: 2P m/a %, 3P m/a %, FT m/a %, OR DR TOT AS TO ST BS PF FD +/- EF PTS
     // OCR often merges neighbours, so take reliable anchors: last = PTS,
     // second-last = EF when present.
-    const points = tail.length ? Math.max(0, Math.round(tail[tail.length - 1])) : 0;
-    const efficiency = tail.length > 1 ? Math.round(tail[tail.length - 2]) : 0;
+    // OCR merges neighbouring cells; a merged tail value is implausibly
+    // large for one player's points/efficiency, so fall back to its last
+    // two digits rather than publishing a nonsense number for review.
+    const sane = (v: number) => (Math.abs(v) > 80 ? Number(String(Math.trunc(Math.abs(v))).slice(-2)) : Math.round(v));
+    const points = tail.length ? Math.max(0, sane(tail[tail.length - 1])) : 0;
+    const efficiency = tail.length > 1 ? sane(tail[tail.length - 2]) : 0;
     return {
         id: uid(), name, jersey, played: dnp ? 0 : 1, minutes,
         points, rebounds: 0, assists: 0, steals: 0, blocks: 0,

@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/ui/states";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { standingZoneLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
-import type { Group, ID, StandingView, StandingZoneKind } from "@/types";
+import type { Group, ID, ScoringRules, StandingView, StandingZoneKind } from "@/types";
 
 type StandingsTableProps = {
     rows: readonly StandingView[];
@@ -14,6 +14,13 @@ type StandingsTableProps = {
     highlightTeamId?: ID;
     /** Zones, provisional flag and notes of the group this table belongs to. */
     group?: Pick<Group, "zones" | "isProvisional" | "notes">;
+    /**
+     * The stage's points rules. When a team has forfeited, the table shows
+     * the forfeit count and explains that a forfeit earns forfeitPoints
+     * (usually 0) while an ordinary loss earns lossPoints — otherwise the
+     * points total looks like an arithmetic error. Never hard-coded.
+     */
+    scoringRules?: ScoringRules;
     className?: string;
 };
 
@@ -69,8 +76,10 @@ export function StandingsTable({
     caption,
     highlightTeamId,
     group,
+    scoringRules,
     className = "",
 }: StandingsTableProps) {
+    const hasForfeits = rows.some((row) => row.forfeits > 0);
     if (rows.length === 0) {
         return <EmptyState className={className} title="لا توجد فرق في هذه المجموعة" />;
     }
@@ -114,6 +123,11 @@ export function StandingsTable({
                             <th scope="col" className="px-2 py-3 text-center font-medium">
                                 خسر
                             </th>
+                            {hasForfeits ? (
+                                <th scope="col" className="px-2 py-3 text-center font-medium">
+                                    انسحاب
+                                </th>
+                            ) : null}
                             <th
                                 scope="col"
                                 className="hidden px-2 py-3 text-center font-medium lg:table-cell"
@@ -167,6 +181,9 @@ export function StandingsTable({
                                 <td className={numberCell}>{row.played}</td>
                                 <td className={numberCell}>{row.won}</td>
                                 <td className={numberCell}>{row.lost}</td>
+                                {hasForfeits ? (
+                                    <td className={numberCell}>{row.forfeits}</td>
+                                ) : null}
                                 <td className={`${numberCell} hidden lg:table-cell`}>
                                     {/* Forced left to right so the plus or minus sign stays in front of the number */}
                                     <span dir="ltr">{formatDiff(row.scoreDiff)}</span>
@@ -180,9 +197,10 @@ export function StandingsTable({
                     </tbody>
                 </table>
             </div>
-            {group && (group.zones.length > 0 || group.notes.length > 0) ? (
+            {(group && (group.zones.length > 0 || group.notes.length > 0)) ||
+            (hasForfeits && scoringRules) ? (
                 <div className="flex flex-col gap-1 border-t border-white/10 px-3 py-2 text-sm text-ink-muted">
-                    {group.zones.map((zone) => (
+                    {group?.zones.map((zone) => (
                         <p key={`${zone.kind}-${zone.fromRank}`} className="flex items-center gap-2">
                             <span
                                 aria-hidden="true"
@@ -192,9 +210,16 @@ export function StandingsTable({
                             {zone.toRank !== zone.fromRank ? ` إلى ${zone.toRank}` : ""}
                         </p>
                     ))}
-                    {group.notes.map((note) => (
+                    {group?.notes.map((note) => (
                         <p key={note}>{note}</p>
                     ))}
+                    {hasForfeits && scoringRules ? (
+                        <p>
+                            النقاط: الفوز بـ{scoringRules.winPoints}، والخسارة العادية بـ
+                            {scoringRules.lossPoints}، أما الانسحاب فبـ
+                            {scoringRules.forfeitPoints} للفريق المنسحب.
+                        </p>
+                    ) : null}
                 </div>
             ) : null}
         </Card>

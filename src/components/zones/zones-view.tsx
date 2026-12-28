@@ -67,6 +67,7 @@ export async function ZonesView() {
                                         }
                                         label={zone.governorate.name}
                                         className="mb-4 h-36 w-full"
+                                        sizes="(min-width: 1024px) 600px, 100vw"
                                     />
                                 </BannerOverride>
                                 <div className="flex flex-wrap items-baseline justify-between gap-2">

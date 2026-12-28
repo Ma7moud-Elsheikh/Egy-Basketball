@@ -49,7 +49,13 @@ export function seedStatsPages(): StatsPage[] {
             updatedAt: "22 ديسمبر 2026",
             teams: u14CairoFinalsStats.map((team, ti) => ({
                 id: `team-${ti}`,
-                name: team.name,
+                // Display spelling only; the imported sheet data is untouched.
+                name:
+                    team.name === "الاهلي"
+                        ? "الأهلي"
+                        : team.name === "المصرية الاتصالات"
+                          ? "المصرية للاتصالات"
+                          : team.name,
                 players: team.players.map((p, pi) => ({
                     id: `p-${ti}-${pi}`,
                     name: p.name,

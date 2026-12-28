@@ -48,6 +48,7 @@ export async function TeamStandings({ teamId, participations }: TeamStandingsPro
                                 caption={`${item.competition.name} - ${item.group.name}`}
                                 highlightTeamId={teamId}
                                 group={item.group}
+                                scoringRules={item.stage.scoringRules}
                             />
                         </div>
                     ))}

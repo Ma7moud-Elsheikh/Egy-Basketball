@@ -16,7 +16,13 @@ type TeamSnapshotProps = {
     seasonId?: ID;
 };
 
-/** The competition entry to describe: knockout stages have no table, so they are skipped. */
+/**
+ * The competition entry to describe. Participations arrive de-duplicated
+ * (one per competition+season) and ranked most-important first from the data
+ * layer, so the first usable entry is the team's main competition — never
+ * an alphabetically-first youth competition. Knockout-only entries have no
+ * table, so they are skipped.
+ */
 function pickParticipation(
     items: readonly TeamParticipationView[],
     seasonId?: ID,
@@ -82,7 +88,17 @@ export async function TeamSnapshot({ teamId, id, title, seasonId }: TeamSnapshot
               { label: "لعب", value: row.played },
               { label: "فاز", value: row.won },
               { label: "خسر", value: row.lost },
-              { label: "نقاط الدوري", value: row.leaguePoints },
+              {
+                  label: "نقاط الدوري",
+                  value: row.leaguePoints,
+                  // A forfeit earns forfeitPoints (0), not the ordinary loss
+                  // point — say so, or the total looks like an arithmetic error.
+                  hint:
+                      row.forfeits > 0
+                          ? `منها ${row.forfeits} انسحاب ` +
+                            `بـ${participation.stage.scoringRules.forfeitPoints} نقطة`
+                          : undefined,
+              },
               {
                   label: "فارق النقاط",
                   // Forced left to right so the plus or minus sign stays in front of the number

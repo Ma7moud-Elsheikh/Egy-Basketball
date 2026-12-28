@@ -2,28 +2,16 @@ import { MatchListPanel } from "@/components/matches/match-list-panel";
 import { buildMatchesHref } from "@/components/matches/matches-tabs";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Tabs, type TabItem } from "@/components/ui/tabs";
-import { getMatches } from "@/lib/data";
-import { getCairoDateKey, getNow } from "@/lib/time";
+import { getVenueMatchSummary } from "@/lib/data";
 import type { ID } from "@/types";
 
 const LIMIT = 6;
 
-// Upcoming matches and results played at one venue, in two tabs.
+// Upcoming matches and results played at one venue, in two tabs. Both tabs
+// and the venue counter read the same getVenueMatchSummary query, so the
+// «القادمة» count above always equals this tab's total (batch 6).
 export async function VenueMatches({ venueId }: { venueId: ID }) {
-    const today = getCairoDateKey(await getNow());
-
-    const [upcoming, results] = await Promise.all([
-        getMatches(
-            {
-                venueId,
-                from: today,
-                // A live match is today, so it appears first. Postponed and cancelled ones stay visible too.
-                status: ["scheduled", "live", "postponed", "cancelled"],
-            },
-            { limit: LIMIT },
-        ),
-        getMatches({ venueId, status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" }, { limit: LIMIT }),
-    ]);
+    const summary = await getVenueMatchSummary(venueId);
 
     const tabs: TabItem[] = [
         {
@@ -31,7 +19,7 @@ export async function VenueMatches({ venueId }: { venueId: ID }) {
             label: "القادمة",
             content: (
                 <MatchListPanel
-                    matches={upcoming.items}
+                    matches={summary.upcoming.slice(0, LIMIT)}
                     emptyTitle="لا توجد مباريات قادمة في هذا الملعب"
                     viewAllHref={buildMatchesHref({ tab: "upcoming", venue: venueId })}
                 />
@@ -42,7 +30,7 @@ export async function VenueMatches({ venueId }: { venueId: ID }) {
             label: "النتائج",
             content: (
                 <MatchListPanel
-                    matches={results.items}
+                    matches={summary.results.slice(0, LIMIT)}
                     emptyTitle="لا توجد نتائج بعد"
                     viewAllHref={buildMatchesHref({ tab: "results", venue: venueId })}
                 />

@@ -237,6 +237,43 @@ export function publicDisplayName(fullName: string): string {
     return `${parts[0]} ${parts[parts.length - 1][0]}.`;
 }
 
+/**
+ * Batch 3 decision (2026-12-26), safest option: seed records stay (they
+ * show how the section works) but every one is visibly badged
+ * «بيانات تجريبية» and its phone/email are partially masked wherever
+ * shown or exported, so demo data can never be mistaken for — or used
+ * as — a real person's contact details. Records from the public form
+ * (id `public-…`) are NOT masked: the admin needs them to make contact.
+ * Seed ids are the `demo-…` ids from demoRegistrationsState() and they
+ * survive in saved localStorage state, so the check works after reload.
+ */
+export function isDemoRecord(id: string): boolean {
+    return id.startsWith("demo-");
+}
+
+/** 01000000001 -> 0100•••••01 ; short/empty values pass through masked-safe. */
+export function maskPhone(phone: string): string {
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length <= 6) return phone ? "••••••" : phone;
+    return `${digits.slice(0, 4)}${"•".repeat(digits.length - 6)}${digits.slice(-2)}`;
+}
+
+/** demo1@example.com -> d•••@example.com */
+export function maskEmail(email: string): string {
+    const at = email.indexOf("@");
+    if (at <= 0) return email ? "•••" : email;
+    return `${email[0]}•••${email.slice(at)}`;
+}
+
+/** Display form: masked for demo seed records, untouched for real ones. */
+export function displayPhone(record: { id: string; phone: string }): string {
+    return isDemoRecord(record.id) ? maskPhone(record.phone) : record.phone;
+}
+
+export function displayEmail(record: { id: string; email: string }): string {
+    return isDemoRecord(record.id) ? maskEmail(record.email) : record.email;
+}
+
 function csvCell(value: string | number | undefined): string {
     const text = String(value ?? "");
     return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
@@ -245,7 +282,7 @@ function csvCell(value: string | number | undefined): string {
 export function academyToCsv(requests: AcademyRequest[]): string {
     const header = ["الاسم", "السن", "المنطقة", "المجموعة", "الموبايل", "الحالة", "الجدول", "النوع", "المستوى", "اللغة", "الإيميل", "تاريخ الطلب", "ملاحظات"];
     const rows = requests.map((r) =>
-        [r.name, r.age, r.area, r.group, r.phone, r.status, r.schedule, r.kind, r.level, r.language, r.email, r.requestedAt, r.notes]
+        [r.name, r.age, r.area, r.group, displayPhone(r), r.status, r.schedule, r.kind, r.level, r.language, displayEmail(r), r.requestedAt, r.notes]
             .map(csvCell)
             .join(","),
     );
@@ -255,7 +292,7 @@ export function academyToCsv(requests: AcademyRequest[]): string {
 export function playToCsv(play: PlayRegistration[]): string {
     const header = ["التاريخ", "المكان", "الاسم", "الموبايل", "الفئة العمرية", "المستوى", "منشور", "ملاحظة"];
     const rows = play.map((p) =>
-        [p.date, p.place, p.name, p.phone, p.ageCategory, p.level, p.published ? "نعم" : "لا", p.noteHidden ? "" : p.note]
+        [p.date, p.place, p.name, displayPhone(p), p.ageCategory, p.level, p.published ? "نعم" : "لا", p.noteHidden ? "" : p.note]
             .map(csvCell)
             .join(","),
     );

@@ -108,7 +108,7 @@ export async function CoachStructuredData({ params }: IdParams) {
         <JsonLd
             data={[
                 breadcrumbJsonLd(
-                    detailCrumbs("المدربين", routes.coaches, profile.fullName, routes.coach(profile.personId)),
+                    detailCrumbs("المدربون", routes.coaches, profile.fullName, routes.coach(profile.personId)),
                 ),
             ]}
         />

@@ -65,7 +65,7 @@ export default function LearnPage() {
             <div className="mt-8 grid gap-4 md:grid-cols-2">
                 {topics.map((topic) => (
                     <Card key={topic.title} variant="solid" className="p-6">
-                        <EntityArtwork seed={topic.title} label={topic.title} className="mb-4 h-28 w-full" />
+                        <EntityArtwork seed={topic.title} label={topic.title} className="mb-4 h-28 w-full" sizes="(min-width: 768px) 600px, 100vw" />
                         <h2 className="font-display text-2xl">{topic.title}</h2>
                         <ul className="mt-4 flex flex-col gap-3 leading-8 text-ink-soft">
                             {topic.points.map((point) => (

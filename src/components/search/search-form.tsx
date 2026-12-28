@@ -17,7 +17,7 @@ export function SearchForm({ query }: { query?: string }) {
                 id="site-search-query"
                 name="q"
                 label="ابحث في الموقع"
-                placeholder="فريق، لاعب، مدرب، بطولة، ملعب، مباراة أو خبر"
+                placeholder="نادٍ، فريق، لاعب، مدرب، بطولة، ملعب، مباراة أو خبر"
                 value={query}
             />
             <Button type="submit">بحث</Button>

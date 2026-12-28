@@ -222,7 +222,7 @@ export function NewsScreen() {
                                             key={article.id}
                                             className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3"
                                         >
-                                            <NewsImage article={article} className="w-24 shrink-0 sm:w-28" />
+                                            <NewsImage article={article} className="w-24 shrink-0 sm:w-28" sizes="112px" />
                                             <div className="min-w-0 flex-1 basis-64">
                                                 <p className="break-words font-bold">
                                                     {article.title}

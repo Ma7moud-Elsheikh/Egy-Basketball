@@ -5,8 +5,14 @@ import {
     ageBand,
     countBy,
     demoRegistrationsState,
+    displayEmail,
+    displayPhone,
     duplicateNameIds,
     filterAcademy,
+    isDemoRecord,
+    maskEmail,
+    maskPhone,
+    playToCsv,
     minorNeedsConsent,
     newRequestsCount,
     publicDisplayName,
@@ -74,5 +80,37 @@ describe("public form submissions", () => {
         ]);
         expect(mapped).toHaveLength(1);
         expect(mapped[0]).toMatchObject({ id: "public-A1", age: 15, area: "طنطا", fromPublicForm: true });
+    });
+});
+
+describe("demo seed marking and masking (batch 3)", () => {
+    it("recognises only seed ids as demo", () => {
+        expect(isDemoRecord("demo-ac-1")).toBe(true);
+        expect(isDemoRecord("public-A1")).toBe(false);
+    });
+
+    it("masks phone and email partially", () => {
+        expect(maskPhone("01000000001")).toBe("0100•••••01");
+        expect(maskPhone("")).toBe("");
+        expect(maskEmail("demo1@example.com")).toBe("d•••@example.com");
+        expect(maskEmail("")).toBe("");
+    });
+
+    it("masks demo records but leaves real public-form records untouched", () => {
+        const demo = academy[0];
+        expect(displayPhone(demo)).toBe("0100•••••01");
+        expect(displayEmail(demo)).toBe("d•••@example.com");
+        const real = { ...demo, id: "public-A1" };
+        expect(displayPhone(real)).toBe(demo.phone);
+        expect(displayEmail(real)).toBe(demo.email);
+    });
+
+    it("exports masked contacts for demo rows in CSV", () => {
+        const csv = academyToCsv([academy[0]]);
+        expect(csv).toContain("0100•••••01");
+        expect(csv).not.toContain("01000000001");
+        expect(csv).not.toContain("demo1@example.com");
+        const playCsv = playToCsv(demoRegistrationsState().play);
+        expect(playCsv).not.toContain("01000000006");
     });
 });

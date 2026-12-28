@@ -140,9 +140,10 @@ export function ClubsScreen() {
                                                     {[
                                                         governorateName(
                                                             club.governorateId,
-                                                        ),
+                                                        ) ??
+                                                            club.regionLabel ??
+                                                            "المنطقة غير محددة",
                                                         club.city,
-                                                        club.regionLabel,
                                                         `${formatNumber(teamCountByClub.get(club.id) ?? 0)} فريق`,
                                                         `/${club.slug}`,
                                                     ]

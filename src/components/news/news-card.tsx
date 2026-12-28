@@ -12,12 +12,18 @@ type NewsImageProps = {
     article: Pick<NewsView, "imageUrl" | "slug"> & { category?: NewsView["category"] };
     /** Sets the width and spacing, for example "w-full" or "mt-6 w-full". */
     className?: string;
+    /** Real rendered width; cards are ~400px, the article page is wider. */
+    sizes?: string;
 };
 
 
 // The article image, category artwork while there is no image yet, or the
 // branded placeholder for a category with no artwork.
-export function NewsImage({ article, className = "w-full" }: NewsImageProps) {
+export function NewsImage({
+    article,
+    className = "w-full",
+    sizes = "(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw",
+}: NewsImageProps) {
     if (!article.imageUrl) {
         // Site banners are for site sections only — never reused as a
         // news banner. Imported articles all carry a real image or their
@@ -57,7 +63,7 @@ export function NewsImage({ article, className = "w-full" }: NewsImageProps) {
                 src={article.imageUrl}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 800px, 100vw"
+                sizes={sizes}
                 className="object-cover"
             />
         </span>

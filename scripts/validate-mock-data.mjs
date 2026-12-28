@@ -1,4 +1,5 @@
-// Validates the mock JSON fixtures in src/data/mock.
+// Validates the mock JSON fixtures in src/data/mock and guards the
+// imported real data in src/data/imported (batch 5 census budgets).
 // Run with: npm run validate-data
 //
 // It catches broken references, duplicates and impossible match data
@@ -493,6 +494,146 @@ for (const person of people) {
 }
 
 // ---------------------------------------------------------------------------
+// Imported real data (src/data/imported) — batch 5 guards.
+// The adapter (src/lib/data/adapter.ts) normalizes presentation damage at
+// display time; these checks make sure the raw damage never grows past the
+// documented census (docs/DATA_CLEANUP_REPORT_2026-12-26.md) and that the
+// safe fixes keep covering every damaged record. Budgets are exact counts
+// from that census: a new damaged record fails here until it is either
+// fixed at the source or the census/report is updated on purpose.
+// ---------------------------------------------------------------------------
+
+const importedDir = join(dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "imported");
+
+function loadImported(name) {
+    try {
+        const parsed = JSON.parse(readFileSync(join(importedDir, `${name}.json`), "utf8"));
+        if (!Array.isArray(parsed)) {
+            fail(`imported/${name}.json must contain an array`);
+            return [];
+        }
+        return parsed;
+    } catch (error) {
+        fail(`imported/${name}.json: ${error.message}`);
+        return [];
+    }
+}
+
+const imp = {
+    governorates: loadImported("governorates"),
+    venues: loadImported("venues"),
+    competitions: loadImported("competitions"),
+    clubs: loadImported("clubs"),
+    teams: loadImported("teams"),
+    groups: loadImported("groups"),
+    matches: loadImported("matches"),
+    newsCategories: loadImported("news-categories"),
+    news: loadImported("news"),
+};
+
+const impIds = {};
+for (const [label, items] of Object.entries(imp)) {
+    impIds[label] = uniqueIds(`imported/${label}`, items);
+}
+// Team slugs repeat across competitions on purpose (adapter falls back to id).
+for (const label of ["venues", "competitions", "clubs", "news"]) {
+    uniqueField(`imported/${label}`, imp[label], "slug");
+}
+requireRef("imported/clubs", imp.clubs, "governorateId", impIds.governorates, "imported/governorates", true);
+requireRef("imported/venues", imp.venues, "governorateId", impIds.governorates, "imported/governorates", true);
+requireRef("imported/teams", imp.teams, "clubId", impIds.clubs, "imported/clubs", true);
+requireRef("imported/matches", imp.matches, "homeTeamId", impIds.teams, "imported/teams");
+requireRef("imported/matches", imp.matches, "awayTeamId", impIds.teams, "imported/teams");
+requireRef("imported/matches", imp.matches, "groupId", impIds.groups, "imported/groups");
+requireRef("imported/matches", imp.matches, "venueId", impIds.venues, "imported/venues", true);
+requireRef("imported/news", imp.news, "categoryId", impIds.newsCategories, "imported/news-categories");
+
+// OCR spelling damage: keep in sync with SPELLING_FIXES in adapter.ts.
+const GARBLE_TOKENS = [
+    "طالئع", "االهلي", "االهل", "المرصية", "لالتصاالت", "بالتينيوم",
+    "االنتاج", "جلنة", "املسابقات", "بت وجيت", "للبت ول",
+];
+const garbledCount = (items) =>
+    items.filter((item) => GARBLE_TOKENS.some((token) => item.name.includes(token))).length;
+for (const [label, budget] of [["venues", 23], ["teams", 60], ["clubs", 4]]) {
+    const count = garbledCount(imp[label]);
+    if (count > budget) {
+        fail(
+            `imported/${label}: ${count} names carry OCR spelling damage, ` +
+                `above the documented census budget of ${budget} (batch 5 report)`,
+        );
+    }
+}
+
+// Known-incomplete data must not silently grow (batch 5 census).
+const teamsWithoutClub = imp.teams.filter((team) => !team.clubId).length;
+if (teamsWithoutClub > 394) {
+    fail(`imported/teams: ${teamsWithoutClub} teams without clubId, above the census count 394`);
+}
+const clubsWithoutGovernorate = imp.clubs.filter((club) => !club.governorateId).length;
+if (clubsWithoutGovernorate > 444) {
+    fail(
+        `imported/clubs: ${clubsWithoutGovernorate} clubs without governorateId, ` +
+            `above the census count 444`,
+    );
+}
+
+// News: an excerpt shared verbatim across different titles is the batch-5
+// pasted-excerpt damage (4 documented groups, regenerated from the body by
+// the adapter). A fifth group means new damage the adapter would mask.
+const normalizeLoose = (text) =>
+    (text ?? "")
+        .toLowerCase()
+        .replace(/[إأآا]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/[ً-ٰٟ]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+const titlesByExcerpt = new Map();
+for (const article of imp.news) {
+    const key = normalizeLoose(article.excerpt);
+    const titles = titlesByExcerpt.get(key) ?? new Set();
+    titles.add(normalizeLoose(article.title));
+    titlesByExcerpt.set(key, titles);
+}
+const sharedExcerptGroups = [...titlesByExcerpt.values()].filter((titles) => titles.size > 1).length;
+if (sharedExcerptGroups > 4) {
+    fail(
+        `imported/news: ${sharedExcerptGroups} excerpt groups shared across different titles, ` +
+            `above the 4 documented in the batch 5 report`,
+    );
+}
+
+// News categories: an international article must say so in its title, and a
+// youth-marker title must not sit in the international category (the two
+// batch-5 miscategorizations). Adapter slug fixes cover the known three.
+const INTERNATIONAL_MARKERS =
+    /([إأا]فريقيا|WBLA|REG|KPA|FBA|CNSS|فيربول|فيروفياريو|كأس العالم|الاتحاد العربي|دولي)/;
+const YOUTH_MARKERS = /(تحت \d+|ناشئ|ناشئات|أولاد|بنات)/;
+const CATEGORY_FIX_SLUGS = new Set([
+    "news-dk-u18-girls-leaders-2026-12-23",
+    "news-ebf-players-committee-2026-12-23",
+    "news-lebanon-world-cup-2027-qualification",
+]);
+for (const article of imp.news) {
+    if (CATEGORY_FIX_SLUGS.has(article.slug)) continue;
+    if (
+        article.categoryId === "news-cat-international" &&
+        !INTERNATIONAL_MARKERS.test(article.title)
+    ) {
+        fail(`imported/news "${article.slug}": international category but no international marker in title`);
+    }
+    if (article.categoryId === "news-cat-international" && YOUTH_MARKERS.test(article.title)) {
+        fail(`imported/news "${article.slug}": youth title in the international category`);
+    }
+}
+
+for (const [label, items] of Object.entries(imp)) {
+    console.log(`  imported/${label}: ${items.length}`);
+}
+
+// ---------------------------------------------------------------------------
 // Report
 // ---------------------------------------------------------------------------
 
@@ -508,5 +649,5 @@ if (errors.length > 0) {
     for (const error of errors) console.log(`  x ${error}`);
     process.exitCode = 1;
 } else {
-    console.log("\nAll mock data checks passed.");
+    console.log("\nAll mock + imported data checks passed.");
 }

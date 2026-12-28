@@ -28,7 +28,7 @@ type Suggestion = {
 export function SearchField({
     id,
     className = "",
-    placeholder = "ابحث عن نادي أو فريق أو بطولة...",
+    placeholder = "ابحث عن نادٍ أو فريق أو لاعب أو مدرب أو بطولة أو ملعب أو مباراة أو خبر...",
 }: SearchFieldProps) {
     const [query, setQuery] = useState("");
     // Suggestions carry the query they answer, so a previous query's
@@ -40,6 +40,20 @@ export function SearchField({
     const suggestions = result.forQuery === query.trim() ? result.items : [];
     const [open, setOpen] = useState(false);
     const abortRef = useRef<AbortController | null>(null);
+    const rootRef = useRef<HTMLDivElement | null>(null);
+
+    // Close on any pointer press outside the field (batch 7): the old
+    // blur-timeout left the list covering page content (e.g. search
+    // results) until focus moved. Submit/Escape/suggestion click also
+    // close it below.
+    useEffect(() => {
+        if (!open) return;
+        function onPointerDown(event: PointerEvent) {
+            if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+        }
+        document.addEventListener("pointerdown", onPointerDown);
+        return () => document.removeEventListener("pointerdown", onPointerDown);
+    }, [open]);
 
     useEffect(() => {
         const trimmed = query.trim();
@@ -65,8 +79,8 @@ export function SearchField({
     }, [query]);
 
     return (
-        <div className={`relative ${className}`}>
-            <Form action={routes.search} role="search" className="relative">
+        <div ref={rootRef} className={`relative ${className}`}>
+            <Form action={routes.search} role="search" className="relative" onSubmit={() => setOpen(false)}>
                 <label htmlFor={id} className="sr-only">
                     بحث في الموقع
                 </label>
@@ -78,9 +92,11 @@ export function SearchField({
                     autoComplete="off"
                     placeholder={placeholder}
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onChange={(event) => {
+                        setQuery(event.target.value);
+                        if (event.target.value.trim().length < 2) setOpen(false);
+                    }}
                     onFocus={() => suggestions.length > 0 && setOpen(true)}
-                    onBlur={() => window.setTimeout(() => setOpen(false), 150)}
                     onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
                     className="h-11 w-full rounded-full border border-white/15 bg-white/10 ps-10 pe-4 text-sm text-ink placeholder:text-ink-muted focus:bg-white/15"
                 />

@@ -45,14 +45,14 @@ const quickLinks: readonly QuickLink[] = [
         iconClass: "text-blue-400",
     },
     {
-        label: "اللاعبين",
+        label: "اللاعبون",
         description: "الأسماء والمراكز",
         href: routes.players,
         Icon: UserIcon,
         iconClass: "text-emerald-400",
     },
     {
-        label: "المدربين",
+        label: "المدربون",
         description: "الأجهزة الفنية",
         href: routes.coaches,
         Icon: WhistleIcon,

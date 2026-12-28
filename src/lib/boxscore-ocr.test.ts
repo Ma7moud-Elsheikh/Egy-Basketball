@@ -22,4 +22,23 @@ describe("box score OCR parser", () => {
         expect(page?.teams[0].players[0].points).toBe(4);
         expect(page?.teams[1].players[0].name).toContain("Lily");
     });
+    it("parses real OCR text from the 2026-12-25 sheet photo", () => {
+        // Verbatim lines from tesseract (eng, psm 6) on Mahmoud's photo.
+        const page = parseBoxScoreText([
+            "ae Alex Zone (U16 Girls)-Finals FIBA Box Score",
+            "Smouha Sporting Club (SSC) Assistant Coaches):",
+            "|_3_ [karma Ghoubashy [ 2648 | ve [125] 14 [250[o4]oo|] 26 [333 [elit 7 [3ti[2fo[sfe[sla[ ¢ |",
+            "| *14 [MariamMbhamed | 25:56 [ 18 [125] 16 [re7[o2]ool 22 [rooofofel s [if2tolif2i2fats| 4 |",
+            "[ *15 [lailaMbhamed 19:28 | ano [4oo[ 3@ [375] 12 [soo] 1 | 333 [2[2[ 4 [s[3f2qi[s[3[sfe] 10 |",
+            "Olympic Sporting Club (OSC) Assistant Coach(es):",
+            "|_ 4 [LilyHossam [ i616 | o6 [oo] o2 [oo [oafoo] a4 [ soofofo] o fof3{ifo]if2{-sf-sl 2 |",
+            "| *17[AmanaAnmed | 3744 | 510 [500] 36 | 600 | 25 [4oo[ 9n2 | 750 [3 [7 [io [ 7] 3f2to[i [ale [2a] 21 |",
+            "| 44 [RodainaMostafa_ | 23:31 [ at [18.2] 04 | oo [a7 [zee] a6 | oo7 [2ts{ 7 folati[i{3ls{atal 10 |",
+        ].join("\n"));
+        expect(page?.teams.map((t) => t.name)).toEqual(["Smouha Sporting Club", "Olympic Sporting Club"]);
+        const players = page!.teams.flatMap((t) => t.players);
+        expect(players.length).toBeGreaterThanOrEqual(5);
+        expect(players.every((p) => p.points >= 0 && p.points <= 80)).toBe(true);
+        expect(page!.teams[0].players.some((p) => p.points === 10)).toBe(true);
+    });
 });

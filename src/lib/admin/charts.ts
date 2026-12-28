@@ -62,11 +62,22 @@ export function competitionsByGender(dataset: AdminDataset): ChartPoint[] {
     );
 }
 
-/** Clubs by the region wording recorded on their source card. */
+/**
+ * Clubs by region: the governorate when known, else the region wording
+ * from the source card (e.g. كفر الشيخ, which has no governorate record),
+ * else «غير محددة». Batch 5: bucketing by regionLabel alone reported 356
+ * «منطقة غير مسجلة» although most of those clubs have a known governorate
+ * — the raw 444 clubs without governorateId are 266 after the adapter
+ * fills it from the card wording, and 239 have no region at all.
+ */
 export function clubsByRegion(dataset: AdminDataset, limit = 10): ChartPoint[] {
+    const govName = new Map(dataset.governorates.map((g) => [g.id, g.name]));
     return countBy(
         dataset.clubs,
-        (c) => c.regionLabel ?? "منطقة غير مسجلة",
+        (c) =>
+            (c.governorateId ? govName.get(c.governorateId) : undefined) ??
+            c.regionLabel ??
+            "غير محددة",
     ).slice(0, limit);
 }
 

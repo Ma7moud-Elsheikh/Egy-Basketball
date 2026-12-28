@@ -126,6 +126,11 @@ export async function getCompetitionDetails(
  * provisional while one exists. Points and tie-break order come from the
  * stage's rules, never hard-coded values.
  *
+ * This computed table is the ONE display source for standings (batch 6):
+ * the published tables in the imported snapshot are an internal
+ * verification reference only and are never rendered
+ * (docs/STANDINGS_VERIFICATION_2026-12-26.md).
+ *
  * The calculation itself lives in "@/lib/standings" (computeStandings) so
  * the admin dashboard recomputes tables from its edited dataset with the
  * exact same logic.

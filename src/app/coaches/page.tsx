@@ -8,7 +8,7 @@ import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-    title: "المدربين",
+    title: "المدربون",
     description: "تعرّف على مدربي فرق كرة السلة المصرية وابحث عنهم بالاسم أو الفريق.",
     path: routes.coaches,
 });
@@ -18,7 +18,7 @@ export default function CoachesPage({ searchParams }: { searchParams: Promise<Se
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner
                 image={artworkForSeed("coaches")}
-                title="المدربين"
+                title="المدربون"
                 description="ابحث عن أي مدرب بالاسم، أو صفّ المدربين حسب الفريق."
             />
 

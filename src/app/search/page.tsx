@@ -10,7 +10,7 @@ import { buildMetadata } from "@/lib/seo";
 // Search result pages must not be indexed by search engines.
 export const metadata: Metadata = buildMetadata({
     title: "البحث",
-    description: "ابحث عن الفرق واللاعبين والمدربين والبطولات والملاعب والمباريات والأخبار.",
+    description: "ابحث عن الأندية والفرق واللاعبين والمدربين والبطولات والملاعب والمباريات والأخبار.",
     path: routes.search,
     noIndex: true,
 });
@@ -21,7 +21,7 @@ export default function SearchPage({ searchParams }: { searchParams: Promise<Sea
             <PageBanner
                 image={artworkForSeed("search")}
                 title="البحث"
-                description="ابحث في كل الموقع مرة واحدة: الفرق واللاعبين والمدربين والبطولات والملاعب والمباريات والأخبار."
+                description="ابحث في كل الموقع مرة واحدة: الأندية والفرق واللاعبين والمدربين والبطولات والملاعب والمباريات والأخبار."
             />
 
             <Suspense fallback={<SearchSkeleton />}>

@@ -26,6 +26,8 @@ export function EntityArtwork({
     label,
     src,
     className = "h-32 w-full",
+    sizes = "(min-width: 1024px) 640px, (min-width: 640px) 50vw, 100vw",
+    imageClassName = "object-cover",
 }: {
     seed: string;
     /** Optional caption chip, e.g. the zone or service name. */
@@ -34,6 +36,10 @@ export function EntityArtwork({
      *  only a last resort for section artwork, never an entity image. */
     src?: string | null;
     className?: string;
+    /** Real rendered width, so list thumbnails never download banner-size files. */
+    sizes?: string;
+    /** e.g. "object-cover object-right" to keep right-side artwork text in frame. */
+    imageClassName?: string;
 }) {
     const image = src ?? (label ? generatedSectionImageByTitle[label] : undefined);
     return (
@@ -42,8 +48,8 @@ export function EntityArtwork({
                 src={image ?? artworkForSeed(seed)}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 640px, 100vw"
-                className="object-cover"
+                sizes={sizes}
+                className={imageClassName}
             />
             {label ? (
                 <span

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./src/lib/legacy-redirects";
 
 // Security headers for every route, plus extra no-store/noindex headers
 // for the admin area. See docs/ADMIN_SECURITY.md.
@@ -62,6 +63,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  images: {
+    // AVIF first (smaller banners/logos), WebP fallback; long cache for
+    // the static public/images set so repeat visits skip re-optimizing.
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2592000,
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -69,6 +76,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  // Permanent redirects for legacy URLs (see src/lib/legacy-redirects.ts).
+  async redirects() {
+    return legacyRedirects;
   },
   async headers() {
     return [

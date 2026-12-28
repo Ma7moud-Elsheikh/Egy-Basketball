@@ -36,6 +36,7 @@ export async function StandingsSection() {
                 rows={standingsByGroup[index]}
                 caption={`${featured.competition.name} - ${group.name}`}
                 group={group}
+                scoringRules={stage.scoringRules}
             />
         ),
     }));

@@ -12,7 +12,13 @@ export function VenueCard({ venue }: { venue: VenueView }) {
             href={routes.venue(venue.slug)}
             className="surface-solid rounded-card flex min-h-20 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
         >
-            <EntityArtwork seed={venue.name} src={venue.imageUrl} className="h-14 w-20 shrink-0" />
+            <EntityArtwork
+                seed={venue.name}
+                src={venue.imageUrl}
+                className="h-14 w-20 shrink-0"
+                sizes="80px"
+                imageClassName="object-cover object-right"
+            />
             <span className="min-w-0">
                 <span className="block truncate font-bold">{venue.name}</span>
                 <span className="block truncate text-sm text-ink-muted">{venue.address}</span>

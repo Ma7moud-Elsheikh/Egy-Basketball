@@ -46,6 +46,18 @@ Tailwind CSS v4, GSAP, Leaflet. The site is Arabic only (`lang="ar"`, `dir="rtl"
 | `npm run validate-data` | Validates the mock JSON files |
 | `npm run check` | typecheck + lint + tests + data validation |
 | `npm run prepare-images` | Rebuilds optimized images from `design-source/` (originals are not in the repository) |
+| `npm run audit-sitemap` | After `build`: audits every sitemap URL locally (zero dead links expected); `-- --http <url> --sample N` also fetches a sample |
+| `npm run verify-standings` | Compares published standings (internal reference only, never displayed) with the computed tables |
+
+Review-fix batches 0–8 (2026-12-26, local commits only, not pushed/deployed)
+closed the 2026-12-25 review items; per-item status, verification results
+(`check`/`build` green, sitemap audit zero dead URLs) and what could not be
+verified (mobile/tablet visuals, the live deployment, live browser
+interactions) are in `docs/REVIEW_CLOSURE_2026-12-26.md`. Data-cleanup and
+standings details: `docs/DATA_CLEANUP_REPORT_2026-12-26.md`,
+`docs/STANDINGS_VERIFICATION_2026-12-26.md`. Indexing stays off for the demo
+and the dashboard stays local (`localStorage`, no database) until decided
+otherwise.
 
 ## 3. Source of truth
 

@@ -30,6 +30,7 @@ import {
     coachAssignments,
     competitionById,
     groupById,
+    loadMatchesByGroupId,
     must,
     participations,
     participationsByTeamId,
@@ -136,6 +137,12 @@ export async function getTeams(
         .sort(
             (a, b) =>
                 byScoreThenName(a, b) ||
+                // A record with no participations has no context label and
+                // tells the visitor nothing; at equal score it ranks below
+                // every same-named squad that does (batch 6: canonical
+                // «الأهلي» spelling made such a record an exact match).
+                Number(b.team.contextLabel !== null) -
+                    Number(a.team.contextLabel !== null) ||
                 compareNames(a.team.contextLabel ?? "", b.team.contextLabel ?? ""),
         );
 
@@ -149,18 +156,89 @@ export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
     return team ? buildTeamView(team) : null;
 }
 
-/** Every competition entry of a team (a team can play in several competitions and seasons). */
+const SCOPE_RANK = { international: 0, national: 1, regional: 2 } as const;
+
+/**
+ * One entry per competition+season, most important first (batch 6).
+ *
+ * A team record can carry many participations in the SAME competition and
+ * season — one per stage (preliminary, league, quarter-final, final...).
+ * Al Ahly's senior men had 6 such rows in دوري المرتبط رجال, so the team
+ * header repeated the competition 6 times and the snapshot/standings
+ * sections showed near-duplicate tables; worse, the old alphabetical order
+ * put a U14 girls' finals competition first for the senior men. So:
+ * - duplicates collapse to ONE representative entry per competition+season:
+ *   the non-knockout stage where the team actually played the most counted
+ *   matches (its real table), then the later stage;
+ * - entries order by current season, then newest season, then senior
+ *   before youth, wider scope first, most played, then name — never by
+ *   name alone. The first entry is the team's main competition, which is
+ *   what the snapshot describes.
+ */
+export function dedupeAndRankParticipations(
+    items: readonly TeamParticipationView[],
+    playedByGroupId: ReadonlyMap<ID, number>,
+): TeamParticipationView[] {
+    const played = (item: TeamParticipationView) => playedByGroupId.get(item.group.id) ?? 0;
+    const representativeRank = (a: TeamParticipationView, b: TeamParticipationView) =>
+        Number(a.stage.type === "knockout") - Number(b.stage.type === "knockout") ||
+        played(b) - played(a) ||
+        b.stage.order - a.stage.order ||
+        a.group.order - b.group.order;
+
+    const byCompetitionSeason = new Map<string, TeamParticipationView>();
+    for (const item of items) {
+        const key = `${item.competition.id}|${item.season.id}`;
+        const current = byCompetitionSeason.get(key);
+        if (!current || representativeRank(item, current) < 0) {
+            byCompetitionSeason.set(key, item);
+        }
+    }
+
+    return [...byCompetitionSeason.values()].sort(
+        (a, b) =>
+            Number(b.season.isCurrent) - Number(a.season.isCurrent) ||
+            b.season.label.localeCompare(a.season.label) ||
+            Number(a.competition.ageGroup !== null) -
+                Number(b.competition.ageGroup !== null) ||
+            SCOPE_RANK[a.competition.scope] - SCOPE_RANK[b.competition.scope] ||
+            played(b) - played(a) ||
+            compareNames(a.competition.name, b.competition.name),
+    );
+}
+
+/**
+ * Competition entries of a team, one per competition+season, most important
+ * first (see dedupeAndRankParticipations). A team can play in several
+ * competitions and seasons; its stages inside one competition are one entry.
+ */
 export async function getTeamParticipations(teamId: ID): Promise<TeamParticipationView[]> {
-    return (participationsByTeamId.get(teamId) ?? [])
-        .map((participation): TeamParticipationView => {
+    const items = (participationsByTeamId.get(teamId) ?? []).map(
+        (participation): TeamParticipationView => {
             const { competition, season, stage, group } = getParticipationContext(participation);
             return { id: participation.id, competition, season, stage, group };
-        })
-        .sort(
-            (a, b) =>
-                Number(b.season.isCurrent) - Number(a.season.isCurrent) ||
-                compareNames(a.competition.name, b.competition.name),
-        );
+        },
+    );
+    if (items.length === 0) return [];
+
+    // Counted matches the team played in each of its groups: the stage with
+    // the real table wins as the competition's representative.
+    const matchesByGroupId = await loadMatchesByGroupId();
+    const playedByGroupId = new Map<ID, number>();
+    for (const item of items) {
+        const played = (matchesByGroupId.get(item.group.id) ?? []).filter(
+            (match) =>
+                (match.homeTeamId === teamId || match.awayTeamId === teamId) &&
+                (match.status === "finished" ||
+                    match.status === "forfeit" ||
+                    match.status === "awarded") &&
+                match.homeScore !== null &&
+                match.awayScore !== null,
+        ).length;
+        playedByGroupId.set(item.group.id, played);
+    }
+
+    return dedupeAndRankParticipations(items, playedByGroupId);
 }
 
 /** Public players of a team in one season (default: the team's current or newest season). */

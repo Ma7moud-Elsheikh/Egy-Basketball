@@ -23,6 +23,13 @@
 //   - competition gender/scope/governorate are re-derived from the name
 //     when the name states them plainly (شابات is female, a منطقة/محافظة
 //     competition is regional, كأس إفريقيا is international);
+//   - batch 5 (docs/DATA_CLEANUP_REPORT_2026-12-26.md): OCR spelling
+//     damage in team/club/venue names is normalized, venue names get one
+//     suffix/abbreviation form, the 21 teams whose club is confirmed by a
+//     unique exact club record are linked (the other 373 stay honestly
+//     unlinked), news excerpts pasted from another article are regenerated
+//     from the article's own body, and 3 plainly wrong news categories
+//     are corrected. Same-named records are still never merged;
 //   - a stage that merely duplicates another stage of the same competition
 //     (WBLA "دور المجموعات" st-239 re-listed the group matches under variant
 //     team names) is dropped from display, and matches whose teams do not
@@ -57,6 +64,7 @@ import {
     generatedTeamLogoBySlug,
     generatedVenueImageBySlug,
 } from "./generated-image-map";
+import { normalizeSearchText } from "@/lib/text";
 import { newsBannerImageBySlug } from "./news-banner-map";
 import type { DataSource } from "./source";
 
@@ -118,7 +126,16 @@ type RawMatch = Omit<Match, "venueName" | "startsAtIsDateOnly"> & {
     sourceStagePath?: string;
 };
 
-/** One published standings table, kept verbatim by the migration for verification. */
+/**
+ * One published standings table, kept verbatim by the migration for
+ * verification ONLY (batch 6 decision, docs/STANDINGS_VERIFICATION_2026-12-26.md):
+ * the single display source for every standings table is the table computed
+ * from the recorded matches (computeStandings). Published tables are never
+ * rendered; here they only flag a computed table as provisional/incomplete
+ * when they cover more played matches than the extracted results, and
+ * scripts/standings-verification.mjs compares them against the computed
+ * tables offline.
+ */
 export type PublishedStandingsTable = {
     groupId?: string;
     /** Batch-1 tables carry no groupId; their heading is the group name. */
@@ -217,8 +234,121 @@ const TRAILING_DATE = new RegExp(
  * Names that ARE a date ("6 أكتوبر", "15 مايو (ب)") are untouched: the date
  * must follow real name text. Identity, id and slug never change.
  */
+/**
+ * One canonical display spelling per club name (batch 6): the source writes
+ * the same team with and without hamza («الاهلي» 29 records vs «الأهلي» 12,
+ * «مصر للتامين» vs «مصر للتأمين» 18 each), so a standings table could show
+ * two spellings of one name. Only the observed variant spellings are mapped,
+ * on the base name before a squad suffix («الاهلي (ب)» -> «الأهلي (ب)»);
+ * identity, id and slug never change, and (أ)/(ب) squads stay distinct.
+ */
+const CANONICAL_TEAM_NAMES: Readonly<Record<string, string>> = {
+    الاهلي: "الأهلي",
+    "مصر للتامين": "مصر للتأمين",
+    "ابو كبير": "أبو كبير",
+    "اسيوط الرياضي": "أسيوط الرياضي",
+    "العاب دمنهور": "ألعاب دمنهور",
+    "مركز شباب التجمع الاول": "مركز شباب التجمع الأول",
+    الشرقيه: "الشرقية",
+    الصفوه: "الصفوة",
+};
+
+/**
+ * OCR/extraction spelling damage observed in team, club and venue names
+ * (batch 5 census, docs/DATA_CLEANUP_REPORT_2026-12-26.md): the same word
+ * is mangled the same way everywhere («طالئع» for طلائع, «االهلي» for
+ * الأهلي, «مرص» for مصر, «بالتينيوم» for بلاتينيوم). Only these observed
+ * tokens are rewritten, as whole words; identity, ids and slugs never
+ * change, and two different names are never merged by this — a venue whose
+ * name is two club names glued together stays glued (documented for the
+ * client), just spelled correctly.
+ */
+const SPELLING_FIXES: ReadonlyArray<readonly [RegExp, string]> = [
+    [/طالئع/g, "طلائع"],
+    [/االهلي/g, "الأهلي"],
+    [/الاهلي/g, "الأهلي"],
+    [/االهل(?=\s|$)/g, "الأهلي"],
+    [/المرصية/g, "المصرية"],
+    [/مرص(?=\s|$)/g, "مصر"],
+    [/لالتصاالت/g, "للاتصالات"],
+    [/بالتينيوم/g, "بلاتينيوم"],
+    [/االنتاج/g, "الإنتاج"],
+    [/االول(?=\s|$|\))/g, "الأول"],
+    [/نرص(?=\s|$)/g, "نصر"],
+    [/للتامي(?=\s|$)/g, "للتأمين"],
+    [/للتامين(?=\s|$)/g, "للتأمين"],
+    [/للبت ول/g, "للبترول"],
+    [/بت وجيت/g, "بتروجيت"],
+    [/الأسكندرية/g, "الإسكندرية"],
+    [/ايروسبورت/g, "إيروسبورت"],
+];
+
+export function fixNameSpelling(name: string): string {
+    let cleaned = name;
+    for (const [pattern, replacement] of SPELLING_FIXES) {
+        cleaned = cleaned.replace(pattern, replacement);
+    }
+    return cleaned;
+}
+
+/**
+ * Venue display name (batch 5): spelling fixes, the «م.ش.» abbreviation
+ * expanded («م.ش.الجزيرة» -> «مركز شباب الجزيرة», the form other records
+ * already use), a squad suffix written before the name moved after it
+ * («(أ) المقاولون العرب» -> «المقاولون العرب (أ)», «(ب) (ب) 15 مايو» ->
+ * «15 مايو (ب)»), the extractor tail «رئيس لجنة المسابقات» dropped, and a
+ * consecutively repeated word collapsed («وادي دجلة المعادي المعادي» ->
+ * «وادي دجلة المعادي»). Records stay separate: two venues that clean to
+ * the same name keep their own ids/pages and both stay selectable.
+ */
+export function cleanVenueName(name: string): string {
+    let cleaned = fixNameSpelling(name.trim().replace(/\s+/g, " "));
+    cleaned = cleaned
+        .replace(/\s*رئيس (?:جلنة|لجنة)(?:\s+(?:املسابقات|المسابقات))?\s*$/, "")
+        .replace(/^م\.ش\.\s*/, "مركز شباب ")
+        .replace(/^م ش\s+/, "مركز شباب ")
+        .replace(/([^\s(])\(/g, "$1 (")
+        .trim();
+    // Leading squad suffixes move to the end, merged with any trailing
+    // ones and de-duplicated («(أ) بلاتينيوم (ب)» -> «بلاتينيوم (أ) (ب)»).
+    const suffixes: string[] = [];
+    let rest = cleaned;
+    for (;;) {
+        const match = rest.match(/^\(([^()]+)\)\s+(.*)$/);
+        if (!match) break;
+        if (!suffixes.includes(match[1].trim())) suffixes.push(match[1].trim());
+        rest = match[2].trim();
+    }
+    if (suffixes.length > 0 && rest) {
+        const trailing: string[] = [];
+        for (;;) {
+            const match = rest.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+            if (!match || !match[1].trim()) break;
+            trailing.unshift(match[2].trim());
+            rest = match[1].trim();
+        }
+        for (const suffix of trailing) {
+            if (!suffixes.includes(suffix)) suffixes.push(suffix);
+        }
+        cleaned = `${rest} ${suffixes.map((suffix) => `(${suffix})`).join(" ")}`;
+    }
+    // Collapse a consecutively repeated word («الزهور الزهور»).
+    cleaned = cleaned.replace(/(\S+)(\s+\1)+(?=\s|$)/g, "$1");
+    return cleaned || name.trim();
+}
+
 export function cleanTeamName(name: string): string {
-    const cleaned = name.replace(TRAILING_DATE, "").trim();
+    const withoutDate = fixNameSpelling(name.replace(TRAILING_DATE, "").trim());
+    // One spacing form for the squad suffix: «الزهور ( ب )» / «السكة الحديد(أ)»
+    // both become «الزهور (ب)» / «السكة الحديد (أ)».
+    const spaced = withoutDate
+        .replace(/\s+/g, " ")
+        .replace(/\s*\(\s*([^()]+?)\s*\)\s*$/, " ($1)")
+        .trim();
+    const suffix = spaced.match(/^(.*?)\s*(\([^()]+\))$/);
+    const base = suffix ? suffix[1].trim() : spaced;
+    const canonical = CANONICAL_TEAM_NAMES[base];
+    const cleaned = canonical ? (suffix ? `${canonical} ${suffix[2]}` : canonical) : spaced;
     return cleaned || name.trim();
 }
 
@@ -432,7 +562,11 @@ function adaptImportedMatch(match: RawMatch): Match {
         homeTeamId: match.homeTeamId,
         awayTeamId: match.awayTeamId,
         venueId: match.venueId,
-        venueName: match.venueId ? null : (match.venueName ?? null),
+        venueName: match.venueId
+            ? null
+            : match.venueName
+              ? cleanVenueName(match.venueName)
+              : null,
         startsAt: match.startsAt,
         // Source cards are date-only for these: midnight is a placeholder.
         startsAtIsDateOnly: match.startsAt.slice(11, 19) === "00:00:00",
@@ -780,6 +914,98 @@ function repairStructure(raw: ImportedRaw, structure: Structure): Structure {
     return { stages, groups, participations, matches };
 }
 
+/**
+ * Confirmed team -> club linking (batch 5): of the 394 teams with no
+ * clubId, exactly 21 are «<club name> (<kit colour or region>)» where ONE
+ * club record carries that exact name («الزمالك (أبيض)» -> the only
+ * الزمالك record, which already holds 22 same-named teams; «الصفوه أ
+ * (الشرقية)» -> the only «الصفوه أ» record). Those link. Everything else
+ * stays unlinked and shown honestly as such: 163 match several same-named
+ * club records (identity is a client decision), 210 match none (82 are
+ * bracket placeholders «فائز (1)»/«يُعلن لاحقاً», the rest foreign or
+ * otherwise club-less squads). No identity is guessed.
+ */
+export function linkConfirmedTeams(
+    teams: readonly Team[],
+    clubs: readonly Club[],
+): Team[] {
+    const keyOf = (name: string): string => {
+        const normalized = normalizeSearchText(fixNameSpelling(name))
+            .replace(/[^\p{L}\p{N}\s]/gu, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+        return normalized.replace(/^(النادي|نادي)\s+/, "") || normalized;
+    };
+    const clubsByKey = new Map<string, Club[]>();
+    for (const club of clubs) {
+        if (!club.nameIsRecorded) continue;
+        const key = keyOf(club.name);
+        clubsByKey.set(key, [...(clubsByKey.get(key) ?? []), club]);
+    }
+    return teams.map((team) => {
+        if (team.clubId) return team;
+        const match = team.name.match(/^(.*?)\s*\([^()]+\)\s*$/);
+        if (!match) return team;
+        const candidates = clubsByKey.get(keyOf(match[1].trim())) ?? [];
+        return candidates.length === 1
+            ? { ...team, clubId: candidates[0].id }
+            : team;
+    });
+}
+
+/** First sentences of the article body, capped — an honest excerpt. */
+export function excerptFromBody(body: string | null): string | null {
+    if (!body) return null;
+    const firstParagraph = body.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim();
+    if (!firstParagraph) return null;
+    if (firstParagraph.length <= 220) return firstParagraph;
+    const cut = firstParagraph.slice(0, 220);
+    const lastSpace = cut.lastIndexOf(" ");
+    return `${cut.slice(0, lastSpace > 120 ? lastSpace : 220).trim()}…`;
+}
+
+/**
+ * News excerpt/category repairs (batch 5 census): 8 articles carry the
+ * excerpt of a DIFFERENT article (the WBLA draw excerpt pasted onto 4
+ * match reports, the WBLA semi-final excerpt onto a Dakahlia U18 table
+ * and the EBF players-committee article, ...). Detection is mechanical:
+ * an excerpt shared verbatim by articles with different titles cannot be
+ * right for all of them, so every article in such a group gets an excerpt
+ * generated from its own body. Same-title duplicates keep theirs.
+ * Three categories are plainly wrong against their own titles and are
+ * corrected by slug (documented in the batch-5 report); nothing else is
+ * reclassified by guessing.
+ */
+const NEWS_CATEGORY_FIXES: Readonly<Record<string, string>> = {
+    // Dakahlia U18 girls table — a youth competition, not international.
+    "news-dk-u18-girls-leaders-2026-12-23": "news-cat-youth",
+    // EBF players committee — domestic federation news, not international.
+    "news-ebf-players-committee-2026-12-23": "news-cat-general",
+    // Lebanon qualifying for the World Cup — international, not general.
+    "news-lebanon-world-cup-2027-qualification": "news-cat-international",
+};
+
+export function fixNewsArticles(news: readonly NewsArticle[]): NewsArticle[] {
+    const titlesByExcerpt = new Map<string, Set<string>>();
+    for (const article of news) {
+        const key = normalizeSearchText(article.excerpt);
+        const titles = titlesByExcerpt.get(key) ?? new Set<string>();
+        titles.add(normalizeSearchText(article.title));
+        titlesByExcerpt.set(key, titles);
+    }
+    return news.map((article) => {
+        const sharedAcrossTitles =
+            (titlesByExcerpt.get(normalizeSearchText(article.excerpt))?.size ?? 0) > 1;
+        const excerpt = sharedAcrossTitles
+            ? (excerptFromBody(article.body) ?? article.excerpt)
+            : article.excerpt;
+        const categoryId = NEWS_CATEGORY_FIXES[article.slug] ?? article.categoryId;
+        return excerpt === article.excerpt && categoryId === article.categoryId
+            ? article
+            : { ...article, excerpt, categoryId };
+    });
+}
+
 export function adaptImportedData(raw: ImportedRaw): Dataset {
     const structure = repairStructure(raw, dropDuplicateStages(raw));
     // Delivered image package (public/images/): a club's logo is looked up
@@ -790,11 +1016,61 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         raw.clubs.map((club) => [
             club.id,
             club.logoUrl ??
-                clubLogoByName[parseClubCardName(club.name).name] ??
+                clubLogoByName[fixNameSpelling(parseClubCardName(club.name).name)] ??
                 generatedClubLogoBySlug[club.slug] ??
                 null,
         ]),
     );
+    const clubs: Club[] = raw.clubs.map((club) => {
+        const parsed = parseClubCardName(club.name);
+        const governorateName = parsed.regionLabel
+            ? (REGION_GOVERNORATE_ALIASES[parsed.regionLabel] ?? parsed.regionLabel)
+            : null;
+        return {
+            id: club.id,
+            slug: club.slug,
+            // 12 source club pages carry no name: keep a clear fallback
+            // label for the page itself, flagged so lists can hide it.
+            name: fixNameSpelling(parsed.name) || "نادي بدون اسم مسجل",
+            nameIsRecorded: parsed.name !== "",
+            regionLabel: parsed.regionLabel,
+            declaredTeamCount: parsed.declaredTeamCount,
+            nameEn: club.nameEn,
+            governorateId:
+                club.governorateId ??
+                raw.governorates.find((item) => item.name === governorateName)?.id ??
+                null,
+            city: club.city,
+            description: club.description,
+            logoUrl: clubLogoById.get(club.id) ?? null,
+        };
+    });
+    const teams = linkConfirmedTeams(
+        raw.teams.map((team) => {
+            const name = cleanTeamName(team.name);
+            return {
+                id: team.id,
+                slug: team.slug,
+                name,
+                nameEn: team.nameEn,
+                shortName: team.shortName,
+                clubId: team.clubId,
+                country: team.country,
+                squadLabel: team.squadLabel,
+                logoUrl:
+                    team.logoUrl ??
+                    clubLogoByName[name] ??
+                    generatedTeamLogoBySlug[team.slug] ??
+                    null,
+            };
+        }),
+        clubs,
+    ).map((team) => ({
+        ...team,
+        logoUrl:
+            team.logoUrl ??
+            (team.clubId ? (clubLogoById.get(team.clubId) ?? null) : null),
+    }));
     return {
         source: "imported",
         governorates: raw.governorates,
@@ -802,6 +1078,7 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         // and coaches still have no records and stay empty.
         venues: (raw.venues ?? []).map((venue) => ({
             ...venue,
+            name: cleanVenueName(venue.name),
             imageUrl: venue.imageUrl ?? generatedVenueImageBySlug[venue.slug] ?? null,
         })),
         competitions: raw.competitions.map((competition) =>
@@ -830,50 +1107,8 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
             linkedStageId: stage.linkedStageId,
         })),
         groups: adaptGroups(structure.groups, structure.matches, raw.publishedStandings),
-        clubs: raw.clubs.map((club) => {
-            const parsed = parseClubCardName(club.name);
-            const governorateName = parsed.regionLabel
-                ? (REGION_GOVERNORATE_ALIASES[parsed.regionLabel] ?? parsed.regionLabel)
-                : null;
-            return {
-                id: club.id,
-                slug: club.slug,
-                // 12 source club pages carry no name: keep a clear fallback
-                // label for the page itself, flagged so lists can hide it.
-                name: parsed.name || "نادي بدون اسم مسجل",
-                nameIsRecorded: parsed.name !== "",
-                regionLabel: parsed.regionLabel,
-                declaredTeamCount: parsed.declaredTeamCount,
-                nameEn: club.nameEn,
-                governorateId:
-                    club.governorateId ??
-                    raw.governorates.find((item) => item.name === governorateName)?.id ??
-                    null,
-                city: club.city,
-                description: club.description,
-                logoUrl: clubLogoById.get(club.id) ?? null,
-            };
-        }),
-        teams: withUniqueTeamSlugs(
-            raw.teams.map((team) => {
-                const name = cleanTeamName(team.name);
-                return {
-                    id: team.id,
-                    slug: team.slug,
-                    name,
-                    nameEn: team.nameEn,
-                    shortName: team.shortName,
-                    clubId: team.clubId,
-                    country: team.country,
-                    squadLabel: team.squadLabel,
-                    logoUrl:
-                        team.logoUrl ??
-                        clubLogoByName[name] ??
-                        generatedTeamLogoBySlug[team.slug] ??
-                        (team.clubId ? (clubLogoById.get(team.clubId) ?? null) : null),
-                };
-            }),
-        ),
+        clubs,
+        teams: withUniqueTeamSlugs(teams),
         participations: structure.participations,
         people: [],
         roster: [],
@@ -887,7 +1122,7 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         // press-style banner (scripts/news-banners/). The old pale
         // generated artwork and the site section banners are never used
         // for news, and no banner shows people.
-        news: raw.news
+        news: fixNewsArticles(raw.news)
             .map((article) => ({
                 ...article,
                 imageUrl:

@@ -11,7 +11,7 @@ import {
     type StatsPage,
 } from "@/lib/stats-pages";
 import { parseBoxScoreText } from "@/lib/boxscore-ocr";
-import { Field, PageHeader, inputClasses } from "./ui";
+import { ConfirmDeleteButton, Field, PageHeader, inputClasses } from "./ui";
 
 // Statistics pages manager. Demo storage on this device (stated in UI);
 // edits show on the public stats page in this browser until backend.
@@ -42,8 +42,10 @@ export function AdminStats() {
 
     async function onSheet(file: File) {
         setOcrBusy(true); setOcrMsg("جارٍ قراءة الورقة... ممكن تاخد دقيقة");
+        let stage = "تحميل محرك القراءة";
+        let url: string | null = null;
         try {
-            const url = URL.createObjectURL(file);
+            url = URL.createObjectURL(file);
             const img = new Image(); img.src = url; await img.decode();
             const scale = Math.min(3, 3200 / img.naturalWidth);
             const canvas = document.createElement("canvas");
@@ -51,15 +53,28 @@ export function AdminStats() {
             const ctx = canvas.getContext("2d")!; ctx.filter = "grayscale(1) contrast(1.2)";
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             const Tesseract = (await import("tesseract.js")).default;
-            const worker = await Tesseract.createWorker("eng");
+            // Self-hosted engine files (public/tesseract): the default CDN
+            // load is blocked by this site's CSP (script/connect 'self').
+            const worker = await Tesseract.createWorker("eng", undefined, {
+                workerPath: "/tesseract/worker.min.js",
+                corePath: "/tesseract",
+                langPath: "/tesseract",
+            });
+            stage = "قراءة الصورة";
             await worker.setParameters({ tessedit_pageseg_mode: "6" as never });
             const { data } = await worker.recognize(canvas);
-            await worker.terminate(); URL.revokeObjectURL(url);
+            await worker.terminate();
+            stage = "تحليل النص المستخرج";
             const parsed = parseBoxScoreText(data.text);
-            if (!parsed) setOcrMsg("ما قدرتش أطلع إحصائيات من الصورة دي، جرّب صورة أوضح ومستقيمة.");
+            if (!parsed) setOcrMsg("اتقرأت الصورة بس ما قدرتش أطلع منها فرق ولاعبين، جرّب صورة أوضح ومستقيمة لورقة إحصائيات رسمية.");
             else { setDraft(parsed); setOcrMsg(`اتقرأ ${parsed.teams.length} فريق و${parsed.teams.reduce((n,t)=>n+t.players.length,0)} لاعب. راجع وعدّل تحت، ومفيش حفظ غير لما تدوس تأكيد الإضافة.`); }
-        } catch { setOcrMsg("حصل خطأ أثناء قراءة الصورة، جرّب تاني."); }
-        setOcrBusy(false);
+        } catch (err) {
+            console.error(`OCR failed at stage: ${stage}`, err);
+            setOcrMsg(`حصل خطأ في مرحلة «${stage}». جرّب تاني، ولو اتكرر بلّغ بالمرحلة دي.`);
+        } finally {
+            if (url) URL.revokeObjectURL(url);
+            setOcrBusy(false);
+        }
     }
     function patchDraftPlayer(teamId: string, playerId: string, patch: Partial<StatPlayer>) {
         setDraft((d) => d ? { ...d, teams: d.teams.map((t) => t.id === teamId ? { ...t, players: t.players.map((p) => p.id === playerId ? { ...p, ...patch } : p) } : t) } : d);
@@ -167,10 +182,13 @@ export function AdminStats() {
                 {text("تاريخ التحديث", page.updatedAt, (v) => patchPage({ updatedAt: v }))}
                 <div className="flex flex-wrap items-center gap-3">
                     <Link href={`/stats/${page.slug}`} className="font-bold text-brand underline">عرض الصفحة العامة</Link>
-                    <button type="button" className="min-h-11 rounded-chip bg-white/10 px-4 font-bold text-status-live"
-                        onClick={() => { if (confirm(`حذف صفحة «${page.title}»؟`)) { const rest = pages.filter((p) => p.id !== page.id); update(rest); setSelectedId(rest[0]?.id ?? null); } }}>
-                        حذف الصفحة
-                    </button>
+                    <ConfirmDeleteButton
+                        buttonLabel="حذف الصفحة"
+                        className="min-h-11 rounded-chip bg-white/10 px-4 font-bold text-status-live"
+                        title={`حذف صفحة «${page.title}»؟`}
+                        description={<p>الصفحة هتتشال بكل اللي فيها (عدد الفرق: {page.teams.length}، وعدد اللاعبين: {page.teams.reduce((n, t) => n + t.players.length, 0)}) من صفحة الإحصائيات العامة في المتصفح ده. الحذف بيتحفظ فورًا على الجهاز ده ومفيش تراجع بعده.</p>}
+                        onConfirm={() => { const rest = pages.filter((p) => p.id !== page.id); update(rest); setSelectedId(rest[0]?.id ?? null); }}
+                    />
                     <button type="button" className="min-h-11 rounded-chip bg-white/10 px-4 font-bold"
                         onClick={() => { const t = { id: uid(), name: "فريق جديد", players: [] }; patchPage({ teams: [...page.teams, t] }); setTimeout(() => document.getElementById(`stats-team-${t.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50); }}>
                         + فريق
@@ -184,8 +202,13 @@ export function AdminStats() {
                         <div className="min-w-56 flex-1">{text("اسم الفريق", team.name, (v) => patchTeam(team.id, { name: v }))}</div>
                         <button type="button" className="min-h-11 rounded-chip bg-white/10 px-4 font-bold"
                             onClick={() => { const np = emptyPlayer(); patchTeam(team.id, { players: [...team.players, np] }); setTimeout(() => document.getElementById(`stats-player-${np.id}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 50); }}>+ لاعب</button>
-                        <button type="button" className="min-h-11 rounded-chip bg-white/10 px-4 font-bold text-status-live"
-                            onClick={() => { if (confirm(`حذف فريق ${team.name}؟`)) patchPage({ teams: page.teams.filter((t) => t.id !== team.id) }); }}>حذف الفريق</button>
+                        <ConfirmDeleteButton
+                            buttonLabel="حذف الفريق"
+                            className="min-h-11 rounded-chip bg-white/10 px-4 font-bold text-status-live"
+                            title={`حذف فريق «${team.name}»؟`}
+                            description={<p>الفريق هيتشال من صفحة «{page.title}» بكل لاعبينه وأرقامهم (عدد اللاعبين: {team.players.length})، وباقي فرق الصفحة مش هتتأثر. الحذف بيتحفظ فورًا على الجهاز ده ومفيش تراجع بعده.</p>}
+                            onConfirm={() => patchPage({ teams: page.teams.filter((t) => t.id !== team.id) })}
+                        />
                     </div>
                     <div className="mt-4 flex flex-col gap-3">
                         {team.players.map((p) => (
@@ -202,8 +225,13 @@ export function AdminStats() {
                                 ))}
                                 <div className="flex items-end gap-3">
                                     <span className="pb-3 text-sm font-bold text-emerald-300">كفاءة/ماتش: {efficiencyPerGame(p).toFixed(1)}{p.played < 5 ? " · بره الترتيب" : ""}</span>
-                                    <button type="button" className="min-h-11 rounded-chip bg-white/10 px-3 font-bold text-status-live"
-                                        onClick={() => patchTeam(team.id, { players: team.players.filter((x) => x.id !== p.id) })}>حذف</button>
+                                    <ConfirmDeleteButton
+                                        buttonLabel="حذف"
+                                        className="min-h-11 rounded-chip bg-white/10 px-3 font-bold text-status-live"
+                                        title={`حذف اللاعب «${p.name}»؟`}
+                                        description={<p>اللاعب هيتشال من فريق «{team.name}» في صفحة «{page.title}» بكل أرقامه. الحذف بيتحفظ فورًا على الجهاز ده ومفيش تراجع بعده.</p>}
+                                        onConfirm={() => patchTeam(team.id, { players: team.players.filter((x) => x.id !== p.id) })}
+                                    />
                                 </div>
                             </div>
                         ))}

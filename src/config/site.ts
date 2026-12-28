@@ -77,8 +77,9 @@ export const siteConfig = {
         url: string;
     }>,
 
-    // Date shown on the privacy policy and the terms. Update it whenever those pages change.
-    legal: { lastUpdated: "ديسمبر 2026" },
+    // Dates shown on the legal pages. Update the matching one whenever that
+    // page changes (privacy rewritten for truthfulness in batch 3).
+    legal: { lastUpdated: "ديسمبر 2026", privacyLastUpdated: "26 ديسمبر 2026" },
 
     seo: {
         // Master switch for search engines. It is OFF unless NEXT_PUBLIC_ALLOW_INDEXING is "true".

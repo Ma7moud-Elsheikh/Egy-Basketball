@@ -42,8 +42,8 @@ export const mainNav: readonly NavItem[] = [
     // visible in the header, not buried at the end (2026-12-23 review).
     { label: "الملاعب", href: routes.venues },
     { label: "متابعاتي", href: routes.following },
-    { label: "اللاعبين", href: routes.players },
-    { label: "المدربين", href: routes.coaches },
+    { label: "اللاعبون", href: routes.players },
+    { label: "المدربون", href: routes.coaches },
 ];
 
 // Browse links: the main links plus the news page. Used by the footer and the mobile menu.

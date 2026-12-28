@@ -1,23 +1,21 @@
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StatGrid, type Stat } from "@/components/ui/stat-grid";
-import { getMatches } from "@/lib/data";
+import { getVenueMatchSummary } from "@/lib/data";
 import type { ID } from "@/types";
 
-// Numbers about the matches played at a venue. Hidden when the venue has no matches.
-// Only the first 100 matches are counted (the data layer's page limit), which is plenty for now.
+// Numbers about the matches played at a venue. Hidden when the venue has no
+// matches. Same getVenueMatchSummary query as the tabs below, uncapped, so
+// «القادمة» here is exactly the «القادمة» tab's total (batch 6). The
+// postponed/cancelled count is a subset of the upcoming ones.
 export async function VenueStats({ venueId }: { venueId: ID }) {
-    const { items } = await getMatches({ venueId }, { limit: 100 });
-    if (items.length === 0) return null;
-
-    const upcoming = items.filter((m) => m.status === "scheduled" || m.status === "live").length;
-    const finished = items.filter((m) => m.status === "finished").length;
-    const disrupted = items.filter((m) => m.status === "postponed" || m.status === "cancelled").length;
+    const { counts } = await getVenueMatchSummary(venueId);
+    if (counts.total === 0) return null;
 
     const stats: Stat[] = [
-        { label: "إجمالي المباريات", value: items.length },
-        { label: "القادمة", value: upcoming },
-        { label: "المنتهية", value: finished },
-        { label: "المؤجلة أو الملغاة", value: disrupted },
+        { label: "إجمالي المباريات", value: counts.total },
+        { label: "القادمة", value: counts.upcoming },
+        { label: "النتائج", value: counts.results },
+        { label: "المؤجلة أو الملغاة", value: counts.disrupted },
     ];
 
     return (

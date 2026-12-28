@@ -71,7 +71,7 @@ export default function HistoryPage() {
             <div className="mt-8 grid gap-4 md:grid-cols-3">
                 {gateways.map((gateway) => (
                     <Card key={gateway.href} variant="solid" className="flex flex-col p-6">
-                        <EntityArtwork seed={gateway.title} label={gateway.title} className="mb-4 h-28 w-full" />
+                        <EntityArtwork seed={gateway.title} label={gateway.title} className="mb-4 h-28 w-full" sizes="(min-width: 768px) 400px, 100vw" />
                         <h2 className="font-display text-2xl">{gateway.title}</h2>
                         <p className="mt-2 flex-1 leading-8 text-ink-soft">{gateway.description}</p>
                         <div className="mt-4">

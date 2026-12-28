@@ -227,6 +227,33 @@ describe("audit fixes on the imported snapshot", () => {
         ).toBe(true);
     });
 
+    it("shows Al Ahly senior men once per competition, main competition first (batch 6)", async () => {
+        // premier-men--t-al-ahly carried 6 participations in دوري المرتبط
+        // رجال (one per stage) plus a U14 girls' finals entry that used to
+        // sort first alphabetically and headline the team snapshot.
+        const participations = await data.getTeamParticipations("premier-men--t-al-ahly");
+        const competitionIds = participations.map((item) => item.competition.id);
+        expect(new Set(competitionIds).size).toBe(competitionIds.length);
+        expect(participations).toHaveLength(2);
+        expect(participations[0].competition.name).toContain("دوري المرتبط رجال");
+        expect(participations[0].competition.ageGroup).toBeNull();
+        // The representative stage is the one with the real table (9 played).
+        const standings = await data.getStandings(participations[0].group.id);
+        const ahly = standings.find((row) => row.teamId === "premier-men--t-al-ahly");
+        expect(ahly?.played).toBe(9);
+        expect(ahly?.team.name).toBe("الأهلي");
+    });
+
+    it("venue counter equals the upcoming tab total on real data (batch 6)", async () => {
+        const summary = await data.getVenueMatchSummary("client-venue-010");
+        expect(summary.counts.total).toBeGreaterThan(0);
+        expect(summary.counts.upcoming).toBe(summary.upcoming.length);
+        expect(summary.counts.results).toBe(summary.results.length);
+        expect(summary.counts.upcoming + summary.counts.results).toBeLessThanOrEqual(
+            summary.counts.total,
+        );
+    });
+
     it("builds zones from regional competitions", async () => {
         const zones = await data.getZones();
         expect(zones.length).toBeGreaterThan(3);

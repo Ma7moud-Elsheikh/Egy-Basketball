@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored Tesseract engine files served as-is (batch 1 OCR fix).
+    "public/tesseract/**",
   ]),
 ]);
 

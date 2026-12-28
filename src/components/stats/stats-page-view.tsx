@@ -34,10 +34,12 @@ export function StatsPageView({ slug }: { slug: string }) {
 
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+            {/* NBSP between count and noun: a plain space rendered glued
+                («14لاعب») in the RTL banner/heading (batch 5). */}
             <PageBanner
                 image={artworkForSeed(page.slug)}
                 title={page.title}
-                description={`${page.teams.length} فرق · ${total} لاعب · كل فريق في جدوله · مرتبة بالكفاءة لكل مباراة (EF ÷ عدد المباريات) داخل فريقه`}
+                description={`${page.teams.length} فرق · ${total} لاعب · كل فريق في جدوله · مرتبة بالكفاءة لكل مباراة (EF ÷ عدد المباريات) داخل فريقه`}
             />
             {page.teams.map((team) => {
                 const rows = rankedPlayers(team);
@@ -45,7 +47,7 @@ export function StatsPageView({ slug }: { slug: string }) {
                     <section key={team.id} aria-label={`إحصائيات ${team.name}`} className="mt-10">
                         <h2 className="flex flex-wrap items-baseline gap-x-3 rounded-panel border border-white/10 bg-navy-800 px-5 py-3 font-display text-2xl">
                             {team.name}
-                            <span className="text-sm font-normal text-ink-muted">{team.players.length} لاعب</span>
+                            <span className="text-sm font-normal text-ink-muted">{team.players.length}&nbsp;لاعب</span>
                         </h2>
                         <div className="mt-3 overflow-x-auto rounded-panel border border-white/10 bg-navy-900/60">
                             <table className="w-full min-w-[56rem] border-collapse text-sm">

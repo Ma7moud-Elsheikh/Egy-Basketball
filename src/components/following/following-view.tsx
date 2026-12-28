@@ -6,6 +6,7 @@ import { MatchCard } from "@/components/matches/match-card";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { CardSkeleton, EmptyState } from "@/components/ui/states";
+import { TeamLogo } from "@/components/ui/team-logo";
 import { routes } from "@/lib/routes";
 import type { MatchView } from "@/types";
 import { useFollows } from "./use-follows";
@@ -95,8 +96,9 @@ export function FollowingView() {
                                         ? routes.club(item.slug)
                                         : routes.team(item.slug)
                                 }
-                                className="font-medium underline-offset-4 hover:underline"
+                                className="flex items-center gap-2 font-medium underline-offset-4 hover:underline"
                             >
+                                <TeamLogo team={{ name: item.name }} className="size-7" />
                                 {item.name}
                             </Link>
                             <span className="text-xs text-ink-muted">

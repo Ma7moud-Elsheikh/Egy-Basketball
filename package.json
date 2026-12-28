@@ -8,6 +8,8 @@
         "start": "next start",
         "lint": "eslint",
         "validate-data": "node scripts/validate-mock-data.mjs",
+        "audit-sitemap": "node scripts/audit-sitemap.mjs",
+        "verify-standings": "node scripts/standings-verification.mjs",
         "prepare-images": "node scripts/prepare-images.mjs",
         "test": "vitest run",
         "test:watch": "vitest",

@@ -20,7 +20,7 @@ export function ClubHeader({ club }: { club: ClubView }) {
                             {club.nameEn}
                         </p>
                     ) : null}
-                    {location ? <p className="mt-1 text-ink-muted">{location}</p> : null}
+                    <p className="mt-1 text-ink-muted">{location ?? "المنطقة غير محددة"}</p>
                     {club.description ? (
                         <p className="mt-3 max-w-2xl text-ink-muted">{club.description}</p>
                     ) : null}

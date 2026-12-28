@@ -70,7 +70,7 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                     </div>
                 </header>
 
-                <NewsImage article={article} className="mt-6 w-full" />
+                <NewsImage article={article} className="mt-6 w-full" sizes="(min-width: 1024px) 800px, 100vw" />
 
                 {/* The summary is the article's own excerpt, shown in full
                     so the reader only needs the source for the complete

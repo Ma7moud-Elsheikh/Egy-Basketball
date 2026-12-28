@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { clubLocationLabel } from "@/components/clubs/club-card";
 import { ClubPageContent, ClubPageSkeleton } from "@/components/clubs/club-page-content";
 import { ArrowLeftIcon } from "@/components/ui/icons";
-import { getClubBySlug } from "@/lib/data";
+import { getClubBySlug, getSitemapEntries } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { buildMetadata, notFoundMetadata } from "@/lib/seo";
 
@@ -29,9 +29,21 @@ export async function generateMetadata({
     });
 }
 
-// No generateStaticParams: with 444 clubs the pages render on demand,
-// exactly like the team pages. The route params are passed down as a promise
-// and read inside <Suspense>, so the back link can be prerendered first.
+// Every club the sitemap advertises is prerendered, so its metadata
+// (title/description/canonical) is in the very first response instead of
+// streaming in behind the skeleton. The slug list is the sitemap's own
+// (getSitemapEntries: clubs with a recorded name, from the same adapted
+// collection getClubBySlug resolves against), so sitemap slugs and
+// prerendered club pages can never drift apart. Nameless source records
+// are not prerendered or advertised; their pages still render on demand
+// (dynamicParams keeps its default, true) with a fallback label, and the
+// <Suspense> skeleton below remains the intentional loading shape for
+// those and for client-side transitions.
+export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
+    const entries = await getSitemapEntries();
+    return entries.clubs.map((slug) => ({ slug }));
+}
+
 export default function ClubPage({ params }: { params: Promise<{ slug: string }> }) {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

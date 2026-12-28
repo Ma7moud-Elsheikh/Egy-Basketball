@@ -149,7 +149,7 @@ export function DashboardCharts({ dataset }: { dataset: AdminDataset }) {
 
     return (
         <section aria-label="إحصائيات بصرية">
-            <h2 className="font-display text-2xl">إحصائيات بصرية من الداتا</h2>
+            <h2 className="font-display text-2xl">إحصائيات بصرية من البيانات</h2>
             <span
                 aria-hidden="true"
                 className="mt-2 block h-1 w-14 rounded-full bg-brand"

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Field, inputClasses } from "./ui";
+import { ConfirmDeleteButton, Field, inputClasses } from "./ui";
 
 // Image upload from the admin's device (demo storage model): the file is
 // validated, downscaled in the browser and stored as a data URL in the
@@ -39,11 +39,25 @@ export function ImageUploadField({
     value,
     onChange,
     error,
+    confirmRemoveEffect,
+    hint,
+    defaultPreviewUrl,
 }: {
     label: string;
     value: string;
     onChange: (value: string) => void;
     error?: string;
+    /** Override the policy hint; pass "" where the page states it once. */
+    hint?: string;
+    /** Current default image shown (labelled) while no upload overrides it. */
+    defaultPreviewUrl?: string;
+    /**
+     * Set only where removing the image persists immediately (banner
+     * overrides): removal then asks for confirmation spelling out this
+     * effect. Inside entity forms the field is unsaved until submit and
+     * cancelling the form discards it, so no confirmation is asked.
+     */
+    confirmRemoveEffect?: string;
 }) {
     const inputRef = useRef<HTMLInputElement>(null);
     const [localError, setLocalError] = useState<string | null>(null);
@@ -71,16 +85,32 @@ export function ImageUploadField({
         <Field
             label={label}
             error={localError ?? error}
-            hint="ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. الحفظ الحالي على هذا الجهاز (وضع عرض) لحين ربط التخزين السحابي."
+            hint={
+                hint ??
+                "ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. الحفظ الحالي على هذا الجهاز (وضع عرض) لحين ربط التخزين السحابي."
+            }
         >
             <div className="flex flex-col gap-3">
                 {value ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                         src={value}
-                        alt="معاينة الصورة"
+                        alt="معاينة الصورة المرفوعة"
                         className="h-28 w-full rounded-card border border-white/10 object-cover"
                     />
+                ) : defaultPreviewUrl ? (
+                    <span className="relative block">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                            src={defaultPreviewUrl}
+                            alt="معاينة البانر الافتراضي الحالي"
+                            loading="lazy"
+                            className="h-28 w-full rounded-card border border-white/10 object-cover"
+                        />
+                        <span className="absolute bottom-2 start-2 rounded-chip bg-navy-950/75 px-2 py-0.5 text-xs font-bold text-ink">
+                            البانر الافتراضي الحالي
+                        </span>
+                    </span>
                 ) : null}
                 <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -90,7 +120,16 @@ export function ImageUploadField({
                     >
                         رفع صورة من الجهاز
                     </button>
-                    {value ? (
+                    {value && confirmRemoveEffect ? (
+                        <ConfirmDeleteButton
+                            buttonLabel="حذف البانر المرفوع"
+                            className="min-h-11 rounded-chip border border-white/15 px-4 font-medium text-ink-muted transition-colors hover:text-ink"
+                            title={`إزالة صورة «${label}»؟`}
+                            description={<p>{confirmRemoveEffect}</p>}
+                            confirmLabel="أيوه، شيلها"
+                            onConfirm={() => onChange("")}
+                        />
+                    ) : value ? (
                         <button
                             type="button"
                             onClick={() => onChange("")}
