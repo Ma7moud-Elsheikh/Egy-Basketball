@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { BannerOverride } from "@/components/ui/banner-override";
+import { EntityArtwork } from "@/components/ui/entity-artwork";
 import {
     ArrowLeftIcon,
     BasketballIcon,
@@ -8,10 +9,9 @@ import {
     UserIcon,
     UsersIcon,
 } from "@/components/ui/icons";
-import { EntityArtwork } from "@/components/ui/entity-artwork";
-import { BannerOverride } from "@/components/ui/banner-override";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { routes } from "@/lib/routes";
+import Link from "next/link";
 
 // Community services mirrored from the client's home page banners:
 // academy training, return to basket, directory/venue registration,
@@ -94,10 +94,10 @@ export function ServicesSection() {
                                 </span>
                                 <ArrowLeftIcon className="size-5 text-ink-muted transition-all duration-300 group-hover:-translate-x-1 group-hover:text-brand" />
                             </span>
-                            <span className="break-words text-lg font-bold leading-snug">
+                            <span className="wrap-break-word text-lg font-bold leading-snug">
                                 {title}
                             </span>
-                            <span className="break-words text-sm leading-7 text-ink-muted">
+                            <span className="wrap-break-word text-sm leading-7 text-ink-muted">
                                 {description}
                             </span>
                         </Link>

@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { standingZoneLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { Group, ID, ScoringRules, StandingView, StandingZoneKind } from "@/types";
+import Link from "next/link";
 
 type StandingsTableProps = {
     rows: readonly StandingView[];
@@ -99,8 +99,8 @@ export function StandingsTable({
         <Card variant="solid" className={`overflow-hidden ${className}`}>
             {group?.isProvisional ? (
                 <p className="border-b border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-status-postponed">
-                    جدول مؤقت — محسوب من النتائج المسجلة حتى الآن ويتحدث مع كل
-                    نتيجة جديدة، وليس الترتيب النهائي.
+                    جدول مؤقت — محسوب من النتائج المسجلة حتى الآن ويتحدث مع كل نتيجة جديدة، وليس
+                    الترتيب النهائي.
                 </p>
             ) : null}
             <div className="overflow-x-auto">
@@ -175,7 +175,9 @@ export function StandingsTable({
                                         className="flex min-w-0 items-center gap-3 underline-offset-4 hover:underline"
                                     >
                                         <TeamLogo team={row.team} className="size-7 sm:size-8" />
-                                        <span className="line-clamp-2 break-words font-medium leading-snug">{row.team.name}</span>
+                                        <span className="line-clamp-2 wrap-break-word font-medium leading-snug">
+                                            {row.team.name}
+                                        </span>
                                     </Link>
                                 </td>
                                 <td className={numberCell}>{row.played}</td>
@@ -191,7 +193,9 @@ export function StandingsTable({
                                 <td className="hidden px-2 py-3 text-center xl:table-cell">
                                     <FormCell row={row} />
                                 </td>
-                                <td className={`${numberCell} px-3 font-bold`}>{row.leaguePoints}</td>
+                                <td className={`${numberCell} px-3 font-bold`}>
+                                    {row.leaguePoints}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
@@ -201,7 +205,10 @@ export function StandingsTable({
             (hasForfeits && scoringRules) ? (
                 <div className="flex flex-col gap-1 border-t border-white/10 px-3 py-2 text-sm text-ink-muted">
                     {group?.zones.map((zone) => (
-                        <p key={`${zone.kind}-${zone.fromRank}`} className="flex items-center gap-2">
+                        <p
+                            key={`${zone.kind}-${zone.fromRank}`}
+                            className="flex items-center gap-2"
+                        >
                             <span
                                 aria-hidden="true"
                                 className={`size-2 rounded-full ${zoneDotClasses[zone.kind]}`}

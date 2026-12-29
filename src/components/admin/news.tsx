@@ -1,23 +1,15 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo, useRef, useState } from "react";
-import {
-    Controller,
-    useForm,
-    type Resolver,
-} from "react-hook-form";
-import { Button } from "@/components/ui/button";
 import { NewsImage } from "@/components/news/news-card";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
-import {
-    newsCategoryFormSchema,
-    newsFormSchema,
-} from "@/lib/admin/schemas";
+import { newsCategoryFormSchema, newsFormSchema } from "@/lib/admin/schemas";
 import { formatMatchTime, formatNumber, formatShortDate } from "@/lib/format";
 import type { NewsArticle, NewsCategory } from "@/types";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useMemo, useRef, useState } from "react";
+import { Controller, useForm, type Resolver } from "react-hook-form";
 import { savedWhere, useAdmin } from "./admin-provider";
-import { ImageUploadField } from "./image-upload";
 import {
     fromDateTimeLocal,
     matchesSearch,
@@ -27,6 +19,7 @@ import {
     textOrNull,
     toDateTimeLocal,
 } from "./helpers";
+import { ImageUploadField } from "./image-upload";
 import {
     DeleteAction,
     Field,
@@ -52,12 +45,8 @@ export function NewsScreen() {
     const [query, setQuery] = useState("");
     const [categoryFilter, setCategoryFilter] = useState("");
     const [page, setPage] = useState(1);
-    const [articleForm, setArticleForm] = useState<NewsArticle | "new" | null>(
-        null,
-    );
-    const [categoryForm, setCategoryForm] = useState<
-        NewsCategory | "new" | null
-    >(null);
+    const [articleForm, setArticleForm] = useState<NewsArticle | "new" | null>(null);
+    const [categoryForm, setCategoryForm] = useState<NewsCategory | "new" | null>(null);
 
     const filtered = useMemo(() => {
         if (!dataset) return [];
@@ -66,10 +55,7 @@ export function NewsScreen() {
                 if (categoryFilter && article.categoryId !== categoryFilter) {
                     return false;
                 }
-                return matchesSearch(
-                    `${article.title} ${article.excerpt}`,
-                    query,
-                );
+                return matchesSearch(`${article.title} ${article.excerpt}`, query);
             })
             .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
     }, [dataset, query, categoryFilter]);
@@ -78,8 +64,7 @@ export function NewsScreen() {
 
     const pageData = paginate(filtered, page, PER_PAGE);
     const categoryName = (id: string) =>
-        dataset.newsCategories.find((category) => category.id === id)?.name ??
-        "تصنيف غير معروف";
+        dataset.newsCategories.find((category) => category.id === id)?.name ?? "تصنيف غير معروف";
 
     return (
         <div className="flex flex-col gap-6">
@@ -88,43 +73,30 @@ export function NewsScreen() {
                 description="إدارة الأخبار وربطها ببطولة أو نادٍ أو فريق عشان تظهر في صفحاتهم. التصنيفات بتتدار من نفس الشاشة."
                 action={
                     <div className="flex flex-wrap gap-2">
-                        <Button
-                            variant="secondary"
-                            onClick={() => setCategoryForm("new")}
-                        >
+                        <Button variant="secondary" onClick={() => setCategoryForm("new")}>
                             إضافة تصنيف
                         </Button>
-                        <Button onClick={() => setArticleForm("new")}>
-                            إضافة خبر
-                        </Button>
+                        <Button onClick={() => setArticleForm("new")}>إضافة خبر</Button>
                     </div>
                 }
             />
 
             <section aria-label="تصنيفات الأخبار">
                 <h2 className="font-display text-2xl">التصنيفات</h2>
-                <span
-                    aria-hidden="true"
-                    className="mt-2 block h-1 w-14 rounded-full bg-brand"
-                />
+                <span aria-hidden="true" className="mt-2 block h-1 w-14 rounded-full bg-brand" />
                 {dataset.newsCategories.length === 0 ? (
                     <EmptyState
                         className="mt-4"
                         title="مفيش تصنيفات أخبار"
                         description="أضف تصنيفًا الأول عشان تقدر تنشر أخبار تحته."
-                        action={
-                            <Button onClick={() => setCategoryForm("new")}>
-                                إضافة تصنيف
-                            </Button>
-                        }
+                        action={<Button onClick={() => setCategoryForm("new")}>إضافة تصنيف</Button>}
                     />
                 ) : (
                     <ListCard>
                         <ul className="mt-4 divide-y divide-white/5">
                             {dataset.newsCategories.map((category) => {
                                 const count = dataset.news.filter(
-                                    (article) =>
-                                        article.categoryId === category.id,
+                                    (article) => article.categoryId === category.id,
                                 ).length;
                                 return (
                                     <li
@@ -132,19 +104,14 @@ export function NewsScreen() {
                                         className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3"
                                     >
                                         <div className="min-w-0 flex-1 basis-64">
-                                            <p className="break-words font-bold">
+                                            <p className="wrap-break-word font-bold">
                                                 {category.name}
                                             </p>
                                             <p className="mt-0.5 text-sm text-ink-soft">
-                                                {formatNumber(count)} خبر — /
-                                                {category.slug}
+                                                {formatNumber(count)} خبر — /{category.slug}
                                             </p>
                                         </div>
-                                        <RowActions
-                                            onEdit={() =>
-                                                setCategoryForm(category)
-                                            }
-                                        >
+                                        <RowActions onEdit={() => setCategoryForm(category)}>
                                             <DeleteAction
                                                 collection="newsCategories"
                                                 id={category.id}
@@ -191,11 +158,7 @@ export function NewsScreen() {
                     <EmptyState
                         title="مفيش أخبار مطابقة"
                         description="جرّب تغيير البحث أو التصنيف، أو أضف خبرًا جديدًا."
-                        action={
-                            <Button onClick={() => setArticleForm("new")}>
-                                إضافة خبر
-                            </Button>
-                        }
+                        action={<Button onClick={() => setArticleForm("new")}>إضافة خبر</Button>}
                     />
                 ) : (
                     <>
@@ -204,17 +167,13 @@ export function NewsScreen() {
                                 {pageData.items.map((article) => {
                                     const links = [
                                         article.competitionId
-                                            ? indexes.competitions.get(
-                                                  article.competitionId,
-                                              )?.name
+                                            ? indexes.competitions.get(article.competitionId)?.name
                                             : null,
                                         article.clubId
-                                            ? indexes.clubs.get(article.clubId)
-                                                  ?.name
+                                            ? indexes.clubs.get(article.clubId)?.name
                                             : null,
                                         article.teamId
-                                            ? indexes.teams.get(article.teamId)
-                                                  ?.name
+                                            ? indexes.teams.get(article.teamId)?.name
                                             : null,
                                     ].filter(Boolean);
                                     return (
@@ -222,19 +181,21 @@ export function NewsScreen() {
                                             key={article.id}
                                             className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3"
                                         >
-                                            <NewsImage article={article} className="w-24 shrink-0 sm:w-28" sizes="112px" />
+                                            <NewsImage
+                                                article={article}
+                                                className="w-24 shrink-0 sm:w-28"
+                                                sizes="112px"
+                                            />
                                             <div className="min-w-0 flex-1 basis-64">
-                                                <p className="break-words font-bold">
+                                                <p className="wrap-break-word font-bold">
                                                     {article.title}
                                                 </p>
-                                                <p className="mt-0.5 break-words text-sm leading-6 text-ink-soft">
+                                                <p className="mt-0.5 wrap-break-word text-sm leading-6 text-ink-soft">
                                                     {article.excerpt}
                                                 </p>
-                                                <p className="mt-0.5 break-words text-sm text-ink-soft">
+                                                <p className="mt-0.5 wrap-break-word text-sm text-ink-soft">
                                                     {[
-                                                        categoryName(
-                                                            article.categoryId,
-                                                        ),
+                                                        categoryName(article.categoryId),
                                                         `${formatShortDate(article.publishedAt)} — ${formatMatchTime(article.publishedAt)}`,
                                                         links.length > 0
                                                             ? `مرتبط بـ: ${links.join("، ")}`
@@ -247,11 +208,7 @@ export function NewsScreen() {
                                                         .join(" — ")}
                                                 </p>
                                             </div>
-                                            <RowActions
-                                                onEdit={() =>
-                                                    setArticleForm(article)
-                                                }
-                                            >
+                                            <RowActions onEdit={() => setArticleForm(article)}>
                                                 <DeleteAction
                                                     collection="news"
                                                     id={article.id}
@@ -290,13 +247,7 @@ export function NewsScreen() {
     );
 }
 
-function FormActions({
-    submitLabel,
-    onClose,
-}: {
-    submitLabel: string;
-    onClose: () => void;
-}) {
+function FormActions({ submitLabel, onClose }: { submitLabel: string; onClose: () => void }) {
     return (
         <div className="flex flex-wrap gap-3 border-t border-white/10 pt-5">
             <Button type="submit">{submitLabel}</Button>
@@ -326,13 +277,7 @@ type ArticleFormValues = {
     sourceUrl: string;
 };
 
-function ArticleForm({
-    article,
-    onClose,
-}: {
-    article: NewsArticle | null;
-    onClose: () => void;
-}) {
+function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClose: () => void }) {
     const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(article));
 
@@ -348,9 +293,7 @@ function ArticleForm({
             clubId: article?.clubId ?? null,
             teamId: article?.teamId ?? null,
             imageUrl: article?.imageUrl ?? "",
-            publishedAt:
-                article?.publishedAt ??
-                fromDateTimeLocal(nowDateTimeLocal()),
+            publishedAt: article?.publishedAt ?? fromDateTimeLocal(nowDateTimeLocal()),
             sourceName: article?.sourceName ?? "",
             sourceUrl: article?.sourceUrl ?? "",
         },
@@ -386,16 +329,8 @@ function ArticleForm({
     }
 
     return (
-        <Modal
-            title={article ? "تعديل خبر" : "إضافة خبر"}
-            onClose={onClose}
-            wide
-        >
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-5"
-                noValidate
-            >
+        <Modal title={article ? "تعديل خبر" : "إضافة خبر"} onClose={onClose} wide>
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5" noValidate>
                 <Controller
                     control={control}
                     name="title"
@@ -407,10 +342,7 @@ function ArticleForm({
                                 onChange={(event) => {
                                     field.onChange(event.target.value);
                                     if (!slugTouched.current) {
-                                        setValue(
-                                            "slug",
-                                            slugify(event.target.value, "news"),
-                                        );
+                                        setValue("slug", slugify(event.target.value, "news"));
                                     }
                                 }}
                                 className={inputClasses}
@@ -450,12 +382,10 @@ function ArticleForm({
                                 value={field.value}
                                 placeholder="اختر التصنيف"
                                 error={errors.categoryId?.message}
-                                options={dataset.newsCategories.map(
-                                    (category) => ({
-                                        value: category.id,
-                                        label: category.name,
-                                    }),
-                                )}
+                                options={dataset.newsCategories.map((category) => ({
+                                    value: category.id,
+                                    label: category.name,
+                                }))}
                                 onChange={field.onChange}
                             />
                         )}
@@ -497,9 +427,7 @@ function ArticleForm({
                 />
 
                 <fieldset className="rounded-card border border-white/10 bg-navy-900/50 p-4">
-                    <legend className="px-2 font-bold">
-                        ربط الخبر (اختياري)
-                    </legend>
+                    <legend className="px-2 font-bold">ربط الخبر (اختياري)</legend>
                     <div className="grid gap-4 sm:grid-cols-3">
                         <Controller
                             control={control}
@@ -511,15 +439,11 @@ function ArticleForm({
                                     emptyLabel="بدون بطولة"
                                     placeholder="ابحث عن بطولة..."
                                     error={errors.competitionId?.message}
-                                    options={dataset.competitions.map(
-                                        (competition) => ({
-                                            value: competition.id,
-                                            label: competition.name,
-                                        }),
-                                    )}
-                                    onChange={(value) =>
-                                        field.onChange(value || null)
-                                    }
+                                    options={dataset.competitions.map((competition) => ({
+                                        value: competition.id,
+                                        label: competition.name,
+                                    }))}
+                                    onChange={(value) => field.onChange(value || null)}
                                 />
                             )}
                         />
@@ -537,9 +461,7 @@ function ArticleForm({
                                         value: club.id,
                                         label: club.name,
                                     }))}
-                                    onChange={(value) =>
-                                        field.onChange(value || null)
-                                    }
+                                    onChange={(value) => field.onChange(value || null)}
                                 />
                             )}
                         />
@@ -557,9 +479,7 @@ function ArticleForm({
                                         value: team.id,
                                         label: team.name,
                                     }))}
-                                    onChange={(value) =>
-                                        field.onChange(value || null)
-                                    }
+                                    onChange={(value) => field.onChange(value || null)}
                                 />
                             )}
                         />
@@ -579,11 +499,7 @@ function ArticleForm({
                                     type="datetime-local"
                                     value={toDateTimeLocal(field.value)}
                                     onChange={(event) =>
-                                        field.onChange(
-                                            fromDateTimeLocal(
-                                                event.target.value,
-                                            ),
-                                        )
+                                        field.onChange(fromDateTimeLocal(event.target.value))
                                     }
                                     className={inputClasses}
                                 />
@@ -623,10 +539,7 @@ function ArticleForm({
                         control={control}
                         name="sourceUrl"
                         render={({ field }) => (
-                            <Field
-                                label="رابط المصدر (اختياري)"
-                                error={errors.sourceUrl?.message}
-                            >
+                            <Field label="رابط المصدر (اختياري)" error={errors.sourceUrl?.message}>
                                 <input
                                     type="url"
                                     dir="ltr"
@@ -665,9 +578,7 @@ function CategoryForm({
     const slugTouched = useRef(Boolean(category));
 
     const form = useForm<CategoryFormValues>({
-        resolver: zodResolver(
-            newsCategoryFormSchema,
-        ) as Resolver<CategoryFormValues>,
+        resolver: zodResolver(newsCategoryFormSchema) as Resolver<CategoryFormValues>,
         defaultValues: {
             name: category?.name ?? "",
             slug: category?.slug ?? "",
@@ -692,15 +603,8 @@ function CategoryForm({
     }
 
     return (
-        <Modal
-            title={category ? "تعديل تصنيف" : "إضافة تصنيف"}
-            onClose={onClose}
-        >
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-5"
-                noValidate
-            >
+        <Modal title={category ? "تعديل تصنيف" : "إضافة تصنيف"} onClose={onClose}>
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5" noValidate>
                 <Controller
                     control={control}
                     name="name"
@@ -712,13 +616,7 @@ function CategoryForm({
                                 onChange={(event) => {
                                     field.onChange(event.target.value);
                                     if (!slugTouched.current) {
-                                        setValue(
-                                            "slug",
-                                            slugify(
-                                                event.target.value,
-                                                "category",
-                                            ),
-                                        );
+                                        setValue("slug", slugify(event.target.value, "category"));
                                     }
                                 }}
                                 className={inputClasses}
