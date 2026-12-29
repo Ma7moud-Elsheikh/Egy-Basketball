@@ -6,8 +6,8 @@ import { MainNav } from "./main-nav";
 
 // Sticky glass header with the logo, the main navigation and the search button.
 // The account icon from the design is added later, when authentication exists.
-export function Header() {
-    const availability = getDataAvailability();
+export async function Header() {
+    const availability = await getDataAvailability();
     const items = filterNavByAvailability(mainNav, availability);
     const mobileItems = filterNavByAvailability(footerNav, availability);
 

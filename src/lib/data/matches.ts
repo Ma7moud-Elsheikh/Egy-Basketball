@@ -2,13 +2,7 @@ import { getCairoDateKey, getNow } from "@/lib/time";
 import type { MatchFilters, MatchView, Page, PageParams } from "@/types";
 import { paginate } from "./paginate";
 import { scoreQuery } from "./query";
-import {
-    buildMatchView,
-    groupContextById,
-    loadMatches,
-    teamById,
-    venueById,
-} from "./store";
+import { getStore } from "./store";
 
 /**
  * Lists matches. Sorted by start time, oldest first unless `order` is "desc".
@@ -19,6 +13,8 @@ export async function getMatches(
     filters: MatchFilters = {},
     page: PageParams = {},
 ): Promise<Page<MatchView>> {
+    const { buildMatchView, groupContextById, loadMatches, teamById, venueById } =
+        await getStore();
     const all = await loadMatches();
 
     const filtered = all.filter((match) => {
@@ -112,6 +108,7 @@ export async function getMatches(
 
 /** One match with everything needed to render its page, or null when it does not exist. */
 export async function getMatchById(id: string): Promise<MatchView | null> {
+    const { buildMatchView, loadMatches } = await getStore();
     const match = (await loadMatches()).find((item) => item.id === id);
     return match ? buildMatchView(match) : null;
 }

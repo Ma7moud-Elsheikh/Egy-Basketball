@@ -1,12 +1,6 @@
 import type { CompetitionView, Governorate } from "@/types";
 import { compareNames } from "./query";
-import {
-    buildCompetitionView,
-    clubs,
-    competitionIdsWithContent,
-    competitions,
-    governorates,
-} from "./store";
+import { getStore } from "./store";
 
 // The client's site has a zones (مناطق) section. Everything here is derived
 // from data already imported: regional competitions grouped by their
@@ -22,6 +16,8 @@ export type ZoneView = {
 };
 
 export async function getZones(): Promise<ZoneView[]> {
+    const { buildCompetitionView, clubs, competitionIdsWithContent, competitions, governorates } =
+        await getStore();
     return governorates
         .map((governorate) => ({
             governorate,

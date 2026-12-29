@@ -18,7 +18,7 @@ const MAX_LIMIT = 96;
 export async function PlayersView({ searchParams }: { searchParams: Promise<SearchParams> }) {
     // No player data in the imported dataset: explain, do not show filters
     // over an empty list (and never mix in mock players).
-    if (!getDataAvailability().hasPlayers) {
+    if (!(await getDataAvailability()).hasPlayers) {
         return (
             <EmptyState
                 className="mt-8"

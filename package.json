@@ -15,11 +15,18 @@
         "test:watch": "vitest",
         "check": "npm run typecheck && npm run lint && npm run test && npm run validate-data",
         "typecheck": "tsc --noEmit",
-        "format": "prettier --write ."
+        "format": "prettier --write .",
+        "db:generate": "drizzle-kit generate",
+        "db:push": "drizzle-kit push",
+        "db:seed": "tsx --env-file=.env.local scripts/db-seed.ts",
+        "db:seed:dry": "tsx scripts/db-seed.ts --dry-run",
+        "db:setup": "drizzle-kit push && tsx --env-file=.env.local scripts/db-seed.ts"
     },
     "dependencies": {
         "@gsap/react": "^2.1.2",
         "@hookform/resolvers": "^7.0.22",
+        "@neondatabase/serverless": "^1.2.2",
+        "drizzle-orm": "^0.45.4",
         "gsap": "^3.15.0",
         "leaflet": "^1.9.4",
         "next": "16.4.3",
@@ -35,11 +42,13 @@
         "@types/node": "^24.19.2",
         "@types/react": "^19",
         "@types/react-dom": "^19",
+        "drizzle-kit": "^0.31.11",
         "eslint": "^9",
         "eslint-config-next": "16.4.3",
         "prettier": "^3.9.10",
         "sharp": "^0.35.6",
         "tailwindcss": "^4",
+        "tsx": "^4.23.16",
         "typescript": "^5",
         "vitest": "^5.1.2"
     }

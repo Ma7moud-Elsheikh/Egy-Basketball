@@ -10,30 +10,19 @@ import type {
 } from "@/types";
 import { computeStandings } from "@/lib/standings";
 import { byScoreThenName, compareNames, scoreQuery } from "./query";
-import {
-    buildCompetitionView,
-    clubById,
-    competitionIdsWithContent,
-    competitions,
-    groupById,
-    groups,
-    governorateById,
-    groupsByStageId,
-    loadMatchesByGroupId,
-    must,
-    participationsByGroupId,
-    seasonsByCompetitionId,
-    stageById,
-    stagesBySeasonId,
-    teamById,
-    teams,
-} from "./store";
+import { getStore } from "./store";
 
 /** Lists competitions, sorted by name. Pass `limit` for previews (home, search). */
 export async function getCompetitions(
     filters: CompetitionFilters = {},
     limit?: number,
 ): Promise<CompetitionView[]> {
+    const {
+        buildCompetitionView,
+        competitionIdsWithContent,
+        competitions,
+        governorateById,
+    } = await getStore();
     const items = competitions
         // Empty shells (no teams, no matches — e.g. the phantom
         // "Egy Basketball") never appear in lists or search.
@@ -69,6 +58,7 @@ export async function getCompetitions(
 }
 
 export async function getCompetitionBySlug(slug: string): Promise<CompetitionView | null> {
+    const { buildCompetitionView, competitions } = await getStore();
     const competition = competitions.find((item) => item.slug === slug);
     return competition ? buildCompetitionView(competition) : null;
 }
@@ -78,6 +68,16 @@ export async function getCompetitionDetails(
     slug: string,
     seasonId?: ID,
 ): Promise<CompetitionDetails | null> {
+    const {
+        buildCompetitionView,
+        competitions,
+        groupsByStageId,
+        must,
+        participationsByGroupId,
+        seasonsByCompetitionId,
+        stagesBySeasonId,
+        teamById,
+    } = await getStore();
     const competition = competitions.find((item) => item.slug === slug);
     if (!competition) return null;
 
@@ -136,6 +136,14 @@ export async function getCompetitionDetails(
  * exact same logic.
  */
 export async function getStandings(groupId: ID): Promise<StandingView[]> {
+    const {
+        groupById,
+        loadMatchesByGroupId,
+        must,
+        participationsByGroupId,
+        stageById,
+        teams,
+    } = await getStore();
     const group = groupById.get(groupId);
     if (!group) return [];
 
@@ -157,6 +165,7 @@ export async function getStandings(groupId: ID): Promise<StandingView[]> {
  * Teams without a club cannot take part in a linked aggregate and are skipped.
  */
 export async function getLinkedStandings(stageId: ID): Promise<LinkedStandingView[]> {
+    const { clubById, groups, must, stageById } = await getStore();
     const stage = stageById.get(stageId);
     if (!stage?.linkedStageId) return [];
     const linked = stageById.get(stage.linkedStageId);

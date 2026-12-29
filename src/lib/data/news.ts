@@ -3,13 +3,14 @@ import type { NewsCategory, NewsFilters, NewsView, Page, PageParams } from "@/ty
 import { dedupeByKey } from "./dedupe";
 import { paginate } from "./paginate";
 import { scoreQuery } from "./query";
-import { buildNewsView, loadNews, newsCategories } from "./store";
+import { getStore } from "./store";
 
 /** Lists news, newest first. */
 export async function getNews(
     filters: NewsFilters = {},
     page: PageParams = {},
 ): Promise<Page<NewsView>> {
+    const { buildNewsView, loadNews } = await getStore();
     const scored = (await loadNews())
         .filter(
             (article) =>
@@ -56,10 +57,12 @@ export async function getLatestNews(limit = 3): Promise<NewsView[]> {
 }
 
 export async function getArticleBySlug(slug: string): Promise<NewsView | null> {
+    const { buildNewsView, loadNews } = await getStore();
     const article = (await loadNews()).find((item) => item.slug === slug);
     return article ? buildNewsView(article) : null;
 }
 
 export async function getNewsCategories(): Promise<NewsCategory[]> {
+    const { newsCategories } = await getStore();
     return [...newsCategories];
 }

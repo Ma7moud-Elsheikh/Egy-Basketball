@@ -1,5 +1,5 @@
 import type { FormResult, HeadToHead, ID, Match, ResultStreak, TeamStats } from "@/types";
-import { buildMatchView, loadMatches } from "./store";
+import { getStore } from "./store";
 
 // Derived statistics (Phase 3 persuasion features). Every number here is
 // computed from counted results already in the dataset
@@ -47,6 +47,7 @@ const round1 = (value: number): number => Math.round(value * 10) / 10;
 
 /** Season-to-date style statistics of one team across every competition. */
 export async function getTeamStats(teamId: ID): Promise<TeamStats> {
+    const { buildMatchView, loadMatches } = await getStore();
     const matches = (await loadMatches())
         .filter(
             (match) =>
@@ -126,6 +127,7 @@ export async function getHeadToHead(
     teamBId: ID,
     limit = 5,
 ): Promise<HeadToHead> {
+    const { buildMatchView, loadMatches } = await getStore();
     const meetings = (await loadMatches())
         .filter(
             (match) =>

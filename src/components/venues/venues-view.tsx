@@ -18,7 +18,7 @@ const MAX_LIMIT = 240;
 export async function VenuesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
     // Only a dataset with no venue records at all shows the empty state;
     // the imported data has 108 venues and lists them all below.
-    if (!getDataAvailability().hasVenues) {
+    if (!(await getDataAvailability()).hasVenues) {
         return (
             <EmptyState
                 className="mt-8"

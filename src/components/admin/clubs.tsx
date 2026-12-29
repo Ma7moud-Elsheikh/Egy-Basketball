@@ -14,7 +14,7 @@ import { TeamLogo } from "@/components/ui/team-logo";
 import { clubFormSchema, teamFormSchema } from "@/lib/admin/schemas";
 import { formatNumber } from "@/lib/format";
 import type { Club, Team } from "@/types";
-import { useAdmin } from "./admin-provider";
+import { savedWhere, useAdmin } from "./admin-provider";
 import { matchesSearch, newAdminId, slugify, textOrNull } from "./helpers";
 import { ImageUploadField } from "./image-upload";
 import {
@@ -345,7 +345,7 @@ function ClubForm({
     club: Club | null;
     onClose: () => void;
 }) {
-    const { dataset, upsert, toast } = useAdmin();
+    const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(club));
 
     const form = useForm<ClubFormValues>({
@@ -367,7 +367,7 @@ function ClubForm({
 
     if (!dataset) return null;
 
-    function onSubmit(values: ClubFormValues) {
+    async function onSubmit(values: ClubFormValues) {
         const entity: Club = {
             id: club?.id ?? newAdminId("club"),
             slug: values.slug.trim(),
@@ -381,11 +381,11 @@ function ClubForm({
             description: textOrNull(values.description),
             logoUrl: textOrNull(values.logoUrl),
         };
-        upsert("clubs", entity, entity.name);
+        if (!(await upsert("clubs", entity, entity.name))) return;
         toast(
             club
-                ? `اتحفظ تعديل نادي «${entity.name}» محليًا.`
-                : `اتضاف نادي «${entity.name}» محليًا.`,
+                ? `اتحفظ تعديل نادي «${entity.name}» ${savedWhere(mode)}.`
+                : `اتضاف نادي «${entity.name}» ${savedWhere(mode)}.`,
         );
         onClose();
     }
@@ -542,7 +542,7 @@ function TeamForm({
     team: Team | null;
     onClose: () => void;
 }) {
-    const { dataset, upsert, toast } = useAdmin();
+    const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(team));
 
     const form = useForm<TeamFormValues>({
@@ -563,7 +563,7 @@ function TeamForm({
 
     if (!dataset) return null;
 
-    function onSubmit(values: TeamFormValues) {
+    async function onSubmit(values: TeamFormValues) {
         const entity: Team = {
             id: team?.id ?? newAdminId("team"),
             slug: values.slug.trim(),
@@ -575,11 +575,11 @@ function TeamForm({
             squadLabel: textOrNull(values.squadLabel),
             logoUrl: textOrNull(values.logoUrl),
         };
-        upsert("teams", entity, entity.name);
+        if (!(await upsert("teams", entity, entity.name))) return;
         toast(
             team
-                ? `اتحفظ تعديل فريق «${entity.name}» محليًا.`
-                : `اتضاف فريق «${entity.name}» محليًا. اربطه بمجموعة من تبويب المشاركات في البطولات.`,
+                ? `اتحفظ تعديل فريق «${entity.name}» ${savedWhere(mode)}.`
+                : `اتضاف فريق «${entity.name}» ${savedWhere(mode)}. اربطه بمجموعة من تبويب المشاركات في البطولات.`,
         );
         onClose();
     }

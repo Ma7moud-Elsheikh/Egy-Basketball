@@ -17,8 +17,8 @@ beforeAll(async () => {
 });
 
 describe("imported dataset wiring", () => {
-    it("reports the real counts and the empty sections", () => {
-        const availability = data.getDataAvailability();
+    it("reports the real counts and the empty sections", async () => {
+        const availability = await data.getDataAvailability();
         expect(availability.source).toBe("imported");
         // After the 2026-12-25 client-site refresh (40 matches added,
         // 117 updated, 6 news, 1 competition, 14 teams; duplicate

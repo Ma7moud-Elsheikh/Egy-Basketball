@@ -13,7 +13,7 @@ const MAX_LIMIT = 96;
 
 // Content of the coaches page. It reads the URL, so the page wraps it in <Suspense>.
 export async function CoachesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
-    if (!getDataAvailability().hasCoaches) {
+    if (!(await getDataAvailability()).hasCoaches) {
         return (
             <EmptyState
                 className="mt-8"

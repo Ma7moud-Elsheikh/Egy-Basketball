@@ -3,7 +3,7 @@ import { getClubBySlug, getDataAvailability, getSitemapEntries } from "@/lib/dat
 import { legacyRedirects } from "@/lib/legacy-redirects";
 import { routes } from "@/lib/routes";
 import { allSitemapPaths, FORM_PAGE_PATHS, staticSitemapPaths } from "@/lib/sitemap-paths";
-import { clubs } from "./store";
+import { getStore } from "./store";
 
 // The data layer reads the clock through "@/lib/time", which needs the
 // Next.js runtime (same stub as data.test.ts).
@@ -15,6 +15,7 @@ vi.mock("@/lib/time", async () => {
 describe("sitemap club slugs (single source)", () => {
     it("advertises exactly the recorded-name clubs from the adapted collection", async () => {
         const entries = await getSitemapEntries();
+        const { clubs } = await getStore();
         const expected = clubs.filter((club) => club.nameIsRecorded).map((club) => club.slug);
         expect(entries.clubs).toEqual(expected);
         expect(new Set(entries.clubs).size).toBe(entries.clubs.length);
@@ -33,7 +34,7 @@ describe("sitemap club slugs (single source)", () => {
 describe("sitemap static-page policy", () => {
     it("keeps every form page out of the sitemap", async () => {
         const entries = await getSitemapEntries();
-        const paths = allSitemapPaths(entries, getDataAvailability(), false);
+        const paths = allSitemapPaths(entries, (await getDataAvailability()), false);
         for (const formPath of FORM_PAGE_PATHS) {
             expect(paths).not.toContain(formPath);
         }
@@ -48,7 +49,7 @@ describe("sitemap static-page policy", () => {
 
     it("has no duplicate paths and keeps the content sections", async () => {
         const entries = await getSitemapEntries();
-        const paths = allSitemapPaths(entries, getDataAvailability(), false);
+        const paths = allSitemapPaths(entries, (await getDataAvailability()), false);
         expect(new Set(paths).size).toBe(paths.length);
         for (const path of [
             routes.home,
@@ -109,7 +110,7 @@ describe("legacy redirects", () => {
 
     it("never advertises a legacy source in the sitemap", async () => {
         const entries = await getSitemapEntries();
-        const paths = allSitemapPaths(entries, getDataAvailability(), false);
+        const paths = allSitemapPaths(entries, (await getDataAvailability()), false);
         for (const redirect of legacyRedirects) {
             expect(paths).not.toContain(redirect.source);
             expect(redirect.destination).not.toBe(redirect.source);

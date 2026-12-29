@@ -58,6 +58,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
     const form = <SearchForm key={query ?? ""} query={query} />;
 
     if (!query) {
+        const { hasPlayers } = await getDataAvailability();
         return (
             <>
                 {form}
@@ -66,7 +67,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                     icon={<SearchIcon className="size-7" />}
                                         title="ابدأ البحث"
                     description={
-                        getDataAvailability().hasPlayers
+                        hasPlayers
                             ? "اكتب اسم نادٍ أو فريق أو لاعب أو مدرب أو بطولة أو ملعب أو مباراة أو خبر."
                             : "اكتب اسم نادٍ أو فريق أو بطولة أو ملعب أو مباراة أو خبر."
                     }

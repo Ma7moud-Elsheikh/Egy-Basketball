@@ -1,14 +1,4 @@
-import {
-    clubs,
-    coachAssignments,
-    competitionIdsWithContent,
-    competitions,
-    loadMatches,
-    loadNews,
-    publicRoster,
-    teams,
-    venues,
-} from "./store";
+import { getStore } from "./store";
 
 // Identifiers of every public page, for the sitemap.
 // Slugs are used for competitions, teams, venues and news.
@@ -33,6 +23,17 @@ const unique = (values: readonly string[]): string[] => [...new Set(values)];
  * the imported data) simply contribute nothing.
  */
 export async function getSitemapEntries(): Promise<SitemapEntries> {
+    const {
+        clubs,
+        coachAssignments,
+        competitionIdsWithContent,
+        competitions,
+        loadMatches,
+        loadNews,
+        publicRoster,
+        teams,
+        venues,
+    } = await getStore();
     const [matches, news] = await Promise.all([loadMatches(), loadNews()]);
     return {
         competitions: competitions

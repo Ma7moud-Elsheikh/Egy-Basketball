@@ -1,9 +1,18 @@
 import { u14CairoFinalsStats } from "@/data/u14-cairo-finals-stats";
 
-// Player-statistics pages managed from the dashboard. Demo storage:
-// pages live in this browser (localStorage) seeded with the published
-// U14 Cairo finals page; global publish needs the planned backend
-// (stated in the dashboard UI). No player photos anywhere.
+// Player-statistics pages managed from the dashboard. Storage is still
+// this browser (localStorage), seeded with the published U14 Cairo
+// finals page — and that is a SCHEMA gap, not an oversight: these are
+// aggregate season pages (title/slug/competition/season/source, teams
+// by name, per-player played/shooting/efficiency totals), while the
+// current schema only has match_player_stats, which requires a real
+// match_id + team_id foreign key per row and has no played/shooting/
+// efficiency columns and no page/team grouping. Forcing aggregate
+// pages into it would invent matches and lose data, so it is not done.
+// docs/DATABASE_SETUP.md lists the exact tables needed
+// (stats_pages / stats_page_teams / stats_page_players). Until they
+// exist, dashboard edits show only in this browser (stated in the UI).
+// No player photos anywhere.
 
 export const STATS_PAGES_KEY = "egy-stats-pages";
 

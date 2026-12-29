@@ -19,32 +19,14 @@ import type {
 import { dedupeClubs, dedupeTeams } from "./dedupe";
 import { paginate } from "./paginate";
 import { byScoreThenName, compareNames, includesQuery, scoreQuery } from "./query";
-import {
-    buildClubView,
-    buildCoachView,
-    buildPlayerView,
-    buildTeamView,
-    clubById,
-    clubs,
-    governorates,
-    coachAssignments,
-    competitionById,
-    groupById,
-    loadMatchesByGroupId,
-    must,
-    participations,
-    participationsByTeamId,
-    publicRoster,
-    seasonById,
-    stageById,
-    teams,
-} from "./store";
+import { getStore, type Store } from "./store";
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
 
-function getParticipationContext(participation: TeamParticipation) {
+function getParticipationContext(store: Store, participation: TeamParticipation) {
+    const { competitionById, groupById, must, seasonById, stageById } = store;
     const group = must(groupById, participation.groupId, "group");
     const stage = must(stageById, group.stageId, "stage");
     const season = must(seasonById, stage.seasonId, "season");
@@ -53,9 +35,9 @@ function getParticipationContext(participation: TeamParticipation) {
 }
 
 /** The season shown by default for a team: its current season, else its newest one. */
-function getDefaultSeasonId(teamId: ID): ID | null {
-    const teamSeasons = (participationsByTeamId.get(teamId) ?? []).map(
-        (participation) => getParticipationContext(participation).season,
+function getDefaultSeasonId(store: Store, teamId: ID): ID | null {
+    const teamSeasons = (store.participationsByTeamId.get(teamId) ?? []).map(
+        (participation) => getParticipationContext(store, participation).season,
     );
 
     if (teamSeasons.length === 0) return null;
@@ -81,13 +63,15 @@ export async function getTeams(
     filters: TeamFilters = {},
     page: PageParams = {},
 ): Promise<Page<TeamView>> {
+    const store = await getStore();
+    const { buildTeamView, participations, teams } = store;
     let allowedTeamIds: Set<ID> | null = null;
 
     if (filters.competitionId || filters.seasonId || filters.groupId) {
         allowedTeamIds = new Set(
             participations
                 .filter((participation) => {
-                    const context = getParticipationContext(participation);
+                    const context = getParticipationContext(store, participation);
                     return (
                         (!filters.groupId || context.group.id === filters.groupId) &&
                         (!filters.seasonId || context.season.id === filters.seasonId) &&
@@ -152,6 +136,7 @@ export async function getTeams(
 }
 
 export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
+    const { buildTeamView, teams } = await getStore();
     const team = teams.find((item) => item.slug === slug);
     return team ? buildTeamView(team) : null;
 }
@@ -213,9 +198,14 @@ export function dedupeAndRankParticipations(
  * competitions and seasons; its stages inside one competition are one entry.
  */
 export async function getTeamParticipations(teamId: ID): Promise<TeamParticipationView[]> {
+    const store = await getStore();
+    const { loadMatchesByGroupId, participationsByTeamId } = store;
     const items = (participationsByTeamId.get(teamId) ?? []).map(
         (participation): TeamParticipationView => {
-            const { competition, season, stage, group } = getParticipationContext(participation);
+            const { competition, season, stage, group } = getParticipationContext(
+                store,
+                participation,
+            );
             return { id: participation.id, competition, season, stage, group };
         },
     );
@@ -243,7 +233,9 @@ export async function getTeamParticipations(teamId: ID): Promise<TeamParticipati
 
 /** Public players of a team in one season (default: the team's current or newest season). */
 export async function getTeamRoster(teamId: ID, seasonId?: ID): Promise<PlayerView[]> {
-    const season = seasonId ?? getDefaultSeasonId(teamId);
+    const store = await getStore();
+    const { buildPlayerView, publicRoster } = store;
+    const season = seasonId ?? getDefaultSeasonId(store, teamId);
     if (!season) return [];
 
     return publicRoster
@@ -254,7 +246,9 @@ export async function getTeamRoster(teamId: ID, seasonId?: ID): Promise<PlayerVi
 
 /** Coaches of a team in one season (default: the team's current or newest season). */
 export async function getTeamCoaches(teamId: ID, seasonId?: ID): Promise<CoachView[]> {
-    const season = seasonId ?? getDefaultSeasonId(teamId);
+    const store = await getStore();
+    const { buildCoachView, coachAssignments } = store;
+    const season = seasonId ?? getDefaultSeasonId(store, teamId);
     if (!season) return [];
 
     return coachAssignments
@@ -276,6 +270,7 @@ export async function getPlayers(
     filters: PlayerFilters = {},
     page: PageParams = {},
 ): Promise<Page<PlayerView>> {
+    const { buildPlayerView, publicRoster } = await getStore();
     const items = publicRoster
         .filter(
             (entry) =>
@@ -292,6 +287,7 @@ export async function getPlayers(
 
 /** A public player across seasons. Returns null for unknown AND for non-public players. */
 export async function getPlayerProfile(personId: ID): Promise<PlayerProfile | null> {
+    const { buildPlayerView, publicRoster } = await getStore();
     const entries = publicRoster
         .filter((entry) => entry.personId === personId)
         .map(buildPlayerView)
@@ -311,6 +307,7 @@ export async function getCoaches(
     filters: CoachFilters = {},
     page: PageParams = {},
 ): Promise<Page<CoachView>> {
+    const { buildCoachView, coachAssignments } = await getStore();
     const items = coachAssignments
         .filter(
             (assignment) =>
@@ -325,6 +322,7 @@ export async function getCoaches(
 }
 
 export async function getCoachProfile(personId: ID): Promise<CoachProfile | null> {
+    const { buildCoachView, coachAssignments } = await getStore();
     const assignments = coachAssignments
         .filter((assignment) => assignment.personId === personId)
         .map(buildCoachView)
@@ -341,6 +339,7 @@ export async function getCoachProfile(personId: ID): Promise<CoachProfile | null
 
 /** Every governorate in the dataset, sorted by name (club/competition filters). */
 export async function getGovernorates() {
+    const { governorates } = await getStore();
     return [...governorates].sort((a, b) => compareNames(a.name, b.name));
 }
 
@@ -355,6 +354,7 @@ export async function getClubs(
     filters: ClubFilters = {},
     page: PageParams = {},
 ): Promise<Page<ClubView>> {
+    const { buildClubView, clubs } = await getStore();
     const items = clubs
         // Nameless source records never appear as blank cards; their pages
         // stay reachable by URL with a fallback label.
@@ -387,12 +387,14 @@ export async function getClubs(
 }
 
 export async function getClubBySlug(slug: string): Promise<ClubView | null> {
+    const { buildClubView, clubs } = await getStore();
     const club = clubs.find((item) => item.slug === slug);
     return club ? buildClubView(club) : null;
 }
 
 /** Every team a club fields (senior, age groups, A/B/C squads), sorted by name. */
 export async function getClubTeams(clubId: ID): Promise<TeamView[]> {
+    const { buildTeamView, clubById, teams } = await getStore();
     if (!clubById.has(clubId)) return [];
     return teams
         .filter((team) => team.clubId === clubId)

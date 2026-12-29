@@ -8,7 +8,7 @@ import { allSitemapPaths } from "@/lib/sitemap-paths";
 // search, following, contact) is defined once in src/lib/sitemap-paths.ts.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const entries = await getSitemapEntries();
-    const paths = allSitemapPaths(entries, getDataAvailability(), siteConfig.seo.indexPlayerPages);
+    const paths = allSitemapPaths(entries, await getDataAvailability(), siteConfig.seo.indexPlayerPages);
 
     return paths.map((path) => ({ url: absoluteUrl(path) }));
 }

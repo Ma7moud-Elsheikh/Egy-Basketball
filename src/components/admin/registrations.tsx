@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/card";
 import {
     AGE_BANDS,
     academyToCsv,
+    canPublishPlay,
     countBy,
     displayEmail,
     displayPhone,
@@ -21,6 +22,7 @@ import {
     publicDisplayName,
     saveRegistrationsState,
     type AcademyRequest,
+    type GeneralStatus,
     type PlayRegistration,
     type RegistrationsState,
 } from "@/lib/admin/registrations";
@@ -29,10 +31,17 @@ import { ConfirmDeleteButton, PageHeader, inputClasses } from "./ui";
 
 // Registrations section: the client's three tabs (academy requests /
 // opportunities / stories-play) inside our dashboard under the same
-// password — no separate key. Demo storage only (see
-// lib/admin/registrations.ts). Batch 3: every seed record carries a
-// «بيانات تجريبية» badge and masked phone/email (see isDemoRecord /
-// displayPhone there); real public-form records stay fully visible.
+// password — no separate key.
+//
+// Storage modes (stated in a banner, never silent): when DATABASE_URL
+// is configured on the server, academy/opportunities/play/general come
+// from Postgres via /api/admin/registrations and every management
+// action is saved there; database records are NOT copied into
+// localStorage. Without a database (or when it is unreachable) the
+// section falls back to this device's local state, demo seed included
+// and badged «بيانات تجريبية» with masked phone/email. Attendance,
+// pending player edits and the edit log have no tables in the current
+// schema yet, so they stay local in both modes (banner says so).
 
 type Tab = "academy" | "opportunities" | "play";
 const PAGE_SIZE = 10;
@@ -75,8 +84,13 @@ function Field({ label, value }: { label: string; value?: string | number }) {
     );
 }
 
+type StorageMode = "database" | "local";
+
 export function RegistrationsScreen() {
     const [state, setState] = useState<RegistrationsState | null>(null);
+    const [mode, setMode] = useState<StorageMode>("local");
+    const [modeError, setModeError] = useState<string | null>(null);
+    const [actionError, setActionError] = useState<string | null>(null);
     const [tab, setTab] = useState<Tab>("academy");
     const [query, setQuery] = useState("");
     const [area, setArea] = useState("");
@@ -86,17 +100,96 @@ export function RegistrationsScreen() {
     const [sortNewest, setSortNewest] = useState(true);
     const [page, setPage] = useState(1);
 
+    async function load() {
+        try {
+            const response = await fetch("/api/admin/registrations", {
+                cache: "no-store",
+            });
+            const data = (await response.json().catch(() => null)) as {
+                configured?: boolean;
+                academy?: RegistrationsState["academy"];
+                opportunities?: RegistrationsState["opportunities"];
+                play?: RegistrationsState["play"];
+                general?: RegistrationsState["general"];
+                error?: string;
+            } | null;
+            if (response.ok && data?.configured) {
+                setMode("database");
+                setModeError(null);
+                // Attendance / pending edits / edit log: no tables yet,
+                // so they start empty here instead of showing demo rows
+                // next to real database records.
+                setState({
+                    academy: data.academy ?? [],
+                    opportunities: data.opportunities ?? [],
+                    play: data.play ?? [],
+                    general: data.general ?? [],
+                    pendingEdits: [],
+                    editLog: [],
+                    attendance: [],
+                });
+                return;
+            }
+            if (response.ok && data && data.configured === false) {
+                setMode("local");
+                setModeError(null);
+                setState(loadRegistrationsState());
+                return;
+            }
+            throw new Error(data?.error ?? "load failed");
+        } catch {
+            // Database configured but unreachable (or session expired):
+            // explicit local fallback, never a silent empty dashboard.
+            setMode("local");
+            setModeError(
+                "تعذّر تحميل التسجيلات من قاعدة البيانات، فالمعروض دلوقتي بيانات محلية على الجهاز ده بس. جرّب «تحديث» أو سجّل دخول من جديد.",
+            );
+            setState(loadRegistrationsState());
+        }
+    }
+
     useEffect(() => {
         let cancelled = false;
         Promise.resolve().then(() => {
-            if (!cancelled) setState(loadRegistrationsState());
+            if (!cancelled) void load();
         });
         return () => { cancelled = true; };
     }, []);
 
     function update(next: RegistrationsState) {
         setState(next);
-        saveRegistrationsState(next);
+        // Database records (real contact data) are never copied into
+        // this browser's localStorage.
+        if (mode !== "database") saveRegistrationsState(next);
+    }
+
+    /** Saves one management action to Postgres in database mode. */
+    async function persist(
+        method: "PATCH" | "DELETE",
+        body: Record<string, unknown>,
+    ): Promise<void> {
+        if (mode !== "database") return;
+        try {
+            const response = await fetch("/api/admin/registrations", {
+                method,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+            });
+            if (!response.ok) {
+                const data = (await response.json().catch(() => null)) as {
+                    error?: string;
+                } | null;
+                throw new Error(data?.error ?? "save failed");
+            }
+            setActionError(null);
+        } catch (error) {
+            setActionError(
+                error instanceof Error && error.message !== "save failed"
+                    ? error.message
+                    : "تعذّر حفظ التعديل في قاعدة البيانات، فتمت إعادة تحميل البيانات منها.",
+            );
+            void load();
+        }
     }
 
     const academy = useMemo(() => state?.academy ?? [], [state]);
@@ -121,11 +214,33 @@ export function RegistrationsScreen() {
 
     function setAcademyStatus(id: string, status: AcademyRequest["status"]) {
         update({ ...state!, academy: state!.academy.map((r) => (r.id === id ? { ...r, status } : r)) });
+        void persist("PATCH", { collection: "academy", id, patch: { status } });
+    }
+
+    function setOpportunityStatus(id: string, status: "pending" | "approved" | "rejected") {
+        update({ ...state!, opportunities: state!.opportunities.map((x) => x.id === id ? { ...x, status } : x) });
+        void persist("PATCH", { collection: "opportunities", id, patch: { status } });
+    }
+
+    function setGeneralStatus(id: string, status: GeneralStatus) {
+        update({ ...state!, general: state!.general.map((g) => g.id === id ? { ...g, status } : g) });
+        void persist("PATCH", { collection: "general", id, patch: { status } });
     }
 
     function patchPlay(id: string, patch: Partial<PlayRegistration>, description: string) {
         const before = state!.play.find((p) => p.id === id);
         if (!before) return;
+        if (patch.published === true && !canPublishPlay(before)) {
+            setActionError("ده تسجيل قاصر وموافقة ولي الأمر غير مسجلة، فمش ممكن نشره.");
+            return;
+        }
+        const remotePatch: Record<string, unknown> = {};
+        if (patch.level !== undefined) remotePatch.level = patch.level;
+        if (patch.noteHidden !== undefined) remotePatch.noteHidden = patch.noteHidden;
+        if (patch.published !== undefined) remotePatch.published = patch.published;
+        if (Object.keys(remotePatch).length > 0) {
+            void persist("PATCH", { collection: "play", id, patch: remotePatch });
+        }
         update({
             ...state!,
             play: state!.play.map((p) => (p.id === id ? { ...p, ...patch } : p)),
@@ -146,15 +261,31 @@ export function RegistrationsScreen() {
         <div className="flex flex-col gap-6">
             <PageHeader
                 title="التسجيلات"
-                description="طلبات الأكاديمية والفرص وتسجيلات اللعب في مكان واحد. السجلات التجريبية موسومة بشارة «بيانات تجريبية» وأرقامها وإيميلاتها مخفية جزئيًا، وطلبات استمارة الموقع على هذا الجهاز بتظهر هنا تلقائيًا. لا رقم موبايل ولا اسم كامل بيظهر علنًا أبدًا."
+                description="طلبات الأكاديمية والفرص وتسجيلات اللعب في مكان واحد. لا رقم موبايل ولا اسم كامل بيظهر علنًا أبدًا، والقاصر ما بيتنشرش من غير موافقة ولي أمره المسجلة."
                 action={
                     <div className="flex flex-wrap gap-2">
-                        <Button variant="ghost" onClick={() => setState(loadRegistrationsState())}>تحديث</Button>
+                        <Button variant="ghost" onClick={() => void load()}>تحديث</Button>
                         <Link href={routes.home} className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium">الرجوع للموقع</Link>
                         <Link href={routes.academy} className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium">استمارة التسجيل</Link>
                     </div>
                 }
             />
+
+            {mode === "database" ? (
+                <p role="status" className="rounded-card border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 font-medium text-emerald-300">
+                    متصل بقاعدة البيانات: التسجيلات المعروضة من القاعدة، وأي تعديل هنا بيتحفظ فيها وبيظهر من أي جهاز. حضور الأسبوع والتعديلات المعلقة وسجل التعديلات لسه محليين على الجهاز ده (مفيش جداول ليهم في المخطط الحالي).
+                </p>
+            ) : (
+                <p role="status" className="rounded-card border border-amber/50 bg-amber/10 px-4 py-3 font-medium text-amber">
+                    وضع محلي: قاعدة البيانات غير مربوطة، فالمعروض بيانات هذا الجهاز فقط (سجلات تجريبية موسومة بشارة «بيانات تجريبية» وأرقامها مخفية جزئيًا + طلبات استمارة الموقع المحفوظة على الجهاز ده). طلبات الزوار من أجهزة تانية مش هتظهر هنا لحد ما القاعدة تتربط.
+                </p>
+            )}
+            {modeError ? (
+                <p role="alert" className="rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 font-medium text-status-live">{modeError}</p>
+            ) : null}
+            {actionError ? (
+                <p role="alert" className="rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 font-medium text-status-live">{actionError}</p>
+            ) : null}
 
             {newRequestsCount(academy) > 0 ? (
                 <p role="status" className="rounded-card border border-brand/50 bg-brand/10 px-4 py-3 font-medium text-brand">
@@ -287,7 +418,7 @@ export function RegistrationsScreen() {
 
             {tab === "opportunities" ? (
                 <section aria-label="الفرص" className="flex flex-col gap-4">
-                    <p className="text-ink-soft">فرص مقدمة من الجمهور، ما بتتنشرش غير بعد المراجعة والموافقة.</p>
+                    <p className="text-ink-soft">فرص مقدمة من الجمهور، ما بتتنشرش غير بعد المراجعة والموافقة. ملحوظة صريحة: الموافقة هنا بتسجل قرار المراجعة في القاعدة، لكن صفحة الفرص العامة لسه ما بتقرأش من جدول الفرص، فالفرصة المعتمدة مش هتظهر للزوار تلقائيًا لحد ما الربط ده يتعمل.</p>
                     <ul className="grid gap-4 lg:grid-cols-2">
                         {state.opportunities.map((o) => (
                             <li key={o.id}>
@@ -309,13 +440,14 @@ export function RegistrationsScreen() {
                                     </div>
                                     <p className="break-words text-sm text-ink-soft">{o.description}</p>
                                     <div className="mt-auto flex flex-wrap gap-2">
-                                        <Button onClick={() => update({ ...state, opportunities: state.opportunities.map((x) => x.id === o.id ? { ...x, status: "approved" } : x) })}>وافق وانشر</Button>
-                                        <Button variant="ghost" onClick={() => update({ ...state, opportunities: state.opportunities.map((x) => x.id === o.id ? { ...x, status: "rejected" } : x) })}>ارفض</Button>
+                                        <Button onClick={() => setOpportunityStatus(o.id, "approved")}>وافق</Button>
+                                        <Button variant="ghost" onClick={() => setOpportunityStatus(o.id, "rejected")}>ارفض</Button>
                                     </div>
                                 </Card>
                             </li>
                         ))}
                     </ul>
+                    {state.opportunities.length === 0 ? <p className="text-ink-soft">مفيش فرص مقدمة لسه.</p> : null}
                 </section>
             ) : null}
 
@@ -323,6 +455,7 @@ export function RegistrationsScreen() {
                 <section aria-label="القصص وتسجيلات اللعب" className="flex flex-col gap-6">
                     <div>
                         <h2 className="text-xl font-bold">حضور الأسبوع</h2>
+                        {state.attendance.length === 0 ? <p className="mt-2 text-sm text-ink-soft">حضور الأسبوع لسه محلي على الجهاز ومفيش جدول ليه في قاعدة البيانات، فمش بيظهر هنا في وضع القاعدة.</p> : null}
                         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                             {state.attendance.map((a) => (
                                 <li key={a.id}>
@@ -378,8 +511,8 @@ export function RegistrationsScreen() {
                                                 buttonLabel="حذف"
                                                 className={buttonClasses("ghost")}
                                                 title={`حذف تسجيل «${p.name}»؟`}
-                                                description={<p>تسجيل اللعب ده ({p.date}{p.place ? ` — ${p.place}` : ""}) هيتشال نهائيًا من قائمة تسجيلات اللاعبين على الجهاز ده، والحذف بيتحفظ فورًا ومفيش تراجع بعده.</p>}
-                                                onConfirm={() => update({ ...state, play: state.play.filter((x) => x.id !== p.id) })}
+                                                description={<p>تسجيل اللعب ده ({p.date}{p.place ? ` — ${p.place}` : ""}) هيتشال من قائمة تسجيلات اللاعبين{mode === "database" ? " في قاعدة البيانات (حذف ناعم: السجل بيختفي من الداش بورد وبيفضل محفوظ للمراجعة)" : " على الجهاز ده نهائيًا"}، ومفيش تراجع من الواجهة بعدها.</p>}
+                                                onConfirm={() => { update({ ...state, play: state.play.filter((x) => x.id !== p.id) }); void persist("DELETE", { collection: "play", id: p.id }); }}
                                             />
                                         </div>
                                     </Card>
@@ -401,6 +534,7 @@ export function RegistrationsScreen() {
                                         <span className="flex gap-2">
                                             <Button onClick={() => {
                                                 const before = state.play.find((p) => p.id === e.playerId);
+                                                if (e.field === "المستوى") void persist("PATCH", { collection: "play", id: e.playerId, patch: { level: e.newValue } });
                                                 update({
                                                     ...state,
                                                     play: state.play.map((p) => p.id === e.playerId && e.field === "المستوى" ? { ...p, level: e.newValue } : p),
@@ -432,11 +566,15 @@ export function RegistrationsScreen() {
                                     <Card variant="solid" className="flex flex-wrap items-center justify-between gap-3 p-4">
                                         <p className="break-words text-sm"><span className="font-bold">{log.playerName}</span> — {log.description} <span className="text-ink-soft">({log.at})</span></p>
                                         {log.undoSnapshot ? (
-                                            <Button variant="ghost" onClick={() => update({
-                                                ...state,
-                                                play: state.play.map((p) => p.id === log.playerId ? log.undoSnapshot! : p),
-                                                editLog: state.editLog.filter((x) => x.id !== log.id),
-                                            })}>تراجع</Button>
+                                            <Button variant="ghost" onClick={() => {
+                                                const snap = log.undoSnapshot!;
+                                                void persist("PATCH", { collection: "play", id: log.playerId, patch: { level: snap.level, noteHidden: snap.noteHidden, published: snap.published } });
+                                                update({
+                                                    ...state,
+                                                    play: state.play.map((p) => p.id === log.playerId ? snap : p),
+                                                    editLog: state.editLog.filter((x) => x.id !== log.id),
+                                                });
+                                            }}>تراجع</Button>
                                         ) : null}
                                     </Card>
                                 </li>
@@ -452,7 +590,7 @@ export function RegistrationsScreen() {
                 <div className="overflow-x-auto rounded-card border border-white/10">
                     <table className="w-full min-w-[48rem] text-right text-sm">
                         <thead className="bg-white/5 text-ink-soft">
-                            <tr>{["التاريخ", "الاسم", "النوع", "المحافظة", "التواصل", "البريد", "النبذة"].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr>
+                            <tr>{["التاريخ", "الاسم", "النوع", "المحافظة", "التواصل", "البريد", "النبذة", "الحالة"].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr>
                         </thead>
                         <tbody>
                             {state.general.map((g) => (
@@ -464,11 +602,25 @@ export function RegistrationsScreen() {
                                     <td className="px-4 py-3" dir="ltr">{isDemoRecord(g.id) ? maskPhone(g.contact) : g.contact}</td>
                                     <td className="break-words px-4 py-3" dir="ltr">{displayEmail(g)}</td>
                                     <td className="min-w-56 break-words px-4 py-3 align-top text-ink-soft">{g.bio}</td>
+                                    <td className="px-4 py-3">
+                                        <select
+                                            aria-label={`حالة تسجيل ${g.name}`}
+                                            className={inputClasses}
+                                            value={g.status ?? "pending"}
+                                            onChange={(e) => setGeneralStatus(g.id, e.target.value as GeneralStatus)}
+                                        >
+                                            <option value="pending">مستني مراجعة</option>
+                                            <option value="contacted">تم التواصل</option>
+                                            <option value="approved">مقبول</option>
+                                            <option value="rejected">مرفوض</option>
+                                        </select>
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
+                {state.general.length === 0 ? <p className="text-ink-soft">مفيش تسجيلات عامة لسه (دليل/ملاعب وأكاديميات).</p> : null}
             </section>
         </div>
     );

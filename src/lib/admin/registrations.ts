@@ -3,10 +3,13 @@
 // current registrations panel (three tabs) with our improvements:
 // instant search, filters, statistics, duplicate and minor alerts.
 //
-// ⚠️ DEMO STORAGE, NOT A BACKEND. Like the rest of the dashboard, state
-// lives in this browser's localStorage behind this repository-style
-// module, ready to swap to Postgres after client acceptance. Seed data
-// below is invented demo data only — never real registrants.
+// Storage: when DATABASE_URL is configured on the server, registrations
+// live in Postgres and the dashboard reads/manages them through
+// /api/admin/registrations (see src/lib/server/registrations.ts and
+// docs/DATABASE_SETUP.md). Without it, the dashboard falls back —
+// explicitly, with a banner — to this browser's localStorage state
+// below. Seed data is invented demo data only — never real registrants,
+// and it is never shown in database mode.
 //
 // Privacy rules (client brief): phone numbers and full names never
 // appear publicly; minors need guardian consent; nothing is published
@@ -28,7 +31,8 @@ export type AcademyRequest = {
     level: string;
     language: string;
     email: string;
-    gender: Gender;
+    /** Empty when the source record did not state it (database rows). */
+    gender: Gender | "";
     requestedAt: string;
     notes: string;
     guardianConsent?: boolean;
@@ -98,6 +102,8 @@ export type WeeklyAttendance = {
     notComing: number;
 };
 
+export type GeneralStatus = "new" | "pending" | "contacted" | "approved" | "rejected";
+
 export type GeneralRegistration = {
     id: string;
     date: string;
@@ -107,6 +113,7 @@ export type GeneralRegistration = {
     contact: string;
     email: string;
     bio: string;
+    status?: GeneralStatus;
 };
 
 export type RegistrationsState = {
@@ -151,7 +158,7 @@ export function demoRegistrationsState(): RegistrationsState {
             { id: "demo-at-2", place: "مركز شباب تجريبي ب", day: "الخميس", date: "2026-12-24", coming: 0, notComing: 0 },
         ],
         general: [
-            { id: "demo-ge-1", date: "2026-12-20", name: "مسجل تجريبي", kind: "مدرب", governorate: "الغربية", contact: "01000000008", email: "demo8@example.com", bio: "نبذة تجريبية للعرض" },
+            { id: "demo-ge-1", date: "2026-12-20", name: "مسجل تجريبي", kind: "مدرب", governorate: "الغربية", contact: "01000000008", email: "demo8@example.com", bio: "نبذة تجريبية للعرض", status: "pending" },
         ],
     };
 }
@@ -185,6 +192,23 @@ export function isMinor(age: number): boolean {
 /** Minor without recorded guardian consent needs attention before anything. */
 export function minorNeedsConsent(r: { age?: number; guardianConsent?: boolean }): boolean {
     return typeof r.age === "number" && isMinor(r.age) && r.guardianConsent !== true;
+}
+
+/**
+ * May a play registration be marked published? A record that is known
+ * to be a minor (exact age under 18, or an under-age category such as
+ * «تحت 16») needs recorded guardian consent first — no exceptions.
+ * Adults and records with no age signal are not blocked by this rule;
+ * review before publishing still applies to everyone.
+ */
+export function canPublishPlay(r: { ageCategory?: string; guardianConsent?: boolean }): boolean {
+    if (r.guardianConsent === true) return true;
+    const category = (r.ageCategory ?? "").trim();
+    const under = category.match(/تحت\s*(\d{1,2})/);
+    if (under && Number(under[1]) <= 18) return false;
+    const exact = category.match(/^(\d{1,3})\s*سنة/);
+    if (exact && Number(exact[1]) < 18) return false;
+    return true;
 }
 
 function normalize(text: string): string {

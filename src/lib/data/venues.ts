@@ -10,15 +10,7 @@ import type {
 } from "@/types";
 import { paginate } from "./paginate";
 import { compareNames, includesQuery } from "./query";
-import {
-    buildMatchView,
-    buildVenueView,
-    groupContextById,
-    loadMatches,
-    teamById,
-    venueById,
-    venues,
-} from "./store";
+import { getStore } from "./store";
 
 /**
  * Every venue matching the filters, sorted by name, with no page cap.
@@ -28,6 +20,7 @@ import {
  * (2026-12-25 live-review defect).
  */
 export async function getAllVenues(filters: VenueFilters = {}): Promise<VenueView[]> {
+    const { buildVenueView, venues } = await getStore();
     return venues
         .filter((venue) => !filters.governorateId || venue.governorateId === filters.governorateId)
         .map(buildVenueView)
@@ -46,6 +39,7 @@ export async function getVenues(
 }
 
 export async function getVenueBySlug(slug: string): Promise<VenueView | null> {
+    const { buildVenueView, venues } = await getStore();
     const venue = venues.find((item) => item.slug === slug);
     return venue ? buildVenueView(venue) : null;
 }
@@ -98,6 +92,8 @@ export type VenueMatchSummary = {
  * reference or unparseable date are skipped, exactly like getMatches.
  */
 export async function getVenueMatchSummary(venueId: ID): Promise<VenueMatchSummary> {
+    const { buildMatchView, groupContextById, loadMatches, teamById, venueById } =
+        await getStore();
     const today = getCairoDateKey(await getNow());
     const venueMatches = (await loadMatches()).filter(
         (match) =>

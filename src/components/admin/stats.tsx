@@ -13,8 +13,11 @@ import {
 import { parseBoxScoreText } from "@/lib/boxscore-ocr";
 import { ConfirmDeleteButton, Field, PageHeader, inputClasses } from "./ui";
 
-// Statistics pages manager. Demo storage on this device (stated in UI);
-// edits show on the public stats page in this browser until backend.
+// Statistics pages manager. Storage on this device only (stated in
+// UI): the current schema has no table for aggregate stats pages —
+// match_player_stats is per-match boxscore only — so edits show on the
+// public stats page in this browser until stats_pages tables exist
+// (see docs/DATABASE_SETUP.md).
 const uid = () => Math.random().toString(36).slice(2, 9);
 const emptyPlayer = (): StatPlayer => ({
     id: uid(), name: "لاعب جديد", jersey: "", played: 0, minutes: "0:00",
@@ -113,7 +116,7 @@ export function AdminStats() {
         <div className="flex flex-col gap-8">
             <PageHeader
                 title="الإحصائيات"
-                description="أضف وعدّل صفحات إحصائيات اللاعبين وفرقها وأرقامهم، والترتيب بالكفاءة لكل مباراة وقسم أقل من 5 مباريات بيتحسبوا تلقائيًا. الحفظ الحالي على هذا الجهاز وتظهر التعديلات في صفحة الإحصائيات العامة من نفس المتصفح (وضع عرض) لحين ربط قاعدة البيانات للنشر العام. من غير صور لاعبين."
+                description="أضف وعدّل صفحات إحصائيات اللاعبين وفرقها وأرقامهم، والترتيب بالكفاءة لكل مباراة وقسم أقل من 5 مباريات بيتحسبوا تلقائيًا. تنبيه صريح: الحفظ الحالي على هذا الجهاز فقط وتظهر التعديلات في صفحة الإحصائيات العامة من نفس المتصفح، لأن مخطط قاعدة البيانات الحالي مفيهوش جدول لصفحات الإحصائيات التجميعية (جدول match_player_stats مخصص لأرقام لاعب في مباراة محددة بس). النشر العام لكل الزوار محتاج جداول إحصائيات جديدة — موثقة في docs/DATABASE_SETUP.md. من غير صور لاعبين."
                 action={
                     <button type="button" className="min-h-11 rounded-chip bg-brand px-4 font-bold text-navy-900"
                         onClick={() => {
@@ -186,7 +189,7 @@ export function AdminStats() {
                         buttonLabel="حذف الصفحة"
                         className="min-h-11 rounded-chip bg-white/10 px-4 font-bold text-status-live"
                         title={`حذف صفحة «${page.title}»؟`}
-                        description={<p>الصفحة هتتشال بكل اللي فيها (عدد الفرق: {page.teams.length}، وعدد اللاعبين: {page.teams.reduce((n, t) => n + t.players.length, 0)}) من صفحة الإحصائيات العامة في المتصفح ده. الحذف بيتحفظ فورًا على الجهاز ده ومفيش تراجع بعده.</p>}
+                        description={<p>الصفحة هتتشال بكل اللي فيها (عدد الفرق: {page.teams.length}، وعدد اللاعبين: {page.teams.reduce((n, t) => n + t.players.length, 0)}) من صفحة الإحصائيات العامة في المتصفح ده. الحذف بيتحفظ فورًا على الجهاز ده ومفيش تراجع بعده، ومش بيأثر على أي زائر تاني لأن الصفحات لسه محلية.</p>}
                         onConfirm={() => { const rest = pages.filter((p) => p.id !== page.id); update(rest); setSelectedId(rest[0]?.id ?? null); }}
                     />
                     <button type="button" className="min-h-11 rounded-chip bg-white/10 px-4 font-bold"

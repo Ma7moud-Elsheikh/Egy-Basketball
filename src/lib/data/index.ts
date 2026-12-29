@@ -1,6 +1,7 @@
 // Public API of the data layer. Pages and components import ONLY from "@/lib/data".
-// Today these read the imported real data (or the mock with DATA_SOURCE=mock);
-// a real backend replaces their bodies later.
+// These read Neon Postgres when DATABASE_URL is configured, and fall
+// back to the imported real data when it is not or the database fails
+// (the mock with DATA_SOURCE=mock); see store.ts and db-source.ts.
 // Every function is async and returns the view types from "@/types".
 
 export * from "./matches";

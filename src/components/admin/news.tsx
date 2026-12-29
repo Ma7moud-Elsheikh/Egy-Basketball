@@ -16,7 +16,7 @@ import {
 } from "@/lib/admin/schemas";
 import { formatMatchTime, formatNumber, formatShortDate } from "@/lib/format";
 import type { NewsArticle, NewsCategory } from "@/types";
-import { useAdmin } from "./admin-provider";
+import { savedWhere, useAdmin } from "./admin-provider";
 import { ImageUploadField } from "./image-upload";
 import {
     fromDateTimeLocal,
@@ -333,7 +333,7 @@ function ArticleForm({
     article: NewsArticle | null;
     onClose: () => void;
 }) {
-    const { dataset, upsert, toast } = useAdmin();
+    const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(article));
 
     const form = useForm<ArticleFormValues>({
@@ -360,7 +360,7 @@ function ArticleForm({
 
     if (!dataset) return null;
 
-    function onSubmit(values: ArticleFormValues) {
+    async function onSubmit(values: ArticleFormValues) {
         const entity: NewsArticle = {
             id: article?.id ?? newAdminId("news"),
             slug: values.slug.trim(),
@@ -376,11 +376,11 @@ function ArticleForm({
             sourceName: textOrNull(values.sourceName),
             sourceUrl: textOrNull(values.sourceUrl),
         };
-        upsert("news", entity, entity.title);
+        if (!(await upsert("news", entity, entity.title))) return;
         toast(
             article
-                ? `اتحفظ تعديل خبر «${entity.title}» محليًا.`
-                : `اتضاف خبر «${entity.title}» محليًا.`,
+                ? `اتحفظ تعديل خبر «${entity.title}» ${savedWhere(mode)}.`
+                : `اتضاف خبر «${entity.title}» ${savedWhere(mode)}.`,
         );
         onClose();
     }
@@ -661,7 +661,7 @@ function CategoryForm({
     category: NewsCategory | null;
     onClose: () => void;
 }) {
-    const { upsert, toast } = useAdmin();
+    const { mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(category));
 
     const form = useForm<CategoryFormValues>({
@@ -676,17 +676,17 @@ function CategoryForm({
     const { control, handleSubmit, setValue, formState } = form;
     const errors = formState.errors;
 
-    function onSubmit(values: CategoryFormValues) {
+    async function onSubmit(values: CategoryFormValues) {
         const entity: NewsCategory = {
             id: category?.id ?? newAdminId("news-category"),
             slug: values.slug.trim(),
             name: values.name.trim(),
         };
-        upsert("newsCategories", entity, entity.name);
+        if (!(await upsert("newsCategories", entity, entity.name))) return;
         toast(
             category
-                ? `اتحفظ تعديل تصنيف «${entity.name}» محليًا.`
-                : `اتضاف تصنيف «${entity.name}» محليًا.`,
+                ? `اتحفظ تعديل تصنيف «${entity.name}» ${savedWhere(mode)}.`
+                : `اتضاف تصنيف «${entity.name}» ${savedWhere(mode)}.`,
         );
         onClose();
     }

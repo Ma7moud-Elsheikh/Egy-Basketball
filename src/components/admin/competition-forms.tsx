@@ -40,7 +40,7 @@ import {
     type StandingZoneKind,
     type TieBreaker,
 } from "@/types";
-import { useAdmin } from "./admin-provider";
+import { savedWhere, useAdmin } from "./admin-provider";
 import { CascadeFields, emptyCascade, type CascadeValue } from "./cascade-fields";
 import {
     groupContextLabel,
@@ -162,7 +162,7 @@ export function CompetitionForm({
     competition: Competition | null;
     onClose: () => void;
 }) {
-    const { dataset, upsert, toast } = useAdmin();
+    const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(competition));
 
     const form = useForm<CompetitionFormValues>({
@@ -188,7 +188,7 @@ export function CompetitionForm({
 
     if (!dataset) return null;
 
-    function onSubmit(values: CompetitionFormValues) {
+    async function onSubmit(values: CompetitionFormValues) {
         const entity: Competition = {
             id: competition?.id ?? newAdminId("competition"),
             slug: values.slug.trim(),
@@ -207,11 +207,11 @@ export function CompetitionForm({
             logoUrl: textOrNull(values.logoUrl),
             description: textOrNull(values.description),
         };
-        upsert("competitions", entity, entity.name);
+        if (!(await upsert("competitions", entity, entity.name))) return;
         toast(
             competition
-                ? `اتحفظ تعديل بطولة «${entity.name}» محليًا.`
-                : `اتضافت بطولة «${entity.name}» محليًا. أضف لها موسمًا من تبويب المواسم.`,
+                ? `اتحفظ تعديل بطولة «${entity.name}» ${savedWhere(mode)}.`
+                : `اتضافت بطولة «${entity.name}» ${savedWhere(mode)}. أضف لها موسمًا من تبويب المواسم.`,
         );
         onClose();
     }
@@ -449,7 +449,7 @@ export function SeasonForm({
     presetCompetitionId?: string;
     onClose: () => void;
 }) {
-    const { dataset, upsert, toast } = useAdmin();
+    const { dataset, mode, upsert, toast } = useAdmin();
 
     const form = useForm<SeasonFormValues>({
         resolver: zodResolver(seasonFormSchema) as Resolver<SeasonFormValues>,
@@ -466,7 +466,7 @@ export function SeasonForm({
 
     if (!dataset) return null;
 
-    function onSubmit(values: SeasonFormValues) {
+    async function onSubmit(values: SeasonFormValues) {
         const entity: Season = {
             id: season?.id ?? newAdminId("season"),
             competitionId: values.competitionId,
@@ -475,11 +475,11 @@ export function SeasonForm({
             endDate: textOrNull(values.endDate),
             isCurrent: values.isCurrent,
         };
-        upsert("seasons", entity, `موسم ${entity.label}`);
+        if (!(await upsert("seasons", entity, `موسم ${entity.label}`))) return;
         toast(
             season
-                ? `اتحفظ تعديل موسم «${entity.label}» محليًا.`
-                : `اتضاف موسم «${entity.label}» محليًا.`,
+                ? `اتحفظ تعديل موسم «${entity.label}» ${savedWhere(mode)}.`
+                : `اتضاف موسم «${entity.label}» ${savedWhere(mode)}.`,
         );
         onClose();
     }
@@ -624,7 +624,7 @@ export function StageForm({
     preset?: CascadeValue;
     onClose: () => void;
 }) {
-    const { dataset, indexes, upsert, toast } = useAdmin();
+    const { dataset, indexes, mode, upsert, toast } = useAdmin();
 
     const initialCascade = useMemo<CascadeValue>(() => {
         if (stage && indexes) {
@@ -690,7 +690,7 @@ export function StageForm({
             };
         });
 
-    function onSubmit(values: StageFormValues) {
+    async function onSubmit(values: StageFormValues) {
         const entity: Stage = {
             id: stage?.id ?? newAdminId("stage"),
             seasonId: values.seasonId,
@@ -707,11 +707,11 @@ export function StageForm({
             tieBreakers: values.tieBreakers,
             linkedStageId: values.linkedStageId,
         };
-        upsert("stages", entity, entity.name);
+        if (!(await upsert("stages", entity, entity.name))) return;
         toast(
             stage
-                ? `اتحفظ تعديل مرحلة «${entity.name}» محليًا.`
-                : `اتضافت مرحلة «${entity.name}» محليًا. أضف لها مجموعة من تبويب المجموعات.`,
+                ? `اتحفظ تعديل مرحلة «${entity.name}» ${savedWhere(mode)}.`
+                : `اتضافت مرحلة «${entity.name}» ${savedWhere(mode)}. أضف لها مجموعة من تبويب المجموعات.`,
         );
         onClose();
     }
@@ -908,7 +908,7 @@ export function GroupForm({
     preset?: CascadeValue;
     onClose: () => void;
 }) {
-    const { dataset, indexes, upsert, toast } = useAdmin();
+    const { dataset, indexes, mode, upsert, toast } = useAdmin();
 
     const initialCascade = useMemo<CascadeValue>(() => {
         if (group && indexes) {
@@ -950,7 +950,7 @@ export function GroupForm({
 
     if (!dataset) return null;
 
-    function onSubmit(values: GroupFormValues) {
+    async function onSubmit(values: GroupFormValues) {
         const entity: Group = {
             id: group?.id ?? newAdminId("group"),
             stageId: values.stageId,
@@ -967,11 +967,11 @@ export function GroupForm({
                 .map((note) => note.trim())
                 .filter((note) => note.length > 0),
         };
-        upsert("groups", entity, entity.name);
+        if (!(await upsert("groups", entity, entity.name))) return;
         toast(
             group
-                ? `اتحفظ تعديل مجموعة «${entity.name}» محليًا.`
-                : `اتضافت مجموعة «${entity.name}» محليًا. أضف فرقها من تبويب المشاركات.`,
+                ? `اتحفظ تعديل مجموعة «${entity.name}» ${savedWhere(mode)}.`
+                : `اتضافت مجموعة «${entity.name}» ${savedWhere(mode)}. أضف فرقها من تبويب المشاركات.`,
         );
         onClose();
     }
@@ -1198,7 +1198,7 @@ export function ParticipationForm({
     preset?: CascadeValue;
     onClose: () => void;
 }) {
-    const { dataset, indexes, upsert, toast } = useAdmin();
+    const { dataset, indexes, mode, upsert, toast } = useAdmin();
     const [cascade, setCascade] = useState<CascadeValue>(
         preset ?? emptyCascade,
     );
@@ -1222,7 +1222,7 @@ export function ParticipationForm({
         };
     });
 
-    function onSubmit(values: ParticipationFormValues) {
+    async function onSubmit(values: ParticipationFormValues) {
         if (!dataset || !indexes) return;
         const duplicate = dataset.participations.some(
             (participation) =>
@@ -1237,7 +1237,7 @@ export function ParticipationForm({
         }
         const teamName =
             indexes.teams.get(values.teamId)?.name ?? "فريق";
-        upsert(
+        if (!(await upsert(
             "participations",
             {
                 id: newAdminId("participation"),
@@ -1245,8 +1245,8 @@ export function ParticipationForm({
                 teamId: values.teamId,
             },
             `${teamName} في ${groupContextLabel(indexes, values.groupId)}`,
-        );
-        toast(`اتضافت مشاركة «${teamName}» في المجموعة محليًا.`);
+        ))) return;
+        toast(`اتضافت مشاركة «${teamName}» في المجموعة ${savedWhere(mode)}.`);
         onClose();
     }
 

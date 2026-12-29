@@ -3,12 +3,18 @@
 import { useRef, useState } from "react";
 import { ConfirmDeleteButton, Field, inputClasses } from "./ui";
 
-// Image upload from the admin's device (demo storage model): the file is
-// validated, downscaled in the browser and stored as a data URL in the
-// entity field, which the dashboard repository persists on this device.
-// LIMIT (honest): without a backend/object storage this does NOT publish
-// to all visitors — it shows on this device and in the dashboard; the
-// planned Postgres + object-storage phase makes uploads global.
+// Image upload from the admin's device: the file is validated,
+// downscaled in the browser and stored as a data URL in the entity
+// field, persisted on this device.
+// LIMIT (honest, also stated in the UI hint): Postgres does not store
+// image files here — the media_assets table holds only a path/URL
+// reference. Real global uploads need cloud file/object storage
+// (e.g. Vercel Blob, Cloudinary, S3): upload the file there, save the
+// returned URL in the entity field and register it in media_assets.
+// Until that exists, an uploaded image does NOT publish to all
+// visitors; it shows on this device and in the dashboard only. See
+// docs/DATABASE_SETUP.md. Pasting an already-hosted https URL is the
+// only way an image is visible to everyone today.
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_DIMENSION = 1600;
@@ -87,7 +93,7 @@ export function ImageUploadField({
             error={localError ?? error}
             hint={
                 hint ??
-                "ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. الحفظ الحالي على هذا الجهاز (وضع عرض) لحين ربط التخزين السحابي."
+                "ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. تنبيه: الصورة المرفوعة من الجهاز بتتحفظ على الجهاز ده بس ومش بتتنشر لكل الزوار، لأن قاعدة البيانات بتحفظ رابط الصورة فقط ومحتاجين تخزين ملفات سحابي لرفع الصور نفسها. الصورة اللي هتظهر للكل دلوقتي هي اللي ليها رابط https جاهز ومستضاف بره."
             }
         >
             <div className="flex flex-col gap-3">

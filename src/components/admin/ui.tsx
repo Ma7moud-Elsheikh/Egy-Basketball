@@ -452,7 +452,7 @@ export function DeleteAction({
     effect: string;
     onDeleted?: () => void;
 }) {
-    const { guard, remove, toast } = useAdmin();
+    const { guard, mode, remove, toast } = useAdmin();
     const [confirming, setConfirming] = useState(false);
 
     function start() {
@@ -468,8 +468,8 @@ export function DeleteAction({
         setConfirming(true);
     }
 
-    function confirmDelete() {
-        const verdict = remove(collection, id, label);
+    async function confirmDelete() {
+        const verdict = await remove(collection, id, label);
         setConfirming(false);
         if (!verdict.ok) {
             toast(
@@ -478,7 +478,11 @@ export function DeleteAction({
             );
             return;
         }
-        toast(`اتحذف «${label}» من العرض المحلي.`);
+        toast(
+            mode === "database"
+                ? `اتحذف «${label}» من قاعدة البيانات.`
+                : `اتحذف «${label}» من العرض المحلي.`,
+        );
         onDeleted?.();
     }
 
@@ -499,9 +503,9 @@ export function DeleteAction({
                         <>
                             <p>{effect}</p>
                             <p className="mt-2">
-                                الحذف بيتم في وضع العرض المحلي على هذا الجهاز
-                                فقط، وتقدر ترجع كل حاجة من «إعادة تعيين
-                                البيانات» في النظرة العامة.
+                                {mode === "database"
+                                    ? "الحذف هيتم من قاعدة البيانات نفسها وهيتسجل في سجل النشاط، ومفيش إعادة تعيين بترجّعه من الداشبورد."
+                                    : "الحذف بيتم في وضع العرض المحلي على هذا الجهاز فقط، وتقدر ترجع كل حاجة من «إعادة تعيين البيانات» في النظرة العامة."}
                             </p>
                         </>
                     }

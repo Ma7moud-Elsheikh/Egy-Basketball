@@ -7,13 +7,14 @@ import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { formatNumber, formatShortDate, formatMatchTime } from "@/lib/format";
 import { matchStatusLabels } from "@/lib/labels";
+import { countMatchStatuses } from "@/lib/match-status-counts";
 import type { ActivityEntry } from "@/lib/admin/types";
 import { VisitorCounter } from "@/components/layout/visitor-counter";
 import { useAdmin } from "./admin-provider";
 import { DashboardCharts } from "./charts";
 import { ConfirmDialog, PageHeader } from "./ui";
 
-// Overview: dataset counts, latest local activity and the reset action.
+// Overview: dataset counts, latest activity and the reset/refetch action.
 
 const COLLECTION_LABELS: Record<string, string> = {
     governorates: "المحافظات",
@@ -75,20 +76,12 @@ function activityText(entry: ActivityEntry): { title: string; when: string | nul
 }
 
 export function OverviewScreen() {
-    const { dataset, activity, reset, toast } = useAdmin();
+    const { dataset, activity, mode, reset, toast } = useAdmin();
     const [confirmingReset, setConfirmingReset] = useState(false);
 
     if (!dataset) return null;
 
-    const liveMatches = dataset.matches.filter(
-        (match) => match.status === "live",
-    ).length;
-    const upcomingMatches = dataset.matches.filter(
-        (match) => match.status === "scheduled",
-    ).length;
-    const finishedMatches = dataset.matches.filter(
-        (match) => match.status === "finished",
-    ).length;
+    const statusCounts = countMatchStatuses(dataset.matches);
 
     const stats: { label: string; value: number; href?: string }[] = [
         { label: "المباريات", value: dataset.matches.length, href: "/admin/matches" },
@@ -120,18 +113,30 @@ export function OverviewScreen() {
         toast("رجعنا لبيانات الموقع الأصلية واتمسحت كل التعديلات المحلية.", "info");
     }
 
+    const isDatabase = mode === "database";
+
     return (
         <div className="flex flex-col gap-8">
             <PageHeader
                 title="النظرة العامة"
-                description="ملخص بيانات Egy Basketball كما هي معروضة في وضع العرض المحلي، مع آخر التعديلات اللي اتعملت على هذا الجهاز."
+                description={
+                    isDatabase
+                        ? "ملخص بيانات Egy Basketball كما هي في قاعدة البيانات، مع آخر التعديلات المسجلة فيها."
+                        : "ملخص بيانات Egy Basketball كما هي معروضة في وضع العرض المحلي، مع آخر التعديلات اللي اتعملت على هذا الجهاز."
+                }
                 action={
-                    <Button
-                        variant="secondary"
-                        onClick={() => setConfirmingReset(true)}
-                    >
-                        إعادة تعيين البيانات
-                    </Button>
+                    isDatabase ? (
+                        <Button variant="secondary" onClick={reset}>
+                            إعادة جلب البيانات من القاعدة
+                        </Button>
+                    ) : (
+                        <Button
+                            variant="secondary"
+                            onClick={() => setConfirmingReset(true)}
+                        >
+                            إعادة تعيين البيانات
+                        </Button>
+                    )
                 }
             />
             <VisitorCounter readOnly />
@@ -170,23 +175,34 @@ export function OverviewScreen() {
                 <p className="mt-4 text-sm text-ink-muted">
                     حالة المباريات: {matchStatusLabels.live}{" "}
                     <span className="font-score tabular-nums text-ink">
-                        {formatNumber(liveMatches)}
+                        {formatNumber(statusCounts.live)}
                     </span>{" "}
                     — {matchStatusLabels.scheduled}{" "}
                     <span className="font-score tabular-nums text-ink">
-                        {formatNumber(upcomingMatches)}
+                        {formatNumber(statusCounts.upcoming)}
                     </span>{" "}
                     — {matchStatusLabels.finished}{" "}
                     <span className="font-score tabular-nums text-ink">
-                        {formatNumber(finishedMatches)}
+                        {formatNumber(statusCounts.finished)}
+                    </span>{" "}
+                    — بانتظار النتيجة{" "}
+                    <span className="font-score tabular-nums text-ink">
+                        {formatNumber(statusCounts.awaitingResult)}
+                    </span>{" "}
+                    (الإجمالي{" "}
+                    <span className="font-score tabular-nums text-ink">
+                        {formatNumber(statusCounts.total)}
                     </span>
+                    )
                 </p>
             </section>
 
             <DashboardCharts dataset={dataset} />
 
-            <section aria-label="آخر النشاط المحلي">
-                <h2 className="font-display text-2xl">آخر النشاط المحلي</h2>
+            <section aria-label={isDatabase ? "آخر النشاط في قاعدة البيانات" : "آخر النشاط المحلي"}>
+                <h2 className="font-display text-2xl">
+                    {isDatabase ? "آخر النشاط في قاعدة البيانات" : "آخر النشاط المحلي"}
+                </h2>
                 <span
                     aria-hidden="true"
                     className="mt-2 block h-1 w-14 rounded-full bg-brand"
@@ -194,8 +210,16 @@ export function OverviewScreen() {
                 {recentActivity.length === 0 ? (
                     <EmptyState
                         className="mt-4"
-                        title="لسه مفيش تعديلات محلية"
-                        description="أي إضافة أو تعديل أو حذف هتعمله في الداشبورد هيظهر هنا، وبيفضل محفوظ على هذا الجهاز فقط."
+                                                title={
+                            isDatabase
+                                ? "لسه مفيش تعديلات مسجلة في قاعدة البيانات"
+                                : "لسه مفيش تعديلات محلية"
+                        }
+                        description={
+                            isDatabase
+                                ? "أي إضافة أو تعديل أو حذف هتعمله في الداشبورد هيتسجل هنا من سجل نشاط قاعدة البيانات."
+                                : "أي إضافة أو تعديل أو حذف هتعمله في الداشبورد هيظهر هنا، وبيفضل محفوظ على هذا الجهاز فقط."
+                        }
                     />
                 ) : (
                     <Card variant="solid" className="mt-4 overflow-hidden">

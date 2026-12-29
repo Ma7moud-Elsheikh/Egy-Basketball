@@ -11,6 +11,8 @@ export default defineConfig({
         include: ["src/**/*.test.ts"],
         // The site defaults to the imported real data; the unit tests assert
         // against the small mock fixtures unless a test opts into imported.
-        env: { DATA_SOURCE: "mock" },
+        // DATABASE_URL is blanked so no test can ever reach a real
+        // database that happens to be configured in the shell.
+        env: { DATA_SOURCE: "mock", DATABASE_URL: "" },
     },
 });

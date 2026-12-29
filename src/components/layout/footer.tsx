@@ -78,9 +78,9 @@ function LinkColumn({
     );
 }
 
-export function Footer() {
+export async function Footer() {
     const contactMethods = getContactMethods();
-    const browseNav = filterNavByAvailability(footerNav, getDataAvailability());
+    const browseNav = filterNavByAvailability(footerNav, await getDataAvailability());
 
     return (
         <footer className="mt-16 border-t border-white/10 bg-navy-950/85">

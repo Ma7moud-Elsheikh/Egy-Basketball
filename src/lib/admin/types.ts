@@ -1,9 +1,9 @@
 // Admin dashboard core types (data + persistence + logic only, no UI).
 //
-// The dashboard edits a local OVERLAY on top of the seed dataset served by
-// GET /api/admin/seed: upserts (created/edited entities) and deletes
-// (tombstones for seed entities), merged back into one AdminDataset by
-// mergeDataset in "./repository".
+// GET /api/admin/seed announces the mode: "database" (dataset from Neon,
+// writes via /api/admin/entities, activity from the audit log) or "local"
+// (imported snapshot + a localStorage OVERLAY of upserts/deletes merged
+// by mergeDataset in "./repository"). AdminDataset is the shared shape.
 //
 // PRIVACY: players, coaches and venues are deliberately NOT part of the
 // admin dataset — many players are minors, and the dashboard never needs

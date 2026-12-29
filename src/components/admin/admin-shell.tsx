@@ -24,8 +24,8 @@ import { siteConfig } from "@/config/site";
 import { useAdmin } from "./admin-provider";
 
 // Dashboard chrome: RTL sidebar on desktop, top bar + menu on mobile.
-// The «وضع عرض محلي» badge is honest by design: edits live in this
-// browser only and never reach the public site.
+// The mode badge is honest by design: it announces whether edits go to
+// Neon Postgres or stay in this browser's local overlay.
 
 const NAV_ITEMS = [
     { href: "/admin", label: "النظرة العامة", icon: BasketballIcon },
@@ -39,13 +39,28 @@ const NAV_ITEMS = [
     { href: "/admin/stats", label: "الإحصائيات", icon: TrophyIcon },
 ] as const;
 
-function LocalModeBadge() {
+function ModeBadge() {
+    const { mode } = useAdmin();
+    if (mode === "database") {
+        return (
+            <div className="rounded-card border border-brand/40 bg-brand/10 px-4 py-3">
+                <p className="font-bold text-brand">متصل بقاعدة البيانات</p>
+                <p className="mt-1 text-sm text-ink-soft">
+                    تعديلات الأندية والبطولات والمباريات والأخبار بتتحفظ في
+                    قاعدة البيانات مباشرة. التسجيلات والإحصائيات والبانرات
+                    لسه محلية على هذا الجهاز.
+                </p>
+            </div>
+        );
+    }
     return (
         <div className="rounded-card border border-amber/40 bg-amber/10 px-4 py-3">
-            <p className="font-bold text-amber">وضع عرض محلي</p>
+            <p className="font-bold text-amber">
+                {mode === "local" ? "وضع محلي — قاعدة البيانات غير مهيأة" : "جارٍ تحديد وضع البيانات..."}
+            </p>
             <p className="mt-1 text-sm text-ink-soft">
                 التعديلات بتتحفظ على هذا الجهاز فقط للمعاينة، ومش بتتنشر على
-                الموقع العام.
+                الموقع العام ولا بتروح أي قاعدة بيانات.
             </p>
         </div>
     );
@@ -150,7 +165,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             {/* Desktop sidebar (start side = right in RTL) */}
             <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 flex-col gap-6 overflow-y-auto border-e border-white/10 bg-navy-950/60 px-5 py-6 lg:flex">
                 <Brand />
-                <LocalModeBadge />
+                <ModeBadge />
                 <Suspense fallback={null}>
                     <NavLinks />
                 </Suspense>
@@ -186,7 +201,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                     </div>
                     {menuOpen ? (
                         <div className="border-t border-white/10 px-4 py-4">
-                            <LocalModeBadge />
+                            <ModeBadge />
                             <div className="mt-4">
                                 <Suspense fallback={null}>
                                     <NavLinks

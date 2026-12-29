@@ -4,14 +4,10 @@
 // on top of the read-only seed (GET /api/admin/seed). They are per-browser,
 // unauthenticated and never reach other visitors or the public site.
 //
-// POSTGRES/NEON REPLACEMENT POINT: when the real backend lands, this module
-// is the seam. Keep mergeDataset/deleteGuard (pure, reusable server-side)
-// and replace loadOverlay/saveOverlay/clearOverlay + applyUpsert/applyDelete
-// with authenticated API calls that write the same collections to Postgres
-// (Neon); the seed endpoint then reads from the database instead of the
-// imported snapshot, and the activity log becomes a server table. The UI
-// contract (AdminDataset/AdminOverlay shapes) is designed to survive that
-// swap unchanged.
+// POSTGRES/NEON: landed in Stage 2 (src/lib/admin/db-repository.ts +
+// /api/admin/entities). mergeDataset/deleteGuard are reused server-side;
+// this overlay remains ONLY for local mode (no DATABASE_URL), where the
+// seed endpoint serves the imported snapshot and edits stay on-device.
 
 import type { AdminCollection, AdminDataset, AdminOverlay, ActivityEntry } from "./types";
 

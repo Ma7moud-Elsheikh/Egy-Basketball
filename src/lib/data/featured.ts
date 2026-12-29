@@ -9,15 +9,7 @@ import type {
 } from "@/types";
 import { getCompetitionDetails } from "./competitions";
 import { compareNames } from "./query";
-import {
-    buildCompetitionView,
-    buildMatchView,
-    competitionIdsWithContent,
-    competitions,
-    groupContextById,
-    loadMatches,
-    participationsByGroupId,
-} from "./store";
+import { getStore, type Store } from "./store";
 
 // Featured match / fan poll helpers, plus the home-page competition picks.
 
@@ -45,6 +37,7 @@ export function isFanPollOpen(poll: FanPoll, match: Match, now: Date): boolean {
  * to be a real collective vote.
  */
 export async function getFeaturedPollMatch(now?: Date): Promise<MatchView | null> {
+    const { buildMatchView, groupContextById, loadMatches } = await getStore();
     const at = (now ?? (await getNow())).getTime();
     const upcoming = (await loadMatches())
         .filter((match) => match.status === "scheduled" && Date.parse(match.startsAt) > at)
@@ -78,7 +71,10 @@ const COUNTED_STATUSES: ReadonlySet<Match["status"]> = new Set([
 ]);
 
 /** Latest counted-match date per competition id, from the actual data. */
-async function latestActivityByCompetition(): Promise<ReadonlyMap<ID, string>> {
+async function latestActivityByCompetition(
+    store: Store,
+): Promise<ReadonlyMap<ID, string>> {
+    const { groupContextById, loadMatches } = store;
     const latest = new Map<ID, string>();
     for (const match of await loadMatches()) {
         if (!COUNTED_STATUSES.has(match.status)) continue;
@@ -90,7 +86,8 @@ async function latestActivityByCompetition(): Promise<ReadonlyMap<ID, string>> {
     return latest;
 }
 
-function hasParticipatingTeams(competitionId: ID): boolean {
+function hasParticipatingTeams(store: Store, competitionId: ID): boolean {
+    const { groupContextById, participationsByGroupId } = store;
     for (const [groupId, context] of groupContextById) {
         if (context.competition.id !== competitionId) continue;
         if ((participationsByGroupId.get(groupId) ?? []).length > 0) return true;
@@ -105,7 +102,9 @@ function hasParticipatingTeams(competitionId: ID): boolean {
  * full list lives on /competitions — the home page never renders them all.
  */
 export async function getHomeCompetitions(limit = 6): Promise<CompetitionView[]> {
-    const latest = await latestActivityByCompetition();
+    const store = await getStore();
+    const { buildCompetitionView, competitionIdsWithContent, competitions } = store;
+    const latest = await latestActivityByCompetition(store);
 
     const rank = (competition: (typeof competitions)[number]): number =>
         competition.scope !== "regional" && competition.ageGroup === null ? 0 : 1;
@@ -129,10 +128,15 @@ export async function getHomeCompetitions(limit = 6): Promise<CompetitionView[]>
  * competition with teams, so the mock data keeps working too.
  */
 export async function getFeaturedCompetitionDetails(): Promise<CompetitionDetails | null> {
-    const latest = await latestActivityByCompetition();
+    const store = await getStore();
+    const { competitions } = store;
+    const latest = await latestActivityByCompetition(store);
 
     const candidates = [...competitions]
-        .filter((competition) => latest.has(competition.id) && hasParticipatingTeams(competition.id))
+        .filter(
+            (competition) =>
+                latest.has(competition.id) && hasParticipatingTeams(store, competition.id),
+        )
         .sort((a, b) => {
             const rank = (competition: typeof a): number =>
                 competition.scope !== "regional" && competition.ageGroup === null ? 0 : 1;

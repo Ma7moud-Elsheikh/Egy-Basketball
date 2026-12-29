@@ -6,10 +6,11 @@
 // phone numbers and full names never appear publicly; minors need guardian
 // consent; every submission is reviewed before anything is published.
 //
-// NOTE (internal): there is no backend yet, so submissions are stored only
-// in the visitor's own browser (see registration-form.tsx). When the real
-// backend lands, only the submit handler changes — definitions and
-// validation stay as they are.
+// Submissions POST to /api/registrations and land in Postgres when
+// DATABASE_URL is configured; without it they fall back explicitly to
+// the visitor's own browser (see registration-form.tsx and
+// docs/DATABASE_SETUP.md). Definitions and validation here are shared
+// by the browser form and the server endpoint.
 
 export type FormFieldType = "text" | "tel" | "email" | "number" | "select" | "textarea" | "checkboxes";
 

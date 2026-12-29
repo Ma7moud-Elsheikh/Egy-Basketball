@@ -78,8 +78,8 @@ const quickLinks: readonly QuickLink[] = [
 // background image. Sections with no data in the selected dataset (players,
 // coaches, venues in the imported data) are hidden; the news shortcut takes
 // their place so the hero never links to an empty page.
-export function QuickLinks({ className = "" }: { className?: string }) {
-    const availability = getDataAvailability();
+export async function QuickLinks({ className = "" }: { className?: string }) {
+    const availability = await getDataAvailability();
     const links = quickLinks.filter((link) => {
         if (link.href === routes.players) return availability.hasPlayers;
         if (link.href === routes.coaches) return availability.hasCoaches;
