@@ -359,6 +359,17 @@ describe("datasetFromDbRows", () => {
 });
 
 describe("loadPublicDataset fallback", () => {
+    it("serves local without touching the database during build", async () => {
+        const fetchRows = vi.fn(async () => minimalRows());
+        const result = await loadPublicDataset({
+            isBuild: () => true,
+            isConfigured: () => true,
+            fetchRows,
+        });
+        expect(result).toEqual({ origin: "local", reason: "build" });
+        expect(fetchRows).not.toHaveBeenCalled();
+    });
+
     it("serves local without touching the database when not configured", async () => {
         const fetchRows = vi.fn(async () => minimalRows());
         const result = await loadPublicDataset({

@@ -45,11 +45,25 @@ import { datasetFromDbRows, type DbRows } from "./db-rows";
 export const PUBLIC_DATASET_CACHE_TAG = "public-dataset";
 
 /** How long a database load may take before the local snapshot serves. */
-export const DB_LOAD_TIMEOUT_MS = 10_000;
+export const DB_LOAD_TIMEOUT_MS = 4_000;
 
 export type PublicDatasetResult =
     | { origin: "database"; loadedAt: number; dataset: Dataset }
-    | { origin: "local"; reason: "not-configured" | "unavailable" };
+    | { origin: "local"; reason: "not-configured" | "unavailable" | "build" };
+
+/**
+ * True while `next build` is prerendering. The build must never wait
+ * on the database: hundreds of pages each triggering a full-table
+ * load (16 parallel queries, multi-MB result) across build workers
+ * can stall a deploy for tens of minutes. Pages prerender from the
+ * local snapshot; the first runtime revalidation after deploy reads
+ * the live database, so published edits still appear within ~1 min.
+ */
+export function isBuildPhase(
+    env: Record<string, string | undefined> = process.env,
+): boolean {
+    return env.NEXT_PHASE === "phase-production-build";
+}
 
 /** Reads every public table in parallel (Neon HTTP: one request each). */
 export async function fetchDbRows(): Promise<DbRows> {
@@ -132,6 +146,7 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
 export type LoadPublicDatasetDeps = {
     fetchRows?: () => Promise<DbRows>;
     isConfigured?: () => boolean;
+    isBuild?: () => boolean;
     timeoutMs?: number;
 };
 
@@ -143,6 +158,9 @@ export type LoadPublicDatasetDeps = {
 export async function loadPublicDataset(
     deps: LoadPublicDatasetDeps = {},
 ): Promise<PublicDatasetResult> {
+    if ((deps.isBuild ?? isBuildPhase)()) {
+        return { origin: "local", reason: "build" };
+    }
     const isConfigured = deps.isConfigured ?? hasDatabaseUrl;
     if (!isConfigured()) {
         return { origin: "local", reason: "not-configured" };
