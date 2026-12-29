@@ -64,10 +64,9 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   images: {
-    // AVIF first (smaller banners/logos), WebP fallback; long cache for
-    // the static public/images set so repeat visits skip re-optimizing.
-    formats: ["image/avif", "image/webp"],
-    minimumCacheTTL: 2592000,
+    // Optimization OFF: images are served as-is so Vercel does not
+    // consume the free Image Optimization quota.
+    unoptimized: true,
   },
   turbopack: {
     rules: {
