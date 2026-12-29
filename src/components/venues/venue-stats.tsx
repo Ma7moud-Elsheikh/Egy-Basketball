@@ -16,6 +16,9 @@ export async function VenueStats({ venueId }: { venueId: ID }) {
         { label: "القادمة", value: counts.upcoming },
         { label: "النتائج", value: counts.results },
         { label: "المؤجلة أو الملغاة", value: counts.disrupted },
+        ...(counts.awaiting > 0
+            ? [{ label: "بانتظار النتيجة", value: counts.awaiting }]
+            : []),
     ];
 
     return (

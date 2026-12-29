@@ -41,6 +41,7 @@ export const mainNav: readonly NavItem[] = [
     // Venues sit before the hidden-until-data sections so the page is
     // visible in the header, not buried at the end (2026-12-23 review).
     { label: "الملاعب", href: routes.venues },
+    { label: "الإحصائيات", href: routes.u14CairoFinalsStats },
     { label: "متابعاتي", href: routes.following },
     { label: "اللاعبون", href: routes.players },
     { label: "المدربون", href: routes.coaches },

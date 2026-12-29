@@ -1,12 +1,12 @@
-import { Card } from "@/components/ui/card";
+import Link from "next/link";
 import { PinIcon } from "@/components/ui/icons";
+import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { formatDayMonth, formatMatchTime } from "@/lib/format";
 import { getPeriodLabel } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { MatchView } from "@/types";
-import Link from "next/link";
 
 type MatchCardProps = {
     match: MatchView;
@@ -21,7 +21,7 @@ function TeamBlock({ team }: { team: MatchView["homeTeam"] }) {
     return (
         <div className="flex min-w-0 flex-col items-center gap-2 text-center">
             <TeamLogo team={team} className="size-12 sm:size-14" />
-            <p className="line-clamp-2 w-full wrap-break-word text-sm font-medium sm:text-base">
+            <p className="line-clamp-2 w-full break-words text-sm font-medium sm:text-base">
                 {/* The short name saves space on small screens */}
                 <span className="sm:hidden">{team.shortName ?? team.name}</span>
                 <span className="hidden sm:inline">{team.name}</span>
@@ -72,7 +72,9 @@ function CenterBlock({ match, showDate }: { match: MatchView; showDate: boolean 
                 <div className="flex flex-col items-center gap-1">
                     <p className="font-score text-xl font-bold text-ink-muted sm:text-2xl">VS</p>
                     {showDate ? (
-                        <p className="text-sm text-ink-muted">{formatDayMonth(match.startsAt)}</p>
+                        <p className="text-sm text-ink-muted">
+                            {formatDayMonth(match.startsAt)}
+                        </p>
                     ) : (
                         <p className="text-sm text-ink-muted">الوقت يُعلن لاحقًا</p>
                     )}
@@ -122,8 +124,8 @@ export function MatchCard({
             </Link>
 
             <div className="flex min-w-0 items-center justify-between gap-3">
-                <p className="min-w-0 truncate text-sm text-ink-soft">{heading}</p>
-                <StatusBadge status={match.status} className="shrink-0" />
+                <p className="min-w-0 break-words text-sm leading-6 text-ink-soft">{heading}</p>
+                <StatusBadge status={match.status} awaitingResult={match.awaitingResult} className="shrink-0" />
             </div>
 
             {/* minmax(0, 1fr) lets the team columns shrink, so long names never push the card wider than the screen */}

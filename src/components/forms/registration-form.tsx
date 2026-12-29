@@ -215,7 +215,7 @@ export function RegistrationForm({ def }: { def: RegistrationFormDef }) {
     return (
         <Card variant="solid" className="p-5 sm:p-8">
             <form onSubmit={(event) => void handleSubmit(event)} noValidate className="grid gap-5 sm:grid-cols-2">
-                <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+                <div aria-hidden="true" className="sr-only">
                     <label>
                         اترك الحقل ده فاضي
                         <input

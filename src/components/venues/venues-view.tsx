@@ -2,6 +2,7 @@ import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { getAllVenues, getDataAvailability } from "@/lib/data";
+import { dedupeVenues } from "@/lib/data/dedupe";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildHref } from "@/lib/url";
@@ -38,7 +39,8 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
         getAllVenues({ query, governorateId: governorate }),
         getAllVenues(),
     ]);
-    const page = { items: matching.slice(0, limit) };
+    const deduped = dedupeVenues(matching);
+    const page = { items: deduped.slice(0, limit) };
 
     // Filter options come from ALL venues, so they do not disappear after filtering
     const governorates = [
@@ -50,7 +52,7 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
         .sort((a, b) => a.label.localeCompare(b.label, "ar"));
 
     const hasFilters = Boolean(query || governorate);
-    const canLoadMore = matching.length > limit && limit < MAX_LIMIT;
+    const canLoadMore = deduped.length > limit && limit < MAX_LIMIT;
 
     return (
         <>

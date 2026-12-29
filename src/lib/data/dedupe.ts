@@ -1,5 +1,5 @@
 import { normalizeSearchText } from "@/lib/text";
-import type { ClubView, TeamView } from "@/types";
+import type { ClubView, TeamView, VenueView } from "@/types";
 
 /**
  * Display/search de-duplication ONLY (2026-12-22/23 live reviews: the same
@@ -92,4 +92,29 @@ export function dedupeClubs(clubs: readonly ClubView[]): ClubView[] {
 
 export function dedupeTeams(teams: readonly TeamView[]): TeamView[] {
     return dedupeByKey(teams, teamDisplayKey);
+}
+
+/**
+ * Venue display key: «السكة الحديد» / «السكة الحديد (ب)» / a copy with
+ * table junk appended («السكة الحديد رئيس جلنة املسابقات») are one
+ * card in lists and one filter option (2026-12-29 live test). Display
+ * only — every record keeps its own page; identity stays unmerged.
+ */
+export function venueDisplayKey(name: string): string {
+    const cleaned = name
+        .replace(/\([^)]*\)/g, " ")
+        .replace(/\s+رئيس\s+.*$/, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    return normalizeSearchText(cleaned);
+}
+
+export function dedupeVenues(venues: readonly VenueView[]): VenueView[] {
+    const seen = new Set<string>();
+    return venues.filter((venue) => {
+        const key = venueDisplayKey(venue.name);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
 }

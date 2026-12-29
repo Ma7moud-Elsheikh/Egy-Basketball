@@ -64,8 +64,10 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   images: {
-    // Optimization OFF: images are served as-is so Vercel does not
-    // consume the free Image Optimization quota.
+    // Optimization OFF (Mahmoud, 2026-12-29): images are served as-is so
+    // Vercel does not consume the free Image Optimization quota
+    // (75% of 5,000 transformations used). Re-enable only on a paid plan
+    // or after shrinking the public/images set.
     unoptimized: true,
   },
   turbopack: {

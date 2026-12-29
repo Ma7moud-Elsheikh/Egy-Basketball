@@ -120,11 +120,24 @@ export async function VenuePageContent({ params }: { params: Promise<{ slug: str
                     ) : (
                         <EmptyState
                             icon={<PinIcon className="size-7" />}
-                            title="موقع الملعب على الخريطة غير متاح"
-                            description="سيتم إضافة الموقع على الخريطة قريباً."
+                            title="إحداثيات الملعب غير مسجلة بعد"
+                            description="لسه ما وصلناش موقع دقيق للملعب ده، فمش هنحط نقطة تخمينية على الخريطة. تقدر تدور عليه باسمه في خرائط جوجل من الزرار اللي تحت."
                         />
                     )}
 
+                    {!mapLink ? (
+                        <div>
+                            <a
+                                href={`https://www.google.com/maps/search/${encodeURIComponent(`${venue.name} ${venue.governorate.name}`)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={buttonClasses("secondary")}
+                            >
+                                البحث عن الملعب في خرائط جوجل
+                                <span className="sr-only"> (يفتح في تبويب جديد)</span>
+                            </a>
+                        </div>
+                    ) : null}
                     {mapLink ? (
                         <div>
                             <a

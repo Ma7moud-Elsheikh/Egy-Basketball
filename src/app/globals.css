@@ -63,6 +63,7 @@
 
 @layer base {
     html {
+        overflow-x: clip;
         color-scheme: dark;
         background-color: var(--color-navy-900);
         color: var(--color-ink);
@@ -72,6 +73,16 @@
      * Page background: navy at the top that warms up into dark ember orange toward the bottom,
      * with soft glows. It is painted on the body, so it spans the whole page height.
      */
+    /* Loading skeletons appear only if loading actually takes a
+       moment, so fast inner pages do not flash a placeholder. */
+    .skeleton-delayed {
+        animation: skeleton-in 0.3s ease 0.35s both;
+    }
+    @keyframes skeleton-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
     body {
         overflow-x: clip;
         background-color: var(--color-navy-900);

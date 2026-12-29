@@ -4,11 +4,14 @@ import type { MatchStatus } from "@/types";
 type StatusBadgeProps = {
     status: MatchStatus;
     className?: string;
+    /** Scheduled but kick-off passed: reads «بانتظار النتيجة», never
+     * «قادمة» (2026-12-29 live test). Computed in the data layer. */
+    awaitingResult?: boolean;
 };
 
 // Match status chip. The label is always written out, so color is never the only signal.
 // The live status also shows a pulsing dot (the pulse stops when the user prefers reduced motion).
-export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
+export function StatusBadge({ status, className = "", awaitingResult = false }: StatusBadgeProps) {
     return (
         <span
             className={`inline-flex items-center gap-1.5 rounded-chip px-3 py-1 text-sm font-medium ${matchStatusClasses[status]} ${className}`}
@@ -19,7 +22,7 @@ export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
                     <span className="relative inline-flex size-2 rounded-full bg-current" />
                 </span>
             ) : null}
-            {matchStatusLabels[status]}
+            {awaitingResult ? "بانتظار النتيجة" : matchStatusLabels[status]}
         </span>
     );
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -25,8 +27,6 @@ import {
     type RegistrationsState,
 } from "@/lib/admin/registrations";
 import { routes } from "@/lib/routes";
-import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
 import { ConfirmDeleteButton, PageHeader, inputClasses } from "./ui";
 
 // Registrations section: the client's three tabs (academy requests /
@@ -55,13 +55,7 @@ function downloadCsv(filename: string, csv: string) {
     URL.revokeObjectURL(url);
 }
 
-function Badge({
-    children,
-    tone = "muted",
-}: {
-    children: React.ReactNode;
-    tone?: "muted" | "warn" | "brand" | "ok";
-}) {
+function Badge({ children, tone = "muted" }: { children: React.ReactNode; tone?: "muted" | "warn" | "brand" | "ok" }) {
     const tones = {
         muted: "border-white/15 text-ink-soft",
         warn: "border-amber/50 bg-amber/10 text-amber",
@@ -69,9 +63,7 @@ function Badge({
         ok: "border-emerald-400/40 bg-emerald-400/10 text-emerald-300",
     } as const;
     return (
-        <span
-            className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${tones[tone]}`}
-        >
+        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${tones[tone]}`}>
             {children}
         </span>
     );
@@ -87,7 +79,7 @@ function Field({ label, value }: { label: string; value?: string | number }) {
     return (
         <p className="text-sm text-ink-soft">
             <span className="text-ink-soft">{label}: </span>
-            <span className="wrap-break-word font-medium text-ink">{value}</span>
+            <span className="break-words font-medium text-ink">{value}</span>
         </p>
     );
 }
@@ -161,9 +153,7 @@ export function RegistrationsScreen() {
         Promise.resolve().then(() => {
             if (!cancelled) void load();
         });
-        return () => {
-            cancelled = true;
-        };
+        return () => { cancelled = true; };
     }, []);
 
     function update(next: RegistrationsState) {
@@ -219,33 +209,32 @@ export function RegistrationsScreen() {
 
     const areas = countBy(academy, (r) => r.area);
     const levels = countBy(academy, (r) => r.level);
-    const bands = countBy(academy, (r) =>
-        r.age < 13 ? "تحت 13" : r.age < 18 ? "13-17" : r.age < 25 ? "18-24" : "25+",
-    );
+    const bands = countBy(academy, (r) => (r.age < 13 ? "تحت 13" : r.age < 18 ? "13-17" : r.age < 25 ? "18-24" : "25+"));
     const legacyCount = state.play.filter((p) => p.missingFields.length > 0).length;
 
     function setAcademyStatus(id: string, status: AcademyRequest["status"]) {
-        update({
-            ...state!,
-            academy: state!.academy.map((r) => (r.id === id ? { ...r, status } : r)),
-        });
+        update({ ...state!, academy: state!.academy.map((r) => (r.id === id ? { ...r, status } : r)) });
         void persist("PATCH", { collection: "academy", id, patch: { status } });
     }
 
     function setOpportunityStatus(id: string, status: "pending" | "approved" | "rejected") {
-        update({
-            ...state!,
-            opportunities: state!.opportunities.map((x) => (x.id === id ? { ...x, status } : x)),
-        });
+        update({ ...state!, opportunities: state!.opportunities.map((x) => x.id === id ? { ...x, status } : x) });
         void persist("PATCH", { collection: "opportunities", id, patch: { status } });
     }
 
     function setGeneralStatus(id: string, status: GeneralStatus) {
+        update({ ...state!, general: state!.general.map((g) => g.id === id ? { ...g, status } : g) });
+        void persist("PATCH", { collection: "general", id, patch: { status } });
+    }
+
+    function deleteRecord(collection: "academy" | "opportunities" | "general", id: string) {
         update({
             ...state!,
-            general: state!.general.map((g) => (g.id === id ? { ...g, status } : g)),
+            academy: collection === "academy" ? state!.academy.filter((x) => x.id !== id) : state!.academy,
+            opportunities: collection === "opportunities" ? state!.opportunities.filter((x) => x.id !== id) : state!.opportunities,
+            general: collection === "general" ? state!.general.filter((x) => x.id !== id) : state!.general,
         });
-        void persist("PATCH", { collection: "general", id, patch: { status } });
+        void persist("DELETE", { collection, id });
     }
 
     function patchPlay(id: string, patch: Partial<PlayRegistration>, description: string) {
@@ -266,14 +255,7 @@ export function RegistrationsScreen() {
             ...state!,
             play: state!.play.map((p) => (p.id === id ? { ...p, ...patch } : p)),
             editLog: [
-                {
-                    id: `log-${state!.editLog.length + 1}-${id}`,
-                    playerId: id,
-                    playerName: before.name,
-                    description,
-                    at: before.date,
-                    undoSnapshot: before,
-                },
+                { id: `log-${state!.editLog.length + 1}-${id}`, playerId: id, playerName: before.name, description, at: before.date, undoSnapshot: before },
                 ...state!.editLog,
             ],
         });
@@ -292,67 +274,31 @@ export function RegistrationsScreen() {
                 description="طلبات الأكاديمية والفرص وتسجيلات اللعب في مكان واحد. لا رقم موبايل ولا اسم كامل بيظهر علنًا أبدًا، والقاصر ما بيتنشرش من غير موافقة ولي أمره المسجلة."
                 action={
                     <div className="flex flex-wrap gap-2">
-                        <Button variant="ghost" onClick={() => void load()}>
-                            تحديث
-                        </Button>
-                        <Link
-                            href={routes.home}
-                            className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium"
-                        >
-                            الرجوع للموقع
-                        </Link>
-                        <Link
-                            href={routes.academy}
-                            className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium"
-                        >
-                            استمارة التسجيل
-                        </Link>
+                        <Button variant="ghost" onClick={() => void load()}>تحديث</Button>
+                        <Link href={routes.home} className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium">الرجوع للموقع</Link>
+                        <Link href={routes.academy} className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium">استمارة التسجيل</Link>
                     </div>
                 }
             />
 
             {mode === "database" ? (
-                <p
-                    role="status"
-                    className="rounded-card border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 font-medium text-emerald-300"
-                >
-                    متصل بقاعدة البيانات: التسجيلات المعروضة من القاعدة، وأي تعديل هنا بيتحفظ فيها
-                    وبيظهر من أي جهاز. حضور الأسبوع والتعديلات المعلقة وسجل التعديلات لسه محليين على
-                    الجهاز ده (مفيش جداول ليهم في المخطط الحالي).
+                <p role="status" className="rounded-card border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 font-medium text-emerald-300">
+                    متصل بقاعدة البيانات: التسجيلات المعروضة من القاعدة، وأي تعديل هنا بيتحفظ فيها وبيظهر من أي جهاز. حضور الأسبوع والتعديلات المعلقة وسجل التعديلات لسه محليين على الجهاز ده (مفيش جداول ليهم في المخطط الحالي).
                 </p>
             ) : (
-                <p
-                    role="status"
-                    className="rounded-card border border-amber/50 bg-amber/10 px-4 py-3 font-medium text-amber"
-                >
-                    وضع محلي: قاعدة البيانات غير مربوطة، فالمعروض بيانات هذا الجهاز فقط (سجلات
-                    تجريبية موسومة بشارة «بيانات تجريبية» وأرقامها مخفية جزئيًا + طلبات استمارة
-                    الموقع المحفوظة على الجهاز ده). طلبات الزوار من أجهزة تانية مش هتظهر هنا لحد ما
-                    القاعدة تتربط.
+                <p role="status" className="rounded-card border border-amber/50 bg-amber/10 px-4 py-3 font-medium text-amber">
+                    وضع محلي: قاعدة البيانات غير مربوطة، فالمعروض بيانات هذا الجهاز فقط (سجلات تجريبية موسومة بشارة «بيانات تجريبية» وأرقامها مخفية جزئيًا + طلبات استمارة الموقع المحفوظة على الجهاز ده). طلبات الزوار من أجهزة تانية مش هتظهر هنا لحد ما القاعدة تتربط.
                 </p>
             )}
             {modeError ? (
-                <p
-                    role="alert"
-                    className="rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 font-medium text-status-live"
-                >
-                    {modeError}
-                </p>
+                <p role="alert" className="rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 font-medium text-status-live">{modeError}</p>
             ) : null}
             {actionError ? (
-                <p
-                    role="alert"
-                    className="rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 font-medium text-status-live"
-                >
-                    {actionError}
-                </p>
+                <p role="alert" className="rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 font-medium text-status-live">{actionError}</p>
             ) : null}
 
             {newRequestsCount(academy) > 0 ? (
-                <p
-                    role="status"
-                    className="rounded-card border border-brand/50 bg-brand/10 px-4 py-3 font-medium text-brand"
-                >
+                <p role="status" className="rounded-card border border-brand/50 bg-brand/10 px-4 py-3 font-medium text-brand">
                     فيه {newRequestsCount(academy)} طلب أكاديمية جديد لسه ما اتواصلتش معاه.
                 </p>
             ) : null}
@@ -377,34 +323,19 @@ export function RegistrationsScreen() {
                         <Card variant="solid" className="p-4">
                             <h2 className="font-bold">الطلبات حسب المنطقة</h2>
                             <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-soft">
-                                {areas.map((a) => (
-                                    <li key={a.label} className="flex justify-between">
-                                        <span>{a.label || "غير محددة"}</span>
-                                        <span className="font-bold text-ink">{a.count}</span>
-                                    </li>
-                                ))}
+                                {areas.map((a) => <li key={a.label} className="flex justify-between"><span>{a.label || "غير محددة"}</span><span className="font-bold text-ink">{a.count}</span></li>)}
                             </ul>
                         </Card>
                         <Card variant="solid" className="p-4">
                             <h2 className="font-bold">حسب السن</h2>
                             <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-soft">
-                                {bands.map((a) => (
-                                    <li key={a.label} className="flex justify-between">
-                                        <span>{a.label}</span>
-                                        <span className="font-bold text-ink">{a.count}</span>
-                                    </li>
-                                ))}
+                                {bands.map((a) => <li key={a.label} className="flex justify-between"><span>{a.label}</span><span className="font-bold text-ink">{a.count}</span></li>)}
                             </ul>
                         </Card>
                         <Card variant="solid" className="p-4">
                             <h2 className="font-bold">حسب المستوى</h2>
                             <ul className="mt-2 flex flex-col gap-1 text-sm text-ink-soft">
-                                {levels.map((a) => (
-                                    <li key={a.label} className="flex justify-between">
-                                        <span>{a.label || "غير محدد"}</span>
-                                        <span className="font-bold text-ink">{a.count}</span>
-                                    </li>
-                                ))}
+                                {levels.map((a) => <li key={a.label} className="flex justify-between"><span>{a.label || "غير محدد"}</span><span className="font-bold text-ink">{a.count}</span></li>)}
                             </ul>
                         </Card>
                     </div>
@@ -412,133 +343,50 @@ export function RegistrationsScreen() {
                     <div className="flex flex-wrap items-end gap-3">
                         <label className="flex min-w-56 flex-1 flex-col gap-1 text-sm">
                             بحث فوري
-                            <input
-                                className={inputClasses}
-                                value={query}
-                                onChange={(e) => {
-                                    setQuery(e.target.value);
-                                    setPage(1);
-                                }}
-                                placeholder="اسم، منطقة، موبايل…"
-                            />
+                            <input className={inputClasses} value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="اسم، منطقة، موبايل…" />
                         </label>
-                        <label className="flex flex-col gap-1 text-sm">
-                            المنطقة
-                            <select
-                                className={inputClasses}
-                                value={area}
-                                onChange={(e) => {
-                                    setArea(e.target.value);
-                                    setPage(1);
-                                }}
-                            >
+                        <label className="flex flex-col gap-1 text-sm">المنطقة
+                            <select className={inputClasses} value={area} onChange={(e) => { setArea(e.target.value); setPage(1); }}>
                                 <option value="">الكل</option>
-                                {areas.map((a) => (
-                                    <option key={a.label} value={a.label}>
-                                        {a.label} ({a.count})
-                                    </option>
-                                ))}
+                                {areas.map((a) => <option key={a.label} value={a.label}>{a.label} ({a.count})</option>)}
                             </select>
                         </label>
-                        <label className="flex flex-col gap-1 text-sm">
-                            المستوى
-                            <select
-                                className={inputClasses}
-                                value={level}
-                                onChange={(e) => {
-                                    setLevel(e.target.value);
-                                    setPage(1);
-                                }}
-                            >
+                        <label className="flex flex-col gap-1 text-sm">المستوى
+                            <select className={inputClasses} value={level} onChange={(e) => { setLevel(e.target.value); setPage(1); }}>
                                 <option value="">الكل</option>
-                                {levels.map((a) => (
-                                    <option key={a.label} value={a.label}>
-                                        {a.label}
-                                    </option>
-                                ))}
+                                {levels.map((a) => <option key={a.label} value={a.label}>{a.label}</option>)}
                             </select>
                         </label>
-                        <label className="flex flex-col gap-1 text-sm">
-                            النوع
-                            <select
-                                className={inputClasses}
-                                value={gender}
-                                onChange={(e) => {
-                                    setGender(e.target.value as typeof gender);
-                                    setPage(1);
-                                }}
-                            >
+                        <label className="flex flex-col gap-1 text-sm">النوع
+                            <select className={inputClasses} value={gender} onChange={(e) => { setGender(e.target.value as typeof gender); setPage(1); }}>
                                 <option value="">الكل</option>
                                 <option value="male">رجال / أولاد</option>
                                 <option value="female">سيدات / بنات</option>
                             </select>
                         </label>
-                        <label className="flex flex-col gap-1 text-sm">
-                            السن
-                            <select
-                                className={inputClasses}
-                                value={ageBandFilter}
-                                onChange={(e) => {
-                                    setAgeBandFilter(e.target.value);
-                                    setPage(1);
-                                }}
-                            >
+                        <label className="flex flex-col gap-1 text-sm">السن
+                            <select className={inputClasses} value={ageBandFilter} onChange={(e) => { setAgeBandFilter(e.target.value); setPage(1); }}>
                                 <option value="">الكل</option>
-                                {AGE_BANDS.map((b) => (
-                                    <option key={b} value={b}>
-                                        {b}
-                                    </option>
-                                ))}
+                                {AGE_BANDS.map((b) => <option key={b} value={b}>{b}</option>)}
                             </select>
                         </label>
-                        <Button variant="ghost" onClick={() => setSortNewest(!sortNewest)}>
-                            {sortNewest ? "الأحدث أولًا" : "الأقدم أولًا"}
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            onClick={() =>
-                                downloadCsv("academy-requests.csv", academyToCsv(filtered))
-                            }
-                        >
-                            تنزيل CSV
-                        </Button>
+                        <Button variant="ghost" onClick={() => setSortNewest(!sortNewest)}>{sortNewest ? "الأحدث أولًا" : "الأقدم أولًا"}</Button>
+                        <Button variant="ghost" onClick={() => downloadCsv("academy-requests.csv", academyToCsv(filtered))}>تنزيل CSV</Button>
                     </div>
 
-                    <p className="text-sm text-ink-soft">
-                        ظاهر {filtered.length} من إجمالي {academy.length} طلب
-                    </p>
+                    <p className="text-sm text-ink-soft">ظاهر {filtered.length} من إجمالي {academy.length} طلب</p>
 
                     <ul className="grid gap-4 lg:grid-cols-2">
                         {pageItems.map((r) => (
                             <li key={r.id}>
                                 <Card variant="solid" className="flex h-full flex-col gap-3 p-5">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <h3 className="wrap-break-word text-lg font-bold">
-                                            {r.name}
-                                        </h3>
-                                        <Badge
-                                            tone={
-                                                r.status === "new"
-                                                    ? "brand"
-                                                    : r.status === "contacted"
-                                                      ? "ok"
-                                                      : "muted"
-                                            }
-                                        >
-                                            {r.status === "new"
-                                                ? "جديد"
-                                                : r.status === "contacted"
-                                                  ? "تم التواصل"
-                                                  : "مرفوض"}
+                                        <h3 className="break-words text-lg font-bold">{r.name}</h3>
+                                        <Badge tone={r.status === "new" ? "brand" : r.status === "contacted" ? "ok" : "muted"}>
+                                            {r.status === "new" ? "جديد" : r.status === "contacted" ? "تم التواصل" : "مرفوض"}
                                         </Badge>
-                                        {duplicates.has(r.id) ? (
-                                            <Badge tone="warn">اسم مكرر</Badge>
-                                        ) : null}
-                                        {minorNeedsConsent(r) ? (
-                                            <Badge tone="warn">
-                                                قاصر — موافقة ولي الأمر غير مؤكدة
-                                            </Badge>
-                                        ) : null}
+                                        {duplicates.has(r.id) ? <Badge tone="warn">اسم مكرر</Badge> : null}
+                                        {minorNeedsConsent(r) ? <Badge tone="warn">قاصر — موافقة ولي الأمر غير مؤكدة</Badge> : null}
                                         {r.fromPublicForm ? <Badge>من استمارة الموقع</Badge> : null}
                                         <DemoBadge id={r.id} />
                                     </div>
@@ -553,63 +401,27 @@ export function RegistrationsScreen() {
                                         <Field label="اللغة" value={r.language} />
                                         <Field label="الإيميل" value={displayEmail(r)} />
                                         <Field label="تاريخ الطلب" value={r.requestedAt} />
-                                        <Field
-                                            label="الاسم العلني المسموح"
-                                            value={publicDisplayName(r.name)}
-                                        />
+                                        <Field label="الاسم العلني المسموح" value={publicDisplayName(r.name)} />
                                     </div>
-                                    {r.notes ? (
-                                        <p className="wrap-break-word text-sm text-ink-soft">
-                                            ملاحظات: {r.notes}
-                                        </p>
-                                    ) : null}
+                                    {r.notes ? <p className="break-words text-sm text-ink-soft">ملاحظات: {r.notes}</p> : null}
                                     <div className="mt-auto flex flex-wrap gap-2">
-                                        <Button onClick={() => setAcademyStatus(r.id, "contacted")}>
-                                            اتواصلت
-                                        </Button>
-                                        <Button
-                                            variant="ghost"
-                                            onClick={() => setAcademyStatus(r.id, "rejected")}
-                                        >
-                                            ارفض
-                                        </Button>
+                                        <Button onClick={() => setAcademyStatus(r.id, "contacted")}>اتواصلت</Button>
+                                        <Button variant="ghost" onClick={() => setAcademyStatus(r.id, "rejected")}>ارفض</Button>
+                                        <ConfirmDeleteButton buttonLabel="حذف" className={buttonClasses("ghost")} title={`حذف طلب «${r.name}»؟`} description={<p>الطلب هيتشال من التسجيلات{mode === "database" ? " في قاعدة البيانات (حذف ناعم للمراجعة)" : " على الجهاز ده"} ومفيش تراجع من الواجهة.</p>} onConfirm={() => deleteRecord("academy", r.id)} />
                                         {r.phone && !isDemoRecord(r.id) ? (
-                                            <a
-                                                className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium"
-                                                href={`https://wa.me/2${r.phone.replace(/\D/g, "")}`}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                            >
-                                                واتساب
-                                            </a>
+                                            <a className="inline-flex min-h-11 items-center rounded-chip border border-white/15 px-4 font-medium" href={`https://wa.me/2${r.phone.replace(/\D/g, "")}`} target="_blank" rel="noreferrer">واتساب</a>
                                         ) : null}
                                     </div>
                                 </Card>
                             </li>
                         ))}
                     </ul>
-                    {filtered.length === 0 ? (
-                        <p className="text-ink-soft">مفيش طلبات مطابقة للفلاتر دي.</p>
-                    ) : null}
+                    {filtered.length === 0 ? <p className="text-ink-soft">مفيش طلبات مطابقة للفلاتر دي.</p> : null}
                     {pageCount > 1 ? (
                         <div className="flex items-center gap-3">
-                            <Button
-                                variant="ghost"
-                                disabled={page <= 1}
-                                onClick={() => setPage(page - 1)}
-                            >
-                                السابق
-                            </Button>
-                            <span className="text-sm text-ink-soft">
-                                صفحة {page} من {pageCount}
-                            </span>
-                            <Button
-                                variant="ghost"
-                                disabled={page >= pageCount}
-                                onClick={() => setPage(page + 1)}
-                            >
-                                التالي
-                            </Button>
+                            <Button variant="ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>السابق</Button>
+                            <span className="text-sm text-ink-soft">صفحة {page} من {pageCount}</span>
+                            <Button variant="ghost" disabled={page >= pageCount} onClick={() => setPage(page + 1)}>التالي</Button>
                         </div>
                     ) : null}
                 </section>
@@ -617,34 +429,15 @@ export function RegistrationsScreen() {
 
             {tab === "opportunities" ? (
                 <section aria-label="الفرص" className="flex flex-col gap-4">
-                    <p className="text-ink-soft">
-                        فرص مقدمة من الجمهور، ما بتتنشرش غير بعد المراجعة والموافقة. ملحوظة صريحة:
-                        الموافقة هنا بتسجل قرار المراجعة في القاعدة، لكن صفحة الفرص العامة لسه ما
-                        بتقرأش من جدول الفرص، فالفرصة المعتمدة مش هتظهر للزوار تلقائيًا لحد ما الربط
-                        ده يتعمل.
-                    </p>
+                    <p className="text-ink-soft">فرص مقدمة من الجمهور، ما بتتنشرش غير بعد المراجعة والموافقة. ملحوظة صريحة: الموافقة هنا بتسجل قرار المراجعة في القاعدة، لكن صفحة الفرص العامة لسه ما بتقرأش من جدول الفرص، فالفرصة المعتمدة مش هتظهر للزوار تلقائيًا لحد ما الربط ده يتعمل.</p>
                     <ul className="grid gap-4 lg:grid-cols-2">
                         {state.opportunities.map((o) => (
                             <li key={o.id}>
                                 <Card variant="solid" className="flex h-full flex-col gap-3 p-5">
                                     <div className="flex flex-wrap items-center gap-2">
-                                        <h3 className="wrap-break-word text-lg font-bold">
-                                            {o.title}
-                                        </h3>
-                                        <Badge
-                                            tone={
-                                                o.status === "pending"
-                                                    ? "warn"
-                                                    : o.status === "approved"
-                                                      ? "ok"
-                                                      : "muted"
-                                            }
-                                        >
-                                            {o.status === "pending"
-                                                ? "مستنية مراجعة"
-                                                : o.status === "approved"
-                                                  ? "منشورة"
-                                                  : "مرفوضة"}
+                                        <h3 className="break-words text-lg font-bold">{o.title}</h3>
+                                        <Badge tone={o.status === "pending" ? "warn" : o.status === "approved" ? "ok" : "muted"}>
+                                            {o.status === "pending" ? "مستنية مراجعة" : o.status === "approved" ? "منشورة" : "مرفوضة"}
                                         </Badge>
                                         <DemoBadge id={o.id} />
                                     </div>
@@ -656,29 +449,17 @@ export function RegistrationsScreen() {
                                         <Field label="الإيميل" value={displayEmail(o)} />
                                         <Field label="تاريخ التقديم" value={o.submittedAt} />
                                     </div>
-                                    <p className="wrap-break-word text-sm text-ink-soft">
-                                        {o.description}
-                                    </p>
+                                    <p className="break-words text-sm text-ink-soft">{o.description}</p>
                                     <div className="mt-auto flex flex-wrap gap-2">
-                                        <Button
-                                            onClick={() => setOpportunityStatus(o.id, "approved")}
-                                        >
-                                            وافق
-                                        </Button>
-                                        <Button
-                                            variant="ghost"
-                                            onClick={() => setOpportunityStatus(o.id, "rejected")}
-                                        >
-                                            ارفض
-                                        </Button>
+                                        <Button onClick={() => setOpportunityStatus(o.id, "approved")}>وافق</Button>
+                                        <Button variant="ghost" onClick={() => setOpportunityStatus(o.id, "rejected")}>ارفض</Button>
+                                        <ConfirmDeleteButton buttonLabel="حذف" className={buttonClasses("ghost")} title={`حذف فرصة «${o.title}»؟`} description={<p>الفرصة هتتشال من التسجيلات{mode === "database" ? " في قاعدة البيانات (حذف ناعم للمراجعة)" : " على الجهاز ده"} ومفيش تراجع من الواجهة.</p>} onConfirm={() => deleteRecord("opportunities", o.id)} />
                                     </div>
                                 </Card>
                             </li>
                         ))}
                     </ul>
-                    {state.opportunities.length === 0 ? (
-                        <p className="text-ink-soft">مفيش فرص مقدمة لسه.</p>
-                    ) : null}
+                    {state.opportunities.length === 0 ? <p className="text-ink-soft">مفيش فرص مقدمة لسه.</p> : null}
                 </section>
             ) : null}
 
@@ -686,32 +467,14 @@ export function RegistrationsScreen() {
                 <section aria-label="القصص وتسجيلات اللعب" className="flex flex-col gap-6">
                     <div>
                         <h2 className="text-xl font-bold">حضور الأسبوع</h2>
-                        {state.attendance.length === 0 ? (
-                            <p className="mt-2 text-sm text-ink-soft">
-                                حضور الأسبوع لسه محلي على الجهاز ومفيش جدول ليه في قاعدة البيانات،
-                                فمش بيظهر هنا في وضع القاعدة.
-                            </p>
-                        ) : null}
+                        {state.attendance.length === 0 ? <p className="mt-2 text-sm text-ink-soft">حضور الأسبوع لسه محلي على الجهاز ومفيش جدول ليه في قاعدة البيانات، فمش بيظهر هنا في وضع القاعدة.</p> : null}
                         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                             {state.attendance.map((a) => (
                                 <li key={a.id}>
                                     <Card variant="solid" className="p-4">
-                                        <p className="flex flex-wrap items-center gap-2 font-bold">
-                                            {a.place}
-                                            <DemoBadge id={a.id} />
-                                        </p>
-                                        <p className="mt-1 text-sm text-ink-soft">
-                                            {a.day} — {a.date}
-                                        </p>
-                                        <p className="mt-2 text-sm">
-                                            <span className="text-emerald-300">
-                                                جاي: {a.coming}
-                                            </span>{" "}
-                                            ·{" "}
-                                            <span className="text-ink-soft">
-                                                مش جاي: {a.notComing}
-                                            </span>
-                                        </p>
+                                        <p className="flex flex-wrap items-center gap-2 font-bold">{a.place}<DemoBadge id={a.id} /></p>
+                                        <p className="mt-1 text-sm text-ink-soft">{a.day} — {a.date}</p>
+                                        <p className="mt-2 text-sm"><span className="text-emerald-300">جاي: {a.coming}</span> · <span className="text-ink-soft">مش جاي: {a.notComing}</span></p>
                                     </Card>
                                 </li>
                             ))}
@@ -719,48 +482,25 @@ export function RegistrationsScreen() {
                     </div>
 
                     {legacyCount > 0 ? (
-                        <p
-                            role="status"
-                            className="rounded-card border border-amber/50 bg-amber/10 px-4 py-3 font-medium text-amber"
-                        >
+                        <p role="status" className="rounded-card border border-amber/50 bg-amber/10 px-4 py-3 font-medium text-amber">
                             تنبيه: {legacyCount} سجل قديم من {state.play.length} ناقص حقول جديدة.
                         </p>
                     ) : null}
 
                     <div>
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                            <h2 className="text-xl font-bold">
-                                تسجيلات اللاعبين ({state.play.length})
-                            </h2>
-                            <Button
-                                variant="ghost"
-                                onClick={() =>
-                                    downloadCsv("play-registrations.csv", playToCsv(state.play))
-                                }
-                            >
-                                تنزيل CSV
-                            </Button>
+                            <h2 className="text-xl font-bold">تسجيلات اللاعبين ({state.play.length})</h2>
+                            <Button variant="ghost" onClick={() => downloadCsv("play-registrations.csv", playToCsv(state.play))}>تنزيل CSV</Button>
                         </div>
                         <ul className="mt-3 grid gap-4 lg:grid-cols-2">
                             {state.play.map((p) => (
                                 <li key={p.id}>
-                                    <Card
-                                        variant="solid"
-                                        className="flex h-full flex-col gap-3 p-5"
-                                    >
+                                    <Card variant="solid" className="flex h-full flex-col gap-3 p-5">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <h3 className="wrap-break-word text-lg font-bold">
-                                                {p.name}
-                                            </h3>
-                                            <Badge tone={p.published ? "ok" : "muted"}>
-                                                {p.published ? "منشور" : "غير منشور"}
-                                            </Badge>
+                                            <h3 className="break-words text-lg font-bold">{p.name}</h3>
+                                            <Badge tone={p.published ? "ok" : "muted"}>{p.published ? "منشور" : "غير منشور"}</Badge>
                                             <DemoBadge id={p.id} />
-                                            {p.missingFields.length > 0 ? (
-                                                <Badge tone="warn">
-                                                    ناقص: {p.missingFields.join("، ")}
-                                                </Badge>
-                                            ) : null}
+                                            {p.missingFields.length > 0 ? <Badge tone="warn">ناقص: {p.missingFields.join("، ")}</Badge> : null}
                                         </div>
                                         <div className="grid gap-1 sm:grid-cols-2">
                                             <Field label="التاريخ" value={p.date} />
@@ -768,102 +508,23 @@ export function RegistrationsScreen() {
                                             <Field label="الموبايل" value={displayPhone(p)} />
                                             <Field label="الفئة العمرية" value={p.ageCategory} />
                                             <Field label="المستوى" value={p.level} />
-                                            <Field
-                                                label="الصورة"
-                                                value={p.hasPhoto ? "موجودة" : "لا توجد"}
-                                            />
-                                            <Field
-                                                label="الطول"
-                                                value={p.heightCm ? `${p.heightCm} سم` : undefined}
-                                            />
-                                            <Field
-                                                label="الوزن"
-                                                value={p.weightKg ? `${p.weightKg} كجم` : undefined}
-                                            />
+                                            <Field label="الصورة" value={p.hasPhoto ? "موجودة" : "لا توجد"} />
+                                            <Field label="الطول" value={p.heightCm ? `${p.heightCm} سم` : undefined} />
+                                            <Field label="الوزن" value={p.weightKg ? `${p.weightKg} كجم` : undefined} />
                                             <Field label="الأماكن" value={p.places.join("، ")} />
-                                            <Field
-                                                label="الاسم العلني المسموح"
-                                                value={publicDisplayName(p.name)}
-                                            />
+                                            <Field label="الاسم العلني المسموح" value={publicDisplayName(p.name)} />
                                         </div>
-                                        {p.note && !p.noteHidden ? (
-                                            <p className="wrap-break-word text-sm text-ink-soft">
-                                                ملاحظة: {p.note}
-                                            </p>
-                                        ) : null}
+                                        {p.note && !p.noteHidden ? <p className="break-words text-sm text-ink-soft">ملاحظة: {p.note}</p> : null}
                                         <div className="mt-auto flex flex-wrap gap-2">
-                                            <Button
-                                                variant="ghost"
-                                                onClick={() =>
-                                                    patchPlay(
-                                                        p.id,
-                                                        {
-                                                            level:
-                                                                p.level === "متقدم"
-                                                                    ? "متوسط"
-                                                                    : "متقدم",
-                                                        },
-                                                        "تعديل المستوى",
-                                                    )
-                                                }
-                                            >
-                                                تعديل المستوى
-                                            </Button>
-                                            <Button
-                                                variant="ghost"
-                                                onClick={() =>
-                                                    patchPlay(
-                                                        p.id,
-                                                        { noteHidden: !p.noteHidden },
-                                                        p.noteHidden
-                                                            ? "إظهار الملاحظة"
-                                                            : "إخفاء الملاحظة",
-                                                    )
-                                                }
-                                            >
-                                                {p.noteHidden ? "إظهار الملاحظة" : "إخفاء الملاحظة"}
-                                            </Button>
-                                            <Button
-                                                variant="ghost"
-                                                onClick={() =>
-                                                    patchPlay(
-                                                        p.id,
-                                                        { published: !p.published },
-                                                        p.published
-                                                            ? "سحب من الموقع"
-                                                            : "نشر على الموقع",
-                                                    )
-                                                }
-                                            >
-                                                {p.published ? "سحب من الموقع" : "نشر"}
-                                            </Button>
+                                            <Button variant="ghost" onClick={() => patchPlay(p.id, { level: p.level === "متقدم" ? "متوسط" : "متقدم" }, "تعديل المستوى")}>تعديل المستوى</Button>
+                                            <Button variant="ghost" onClick={() => patchPlay(p.id, { noteHidden: !p.noteHidden }, p.noteHidden ? "إظهار الملاحظة" : "إخفاء الملاحظة")}>{p.noteHidden ? "إظهار الملاحظة" : "إخفاء الملاحظة"}</Button>
+                                            <Button variant="ghost" onClick={() => patchPlay(p.id, { published: !p.published }, p.published ? "سحب من الموقع" : "نشر على الموقع")}>{p.published ? "سحب من الموقع" : "نشر"}</Button>
                                             <ConfirmDeleteButton
                                                 buttonLabel="حذف"
                                                 className={buttonClasses("ghost")}
                                                 title={`حذف تسجيل «${p.name}»؟`}
-                                                description={
-                                                    <p>
-                                                        تسجيل اللعب ده ({p.date}
-                                                        {p.place ? ` — ${p.place}` : ""}) هيتشال من
-                                                        قائمة تسجيلات اللاعبين
-                                                        {mode === "database"
-                                                            ? " في قاعدة البيانات (حذف ناعم: السجل بيختفي من الداش بورد وبيفضل محفوظ للمراجعة)"
-                                                            : " على الجهاز ده نهائيًا"}
-                                                        ، ومفيش تراجع من الواجهة بعدها.
-                                                    </p>
-                                                }
-                                                onConfirm={() => {
-                                                    update({
-                                                        ...state,
-                                                        play: state.play.filter(
-                                                            (x) => x.id !== p.id,
-                                                        ),
-                                                    });
-                                                    void persist("DELETE", {
-                                                        collection: "play",
-                                                        id: p.id,
-                                                    });
-                                                }}
+                                                description={<p>تسجيل اللعب ده ({p.date}{p.place ? ` — ${p.place}` : ""}) هيتشال من قائمة تسجيلات اللاعبين{mode === "database" ? " في قاعدة البيانات (حذف ناعم: السجل بيختفي من الداش بورد وبيفضل محفوظ للمراجعة)" : " على الجهاز ده نهائيًا"}، ومفيش تراجع من الواجهة بعدها.</p>}
+                                                onConfirm={() => { update({ ...state, play: state.play.filter((x) => x.id !== p.id) }); void persist("DELETE", { collection: "play", id: p.id }); }}
                                             />
                                         </div>
                                     </Card>
@@ -873,97 +534,40 @@ export function RegistrationsScreen() {
                     </div>
 
                     <div>
-                        <h2 className="text-xl font-bold">
-                            تعديلات مستنية موافقة ({state.pendingEdits.length})
-                        </h2>
-                        <p className="mt-1 text-sm text-ink-soft">
-                            مفيش تغيير بيتنفذ قبل الموافقة.
-                        </p>
+                        <h2 className="text-xl font-bold">تعديلات مستنية موافقة ({state.pendingEdits.length})</h2>
+                        <p className="mt-1 text-sm text-ink-soft">مفيش تغيير بيتنفذ قبل الموافقة.</p>
                         <ul className="mt-3 flex flex-col gap-3">
                             {state.pendingEdits.map((e) => (
                                 <li key={e.id}>
-                                    <Card
-                                        variant="solid"
-                                        className="flex flex-wrap items-center justify-between gap-3 p-4"
-                                    >
-                                        <p className="wrap-break-word text-sm">
-                                            <span className="font-bold">{e.playerName}</span>{" "}
-                                            <DemoBadge id={e.id} /> — {e.field}: من «{e.oldValue}»
-                                            إلى «{e.newValue}»{" "}
-                                            <span className="text-ink-soft">({e.submittedAt})</span>
+                                    <Card variant="solid" className="flex flex-wrap items-center justify-between gap-3 p-4">
+                                        <p className="break-words text-sm">
+                                            <span className="font-bold">{e.playerName}</span> <DemoBadge id={e.id} /> — {e.field}: من «{e.oldValue}» إلى «{e.newValue}» <span className="text-ink-soft">({e.submittedAt})</span>
                                         </p>
                                         <span className="flex gap-2">
-                                            <Button
-                                                onClick={() => {
-                                                    const before = state.play.find(
-                                                        (p) => p.id === e.playerId,
-                                                    );
-                                                    if (e.field === "المستوى")
-                                                        void persist("PATCH", {
-                                                            collection: "play",
-                                                            id: e.playerId,
-                                                            patch: { level: e.newValue },
-                                                        });
-                                                    update({
-                                                        ...state,
-                                                        play: state.play.map((p) =>
-                                                            p.id === e.playerId &&
-                                                            e.field === "المستوى"
-                                                                ? { ...p, level: e.newValue }
-                                                                : p,
-                                                        ),
-                                                        pendingEdits: state.pendingEdits.filter(
-                                                            (x) => x.id !== e.id,
-                                                        ),
-                                                        editLog: before
-                                                            ? [
-                                                                  {
-                                                                      id: `log-${state.editLog.length + 1}-${e.playerId}`,
-                                                                      playerId: e.playerId,
-                                                                      playerName: e.playerName,
-                                                                      description: `قبول تعديل ${e.field} إلى ${e.newValue}`,
-                                                                      at: before.date,
-                                                                      undoSnapshot: before,
-                                                                  },
-                                                                  ...state.editLog,
-                                                              ]
-                                                            : state.editLog,
-                                                    });
-                                                }}
-                                            >
-                                                قبول
-                                            </Button>
+                                            <Button onClick={() => {
+                                                const before = state.play.find((p) => p.id === e.playerId);
+                                                if (e.field === "المستوى") void persist("PATCH", { collection: "play", id: e.playerId, patch: { level: e.newValue } });
+                                                update({
+                                                    ...state,
+                                                    play: state.play.map((p) => p.id === e.playerId && e.field === "المستوى" ? { ...p, level: e.newValue } : p),
+                                                    pendingEdits: state.pendingEdits.filter((x) => x.id !== e.id),
+                                                    editLog: before ? [{ id: `log-${state.editLog.length + 1}-${e.playerId}`, playerId: e.playerId, playerName: e.playerName, description: `قبول تعديل ${e.field} إلى ${e.newValue}`, at: before.date, undoSnapshot: before }, ...state.editLog] : state.editLog,
+                                                });
+                                            }}>قبول</Button>
                                             <ConfirmDeleteButton
                                                 buttonLabel="رفض"
                                                 className={buttonClasses("ghost")}
                                                 title={`رفض تعديل «${e.playerName}»؟`}
-                                                description={
-                                                    <p>
-                                                        التعديل المعلّق ({e.field}: من «{e.oldValue}
-                                                        » إلى «{e.newValue}») هيتشال ومش هيتطبق على
-                                                        تسجيل اللاعب، وبيانات اللاعب الحالية مش
-                                                        هتتغير. الرفض بيتحفظ فورًا على الجهاز ده
-                                                        ومفيش تراجع بعده.
-                                                    </p>
-                                                }
+                                                description={<p>التعديل المعلّق ({e.field}: من «{e.oldValue}» إلى «{e.newValue}») هيتشال ومش هيتطبق على تسجيل اللاعب، وبيانات اللاعب الحالية مش هتتغير. الرفض بيتحفظ فورًا على الجهاز ده ومفيش تراجع بعده.</p>}
                                                 confirmLabel="أيوه، ارفض"
-                                                onConfirm={() =>
-                                                    update({
-                                                        ...state,
-                                                        pendingEdits: state.pendingEdits.filter(
-                                                            (x) => x.id !== e.id,
-                                                        ),
-                                                    })
-                                                }
+                                                onConfirm={() => update({ ...state, pendingEdits: state.pendingEdits.filter((x) => x.id !== e.id) })}
                                             />
                                         </span>
                                     </Card>
                                 </li>
                             ))}
                         </ul>
-                        {state.pendingEdits.length === 0 ? (
-                            <p className="mt-2 text-ink-soft">مفيش تعديلات مستنية.</p>
-                        ) : null}
+                        {state.pendingEdits.length === 0 ? <p className="mt-2 text-ink-soft">مفيش تعديلات مستنية.</p> : null}
                     </div>
 
                     <div>
@@ -971,50 +575,24 @@ export function RegistrationsScreen() {
                         <ul className="mt-3 flex flex-col gap-3">
                             {state.editLog.map((log) => (
                                 <li key={log.id}>
-                                    <Card
-                                        variant="solid"
-                                        className="flex flex-wrap items-center justify-between gap-3 p-4"
-                                    >
-                                        <p className="wrap-break-word text-sm">
-                                            <span className="font-bold">{log.playerName}</span> —{" "}
-                                            {log.description}{" "}
-                                            <span className="text-ink-soft">({log.at})</span>
-                                        </p>
+                                    <Card variant="solid" className="flex flex-wrap items-center justify-between gap-3 p-4">
+                                        <p className="break-words text-sm"><span className="font-bold">{log.playerName}</span> — {log.description} <span className="text-ink-soft">({log.at})</span></p>
                                         {log.undoSnapshot ? (
-                                            <Button
-                                                variant="ghost"
-                                                onClick={() => {
-                                                    const snap = log.undoSnapshot!;
-                                                    void persist("PATCH", {
-                                                        collection: "play",
-                                                        id: log.playerId,
-                                                        patch: {
-                                                            level: snap.level,
-                                                            noteHidden: snap.noteHidden,
-                                                            published: snap.published,
-                                                        },
-                                                    });
-                                                    update({
-                                                        ...state,
-                                                        play: state.play.map((p) =>
-                                                            p.id === log.playerId ? snap : p,
-                                                        ),
-                                                        editLog: state.editLog.filter(
-                                                            (x) => x.id !== log.id,
-                                                        ),
-                                                    });
-                                                }}
-                                            >
-                                                تراجع
-                                            </Button>
+                                            <Button variant="ghost" onClick={() => {
+                                                const snap = log.undoSnapshot!;
+                                                void persist("PATCH", { collection: "play", id: log.playerId, patch: { level: snap.level, noteHidden: snap.noteHidden, published: snap.published } });
+                                                update({
+                                                    ...state,
+                                                    play: state.play.map((p) => p.id === log.playerId ? snap : p),
+                                                    editLog: state.editLog.filter((x) => x.id !== log.id),
+                                                });
+                                            }}>تراجع</Button>
                                         ) : null}
                                     </Card>
                                 </li>
                             ))}
                         </ul>
-                        {state.editLog.length === 0 ? (
-                            <p className="mt-2 text-ink-soft">لسه مفيش تعديلات مسجلة.</p>
-                        ) : null}
+                        {state.editLog.length === 0 ? <p className="mt-2 text-ink-soft">لسه مفيش تعديلات مسجلة.</p> : null}
                     </div>
                 </section>
             ) : null}
@@ -1022,54 +600,26 @@ export function RegistrationsScreen() {
             <section aria-label="جدول التسجيلات العام" className="flex flex-col gap-3">
                 <h2 className="text-xl font-bold">جدول التسجيلات العام ({state.general.length})</h2>
                 <div className="overflow-x-auto rounded-card border border-white/10">
-                    <table className="w-full min-w-3xl text-right text-sm">
+                    <table className="w-full min-w-[48rem] text-right text-sm">
                         <thead className="bg-white/5 text-ink-soft">
-                            <tr>
-                                {[
-                                    "التاريخ",
-                                    "الاسم",
-                                    "النوع",
-                                    "المحافظة",
-                                    "التواصل",
-                                    "البريد",
-                                    "النبذة",
-                                    "الحالة",
-                                ].map((h) => (
-                                    <th key={h} className="px-4 py-3 font-medium">
-                                        {h}
-                                    </th>
-                                ))}
-                            </tr>
+                            <tr>{["التاريخ", "الاسم", "النوع", "المحافظة", "التواصل", "البريد", "النبذة", "الحالة", "حذف"].map((h) => <th key={h} className="px-4 py-3 font-medium">{h}</th>)}</tr>
                         </thead>
                         <tbody>
                             {state.general.map((g) => (
                                 <tr key={g.id} className="border-t border-white/10">
                                     <td className="px-4 py-3">{g.date}</td>
-                                    <td className="min-w-44 wrap-break-word px-4 py-3 align-top font-medium">
-                                        {g.name} <DemoBadge id={g.id} />
-                                    </td>
+                                    <td className="min-w-44 break-words px-4 py-3 align-top font-medium">{g.name} <DemoBadge id={g.id} /></td>
                                     <td className="px-4 py-3">{g.kind}</td>
                                     <td className="px-4 py-3">{g.governorate}</td>
-                                    <td className="px-4 py-3" dir="ltr">
-                                        {isDemoRecord(g.id) ? maskPhone(g.contact) : g.contact}
-                                    </td>
-                                    <td className="wrap-break-word px-4 py-3" dir="ltr">
-                                        {displayEmail(g)}
-                                    </td>
-                                    <td className="min-w-56 wrap-break-word px-4 py-3 align-top text-ink-soft">
-                                        {g.bio}
-                                    </td>
+                                    <td className="px-4 py-3" dir="ltr">{isDemoRecord(g.id) ? maskPhone(g.contact) : g.contact}</td>
+                                    <td className="break-words px-4 py-3" dir="ltr">{displayEmail(g)}</td>
+                                    <td className="min-w-56 break-words px-4 py-3 align-top text-ink-soft">{g.bio}</td>
                                     <td className="px-4 py-3">
                                         <select
                                             aria-label={`حالة تسجيل ${g.name}`}
                                             className={inputClasses}
                                             value={g.status ?? "pending"}
-                                            onChange={(e) =>
-                                                setGeneralStatus(
-                                                    g.id,
-                                                    e.target.value as GeneralStatus,
-                                                )
-                                            }
+                                            onChange={(e) => setGeneralStatus(g.id, e.target.value as GeneralStatus)}
                                         >
                                             <option value="pending">مستني مراجعة</option>
                                             <option value="contacted">تم التواصل</option>
@@ -1077,14 +627,15 @@ export function RegistrationsScreen() {
                                             <option value="rejected">مرفوض</option>
                                         </select>
                                     </td>
+                                    <td className="px-4 py-3">
+                                        <ConfirmDeleteButton buttonLabel="حذف" className={buttonClasses("ghost")} title={`حذف تسجيل «${g.name}»؟`} description={<p>التسجيل هيتشال من جدول التسجيلات العام{mode === "database" ? " في قاعدة البيانات (حذف ناعم للمراجعة)" : " على الجهاز ده"} ومفيش تراجع من الواجهة.</p>} onConfirm={() => deleteRecord("general", g.id)} />
+                                    </td>
                                 </tr>
                             ))}
                         </tbody>
                     </table>
                 </div>
-                {state.general.length === 0 ? (
-                    <p className="text-ink-soft">مفيش تسجيلات عامة لسه (دليل/ملاعب وأكاديميات).</p>
-                ) : null}
+                {state.general.length === 0 ? <p className="text-ink-soft">مفيش تسجيلات عامة لسه (دليل/ملاعب وأكاديميات).</p> : null}
             </section>
         </div>
     );

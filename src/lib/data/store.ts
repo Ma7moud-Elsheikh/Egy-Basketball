@@ -344,6 +344,18 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
             const context = groupContextById.get(fixture.groupId);
             if (context) ids.add(context.competition.id);
         }
+        // A competition added from the dashboard exists only in the
+        // database, never in the imported snapshot. It must appear in
+        // lists and search immediately, even before it has a season,
+        // teams or matches (2026-12-29: Mahmoud's new competition was
+        // saved but invisible). The 17 imported empty shells are in
+        // the snapshot, so they stay hidden exactly as before.
+        if (origin === "database") {
+            const snapshotIds = new Set(localDataset.competitions.map((c) => c.id));
+            for (const competition of competitions) {
+                if (!snapshotIds.has(competition.id)) ids.add(competition.id);
+            }
+        }
         return ids;
     })();
 
@@ -361,6 +373,10 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
             stage: context.stage,
             season: context.season,
             competition: context.competition,
+            awaitingResult:
+                match.status === "scheduled" &&
+                !match.startsAtIsDateOnly &&
+                Date.parse(match.startsAt) < Date.now(),
         };
     }
 

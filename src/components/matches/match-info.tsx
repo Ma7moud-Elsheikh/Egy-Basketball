@@ -65,7 +65,7 @@ export function MatchInfo({ match }: { match: MatchView }) {
                     </Row>
                 ) : null}
                 <Row label="الحالة">
-                    <StatusBadge status={match.status} />
+                    <StatusBadge status={match.status} awaitingResult={match.awaitingResult} />
                 </Row>
             </dl>
         </Card>

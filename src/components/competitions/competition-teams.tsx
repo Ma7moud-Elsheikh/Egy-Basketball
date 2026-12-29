@@ -2,40 +2,39 @@ import { Stagger } from "@/components/motion/stagger";
 import { TeamCard } from "@/components/teams/team-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
-import type { StageView } from "@/types";
+import type { StageView, Team } from "@/types";
 
-// Teams of the season, grouped by the groups of the first stage that has teams.
-// Group headings appear only when there is more than one group.
+// Teams of the season across ALL stages (2026-12-29: the section read
+// only the first stage and could render empty while teams existed in
+// another stage). Same team imported twice with a name variant
+// («الترام» / «الترام السكندري») shows once; records are not merged.
 export function CompetitionTeams({ stages }: { stages: readonly StageView[] }) {
-    const stage = stages.find((item) => item.groups.some((group) => group.teams.length > 0));
-    const groups = stage?.groups.filter((group) => group.teams.length > 0) ?? [];
+    const byName = new Map<string, Team>();
+    for (const stage of stages) {
+        for (const group of stage.groups) {
+            for (const team of group.teams) {
+                const key = team.name.replace(/\s+السكندري$/, "").trim();
+                if (!byName.has(key)) byName.set(key, team);
+            }
+        }
+    }
+    const teams = [...byName.values()].sort((a, b) =>
+        a.name.localeCompare(b.name, "ar", { numeric: true }),
+    );
 
     return (
         <section aria-labelledby="competition-teams-title">
             <SectionHeading id="competition-teams-title" title="الفرق" />
-
-            {groups.length === 0 ? (
+            {teams.length === 0 ? (
                 <EmptyState className="mt-4" title="لم يُعلن عن الفرق بعد" />
             ) : (
-                <div className="mt-4 flex flex-col gap-8">
-                    {groups.map((group) => (
-                        <div key={group.id}>
-                            {groups.length > 1 ? (
-                                <h3 className="mb-3 text-lg font-bold">{group.name}</h3>
-                            ) : null}
-                            <Stagger
-                                as="ul"
-                                className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
-                            >
-                                {group.teams.map((team) => (
-                                    <li key={team.id}>
-                                        <TeamCard team={team} />
-                                    </li>
-                                ))}
-                            </Stagger>
-                        </div>
+                <Stagger as="ul" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {teams.map((team) => (
+                        <li key={team.id}>
+                            <TeamCard team={team} />
+                        </li>
                     ))}
-                </div>
+                </Stagger>
             )}
         </section>
     );

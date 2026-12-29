@@ -12,7 +12,7 @@ import { AlertIcon, InboxIcon } from "@/components/ui/icons";
 /** A decorative loading bar. Group it inside an element that announces the loading state. */
 export function Skeleton({ className = "" }: { className?: string }) {
     return (
-        <div aria-hidden="true" className={`animate-pulse rounded-chip bg-white/10 ${className}`} />
+        <div aria-hidden="true" className={`skeleton-delayed animate-pulse rounded-chip bg-white/10 ${className}`} />
     );
 }
 

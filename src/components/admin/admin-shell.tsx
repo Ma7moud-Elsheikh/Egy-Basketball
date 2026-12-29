@@ -1,5 +1,9 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Suspense, useState, type ReactNode } from "react";
 import logoImage from "@/assets/brand/logo.png";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,10 +21,6 @@ import {
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { activeNavHref } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
-import Image from "next/image";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Suspense, useState, type ReactNode } from "react";
 import { useAdmin } from "./admin-provider";
 
 // Dashboard chrome: RTL sidebar on desktop, top bar + menu on mobile.
@@ -46,8 +46,10 @@ function ModeBadge() {
             <div className="rounded-card border border-brand/40 bg-brand/10 px-4 py-3">
                 <p className="font-bold text-brand">متصل بقاعدة البيانات</p>
                 <p className="mt-1 text-sm text-ink-soft">
-                    تعديلات الأندية والبطولات والمباريات والأخبار بتتحفظ في قاعدة البيانات مباشرة.
-                    التسجيلات والإحصائيات والبانرات لسه محلية على هذا الجهاز.
+                    تعديلات الأندية والبطولات والمباريات والأخبار بتتحفظ في
+                    قاعدة البيانات مباشرة، والتسجيلات كمان في قاعدة
+                    البيانات. الإحصائيات والبانرات لسه محلية على هذا
+                    الجهاز لحد ما يتعملها جداول وتخزين ملفات.
                 </p>
             </div>
         );
@@ -55,13 +57,11 @@ function ModeBadge() {
     return (
         <div className="rounded-card border border-amber/40 bg-amber/10 px-4 py-3">
             <p className="font-bold text-amber">
-                {mode === "local"
-                    ? "وضع محلي — قاعدة البيانات غير مهيأة"
-                    : "جارٍ تحديد وضع البيانات..."}
+                {mode === "local" ? "وضع محلي — قاعدة البيانات غير مهيأة" : "جارٍ تحديد وضع البيانات..."}
             </p>
             <p className="mt-1 text-sm text-ink-soft">
-                التعديلات بتتحفظ على هذا الجهاز فقط للمعاينة، ومش بتتنشر على الموقع العام ولا بتروح
-                أي قاعدة بيانات.
+                التعديلات بتتحفظ على هذا الجهاز فقط للمعاينة، ومش بتتنشر على
+                الموقع العام ولا بتروح أي قاعدة بيانات.
             </p>
         </div>
     );
@@ -90,7 +90,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
                         }`}
                     >
                         <Icon className="size-5 shrink-0" />
-                        <span className="min-w-0 wrap-break-word">{item.label}</span>
+                        <span className="min-w-0 break-words">{item.label}</span>
                     </Link>
                 );
             })}
@@ -109,7 +109,7 @@ function Brand() {
                 src={logoImage}
                 alt=""
                 sizes="120px"
-                className="h-10 w-auto shrink-0 filter-[drop-shadow(0_0_1px_rgba(255,255,255,0.6))]"
+                className="h-10 w-auto shrink-0 [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.6))]"
             />
             <span className="min-w-0">
                 <span
@@ -119,7 +119,9 @@ function Brand() {
                 >
                     EGY <span className="text-brand">BASKETBALL</span>
                 </span>
-                <span className="block text-sm text-ink-soft">داشبورد الإدارة</span>
+                <span className="block text-sm text-ink-soft">
+                    داشبورد الإدارة
+                </span>
             </span>
         </Link>
     );
@@ -203,7 +205,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
                             <ModeBadge />
                             <div className="mt-4">
                                 <Suspense fallback={null}>
-                                    <NavLinks onNavigate={() => setMenuOpen(false)} />
+                                    <NavLinks
+                                        onNavigate={() => setMenuOpen(false)}
+                                    />
                                 </Suspense>
                             </div>
                             <div className="mt-3 flex flex-wrap items-center gap-1">
@@ -227,7 +231,8 @@ export function AdminShell({ children }: { children: ReactNode }) {
                             <ErrorState
                                 title="تعذّر تحميل الداشبورد"
                                 description={
-                                    error ?? "حدث خطأ أثناء تحميل البيانات. حاول مرة أخرى."
+                                    error ??
+                                    "حدث خطأ أثناء تحميل البيانات. حاول مرة أخرى."
                                 }
                                 onRetry={retry}
                                 className="w-full max-w-xl"

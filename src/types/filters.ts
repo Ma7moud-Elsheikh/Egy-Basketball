@@ -24,6 +24,9 @@ export type MatchFilters = {
     /** Age-group code (e.g. "u18"), or "senior" for competitions without one. */
     ageGroupCode?: string;
     venueId?: ID;
+    /** Exclude scheduled matches whose kick-off time already passed
+     * (awaiting result, not upcoming). Date-only matches stay. */
+    notStartedYet?: boolean;
     /** A single Cairo calendar day, "YYYY-MM-DD". */
     date?: ISODate;
     /** Inclusive Cairo calendar day range. */

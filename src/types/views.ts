@@ -16,6 +16,8 @@ export type MatchView = Match & {
     stage: Stage;
     season: Season;
     competition: Competition;
+    /** Scheduled but kick-off already passed: awaiting its result. */
+    awaitingResult: boolean;
 };
 
 export type StandingView = StandingRow & {

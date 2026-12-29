@@ -42,6 +42,11 @@ export function NewsImage({
         );
     }
 
+    // Press banners share a few photographic bases; a stable per-article
+    // crop position keeps neighbouring cards from looking identical.
+    const cropSeed = [...article.slug].reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+    const objectPosition = `${20 + (cropSeed % 61)}% ${30 + (cropSeed % 41)}%`;
+
     // Local images (the delivered package in public/images/) go through
     // next/image for resized copies; a remote URL entered in the dashboard
     // keeps a plain <img> because next/image needs its host configured.
@@ -52,6 +57,7 @@ export function NewsImage({
                 src={article.imageUrl}
                 alt=""
                 loading="lazy"
+                style={{ objectPosition }}
                 className={`aspect-video rounded-card object-cover ${className}`}
             />
         );
@@ -64,6 +70,7 @@ export function NewsImage({
                 alt=""
                 fill
                 sizes={sizes}
+                style={{ objectPosition }}
                 className="object-cover"
             />
         </span>
@@ -94,7 +101,7 @@ export function NewsCard({ article, className = "" }: NewsCardProps) {
                 <span className="inline-flex w-fit rounded-chip bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand">
                     {article.category.name}
                 </span>
-                <h3 className="line-clamp-2 font-bold">{article.title}</h3>
+                <h3 className="line-clamp-3 break-words font-bold leading-7">{article.title}</h3>
                 <p className="line-clamp-2 text-sm leading-6 text-ink-muted">
                     {article.excerpt}
                 </p>

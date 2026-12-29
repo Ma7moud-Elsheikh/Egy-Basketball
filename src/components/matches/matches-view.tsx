@@ -9,6 +9,7 @@ import { formatFullDate } from "@/lib/format";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { getCairoDateKey, getNow } from "@/lib/time";
 import { competitionFilterOptions, matchStatusLabels } from "@/lib/labels";
+import { venueDisplayKey } from "@/lib/data/dedupe";
 import type { CompetitionScope, Gender, MatchFilters, MatchStatus, MatchView } from "@/types";
 import { MatchesFilters } from "./matches-filters";
 import { buildMatchesHref, MATCH_TABS, parseTab, type MatchesTab } from "./matches-tabs";
@@ -22,7 +23,9 @@ function getTabFilters(tab: MatchesTab, today: string): MatchFilters {
             return { date: today };
         case "upcoming":
             // Postponed and cancelled matches stay visible so fans know what happened to them.
-            return { from: today, status: ["scheduled", "postponed", "cancelled"] };
+            // A scheduled match whose kick-off already passed is awaiting
+            // its result, not upcoming; it stays in «اليوم»/results flow.
+            return { from: today, status: ["scheduled", "postponed", "cancelled"], notStartedYet: true };
         case "results":
             return { status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" };
     }
@@ -49,18 +52,20 @@ type DayGroup = { key: string; label: string; matches: MatchView[] };
 function groupByDay(matches: readonly MatchView[]): DayGroup[] {
     const groups: DayGroup[] = [];
 
+    const byKey = new Map<string, DayGroup>();
     for (const match of matches) {
         const key = getCairoDateKey(match.startsAt);
-        const last = groups[groups.length - 1];
-
-        if (last && last.key === key) {
-            last.matches.push(match);
+        const existing = byKey.get(key);
+        if (existing) {
+            existing.matches.push(match);
         } else {
-            groups.push({ key, label: formatFullDate(match.startsAt), matches: [match] });
+            const group = { key, label: formatFullDate(match.startsAt), matches: [match] };
+            byKey.set(key, group);
+            groups.push(group);
         }
     }
-
-    return groups;
+    // A day heading never renders without its matches under it.
+    return groups.filter((group) => group.matches.length > 0);
 }
 
 type MatchesViewProps = {
@@ -169,7 +174,9 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                 age={age}
                 status={status}
                 competitions={competitionFilterOptions(competitions)}
-                venues={allVenues.map((item) => ({ value: item.id, label: item.name }))}
+                venues={[...new Map(allVenues.map((item) => [venueDisplayKey(item.name), item] as const)).values()]
+                    .map((item) => ({ value: item.id, label: item.name.replace(/\s*\([^)]*\)\s*/g, " ").trim() }))
+                    .sort((a, b) => a.label.localeCompare(b.label, "ar"))}
                 ageGroups={ageGroups}
                 statuses={statusOptions}
             />

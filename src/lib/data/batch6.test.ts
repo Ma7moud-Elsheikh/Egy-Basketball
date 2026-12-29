@@ -238,7 +238,7 @@ describe("venue counter and tabs share one query", () => {
     it("counts upcoming exactly as the tab lists them (mock venue-1)", async () => {
         // venue-1: 3 finished + 1 cancelled in 3 days.
         const summary = await getVenueMatchSummary("venue-1");
-        expect(summary.counts).toEqual({ total: 4, upcoming: 1, results: 3, disrupted: 1 });
+        expect(summary.counts).toEqual({ total: 4, upcoming: 1, results: 3, disrupted: 1, awaiting: 0 });
         expect(summary.upcoming.map((match) => match.id)).toEqual(["match-10"]);
         expect(summary.counts.upcoming).toBe(summary.upcoming.length);
         expect(summary.counts.results).toBe(summary.results.length);
@@ -247,7 +247,7 @@ describe("venue counter and tabs share one query", () => {
     it("includes live, scheduled and postponed from today (mock venue-3)", async () => {
         // venue-3: live today, postponed tomorrow, scheduled in 2 days.
         const summary = await getVenueMatchSummary("venue-3");
-        expect(summary.counts).toEqual({ total: 3, upcoming: 3, results: 0, disrupted: 1 });
+        expect(summary.counts).toEqual({ total: 3, upcoming: 3, results: 0, disrupted: 1, awaiting: 0 });
         expect(summary.upcoming.map((match) => match.id)).toEqual([
             "match-04",
             "match-09",
@@ -257,7 +257,7 @@ describe("venue counter and tabs share one query", () => {
 
     it("returns zeros for an unknown venue", async () => {
         const summary = await getVenueMatchSummary("venue-xyz");
-        expect(summary.counts).toEqual({ total: 0, upcoming: 0, results: 0, disrupted: 0 });
+        expect(summary.counts).toEqual({ total: 0, upcoming: 0, results: 0, disrupted: 0, awaiting: 0 });
     });
 });
 

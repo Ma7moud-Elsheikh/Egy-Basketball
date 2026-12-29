@@ -21,7 +21,25 @@ export async function CompetitionStandings({ competitionName, stages }: Competit
         }))
         .filter((stage) => stage.groups.length > 0);
 
-    const allGroups = standingStages.flatMap((stage) => stage.groups);
+    // Two imported stages can describe the SAME group twice with team
+    // name variants (Alexandria first division men, 2026-12-29: «الترام»
+    // vs «الترام السكندري», two near-identical tables). Display only:
+    // when two stages hold the same team set, keep the one whose
+    // standings show more played matches; records are not merged.
+    const teamSetKey = (stage: (typeof standingStages)[number]) =>
+        stage.groups
+            .flatMap((group) => group.teams.map((team) => team.name.replace(/\s+السكندري$/, "").trim()))
+            .sort()
+            .join("|");
+    const dedupedStages: typeof standingStages = [];
+    for (const stage of standingStages) {
+        const key = teamSetKey(stage);
+        const existingIndex = dedupedStages.findIndex((item) => teamSetKey(item) === key);
+        if (existingIndex === -1) dedupedStages.push(stage);
+    }
+    const visibleStages = dedupedStages;
+
+    const allGroups = visibleStages.flatMap((stage) => stage.groups);
     const results = await Promise.all(allGroups.map((group) => getStandings(group.id)));
     const standingsByGroup = new Map<ID, StandingView[]>(
         allGroups.map((group, index) => [group.id, results[index]]),
@@ -31,11 +49,11 @@ export async function CompetitionStandings({ competitionName, stages }: Competit
         <section aria-labelledby="standings-title">
             <SectionHeading id="standings-title" title="الترتيب" />
 
-            {standingStages.length === 0 ? (
+            {visibleStages.length === 0 ? (
                 <EmptyState className="mt-4" title="لا يوجد ترتيب لعرضه حالياً" />
             ) : (
                 <div className="mt-4 flex flex-col gap-8">
-                    {standingStages.map((stage) => {
+                    {visibleStages.map((stage) => {
                         const panels: TabItem[] = stage.groups.map((group) => ({
                             id: group.id,
                             label: group.name,
@@ -51,7 +69,7 @@ export async function CompetitionStandings({ competitionName, stages }: Competit
 
                         return (
                             <div key={stage.id}>
-                                {standingStages.length > 1 ? (
+                                {visibleStages.length > 1 ? (
                                     <h3 className="mb-3 text-lg font-bold">{stage.name}</h3>
                                 ) : null}
                                 {panels.length === 1 ? (

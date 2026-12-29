@@ -32,6 +32,14 @@ export async function getMatches(
         if (filters.status && filters.status.length > 0 && !filters.status.includes(match.status)) {
             return false;
         }
+        if (
+            filters.notStartedYet &&
+            match.status === "scheduled" &&
+            !match.startsAtIsDateOnly &&
+            Date.parse(match.startsAt) < Date.now()
+        ) {
+            return false;
+        }
         if (filters.groupId && match.groupId !== filters.groupId) return false;
         if (filters.venueId && match.venueId !== filters.venueId) return false;
         if (

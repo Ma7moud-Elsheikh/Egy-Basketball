@@ -73,7 +73,9 @@ export async function ZonesView() {
                                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                                     <h3 className="text-xl font-bold">{zone.governorate.name}</h3>
                                     <p className="text-sm text-ink-muted">
-                                        {zone.competitions.length} بطولة منطقة
+                                        {zone.competitions.length > 0
+                                            ? `${zone.competitions.length} بطولة منطقة`
+                                            : "بطولات المنطقة قيد التسجيل"}
                                         {zone.clubsCount > 0
                                             ? ` · ${zone.clubsCount} نادٍ مسجل`
                                             : ""}
@@ -82,8 +84,8 @@ export async function ZonesView() {
                                 {zone.competitions.length > 0 ? (
                                     <CompetitionLinks competitions={zone.competitions} />
                                 ) : (
-                                    <p className="mt-3 text-sm text-ink-muted">
-                                        لا توجد بطولات منطقة مسجلة حالياً.
+                                    <p className="mt-3 text-sm leading-7 text-ink-muted">
+                                        أندية المنطقة مسجلة عندنا، وبطولاتها هتظهر هنا أول ما تتسجل في الداش بورد.
                                     </p>
                                 )}
                                 {zone.clubsCount > 0 ? (

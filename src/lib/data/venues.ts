@@ -82,6 +82,9 @@ export type VenueMatchSummary = {
         results: number;
         /** Postponed/cancelled inside the upcoming list (a subset of it). */
         disrupted: number;
+        /** Past matches with no recorded result yet (awaiting result).
+         * total always equals upcoming + results + awaiting. */
+        awaiting: number;
     };
 };
 
@@ -114,6 +117,14 @@ export async function getVenueMatchSummary(venueId: ID): Promise<VenueMatchSumma
     const results = venueMatches
         .filter((match) => VENUE_RESULT_STATUSES.includes(match.status))
         .reverse();
+    const awaiting = venueMatches.filter(
+        (match) =>
+            !VENUE_RESULT_STATUSES.includes(match.status) &&
+            !(
+                VENUE_UPCOMING_STATUSES.includes(match.status) &&
+                getCairoDateKey(match.startsAt) >= today
+            ),
+    );
 
     return {
         upcoming: upcoming.map(buildMatchView),
@@ -125,6 +136,7 @@ export async function getVenueMatchSummary(venueId: ID): Promise<VenueMatchSumma
             disrupted: upcoming.filter(
                 (match) => match.status === "postponed" || match.status === "cancelled",
             ).length,
+            awaiting: awaiting.length,
         },
     };
 }
