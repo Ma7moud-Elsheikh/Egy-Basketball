@@ -104,7 +104,7 @@ export function StandingsTable({
                 </p>
             ) : null}
             <div className="overflow-x-auto">
-                <table className="w-full min-w-[19rem] border-collapse text-start sm:min-w-[24rem]">
+                <table className="w-full min-w-76 border-collapse text-start sm:min-w-[24rem]">
                     <caption className="sr-only">{caption}</caption>
                     <thead className="bg-white/5 text-sm text-ink-muted">
                         <tr>

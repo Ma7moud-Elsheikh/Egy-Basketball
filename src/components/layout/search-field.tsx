@@ -84,7 +84,7 @@ export function SearchField({
                 <label htmlFor={id} className="sr-only">
                     بحث في الموقع
                 </label>
-                <SearchIcon className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
+                <SearchIcon className="pointer-events-none absolute inset-s-3 top-1/2 size-5 -translate-y-1/2 text-ink-muted" />
                 <input
                     id={id}
                     name="q"
