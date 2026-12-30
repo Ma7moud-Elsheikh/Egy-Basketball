@@ -189,10 +189,18 @@ export async function loadPublicDataset(
  * The cached load the public site actually uses. Revalidates every
  * 60 seconds (stale content may serve while it refreshes in the
  * background); see the header comment.
+ *
+ * `stale` must stay at 300 (5 minutes): with Cache Components, a
+ * shorter stale time excludes this entry from the route's App Shell,
+ * so every page — whose header/footer read the store — blocks on
+ * uncached data during prerendering (the dev overlay's
+ * "Blocking Route" error). Server revalidation is still 60 seconds,
+ * and dashboard mutations clear the client cache via the tag, so
+ * edits still appear within about a minute.
  */
 export async function loadPublicDatasetCached(): Promise<PublicDatasetResult> {
     "use cache";
-    cacheLife({ stale: 30, revalidate: 60, expire: 3600 });
+    cacheLife({ stale: 300, revalidate: 60, expire: 3600 });
     cacheTag(PUBLIC_DATASET_CACHE_TAG);
     return loadPublicDataset();
 }

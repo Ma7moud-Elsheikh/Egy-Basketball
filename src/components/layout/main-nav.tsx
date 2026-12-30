@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { activeNavHref, type NavItem } from "@/config/navigation";
 import { routes } from "@/lib/routes";
@@ -13,9 +13,11 @@ import { SearchField } from "./search-field";
 // from the server header, already filtered by data availability.
 export function MainNav({
     items,
+    moreItems,
     mobileItems,
 }: {
     items: readonly NavItem[];
+    moreItems: readonly NavItem[];
     mobileItems: readonly NavItem[];
 }) {
     const pathname = usePathname();
@@ -37,7 +39,34 @@ export function MainNav({
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [isOpen]);
 
+    // "المزيد" dropdown: click toggles it everywhere (touch screens have no
+    // hover); hover opens it only on desktop with a fine pointer.
+    const [moreOpenPath, setMoreOpenPath] = useState<string | null>(null);
+    const moreOpen = moreOpenPath === pathname;
+    const moreRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!moreOpen) return;
+        const onPointerDown = (event: PointerEvent) => {
+            if (!moreRef.current?.contains(event.target as Node)) setMoreOpenPath(null);
+        };
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setMoreOpenPath(null);
+        };
+        document.addEventListener("pointerdown", onPointerDown);
+        document.addEventListener("keydown", onKeyDown);
+        return () => {
+            document.removeEventListener("pointerdown", onPointerDown);
+            document.removeEventListener("keydown", onKeyDown);
+        };
+    }, [moreOpen]);
+
+    const hoverCapable = () =>
+        typeof window !== "undefined" &&
+        window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches;
+
     const activeHref = activeNavHref(pathname, items);
+    const moreActiveHref = activeNavHref(pathname, moreItems);
     const mobileActiveHref = activeNavHref(pathname, mobileItems);
     const searchActive = pathname === routes.search;
 
@@ -51,7 +80,7 @@ export function MainNav({
                             key={item.href}
                             href={item.href}
                             aria-current={active ? "page" : undefined}
-                            className={`relative rounded-chip px-3 py-2 text-sm font-medium transition-colors after:absolute after:inset-x-3 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
+                            className={`relative rounded-chip px-2 py-2 text-sm xl:px-2.5 font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
                                 active
                                     ? "text-ink after:opacity-100"
                                     : "text-ink-soft after:opacity-0 hover:text-ink"
@@ -61,11 +90,70 @@ export function MainNav({
                         </Link>
                     );
                 })}
+                {moreItems.length > 0 ? (
+                    <div
+                        ref={moreRef}
+                        className="relative"
+                        onMouseEnter={() => {
+                            if (hoverCapable()) setMoreOpenPath(pathname);
+                        }}
+                        onMouseLeave={() => {
+                            if (hoverCapable()) setMoreOpenPath(null);
+                        }}
+                    >
+                        <button
+                            type="button"
+                            aria-haspopup="menu"
+                            aria-expanded={moreOpen}
+                            onClick={() => setMoreOpenPath(moreOpen ? null : pathname)}
+                            className={`relative flex items-center gap-1 rounded-chip px-2 py-2 text-sm xl:px-2.5 font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
+                                moreActiveHref
+                                    ? "text-ink after:opacity-100"
+                                    : "text-ink-soft after:opacity-0 hover:text-ink"
+                            }`}
+                        >
+                            المزيد
+                            <span aria-hidden="true" className={`text-[10px] transition-transform ${moreOpen ? "rotate-180" : ""}`}>▾</span>
+                        </button>
+                        {moreOpen ? (
+                            // The pt-2 padding bridges the visual gap between the
+                            // button and the menu: it is part of this element, so
+                            // moving the mouse down into the menu never leaves the
+                            // hover area (a margin gap closed the menu mid-move).
+                            <div className="absolute start-0 top-full z-50 pt-2">
+                            <div
+                                role="menu"
+                                className="min-w-52 rounded-card border border-white/10 bg-navy-900/95 p-2 shadow-xl"
+                            >
+                                {moreItems.map((item) => {
+                                    const active = item.href === moreActiveHref;
+                                    return (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            role="menuitem"
+                                            aria-current={active ? "page" : undefined}
+                                            onClick={() => setMoreOpenPath(null)}
+                                            className={`flex min-h-11 items-center rounded-chip border-s-2 px-4 text-sm font-medium transition-colors ${
+                                                active
+                                                    ? "border-brand bg-white/5 text-ink"
+                                                    : "border-transparent text-ink-soft hover:bg-white/5 hover:text-ink"
+                                            }`}
+                                        >
+                                            {item.label}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                            </div>
+                        ) : null}
+                    </div>
+                ) : null}
             </nav>
 
             <div className="ms-auto flex items-center gap-2">
                 {/* Wide screens have room for the full search box */}
-                <SearchField id="header-search" className="hidden w-72 xl:block" />
+                <SearchField id="header-search" className="hidden w-64 xl:block" />
 
                 {/* Smaller screens get a shortcut icon (the mobile menu also has a search box) */}
                 <Link

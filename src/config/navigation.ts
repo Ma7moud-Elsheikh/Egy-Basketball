@@ -47,6 +47,27 @@ export const mainNav: readonly NavItem[] = [
     { label: "المدربون", href: routes.coaches },
 ];
 
+// Header split (2026-12-29): only the links a visitor needs at a glance stay
+// visible; everything else lives in the "المزيد" dropdown, so new pages can
+// be added there without crowding the header again.
+export const headerNav: readonly NavItem[] = [
+    { label: "الرئيسية", href: routes.home },
+    { label: "المباريات", href: routes.matches },
+    { label: "البطولات", href: routes.competitions },
+    { label: "الفرق", href: routes.teams },
+    { label: "الأندية", href: routes.clubs },
+    { label: "الأخبار", href: routes.news },
+    { label: "متابعاتي", href: routes.following },
+];
+
+export const moreNav: readonly NavItem[] = [
+    { label: "المناطق", href: routes.zones },
+    { label: "الملاعب", href: routes.venues },
+    { label: "الإحصائيات", href: routes.u14CairoFinalsStats },
+    { label: "اللاعبون", href: routes.players },
+    { label: "المدربون", href: routes.coaches },
+];
+
 // Browse links: the main links plus the news page. Used by the footer and the mobile menu.
 export const footerNav: readonly NavItem[] = [...mainNav, { label: "الأخبار", href: routes.news }];
 
