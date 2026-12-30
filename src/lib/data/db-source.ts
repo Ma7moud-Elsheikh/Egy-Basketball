@@ -200,7 +200,7 @@ export async function loadPublicDataset(
  */
 export async function loadPublicDatasetCached(): Promise<PublicDatasetResult> {
     "use cache";
-    cacheLife({ stale: 300, revalidate: 60, expire: 3600 });
+    cacheLife({ stale: 300, revalidate: 3600, expire: 7200 });
     cacheTag(PUBLIC_DATASET_CACHE_TAG);
     return loadPublicDataset();
 }
