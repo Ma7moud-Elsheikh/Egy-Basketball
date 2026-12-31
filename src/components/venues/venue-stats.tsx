@@ -15,7 +15,7 @@ export async function VenueStats({ venueId }: { venueId: ID }) {
         { label: "إجمالي المباريات", value: counts.total },
         { label: "القادمة", value: counts.upcoming },
         { label: "النتائج", value: counts.results },
-        { label: "المؤجلة أو الملغاة", value: counts.disrupted },
+        { label: "منها مؤجلة أو ملغاة", value: counts.disrupted },
         ...(counts.awaiting > 0
             ? [{ label: "بانتظار النتيجة", value: counts.awaiting }]
             : []),
@@ -25,6 +25,13 @@ export async function VenueStats({ venueId }: { venueId: ID }) {
         <section aria-labelledby="venue-stats-title" className="mt-12">
             <SectionHeading id="venue-stats-title" title="إحصائيات الملعب" />
             <StatGrid stats={stats} className="mt-4" />
+            {counts.awaiting > 0 ? (
+                <p className="mt-3 text-sm text-ink-soft">
+                    «بانتظار النتيجة» مباريات ميعادها عدى ولسه ما اتسجلتش نتيجتها في
+                    البيانات، فهي مش محسوبة لا قادمة ولا نتائج. الإجمالي = القادمة +
+                    النتائج + بانتظار النتيجة.
+                </p>
+            ) : null}
         </section>
     );
 }

@@ -94,6 +94,7 @@ export async function NewsView({ searchParams }: { searchParams: Promise<SearchP
                 </Stagger>
             )}
 
+            {page.items.length > 0 ? (
             <PaginationNav
                 page={pageNumber}
                 hasNext={page.nextCursor !== null}
@@ -106,6 +107,7 @@ export async function NewsView({ searchParams }: { searchParams: Promise<SearchP
                 }
                 label="صفحات الأخبار"
             />
+            ) : null}
         </>
     );
 }

@@ -43,12 +43,17 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
     const page = { items: deduped.slice(0, limit) };
 
     // Filter options come from ALL venues, so they do not disappear after filtering
-    const governorates = [
-        ...new Map(
-            everything.map((venue) => [venue.governorate.id, venue.governorate.name] as const),
-        ).entries(),
-    ]
-        .map(([value, label]) => ({ value, label }))
+    const governorateCounts = new Map<string, { name: string; count: number }>();
+    for (const venue of everything) {
+        const entry = governorateCounts.get(venue.governorate.id) ?? {
+            name: venue.governorate.name,
+            count: 0,
+        };
+        entry.count += 1;
+        governorateCounts.set(venue.governorate.id, entry);
+    }
+    const governorates = [...governorateCounts.entries()]
+        .map(([value, entry]) => ({ value, label: `${entry.name} (${entry.count})` }))
         .sort((a, b) => a.label.localeCompare(b.label, "ar"));
 
     const hasFilters = Boolean(query || governorate);

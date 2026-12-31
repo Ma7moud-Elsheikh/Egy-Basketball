@@ -66,6 +66,22 @@ export function relativeToCairoISO(now: Date, dayOffset: number, time: string): 
     return `${year}-${pad2(month)}-${pad2(day)}T${time}:00${getCairoOffset(year, month, day)}`;
 }
 
+/**
+ * Converts a Cairo wall time ("YYYY-MM-DDTHH:mm", as produced by
+ * <input type="datetime-local">) into an ISO instant with the correct
+ * Cairo offset for that day. Independent of the runtime's own time
+ * zone — the previous toLocaleString round-trip silently stored the
+ * wall time as UTC when the browser itself was in Africa/Cairo,
+ * shifting dashboard-entered matches +2h (+3h in summer).
+ */
+export function cairoWallTimeToISO(value: string): string {
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/.exec(value);
+    if (!match) return "";
+    const [, year, month, day, hour, minute, second = "00"] = match;
+    const offset = getCairoOffset(Number(year), Number(month), Number(day));
+    return `${year}-${month}-${day}T${hour}:${minute}:${second}${offset}`;
+}
+
 /** Returns the Cairo calendar day of an instant as "YYYY-MM-DD". Handy for grouping by day. */
 export function getCairoDateKey(input: Date | string): string {
     const { year, month, day } = getCairoDateParts(typeof input === "string" ? new Date(input) : input);

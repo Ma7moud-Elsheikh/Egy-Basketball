@@ -79,7 +79,7 @@ export const siteConfig = {
 
     // Dates shown on the legal pages. Update the matching one whenever that
     // page changes (privacy rewritten for truthfulness in batch 3).
-    legal: { lastUpdated: "ديسمبر 2026", privacyLastUpdated: "26 ديسمبر 2026" },
+    legal: { lastUpdated: "ديسمبر 2026", privacyLastUpdated: "30 ديسمبر 2026" },
 
     seo: {
         // Master switch for search engines. It is OFF unless NEXT_PUBLIC_ALLOW_INDEXING is "true".

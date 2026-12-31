@@ -10,14 +10,18 @@
 // and the site does not change just because the source switched.
 //
 // Rules that keep a dashboard-edited database safe to publish:
-//   - soft-deleted rows (deletedAt set) never reach the public site;
+//   - soft-deleted rows never reach this module: fetchDbRows filters
+//     `deletedAt is null` in SQL (and never selects the audit columns),
+//     so a deleted row is neither transferred nor published;
 //   - a row whose required parent is missing/deleted is dropped with
 //     its dependents (a match of a deleted team, a group of a deleted
 //     stage, ...), and an optional reference to a missing/deleted row
 //     is nulled instead of breaking the view builders;
-//   - PRIVACY: only roster entries with isPublic leave this module,
-//     and a person is included only when a public roster entry or a
-//     coach assignment references them. Non-public players (many are
+//   - PRIVACY: fetchDbRows already filters roster entries to isPublic
+//     in SQL and only fetches persons referenced by a public roster
+//     entry or a coach assignment; this module re-checks both, so only
+//     public roster entries leave it and a person is included only
+//     when one of those references them. Non-public players (many are
 //     minors) are not in the Dataset at all, so nothing downstream can
 //     leak them. Registration tables are never read here.
 //
@@ -50,24 +54,40 @@ import {
     type PublishedStandingsTable,
 } from "./adapter";
 
-/** Every table the public site reads, as Drizzle select rows. */
+/**
+ * A public row: the table's select shape minus the audit columns
+ * (createdAt/updatedAt/deletedAt) and any extra column the public
+ * site never reads. fetchDbRows selects exactly these columns, so
+ * audit timestamps — three values on every one of ~16k rows — are
+ * never transferred from Neon. `deletedAt` filtering happens in SQL.
+ */
+type PublicRow<T, Extra extends keyof T = never> = Omit<
+    T,
+    "createdAt" | "updatedAt" | "deletedAt" | Extra
+>;
+
+/** Every table the public site reads, as narrow Drizzle select rows. */
 export type DbRows = {
-    governorates: (typeof governorates.$inferSelect)[];
+    governorates: PublicRow<typeof governorates.$inferSelect>[];
+    // age_groups has no audit columns.
     ageGroups: (typeof ageGroups.$inferSelect)[];
-    clubs: (typeof clubs.$inferSelect)[];
-    teams: (typeof teams.$inferSelect)[];
-    venues: (typeof venues.$inferSelect)[];
-    competitions: (typeof competitions.$inferSelect)[];
-    seasons: (typeof seasons.$inferSelect)[];
-    stages: (typeof stages.$inferSelect)[];
-    groups: (typeof groups.$inferSelect)[];
-    participations: (typeof participations.$inferSelect)[];
-    matches: (typeof matches.$inferSelect)[];
-    persons: (typeof persons.$inferSelect)[];
-    rosterEntries: (typeof rosterEntries.$inferSelect)[];
-    coachAssignments: (typeof coachAssignments.$inferSelect)[];
-    newsCategories: (typeof newsCategories.$inferSelect)[];
-    newsArticles: (typeof newsArticles.$inferSelect)[];
+    // clubs.sourcePath is import provenance; the adapter drops it and
+    // nothing public renders it, so it is not selected.
+    clubs: PublicRow<typeof clubs.$inferSelect, "sourcePath">[];
+    teams: PublicRow<typeof teams.$inferSelect>[];
+    venues: PublicRow<typeof venues.$inferSelect>[];
+    competitions: PublicRow<typeof competitions.$inferSelect>[];
+    seasons: PublicRow<typeof seasons.$inferSelect>[];
+    stages: PublicRow<typeof stages.$inferSelect>[];
+    groups: PublicRow<typeof groups.$inferSelect>[];
+    participations: PublicRow<typeof participations.$inferSelect>[];
+    matches: PublicRow<typeof matches.$inferSelect>[];
+    persons: PublicRow<typeof persons.$inferSelect>[];
+    // guardianApproved is dashboard bookkeeping, never read publicly.
+    rosterEntries: PublicRow<typeof rosterEntries.$inferSelect, "guardianApproved">[];
+    coachAssignments: PublicRow<typeof coachAssignments.$inferSelect>[];
+    newsCategories: PublicRow<typeof newsCategories.$inferSelect>[];
+    newsArticles: PublicRow<typeof newsArticles.$inferSelect>[];
 };
 
 /**
@@ -85,9 +105,6 @@ function toSnapshotISO(instant: Date): string {
     return `${shifted.toISOString().slice(0, 19)}+02:00`;
 }
 
-const alive = <T extends { deletedAt: Date | null }>(rows: readonly T[]): T[] =>
-    rows.filter((row) => row.deletedAt === null);
-
 const idsOf = <T extends { id: string }>(rows: readonly T[]): Set<string> =>
     new Set(rows.map((row) => row.id));
 
@@ -104,11 +121,11 @@ const keepRef = (id: string | null, targets: ReadonlySet<string>): string | null
  * players and coaches may legitimately be empty.
  */
 export function datasetFromDbRows(rows: DbRows): Dataset {
-    const governorateRows = alive(rows.governorates);
-    const clubRows = alive(rows.clubs);
-    const teamRows = alive(rows.teams);
-    const competitionRows = alive(rows.competitions);
-    const matchRows = alive(rows.matches);
+    const governorateRows = rows.governorates;
+    const clubRows = rows.clubs;
+    const teamRows = rows.teams;
+    const competitionRows = rows.competitions;
+    const matchRows = rows.matches;
 
     const core: ReadonlyArray<readonly [string, number]> = [
         ["governorates", governorateRows.length],
@@ -127,19 +144,19 @@ export function datasetFromDbRows(rows: DbRows): Dataset {
     const teamIds = idsOf(teamRows);
     const competitionIds = idsOf(competitionRows);
 
-    const venueRows = alive(rows.venues).filter((row) => governorateIds.has(row.governorateId));
+    const venueRows = rows.venues.filter((row) => governorateIds.has(row.governorateId));
     const venueIds = idsOf(venueRows);
 
-    const seasonRows = alive(rows.seasons).filter((row) => competitionIds.has(row.competitionId));
+    const seasonRows = rows.seasons.filter((row) => competitionIds.has(row.competitionId));
     const seasonIds = idsOf(seasonRows);
 
-    const stageRows = alive(rows.stages).filter((row) => seasonIds.has(row.seasonId));
+    const stageRows = rows.stages.filter((row) => seasonIds.has(row.seasonId));
     const stageIds = idsOf(stageRows);
 
-    const groupRows = alive(rows.groups).filter((row) => stageIds.has(row.stageId));
+    const groupRows = rows.groups.filter((row) => stageIds.has(row.stageId));
     const groupIds = idsOf(groupRows);
 
-    const participationRows = alive(rows.participations).filter(
+    const participationRows = rows.participations.filter(
         (row) => groupIds.has(row.groupId) && teamIds.has(row.teamId),
     );
 
@@ -148,9 +165,14 @@ export function datasetFromDbRows(rows: DbRows): Dataset {
             groupIds.has(row.groupId) && teamIds.has(row.homeTeamId) && teamIds.has(row.awayTeamId),
     );
 
-    const newsCategoryRows = alive(rows.newsCategories);
+    const newsCategoryRows = rows.newsCategories;
     const newsCategoryIds = idsOf(newsCategoryRows);
-    const newsRows = alive(rows.newsArticles).filter((row) => newsCategoryIds.has(row.categoryId));
+    // A soft-deleted/missing category must never make live news vanish
+    // (2026-12-30: /news showed 0 while 191 articles existed). Such
+    // articles keep showing under a plain fallback category.
+    const newsRows = rows.newsArticles;
+    const needsFallbackCategory = newsRows.some((row) => !newsCategoryIds.has(row.categoryId));
+    const FALLBACK_CATEGORY_ID = "news-category-fallback";
 
     const ageGroupByCode = new Map(rows.ageGroups.map((row) => [row.code, row]));
 
@@ -236,7 +258,6 @@ export function datasetFromDbRows(rows: DbRows): Dataset {
             city: row.city,
             description: row.description,
             logoUrl: row.logoUrl,
-            sourcePath: row.sourcePath ?? undefined,
         })),
         teams: teamRows.map((row) => ({
             id: row.id,
@@ -276,20 +297,31 @@ export function datasetFromDbRows(rows: DbRows): Dataset {
             forfeitedByTeamId: keepRef(row.forfeitedByTeamId, teamIds),
             sourceName: row.sourceName,
             sourceUrl: row.sourceUrl,
-            updatedAt: row.updatedAt.toISOString(),
+            // The audit updatedAt is no longer selected (transfer).
+            // Match.updatedAt is required by the domain type but is
+            // not rendered or sorted on anywhere public, so startsAt
+            // stands in as a deterministic placeholder. If a public
+            // "last updated" display is ever added, select the real
+            // column again instead of trusting this value.
+            updatedAt: toSnapshotISO(row.startsAt),
         })),
-        newsCategories: newsCategoryRows.map((row) => ({
-            id: row.id,
-            slug: row.slug,
-            name: row.name,
-        })),
+        newsCategories: [
+            ...newsCategoryRows.map((row) => ({
+                id: row.id,
+                slug: row.slug,
+                name: row.name,
+            })),
+            ...(needsFallbackCategory
+                ? [{ id: FALLBACK_CATEGORY_ID, slug: "general", name: "أخبار عامة" }]
+                : []),
+        ],
         news: newsRows.map((row) => ({
             id: row.id,
             slug: row.slug,
             title: row.title,
             excerpt: row.excerpt,
             body: row.body,
-            categoryId: row.categoryId,
+            categoryId: newsCategoryIds.has(row.categoryId) ? row.categoryId : FALLBACK_CATEGORY_ID,
             competitionId: keepRef(row.competitionId, competitionIds),
             clubId: keepRef(row.clubId, clubIds),
             teamId: keepRef(row.teamId, teamIds),
@@ -339,26 +371,30 @@ export function datasetFromDbRows(rows: DbRows): Dataset {
 
     // The adapter replaces news images with the local image package
     // because the seeded imageUrl hot-links the client's old site. A
-    // site-local path written later (dashboard upload) is honoured;
-    // external URLs still never are.
+    // site-local path, a dashboard data URL, or our own cloud-storage
+    // URL written later is honoured; other external URLs never are.
     const newsRowById = new Map(newsRows.map((row) => [row.id, row]));
     dataset.news = dataset.news.map((article) => {
         const imageUrl = newsRowById.get(article.id)?.imageUrl;
-        return imageUrl?.startsWith("/") ? { ...article, imageUrl } : article;
+        const honoured =
+            imageUrl?.startsWith("/") ||
+            imageUrl?.startsWith("data:image/") ||
+            /^https:\/\/[^/]+\.public\.blob\.vercel-storage\.com\//.test(imageUrl ?? "");
+        return honoured && imageUrl ? { ...article, imageUrl } : article;
     });
 
     // Players and coaches exist only in the database (the imported
     // snapshot has none). Privacy gate, see the header comment.
-    const personRows = alive(rows.persons);
+    const personRows = rows.persons;
     const personIds = idsOf(personRows);
-    const roster = alive(rows.rosterEntries).filter(
+    const roster = rows.rosterEntries.filter(
         (row) =>
             row.isPublic &&
             personIds.has(row.personId) &&
             teamIds.has(row.teamId) &&
             seasonIds.has(row.seasonId),
     );
-    const coachRows = alive(rows.coachAssignments).filter(
+    const coachRows = rows.coachAssignments.filter(
         (row) =>
             personIds.has(row.personId) && teamIds.has(row.teamId) && seasonIds.has(row.seasonId),
     );

@@ -16,11 +16,14 @@ import venuesJson from "@/data/imported/venues.json";
 import { adaptImportedData, type ImportedRaw, type PublishedStandingsTable } from "./adapter";
 import { datasetFromDbRows, type DbRows } from "./db-rows";
 
-// Parity: rows built exactly the way scripts/db-seed.ts seeded them
-// from the imported JSON must transform back into the same Dataset
-// the local snapshot produces today — switching the public site to
-// the database must not change what visitors see. (Match updatedAt
-// is the one exception: the seed stamps it with the seed time.)
+// Parity: rows built the way fetchDbRows returns them for the
+// database scripts/db-seed.ts seeded from the imported JSON (narrow
+// columns, no audit timestamps, soft-deleted rows already filtered
+// in SQL) must transform back into the same Dataset the local
+// snapshot produces today — switching the public site to the
+// database must not change what visitors see. (Match updatedAt is
+// the one exception: it is no longer selected, so db-rows stands
+// startsAt in for it.)
 
 // The data layer reads the clock through "@/lib/time", which needs the
 // Next.js runtime (same stub as data.test.ts).
@@ -33,12 +36,6 @@ type Row = Record<string, unknown>;
 const rows = (data: unknown): Row[] => data as Row[];
 const str = (v: unknown): string | null => (typeof v === "string" && v !== "" ? v : null);
 const num = (v: unknown): number | null => (typeof v === "number" ? v : null);
-const audit = {
-    createdAt: new Date("2026-12-28T00:00:00Z"),
-    updatedAt: new Date("2026-12-28T00:00:00Z"),
-    deletedAt: null,
-};
-const withAudit = <T extends object>(items: T[]) => items.map((item) => ({ ...item, ...audit }));
 
 function seededRows(): DbRows {
     const competitions = rows(competitionsJson);
@@ -51,149 +48,130 @@ function seededRows(): DbRows {
         ).values(),
     ];
     return {
-        governorates: withAudit(rows(governoratesJson)) as DbRows["governorates"],
+        governorates: rows(governoratesJson) as unknown as DbRows["governorates"],
         ageGroups,
-        clubs: withAudit(
-            rows(clubsJson).map((c) => ({
-                id: c.id,
-                slug: c.slug,
-                name: c.name,
-                nameIsRecorded: String(c.name ?? "").trim() !== "",
-                regionLabel: null,
-                declaredTeamCount: null,
-                nameEn: str(c.nameEn),
-                governorateId: str(c.governorateId),
-                city: str(c.city),
-                description: str(c.description),
-                logoUrl: str(c.logoUrl),
-                sourcePath: str(c.sourcePath),
-            })),
-        ) as DbRows["clubs"],
-        teams: withAudit(
-            rows(teamsJson).map((t) => ({
-                id: t.id,
-                slug: t.slug,
-                name: t.name,
-                nameEn: str(t.nameEn),
-                shortName: str(t.shortName),
-                clubId: str(t.clubId),
-                country: str(t.country),
-                squadLabel: str(t.squadLabel),
-                logoUrl: str(t.logoUrl),
-            })),
-        ) as DbRows["teams"],
-        venues: withAudit(
-            rows(venuesJson).map((v) => ({
-                id: v.id,
-                slug: v.slug,
-                name: v.name,
-                address: str(v.address),
-                area: str(v.area),
-                governorateId: v.governorateId,
-                latitude: num(v.latitude),
-                longitude: num(v.longitude),
-                mapUrl: str(v.mapUrl),
-                imageUrl: null,
-                description: str(v.description),
-                capacity: null,
-                courtType: null,
-                surface: null,
-                facilities: null,
-                openingHours: null,
-            })),
-        ) as DbRows["venues"],
-        competitions: withAudit(
-            competitions.map((c) => ({
-                id: c.id,
-                slug: c.slug,
-                name: c.name,
-                nameEn: str(c.nameEn),
-                gender: c.gender,
-                scope: c.scope,
-                ageGroupCode: (c.ageGroup as { code: string } | null)?.code ?? null,
-                governorateId: str(c.governorateId),
-                logoUrl: str(c.logoUrl),
-                description: str(c.description),
-            })),
-        ) as DbRows["competitions"],
-        seasons: withAudit(
-            rows(seasonsJson).map((s) => ({
-                id: s.id,
-                competitionId: s.competitionId,
-                label: s.label,
-                startDate: str(s.startDate)?.slice(0, 10) ?? null,
-                endDate: str(s.endDate)?.slice(0, 10) ?? null,
-                isCurrent: s.isCurrent === true,
-            })),
-        ) as DbRows["seasons"],
-        stages: withAudit(
-            rows(stagesJson).map((s) => ({
-                id: s.id,
-                seasonId: s.seasonId,
-                name: s.name,
-                type: s.type,
-                order: s.order,
-                scoringRules: s.scoringRules,
-                tieBreakers: s.tieBreakers,
-                linkedStageId: str(s.linkedStageId),
-            })),
-        ) as DbRows["stages"],
-        groups: withAudit(
-            rows(groupsJson).map((g) => ({
-                id: g.id,
-                stageId: g.stageId,
-                name: g.name,
-                order: g.order,
-                zones: g.zones ?? [],
-                isProvisional: g.isProvisional === true,
-                notes: g.notes ?? [],
-            })),
-        ) as DbRows["groups"],
-        participations: withAudit(rows(participationsJson)) as DbRows["participations"],
-        matches: withAudit(
-            rows(matchesJson).map((m) => ({
-                id: m.id,
-                groupId: m.groupId,
-                round: num(m.round),
-                homeTeamId: m.homeTeamId,
-                awayTeamId: m.awayTeamId,
-                venueId: str(m.venueId),
-                venueName: str(m.venueName),
-                startsAt: new Date(m.startsAt as string),
-                startsAtIsDateOnly: false,
-                status: m.status,
-                statusNote: str(m.statusNote),
-                homeScore: num(m.homeScore),
-                awayScore: num(m.awayScore),
-                quarterScores: m.quarterScores ?? null,
-                period: num(m.period),
-                postponedTo: str(m.postponedTo) ? new Date(m.postponedTo as string) : null,
-                forfeitedByTeamId: str(m.forfeitedByTeamId),
-                sourceName: str(m.sourceName),
-                sourceUrl: str(m.sourceUrl),
-            })),
-        ) as DbRows["matches"],
+        clubs: rows(clubsJson).map((c) => ({
+            id: c.id,
+            slug: c.slug,
+            name: c.name,
+            nameIsRecorded: String(c.name ?? "").trim() !== "",
+            regionLabel: null,
+            declaredTeamCount: null,
+            nameEn: str(c.nameEn),
+            governorateId: str(c.governorateId),
+            city: str(c.city),
+            description: str(c.description),
+            logoUrl: str(c.logoUrl),
+        })) as unknown as DbRows["clubs"],
+        teams: rows(teamsJson).map((t) => ({
+            id: t.id,
+            slug: t.slug,
+            name: t.name,
+            nameEn: str(t.nameEn),
+            shortName: str(t.shortName),
+            clubId: str(t.clubId),
+            country: str(t.country),
+            squadLabel: str(t.squadLabel),
+            logoUrl: str(t.logoUrl),
+        })) as unknown as DbRows["teams"],
+        venues: rows(venuesJson).map((v) => ({
+            id: v.id,
+            slug: v.slug,
+            name: v.name,
+            address: str(v.address),
+            area: str(v.area),
+            governorateId: v.governorateId,
+            latitude: num(v.latitude),
+            longitude: num(v.longitude),
+            mapUrl: str(v.mapUrl),
+            imageUrl: null,
+            description: str(v.description),
+            capacity: null,
+            courtType: null,
+            surface: null,
+            facilities: null,
+            openingHours: null,
+        })) as unknown as DbRows["venues"],
+        competitions: competitions.map((c) => ({
+            id: c.id,
+            slug: c.slug,
+            name: c.name,
+            nameEn: str(c.nameEn),
+            gender: c.gender,
+            scope: c.scope,
+            ageGroupCode: (c.ageGroup as { code: string } | null)?.code ?? null,
+            governorateId: str(c.governorateId),
+            logoUrl: str(c.logoUrl),
+            description: str(c.description),
+        })) as unknown as DbRows["competitions"],
+        seasons: rows(seasonsJson).map((s) => ({
+            id: s.id,
+            competitionId: s.competitionId,
+            label: s.label,
+            startDate: str(s.startDate)?.slice(0, 10) ?? null,
+            endDate: str(s.endDate)?.slice(0, 10) ?? null,
+            isCurrent: s.isCurrent === true,
+        })) as unknown as DbRows["seasons"],
+        stages: rows(stagesJson).map((s) => ({
+            id: s.id,
+            seasonId: s.seasonId,
+            name: s.name,
+            type: s.type,
+            order: s.order,
+            scoringRules: s.scoringRules,
+            tieBreakers: s.tieBreakers,
+            linkedStageId: str(s.linkedStageId),
+        })) as unknown as DbRows["stages"],
+        groups: rows(groupsJson).map((g) => ({
+            id: g.id,
+            stageId: g.stageId,
+            name: g.name,
+            order: g.order,
+            zones: g.zones ?? [],
+            isProvisional: g.isProvisional === true,
+            notes: g.notes ?? [],
+        })) as unknown as DbRows["groups"],
+        participations: rows(participationsJson) as unknown as DbRows["participations"],
+        matches: rows(matchesJson).map((m) => ({
+            id: m.id,
+            groupId: m.groupId,
+            round: num(m.round),
+            homeTeamId: m.homeTeamId,
+            awayTeamId: m.awayTeamId,
+            venueId: str(m.venueId),
+            venueName: str(m.venueName),
+            startsAt: new Date(m.startsAt as string),
+            startsAtIsDateOnly: false,
+            status: m.status,
+            statusNote: str(m.statusNote),
+            homeScore: num(m.homeScore),
+            awayScore: num(m.awayScore),
+            quarterScores: m.quarterScores ?? null,
+            period: num(m.period),
+            postponedTo: str(m.postponedTo) ? new Date(m.postponedTo as string) : null,
+            forfeitedByTeamId: str(m.forfeitedByTeamId),
+            sourceName: str(m.sourceName),
+            sourceUrl: str(m.sourceUrl),
+        })) as unknown as DbRows["matches"],
         persons: [],
         rosterEntries: [],
         coachAssignments: [],
-        newsCategories: withAudit(rows(newsCategoriesJson)) as DbRows["newsCategories"],
-        newsArticles: withAudit(
-            rows(newsJson).map((n) => ({
-                id: n.id,
-                slug: n.slug,
-                title: n.title,
-                excerpt: n.excerpt,
-                body: str(n.body),
-                categoryId: n.categoryId,
-                competitionId: str(n.competitionId),
-                clubId: str(n.clubId),
-                teamId: str(n.teamId),
-                imageUrl: str(n.imageUrl),
-                publishedAt: new Date(n.publishedAt as string),
-                sourceName: str(n.sourceName),
-                sourceUrl: str(n.sourceUrl),
-            })),
-        ) as DbRows["newsArticles"],
+        newsCategories: rows(newsCategoriesJson) as unknown as DbRows["newsCategories"],
+        newsArticles: rows(newsJson).map((n) => ({
+            id: n.id,
+            slug: n.slug,
+            title: n.title,
+            excerpt: n.excerpt,
+            body: str(n.body),
+            categoryId: n.categoryId,
+            competitionId: str(n.competitionId),
+            clubId: str(n.clubId),
+            teamId: str(n.teamId),
+            imageUrl: str(n.imageUrl),
+            publishedAt: new Date(n.publishedAt as string),
+            sourceName: str(n.sourceName),
+            sourceUrl: str(n.sourceUrl),
+        })) as unknown as DbRows["newsArticles"],
     };
 }
 

@@ -85,6 +85,14 @@ describe("club display de-duplication", () => {
         expect(dedupeClubs(records)).toHaveLength(1);
     });
 
+    it("keeps same-named clubs in different known regions as separate cards", () => {
+        const records = [
+            club({ id: "a", name: "السلام", regionLabel: "القاهرة" }),
+            club({ id: "b", name: "السلام", regionLabel: "الإسكندرية" }),
+        ];
+        expect(dedupeClubs(records)).toHaveLength(2);
+    });
+
     it("treats a leading نادي/النادي and punctuation as the same club", () => {
         const records = [
             club({ id: "a", name: "نادي الصيد" }),

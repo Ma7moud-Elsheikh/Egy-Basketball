@@ -7,7 +7,7 @@ type MatchListPanelProps = {
     matches: readonly MatchView[];
     emptyTitle: string;
     /** Link of the "view all matches" button, usually a filtered /matches URL. */
-    viewAllHref: string;
+    viewAllHref?: string;
 };
 
 // A short list of match cards with a "view all" button, or an empty state.
@@ -22,11 +22,13 @@ export function MatchListPanel({ matches, emptyTitle, viewAllHref }: MatchListPa
                     <MatchCard key={match.id} match={match} />
                 ))}
             </div>
-            <div className="flex justify-center">
-                <Button href={viewAllHref} variant="secondary">
-                    عرض كل المباريات
-                </Button>
-            </div>
+            {viewAllHref ? (
+                <div className="flex justify-center">
+                    <Button href={viewAllHref} variant="secondary">
+                        عرض كل المباريات
+                    </Button>
+                </div>
+            ) : null}
         </div>
     );
 }

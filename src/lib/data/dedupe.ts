@@ -30,10 +30,16 @@ const part = (value: string | null | undefined): string => normalizeSearchText(v
  * "نادي دسوق" = "دسوق", "نادي المنصورة" = "المنصورة" in the real data).
  * Display only — records are never merged in the data.
  */
-export function clubDisplayKey(club: Pick<ClubView, "name">): string {
+export function clubDisplayKey(
+    club: Pick<ClubView, "name" | "governorate" | "regionLabel">,
+): string {
     const normalized = part(club.name).replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
     const withoutPrefix = normalized.replace(/^(النادي|نادي)\s+/, "");
-    return withoutPrefix || normalized;
+    const name = withoutPrefix || normalized;
+    // Same name in a different known region is a different card; unknown
+    // region stays merged with the named one (display only).
+    const region = part(club.governorate?.name ?? club.regionLabel);
+    return region ? `${name}|${region}` : name;
 }
 
 /**
@@ -80,14 +86,37 @@ export function dedupeByKey<T>(
 }
 
 export function dedupeClubs(clubs: readonly ClubView[]): ClubView[] {
-    return dedupeByKey(
-        clubs,
-        clubDisplayKey,
-        (current, candidate) =>
-            candidate.teams.length > current.teams.length ||
-            (candidate.teams.length === current.teams.length &&
-                (candidate.declaredTeamCount ?? 0) > (current.declaredTeamCount ?? 0)),
-    );
+    const better = (current: ClubView, candidate: ClubView) =>
+        candidate.teams.length > current.teams.length ||
+        (candidate.teams.length === current.teams.length &&
+            (candidate.declaredTeamCount ?? 0) > (current.declaredTeamCount ?? 0));
+    const result: ClubView[] = [];
+    const indexByKey = new Map<string, number>();
+    for (const club of clubs) {
+        const key = clubDisplayKey(club);
+        const name = key.split("|")[0];
+        const hasRegion = key.includes("|");
+        // Unknown-region records merge into a known-region card of the
+        // same name (and vice versa); two different known regions stay
+        // separate cards.
+        let index = indexByKey.get(key);
+        if (index === undefined && !hasRegion) {
+            index = result.findIndex((item) => clubDisplayKey(item).split("|")[0] === name);
+            if (index === -1) index = undefined;
+        }
+        if (index === undefined && hasRegion) {
+            const unknownIndex = indexByKey.get(name);
+            if (unknownIndex !== undefined) index = unknownIndex;
+        }
+        if (index === undefined) {
+            indexByKey.set(key, result.length);
+            result.push(club);
+        } else if (better(result[index], club)) {
+            result[index] = club;
+            indexByKey.set(clubDisplayKey(club), index);
+        }
+    }
+    return result;
 }
 
 export function dedupeTeams(teams: readonly TeamView[]): TeamView[] {

@@ -17,6 +17,10 @@ export type SitemapEntries = {
 
 const unique = (values: readonly string[]): string[] => [...new Set(values)];
 
+/** Test leftovers must never be advertised to crawlers. */
+const TEST_SLUG = /muse-test|test-test|^test2$|اختبار-حذف/i;
+const notTest = (slug: string): boolean => !TEST_SLUG.test(slug);
+
 /**
  * Lists every public page of the selected dataset. Team slugs are already
  * unique after adaptation, and empty collections (players/coaches/venues in
@@ -26,7 +30,7 @@ export async function getSitemapEntries(): Promise<SitemapEntries> {
     const {
         clubs,
         coachAssignments,
-        competitionIdsWithContent,
+        sitemapCompetitionIds,
         competitions,
         loadMatches,
         loadNews,
@@ -37,14 +41,14 @@ export async function getSitemapEntries(): Promise<SitemapEntries> {
     const [matches, news] = await Promise.all([loadMatches(), loadNews()]);
     return {
         competitions: competitions
-            .filter((item) => competitionIdsWithContent.has(item.id))
-            .map((item) => item.slug),
-        clubs: clubs.filter((item) => item.nameIsRecorded).map((item) => item.slug),
-        teams: teams.map((item) => item.slug),
+            .filter((item) => sitemapCompetitionIds.has(item.id))
+            .map((item) => item.slug).filter(notTest),
+        clubs: clubs.filter((item) => item.nameIsRecorded).map((item) => item.slug).filter(notTest),
+        teams: teams.map((item) => item.slug).filter(notTest),
         venues: venues.map((item) => item.slug),
         coaches: unique(coachAssignments.map((item) => item.personId)),
         players: unique(publicRoster.map((entry) => entry.personId)),
         matches: matches.map((item) => item.id),
-        news: news.map((item) => item.slug),
+        news: news.map((item) => item.slug).filter(notTest),
     };
 }

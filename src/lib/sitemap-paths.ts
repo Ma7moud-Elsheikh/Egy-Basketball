@@ -68,6 +68,7 @@ export function staticSitemapPaths(
         ...(availability.hasCoaches ? [routes.coaches] : []),
         ...(availability.hasVenues ? [routes.venues] : []),
         routes.news,
+        routes.stats,
         routes.u14CairoFinalsStats,
         routes.zones,
         routes.opportunities,

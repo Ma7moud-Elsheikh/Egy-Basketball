@@ -7,6 +7,12 @@ import { getCairoDateKey, getNow } from "@/lib/time";
 
 const MAX_SLUGS = 50;
 
+// Built from the hourly-revalidated dataset; a 60s shared cache keeps
+// repeat visits off the function without hiding anything fresher.
+const CACHE_HEADERS = {
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+} as const;
+
 function parseSlugs(value: string | null): string[] {
     if (!value) return [];
     return [...new Set(value.split(",").map((item) => item.trim()).filter(Boolean))].slice(
@@ -41,7 +47,7 @@ export async function GET(request: Request) {
     }
 
     if (teamIds.size === 0) {
-        return Response.json({ upcoming: [], recent: [] });
+        return Response.json({ upcoming: [], recent: [] }, { headers: CACHE_HEADERS });
     }
 
     const today = getCairoDateKey(await getNow());
@@ -57,5 +63,8 @@ export async function GET(request: Request) {
         ),
     ]);
 
-    return Response.json({ upcoming: upcoming.items, recent: recent.items });
+    return Response.json(
+        { upcoming: upcoming.items, recent: recent.items },
+        { headers: CACHE_HEADERS },
+    );
 }

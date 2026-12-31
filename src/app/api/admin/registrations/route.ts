@@ -1,4 +1,7 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
+import { revalidateTag } from "next/cache";
+
+import { OPPORTUNITIES_CACHE_TAG } from "@/lib/server/opportunities";
 
 import { getDb, hasDatabaseUrl } from "@/db";
 import {
@@ -10,10 +13,14 @@ import {
 import { authorizeAdminRequest, isSameOriginRequest } from "@/lib/admin/auth";
 import { canPublishPlay } from "@/lib/admin/registrations";
 import {
+    academyRowColumns,
+    generalRowColumns,
     mapAcademyRow,
     mapGeneralRow,
     mapOpportunityRow,
     mapPlayRow,
+    opportunityRowColumns,
+    playRowColumns,
     parseRegistrationDelete,
     parseRegistrationPatch,
     type RegistrationCollection,
@@ -76,25 +83,25 @@ export async function GET(request: Request) {
         const db = getDb();
         const [academy, opportunities, play, general] = await Promise.all([
             db
-                .select()
+                .select(academyRowColumns)
                 .from(academyRequests)
                 .where(isNull(academyRequests.deletedAt))
                 .orderBy(desc(academyRequests.createdAt))
                 .limit(PAGE_LIMIT),
             db
-                .select()
+                .select(opportunityRowColumns)
                 .from(opportunityPosts)
                 .where(isNull(opportunityPosts.deletedAt))
                 .orderBy(desc(opportunityPosts.createdAt))
                 .limit(PAGE_LIMIT),
             db
-                .select()
+                .select(playRowColumns)
                 .from(playRegistrations)
                 .where(isNull(playRegistrations.deletedAt))
                 .orderBy(desc(playRegistrations.createdAt))
                 .limit(PAGE_LIMIT),
             db
-                .select()
+                .select(generalRowColumns)
                 .from(generalRegistrations)
                 .where(isNull(generalRegistrations.deletedAt))
                 .orderBy(desc(generalRegistrations.createdAt))
@@ -208,6 +215,10 @@ export async function PATCH(request: Request) {
         if (updated.length === 0) {
             return json({ error: "التسجيل غير موجود." }, 404);
         }
+        if (patch.collection === "opportunities") {
+            // Approval must publish immediately, not after the hourly cache.
+            revalidateTag(OPPORTUNITIES_CACHE_TAG, { expire: 0 });
+        }
         return json({ ok: true });
     } catch (error) {
         return databaseError(error);
@@ -254,6 +265,9 @@ export async function DELETE(request: Request) {
             .returning({ id: table.id });
         if (updated.length === 0) {
             return json({ error: "التسجيل غير موجود." }, 404);
+        }
+        if (collection === "opportunities") {
+            revalidateTag(OPPORTUNITIES_CACHE_TAG, { expire: 0 });
         }
         return json({ ok: true });
     } catch (error) {

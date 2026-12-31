@@ -3,18 +3,13 @@
 import { useRef, useState } from "react";
 import { ConfirmDeleteButton, Field, inputClasses } from "./ui";
 
-// Image upload from the admin's device: the file is validated,
-// downscaled in the browser and stored as a data URL in the entity
-// field, persisted on this device.
-// LIMIT (honest, also stated in the UI hint): Postgres does not store
-// image files here — the media_assets table holds only a path/URL
-// reference. Real global uploads need cloud file/object storage
-// (e.g. Vercel Blob, Cloudinary, S3): upload the file there, save the
-// returned URL in the entity field and register it in media_assets.
-// Until that exists, an uploaded image does NOT publish to all
-// visitors; it shows on this device and in the dashboard only. See
-// docs/DATABASE_SETUP.md. Pasting an already-hosted https URL is the
-// only way an image is visible to everyone today.
+// Image upload from the admin's device: the file is validated and
+// downscaled in the browser, then uploaded to cloud file storage on
+// the client's account via /api/admin/upload (Vercel Blob when
+// BLOB_READ_WRITE_TOKEN is configured) and the returned https URL is
+// saved in the entity field, publishing to all visitors. Without the
+// token the endpoint answers 503 and we fall back to a device-local
+// data URL, saying so honestly in the UI.
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_DIMENSION = 1600;
@@ -81,7 +76,25 @@ export function ImageUploadField({
             return;
         }
         try {
-            onChange(await fileToDataUrl(file));
+            const dataUrl = await fileToDataUrl(file);
+            const blob = await (await fetch(dataUrl)).blob();
+            const form = new FormData();
+            form.append("file", new File([blob], file.name, { type: blob.type || file.type }));
+            const response = await fetch("/api/admin/upload", { method: "POST", body: form });
+            const payload: unknown = await response.json().catch(() => null);
+            const url =
+                typeof payload === "object" && payload !== null
+                    ? (payload as { url?: unknown }).url
+                    : null;
+            if (response.ok && typeof url === "string") {
+                onChange(url);
+                return;
+            }
+            // Cloud storage not configured / failed: device-local fallback.
+            onChange(dataUrl);
+            setLocalError(
+                "تخزين الملفات السحابي غير مربوط أو تعذّر الرفع، فالصورة اتحفظت على الجهاز ده بس ومش هتظهر لباقي الزوار لحد ما يتربط.",
+            );
         } catch {
             setLocalError("تعذّرت قراءة الصورة. جرّب صورة أخرى.");
         }
@@ -93,7 +106,7 @@ export function ImageUploadField({
             error={localError ?? error}
             hint={
                 hint ??
-                "ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. تنبيه: الصورة المرفوعة من الجهاز بتتحفظ على الجهاز ده بس ومش بتتنشر لكل الزوار، لأن قاعدة البيانات بتحفظ رابط الصورة فقط ومحتاجين تخزين ملفات سحابي لرفع الصور نفسها. الصورة اللي هتظهر للكل دلوقتي هي اللي ليها رابط https جاهز ومستضاف بره."
+                "ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. الصورة المرفوعة بتترفع لتخزين الملفات السحابي وبتتنشر لكل الزوار، وقاعدة البيانات بتحفظ رابطها فقط. لو التخزين السحابي مش مربوط هتتحفظ على الجهاز ده بس وهيظهر تنبيه بكده."
             }
         >
             <div className="flex flex-col gap-3">

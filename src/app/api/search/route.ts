@@ -13,9 +13,16 @@ export type SearchSuggestion = {
     href: string;
 };
 
+// Suggestions come from the hourly-revalidated dataset, so a shared
+// cache is safe and keeps keystroke traffic off the function (and,
+// indirectly, off Neon revalidations).
+const CACHE_HEADERS = {
+    "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
+} as const;
+
 export async function GET(request: Request) {
     const query = new URL(request.url).searchParams.get("q")?.slice(0, 100) ?? "";
-    if (query.trim().length < 2) return Response.json({ suggestions: [] });
+    if (query.trim().length < 2) return Response.json({ suggestions: [] }, { headers: CACHE_HEADERS });
 
     const results = await searchAll(query, 4);
     const suggestions: SearchSuggestion[] = [
@@ -75,5 +82,5 @@ export async function GET(request: Request) {
         return true;
     });
 
-    return Response.json({ suggestions: unique.slice(0, 10) });
+    return Response.json({ suggestions: unique.slice(0, 10) }, { headers: CACHE_HEADERS });
 }

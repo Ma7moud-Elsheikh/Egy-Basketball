@@ -120,7 +120,7 @@ export function MainNav({
                             // button and the menu: it is part of this element, so
                             // moving the mouse down into the menu never leaves the
                             // hover area (a margin gap closed the menu mid-move).
-                            <div className="absolute start-0 top-full z-50 pt-2">
+                            <div className="absolute inset-s-0 top-full z-50 pt-2">
                             <div
                                 role="menu"
                                 className="min-w-52 rounded-card border border-white/10 bg-navy-900/95 p-2 shadow-xl"

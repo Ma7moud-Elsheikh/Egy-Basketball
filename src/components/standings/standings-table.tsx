@@ -1,10 +1,10 @@
+import Link from "next/link";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { standingZoneLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import type { Group, ID, ScoringRules, StandingView, StandingZoneKind } from "@/types";
-import Link from "next/link";
 
 type StandingsTableProps = {
     rows: readonly StandingView[];
@@ -99,12 +99,12 @@ export function StandingsTable({
         <Card variant="solid" className={`overflow-hidden ${className}`}>
             {group?.isProvisional ? (
                 <p className="border-b border-white/10 bg-white/5 px-3 py-2 text-sm font-medium text-status-postponed">
-                    جدول مؤقت — محسوب من النتائج المسجلة حتى الآن ويتحدث مع كل نتيجة جديدة، وليس
-                    الترتيب النهائي.
+                    جدول مؤقت — محسوب من النتائج المسجلة حتى الآن ويتحدث مع كل
+                    نتيجة جديدة، وليس الترتيب النهائي.
                 </p>
             ) : null}
             <div className="overflow-x-auto">
-                <table className="w-full min-w-76 border-collapse text-start sm:min-w-[24rem]">
+                <table className="w-full min-w-[19rem] border-collapse text-start sm:min-w-[24rem]">
                     <caption className="sr-only">{caption}</caption>
                     <thead className="bg-white/5 text-sm text-ink-muted">
                         <tr>
@@ -175,9 +175,7 @@ export function StandingsTable({
                                         className="flex min-w-0 items-center gap-3 underline-offset-4 hover:underline"
                                     >
                                         <TeamLogo team={row.team} className="size-7 sm:size-8" />
-                                        <span className="line-clamp-2 wrap-break-word font-medium leading-snug">
-                                            {row.team.name}
-                                        </span>
+                                        <span className="line-clamp-2 break-words font-medium leading-snug">{row.team.name}</span>
                                     </Link>
                                 </td>
                                 <td className={numberCell}>{row.played}</td>
@@ -193,22 +191,17 @@ export function StandingsTable({
                                 <td className="hidden px-2 py-3 text-center xl:table-cell">
                                     <FormCell row={row} />
                                 </td>
-                                <td className={`${numberCell} px-3 font-bold`}>
-                                    {row.leaguePoints}
-                                </td>
+                                <td className={`${numberCell} px-3 font-bold`}>{row.leaguePoints}</td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
             </div>
             {(group && (group.zones.length > 0 || group.notes.length > 0)) ||
-            (hasForfeits && scoringRules) ? (
+            scoringRules ? (
                 <div className="flex flex-col gap-1 border-t border-white/10 px-3 py-2 text-sm text-ink-muted">
                     {group?.zones.map((zone) => (
-                        <p
-                            key={`${zone.kind}-${zone.fromRank}`}
-                            className="flex items-center gap-2"
-                        >
+                        <p key={`${zone.kind}-${zone.fromRank}`} className="flex items-center gap-2">
                             <span
                                 aria-hidden="true"
                                 className={`size-2 rounded-full ${zoneDotClasses[zone.kind]}`}
@@ -220,11 +213,15 @@ export function StandingsTable({
                     {group?.notes.map((note) => (
                         <p key={note}>{note}</p>
                     ))}
-                    {hasForfeits && scoringRules ? (
+                    {scoringRules ? (
                         <p>
-                            النقاط: الفوز بـ{scoringRules.winPoints}، والخسارة العادية بـ
-                            {scoringRules.lossPoints}، أما الانسحاب فبـ
-                            {scoringRules.forfeitPoints} للفريق المنسحب.
+                            الترتيب بالنقاط: الفوز بـ{scoringRules.winPoints} والخسارة بـ
+                            {scoringRules.lossPoints}
+                            {hasForfeits
+                                ? `، أما الانسحاب فبـ${scoringRules.forfeitPoints} للفريق المنسحب`
+                                : ""}
+                            . عشان كده فريق لعب مباريات أكتر ممكن يسبق فريق كسبان مباراة
+                            واحدة.
                         </p>
                     ) : null}
                 </div>

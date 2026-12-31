@@ -37,6 +37,8 @@ export const routes = {
 
     search: "/search",
 
+    stats: "/stats",
+    statsPage: (slug: string) => `/stats/${segment(slug)}`,
     u14CairoFinalsStats: "/stats/u14-cairo-finals",
 
     opportunities: "/opportunities",

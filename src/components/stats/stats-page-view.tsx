@@ -1,35 +1,18 @@
-"use client";
-
-import { Fragment, useSyncExternalStore } from "react";
+import { Fragment } from "react";
 import { artworkForSeed } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
 import {
     efficiencyPerGame,
     rankedPlayers,
-    readStatsPages,
-    seedStatsPages,
     shootingPct,
     type StatsPage,
 } from "@/lib/stats-pages";
 
 const columns = ["#", "اللاعب", "قميص", "لعب", "دقايق", "نقاط", "ريباوند", "أسيست", "ستيل", "بلوك", "تسجيل", "تصويب ٪", "كفاءة/ماتش", "EF", "الترتيب"] as const;
 
-let cache: StatsPage[] | null = null;
-function snapshot(): StatsPage[] {
-    cache ??= readStatsPages();
-    return cache;
-}
-
-// Public statistics page. Dashboard edits on this device show here
-// (demo storage until the backend); otherwise the published seed.
-export function StatsPageView({ slug }: { slug: string }) {
-    const pages = useSyncExternalStore(
-        () => () => {},
-        snapshot,
-        seedStatsPages,
-    );
-    const page = pages.find((p) => p.slug === slug) ?? pages[0];
-    if (!page) return null;
+// Public statistics page, rendered on the server from the database
+// (published seed fallback when the database is unavailable).
+export function StatsPageView({ page }: { page: StatsPage }) {
     const total = page.teams.reduce((s, t) => s + t.players.length, 0);
 
     return (

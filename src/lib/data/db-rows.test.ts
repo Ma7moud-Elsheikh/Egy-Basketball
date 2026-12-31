@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { datasetFromDbRows, type DbRows } from "./db-rows";
-import { loadPublicDataset } from "./db-source";
+import {
+    createInFlightDeduper,
+    loadPublicDataset,
+    PUBLIC_DATASET_CACHE_LIFE,
+    PUBLIC_DATASET_RETRY_CACHE_LIFE,
+} from "./db-source";
 import { buildStore } from "./store";
 
 // The data layer reads the clock through "@/lib/time", which needs the
@@ -11,16 +16,10 @@ vi.mock("@/lib/time", async () => {
     return { ...actual, getNow: async () => new Date("2026-11-02T10:00:00Z") };
 });
 
-const audit = {
-    createdAt: new Date("2026-12-28T00:00:00Z"),
-    updatedAt: new Date("2026-12-28T00:00:00Z"),
-    deletedAt: null,
-};
-
 /** A minimal but complete seeded database, one row per table. */
 function minimalRows(): DbRows {
     return {
-        governorates: [{ id: "gov-1", slug: "cairo", name: "القاهرة", ...audit }],
+        governorates: [{ id: "gov-1", slug: "cairo", name: "القاهرة" }],
         ageGroups: [{ code: "u16", label: "تحت 16 سنة" }],
         clubs: [
             {
@@ -36,8 +35,6 @@ function minimalRows(): DbRows {
                 city: null,
                 description: null,
                 logoUrl: null,
-                sourcePath: "/p/club-1.html",
-                ...audit,
             },
         ],
         teams: [
@@ -51,7 +48,6 @@ function minimalRows(): DbRows {
                 country: null,
                 squadLabel: null,
                 logoUrl: null,
-                ...audit,
             },
             {
                 id: "team-2",
@@ -63,7 +59,6 @@ function minimalRows(): DbRows {
                 country: null,
                 squadLabel: null,
                 logoUrl: null,
-                ...audit,
             },
         ],
         venues: [
@@ -84,7 +79,6 @@ function minimalRows(): DbRows {
                 surface: null,
                 facilities: null,
                 openingHours: null,
-                ...audit,
             },
         ],
         competitions: [
@@ -99,7 +93,6 @@ function minimalRows(): DbRows {
                 governorateId: null,
                 logoUrl: null,
                 description: null,
-                ...audit,
             },
         ],
         seasons: [
@@ -110,7 +103,6 @@ function minimalRows(): DbRows {
                 startDate: null,
                 endDate: null,
                 isCurrent: true,
-                ...audit,
             },
         ],
         stages: [
@@ -129,7 +121,6 @@ function minimalRows(): DbRows {
                 },
                 tieBreakers: ["league_points", "name"],
                 linkedStageId: null,
-                ...audit,
             },
         ],
         groups: [
@@ -141,12 +132,11 @@ function minimalRows(): DbRows {
                 zones: [],
                 isProvisional: false,
                 notes: [],
-                ...audit,
             },
         ],
         participations: [
-            { id: "part-1", groupId: "group-1", teamId: "team-1", ...audit },
-            { id: "part-2", groupId: "group-1", teamId: "team-2", ...audit },
+            { id: "part-1", groupId: "group-1", teamId: "team-1" },
+            { id: "part-2", groupId: "group-1", teamId: "team-2" },
         ],
         matches: [
             {
@@ -170,13 +160,12 @@ function minimalRows(): DbRows {
                 forfeitedByTeamId: null,
                 sourceName: null,
                 sourceUrl: null,
-                ...audit,
             },
         ],
         persons: [
-            { id: "person-public", displayName: "لاعب ظاهر", ...audit },
-            { id: "person-hidden", displayName: "لاعب قاصر مخفي", ...audit },
-            { id: "person-coach", displayName: "مدرب ظاهر", ...audit },
+            { id: "person-public", displayName: "لاعب ظاهر" },
+            { id: "person-hidden", displayName: "لاعب قاصر مخفي" },
+            { id: "person-coach", displayName: "مدرب ظاهر" },
         ],
         rosterEntries: [
             {
@@ -187,8 +176,6 @@ function minimalRows(): DbRows {
                 jerseyNumber: 7,
                 position: "center",
                 isPublic: true,
-                guardianApproved: true,
-                ...audit,
             },
             {
                 id: "roster-2",
@@ -198,8 +185,6 @@ function minimalRows(): DbRows {
                 jerseyNumber: 9,
                 position: null,
                 isPublic: false,
-                guardianApproved: false,
-                ...audit,
             },
         ],
         coachAssignments: [
@@ -209,10 +194,9 @@ function minimalRows(): DbRows {
                 teamId: "team-1",
                 personId: "person-coach",
                 role: "head",
-                ...audit,
             },
         ],
-        newsCategories: [{ id: "cat-1", slug: "general", name: "عام", ...audit }],
+        newsCategories: [{ id: "cat-1", slug: "general", name: "عام" }],
         newsArticles: [
             {
                 id: "news-1",
@@ -228,7 +212,6 @@ function minimalRows(): DbRows {
                 publishedAt: new Date("2026-12-17T07:00:00Z"),
                 sourceName: null,
                 sourceUrl: null,
-                ...audit,
             },
         ],
     };
@@ -262,6 +245,9 @@ describe("datasetFromDbRows", () => {
         const dataset = datasetFromDbRows(minimalRows());
         expect(dataset.matches[0].startsAt).toBe("2026-11-30T00:00:00+02:00");
         expect(dataset.matches[0].startsAtIsDateOnly).toBe(true);
+        // Audit updatedAt is not selected; startsAt stands in (the
+        // field is not rendered publicly — see db-rows.ts).
+        expect(dataset.matches[0].updatedAt).toBe(dataset.matches[0].startsAt);
         expect(dataset.news[0].publishedAt).toBe("2026-12-17T09:00:00+02:00");
     });
 
@@ -323,10 +309,14 @@ describe("datasetFromDbRows", () => {
         });
     });
 
-    it("drops soft-deleted rows and rows whose required parent is gone", () => {
+    // Soft-deleted rows are filtered in SQL (deletedAt is null in
+    // fetchDbRows) and never reach this module, so these tests
+    // simulate a deleted row by omitting it, exactly as the query
+    // would. Dependents of a missing parent must still drop here.
+    it("drops rows whose required parent is gone (deleted in SQL)", () => {
         const rows = minimalRows();
-        rows.teams[1] = { ...rows.teams[1], deletedAt: new Date() };
-        rows.newsArticles[0] = { ...rows.newsArticles[0], deletedAt: new Date() };
+        rows.teams = rows.teams.filter((team) => team.id !== "team-2");
+        rows.newsArticles = [];
         const dataset = datasetFromDbRows(rows);
         expect(dataset.teams.map((team) => team.id)).toEqual(["team-1"]);
         // The match and participation of the deleted team go with it.
@@ -338,9 +328,8 @@ describe("datasetFromDbRows", () => {
     it("nulls optional references to deleted rows instead of breaking views", () => {
         const rows = minimalRows();
         // A second, living club keeps the core tables non-empty.
-        rows.clubs.push({ ...rows.clubs[0], id: "club-2", slug: "club-2", name: "الأهلي" });
-        rows.clubs[0] = { ...rows.clubs[0], deletedAt: new Date() };
-        rows.venues[0] = { ...rows.venues[0], deletedAt: new Date() };
+        rows.clubs = [{ ...rows.clubs[0], id: "club-2", slug: "club-2", name: "الأهلي" }];
+        rows.venues = [];
         const dataset = datasetFromDbRows(rows);
         expect(dataset.clubs.map((club) => club.id)).toEqual(["club-2"]);
         expect(dataset.teams.every((team) => team.clubId === null)).toBe(true);
@@ -428,5 +417,57 @@ describe("loadPublicDataset fallback", () => {
         });
         expect(result).toEqual({ origin: "local", reason: "unavailable" });
         warn.mockRestore();
+    });
+});
+
+describe("public dataset cache lifetimes (Neon transfer guard)", () => {
+    it("revalidates a successful load daily; dashboard edits use the tag", () => {
+        expect(PUBLIC_DATASET_CACHE_LIFE.revalidate).toBe(86_400);
+        expect(PUBLIC_DATASET_CACHE_LIFE.expire).toBeGreaterThan(
+            PUBLIC_DATASET_CACHE_LIFE.revalidate,
+        );
+        // stale stays at 300 so the entry remains in the App Shell.
+        expect(PUBLIC_DATASET_CACHE_LIFE.stale).toBe(300);
+    });
+
+    it("retries a failed load after at least 15 minutes, never 30 seconds", () => {
+        expect(PUBLIC_DATASET_RETRY_CACHE_LIFE.revalidate).toBeGreaterThanOrEqual(900);
+        expect(PUBLIC_DATASET_RETRY_CACHE_LIFE.expire).toBeGreaterThan(
+            PUBLIC_DATASET_RETRY_CACHE_LIFE.revalidate,
+        );
+        expect(PUBLIC_DATASET_RETRY_CACHE_LIFE.stale).toBe(300);
+    });
+});
+
+describe("createInFlightDeduper", () => {
+    it("shares one load across concurrent callers", async () => {
+        let release!: (value: string) => void;
+        const load = vi.fn(() => new Promise<string>((resolve) => (release = resolve)));
+        const deduped = createInFlightDeduper(load);
+        const first = deduped();
+        const second = deduped();
+        expect(load).toHaveBeenCalledTimes(1);
+        release("rows");
+        await expect(first).resolves.toBe("rows");
+        await expect(second).resolves.toBe("rows");
+    });
+
+    it("loads fresh after the previous load settles", async () => {
+        const load = vi.fn(async () => "rows");
+        const deduped = createInFlightDeduper(load);
+        await deduped();
+        await deduped();
+        expect(load).toHaveBeenCalledTimes(2);
+    });
+
+    it("clears the slot after a rejection so a retry can load", async () => {
+        const load = vi
+            .fn<() => Promise<string>>()
+            .mockRejectedValueOnce(new Error("neon down"))
+            .mockResolvedValueOnce("rows");
+        const deduped = createInFlightDeduper(load);
+        await expect(deduped()).rejects.toThrow("neon down");
+        await expect(deduped()).resolves.toBe("rows");
+        expect(load).toHaveBeenCalledTimes(2);
     });
 });

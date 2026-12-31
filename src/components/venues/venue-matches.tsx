@@ -25,6 +25,20 @@ export async function VenueMatches({ venueId }: { venueId: ID }) {
                 />
             ),
         },
+        ...(summary.awaiting.length > 0
+            ? [
+                  {
+                      id: "awaiting",
+                      label: `بانتظار النتيجة (${summary.awaiting.length})`,
+                      content: (
+                          <MatchListPanel
+                              matches={summary.awaiting.slice(0, LIMIT)}
+                              emptyTitle="لا توجد مباريات بانتظار النتيجة"
+                          />
+                      ),
+                  },
+              ]
+            : []),
         {
             id: "results",
             label: "النتائج",

@@ -6,6 +6,7 @@ import {
     AdminDbError,
     deleteAdminEntity,
     getAdminDbPort,
+    invalidateAdminSeedCache,
     upsertAdminEntity,
     type AdminDbPort,
 } from "@/lib/admin/db-repository";
@@ -90,7 +91,13 @@ export async function PUT(request: Request) {
     }
     try {
         const result = await upsertAdminEntity(gated.port, collection, entity, label);
-        revalidateTag(PUBLIC_DATASET_CACHE_TAG, "max");
+        // The seed cache must never serve pre-write data as live.
+        invalidateAdminSeedCache();
+        // { expire: 0 }: the next public request must see the edit (or the
+        // deletion) immediately — "max" served stale for up to a year
+        // while revalidating, which hid new entities and kept deleted
+        // ones visible (2026-12-30 test).
+        revalidateTag(PUBLIC_DATASET_CACHE_TAG, { expire: 0 });
         return Response.json(
             { ok: true, action: result.action, entity: result.entity },
             { headers: NO_STORE },
@@ -112,7 +119,13 @@ export async function DELETE(request: Request) {
     }
     try {
         await deleteAdminEntity(gated.port, collection, id, label);
-        revalidateTag(PUBLIC_DATASET_CACHE_TAG, "max");
+        // The seed cache must never serve pre-write data as live.
+        invalidateAdminSeedCache();
+        // { expire: 0 }: the next public request must see the edit (or the
+        // deletion) immediately — "max" served stale for up to a year
+        // while revalidating, which hid new entities and kept deleted
+        // ones visible (2026-12-30 test).
+        revalidateTag(PUBLIC_DATASET_CACHE_TAG, { expire: 0 });
         return Response.json({ ok: true }, { headers: NO_STORE });
     } catch (error) {
         return failure(error);

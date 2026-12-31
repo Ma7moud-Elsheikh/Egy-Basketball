@@ -31,19 +31,31 @@ export async function CompetitionStandings({ competitionName, stages }: Competit
             .flatMap((group) => group.teams.map((team) => team.name.replace(/\s+السكندري$/, "").trim()))
             .sort()
             .join("|");
+    const allGroups = standingStages.flatMap((stage) => stage.groups);
+    const results = await Promise.all(allGroups.map((group) => getStandings(group.id)));
+    const standingsByGroup = new Map<ID, StandingView[]>(
+        allGroups.map((group, index) => [group.id, results[index]]),
+    );
+    const playedOf = (stage: (typeof standingStages)[number]) =>
+        stage.groups.reduce(
+            (sum, group) =>
+                sum +
+                (standingsByGroup.get(group.id) ?? []).reduce(
+                    (rows, row) => rows + row.played,
+                    0,
+                ),
+            0,
+        );
     const dedupedStages: typeof standingStages = [];
     for (const stage of standingStages) {
         const key = teamSetKey(stage);
         const existingIndex = dedupedStages.findIndex((item) => teamSetKey(item) === key);
         if (existingIndex === -1) dedupedStages.push(stage);
+        else if (playedOf(stage) > playedOf(dedupedStages[existingIndex])) {
+            dedupedStages[existingIndex] = stage;
+        }
     }
     const visibleStages = dedupedStages;
-
-    const allGroups = visibleStages.flatMap((stage) => stage.groups);
-    const results = await Promise.all(allGroups.map((group) => getStandings(group.id)));
-    const standingsByGroup = new Map<ID, StandingView[]>(
-        allGroups.map((group, index) => [group.id, results[index]]),
-    );
 
     return (
         <section aria-labelledby="standings-title">

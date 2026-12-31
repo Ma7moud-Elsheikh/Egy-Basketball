@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
     efficiencyPerGame,
     readStatsPages,
@@ -11,13 +11,12 @@ import {
     type StatsPage,
 } from "@/lib/stats-pages";
 import { parseBoxScoreText } from "@/lib/boxscore-ocr";
+import { fetchAdminContent, saveAdminContent } from "./content-client";
 import { ConfirmDeleteButton, Field, PageHeader, inputClasses } from "./ui";
 
-// Statistics pages manager. Storage on this device only (stated in
-// UI): the current schema has no table for aggregate stats pages —
-// match_player_stats is per-match boxscore only — so edits show on the
-// public stats page in this browser until stats_pages tables exist
-// (see docs/DATABASE_SETUP.md).
+// Statistics pages manager. Saved to Neon (stats_pages tables) and
+// published to all visitors; localStorage is only the honest fallback
+// when the database/tables are unavailable (stated in the UI).
 const uid = () => Math.random().toString(36).slice(2, 9);
 const emptyPlayer = (): StatPlayer => ({
     id: uid(), name: "لاعب جديد", jersey: "", played: 0, minutes: "0:00",
@@ -42,6 +41,24 @@ export function AdminStats() {
     const [ocrBusy, setOcrBusy] = useState(false);
     const [ocrMsg, setOcrMsg] = useState<string | null>(null);
     const fileRef = useRef<HTMLInputElement>(null);
+    const [dbMode, setDbMode] = useState<boolean | null>(null);
+    const [dirty, setDirty] = useState(false);
+
+    useEffect(() => {
+        let cancelled = false;
+        fetchAdminContent().then((content) => {
+            if (cancelled) return;
+            if (content?.configured && content.statsPages !== null) {
+                setDbMode(true);
+                setPages(content.statsPages);
+            } else {
+                setDbMode(false);
+            }
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, []);
 
     async function onSheet(file: File) {
         setOcrBusy(true); setOcrMsg("جارٍ قراءة الورقة... ممكن تاخد دقيقة");
@@ -86,9 +103,32 @@ export function AdminStats() {
 
     function update(next: StatsPage[]) {
         setPages(next);
-        saveStatsPages(next);
-        setSaved(true);
+        if (dbMode) {
+            setSaved(false);
+            setDirty(true);
+        } else {
+            saveStatsPages(next);
+            setSaved(true);
+        }
     }
+
+    // Debounced database save: fields update on every keystroke, the
+    // write follows once typing pauses.
+    useEffect(() => {
+        if (!dbMode || !dirty) return;
+        const timer = window.setTimeout(() => {
+            saveAdminContent("stats", pages).then((result) => {
+                if (result.ok) {
+                    setSaved(true);
+                    setDirty(false);
+                    setError(null);
+                } else {
+                    setError(result.error ?? "تعذّر الحفظ في قاعدة البيانات.");
+                }
+            });
+        }, 800);
+        return () => window.clearTimeout(timer);
+    }, [dbMode, dirty, pages]);
     function patchPage(patch: Partial<StatsPage>) {
         if (!page) return;
         const nextPage = { ...page, ...patch };
@@ -116,7 +156,7 @@ export function AdminStats() {
         <div className="flex flex-col gap-8">
             <PageHeader
                 title="الإحصائيات"
-                description="أضف وعدّل صفحات إحصائيات اللاعبين وفرقها وأرقامهم، والترتيب بالكفاءة لكل مباراة وقسم أقل من 5 مباريات بيتحسبوا تلقائيًا. تنبيه صريح: الحفظ الحالي على هذا الجهاز فقط وتظهر التعديلات في صفحة الإحصائيات العامة من نفس المتصفح، لأن مخطط قاعدة البيانات الحالي مفيهوش جدول لصفحات الإحصائيات التجميعية (جدول match_player_stats مخصص لأرقام لاعب في مباراة محددة بس). النشر العام لكل الزوار محتاج جداول إحصائيات جديدة — موثقة في docs/DATABASE_SETUP.md. من غير صور لاعبين."
+                description="أضف وعدّل صفحات إحصائيات اللاعبين وفرقها وأرقامهم، والترتيب بالكفاءة لكل مباراة وقسم أقل من 5 مباريات بيتحسبوا تلقائيًا. الحفظ في قاعدة البيانات وبيظهر لكل الزوار فورًا. من غير صور لاعبين."
                 action={
                     <button type="button" className="min-h-11 rounded-chip bg-brand px-4 font-bold text-navy-900"
                         onClick={() => {
@@ -128,7 +168,8 @@ export function AdminStats() {
                 }
             />
             {error ? <p role="alert" className="rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 font-bold text-status-live">{error}</p> : null}
-            {saved && !error ? <p className="text-sm font-bold text-emerald-300">اتحفظ على هذا الجهاز ✅</p> : null}
+            {dbMode === false ? <p className="rounded-card border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-7">قاعدة البيانات أو جداول الإحصائيات غير متاحة حاليًا، فالحفظ على هذا الجهاز فقط ومش هيظهر لباقي الزوار. شغّل npm run db:push ثم حدّث الصفحة.</p> : null}
+            {saved && !error ? <p className="text-sm font-bold text-emerald-300">{dbMode ? "اتحفظ في قاعدة البيانات ✅" : "اتحفظ على هذا الجهاز ✅"}</p> : null}
 
             <section className="rounded-panel border border-brand/40 bg-navy-900/60 p-5">
                 <h2 className="font-display text-xl">رفع صورة ورقة إحصائيات</h2>
@@ -189,7 +230,7 @@ export function AdminStats() {
                         buttonLabel="حذف الصفحة"
                         className="min-h-11 rounded-chip bg-white/10 px-4 font-bold text-status-live"
                         title={`حذف صفحة «${page.title}»؟`}
-                        description={<p>الصفحة هتتشال بكل اللي فيها (عدد الفرق: {page.teams.length}، وعدد اللاعبين: {page.teams.reduce((n, t) => n + t.players.length, 0)}) من صفحة الإحصائيات العامة في المتصفح ده. الحذف بيتحفظ فورًا على الجهاز ده ومفيش تراجع بعده، ومش بيأثر على أي زائر تاني لأن الصفحات لسه محلية.</p>}
+                        description={<p>الصفحة هتتشال بكل اللي فيها (عدد الفرق: {page.teams.length}، وعدد اللاعبين: {page.teams.reduce((n, t) => n + t.players.length, 0)}) من قاعدة البيانات ومن صفحة الإحصائيات العامة لكل الزوار. مفيش تراجع بعد الحذف.</p>}
                         onConfirm={() => { const rest = pages.filter((p) => p.id !== page.id); update(rest); setSelectedId(rest[0]?.id ?? null); }}
                     />
                     <button type="button" className="min-h-11 rounded-chip bg-white/10 px-4 font-bold"

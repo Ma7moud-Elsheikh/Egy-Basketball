@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { getCompetitionDetails, getCompetitions } from "@/lib/data";
 import { PaginationNav } from "@/components/ui/pagination-nav";
-import { genderLabels } from "@/lib/labels";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { GENDERS, type CompetitionDetails } from "@/types";
@@ -51,7 +50,7 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
     // Filter options come from ALL competitions, so they do not disappear after filtering
     const genders = [...new Set(everything.map((item) => item.gender))].map((value) => ({
         value,
-        label: genderLabels[value],
+        label: value === "male" ? "بنين / رجال" : "بنات / سيدات",
     }));
     const ages = [
         ...new Map(

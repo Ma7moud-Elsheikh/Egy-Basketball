@@ -29,6 +29,10 @@ export function ClubHeader({ club }: { club: ClubView }) {
                         <FollowButton kind="club" id={club.id} name={club.name} slug={club.slug} />
                         <span className="inline-flex min-h-11 items-center rounded-chip bg-white/10 px-3 text-sm">
                             {teamsCountLabel(club.teams.length)}
+                            {club.declaredTeamCount !== null &&
+                            club.declaredTeamCount !== club.teams.length
+                                ? ` · المسجل في المصدر: ${club.declaredTeamCount}`
+                                : ""}
                         </span>
                     </div>
                 </div>

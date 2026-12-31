@@ -17,7 +17,7 @@
 // them out, and re-saving the same id resurrects the row.
 
 import { randomUUID } from "node:crypto";
-import { and, asc, desc, eq, isNull } from "drizzle-orm";
+import { and, asc, count, desc, eq, isNull, or } from "drizzle-orm";
 
 import { getDb, hasDatabaseUrl, type Db } from "@/db";
 import * as schema from "@/db/schema";
@@ -35,7 +35,6 @@ import type {
     TeamParticipation,
 } from "@/types";
 import { ADMIN_COLLECTIONS, parseAdminEntity, type AdminEntity } from "./entity-schemas";
-import { deleteGuard } from "./repository";
 import type { ActivityEntry, AdminCollection, AdminDataset } from "./types";
 
 export { hasDatabaseUrl };
@@ -68,9 +67,41 @@ export type AdminWriteOp =
           };
       };
 
+/**
+ * How many live (non-soft-deleted) rows reference one entity, per
+ * referencing collection. Only the counts relevant to the deleted
+ * collection are queried; the rest stay 0. This is what lets the
+ * server-side delete guard run on a handful of COUNT(*) queries
+ * (bytes) instead of pulling all eleven tables (~6 MB of Neon
+ * transfer) just to check references.
+ */
+export interface DeleteReferenceCounts {
+    competitions: number;
+    clubs: number;
+    seasons: number;
+    stages: number;
+    /** Stages whose linkedStageId points at the stage being deleted. */
+    linkedStages: number;
+    groups: number;
+    participations: number;
+    teams: number;
+    matches: number;
+    news: number;
+}
+
 export interface AdminDbPort {
     /** Non-deleted rows of one collection, in display order. */
     listRows(collection: AdminCollection): Promise<Row[]>;
+    /**
+     * Reference counts for the delete guard. `participation` carries the
+     * (group, team) pair when deleting a participation, whose blocking
+     * matches are scoped to that group.
+     */
+    countDeleteReferences(
+        collection: AdminCollection,
+        id: string,
+        participation?: { groupId: string; teamId: string },
+    ): Promise<DeleteReferenceCounts>;
     /** One row by id, INCLUDING soft-deleted (resurrection checks). */
     findRow(collection: AdminCollection, id: string): Promise<Row | null>;
     /** Participation by its unique pair, including soft-deleted. */
@@ -431,10 +462,97 @@ function mapWriteError(error: unknown): AdminDbError {
             "العنصر مرتبط ببيانات غير موجودة في قاعدة البيانات (محافظة/نادٍ/فريق/مجموعة محذوفة أو غير مسجلة). حدّث الصفحة وراجع الارتباطات.",
         );
     }
+    if (code === "23502") {
+        return new AdminDbError(
+            400,
+            "فيه حقل مطلوب ناقص في البيانات المرسلة. راجع الحقول المطلوبة وحاول مرة أخرى.",
+        );
+    }
+    if (code === "22P02" || code === "22007" || code === "22008") {
+        return new AdminDbError(
+            400,
+            "فيه قيمة بصيغة غير صالحة (تاريخ أو رقم). راجع الحقول وحاول مرة أخرى.",
+        );
+    }
+    if (code === "42P01") {
+        return new AdminDbError(
+            502,
+            "فيه جداول ناقصة في قاعدة البيانات. شغّل npm run db:push ثم حاول مرة أخرى.",
+        );
+    }
+    const text = error instanceof Error ? `${error.name} ${error.message}` : "";
+    if (/timeout|timed out|ETIMEDOUT|ECONNRESET|fetch failed|network/i.test(text)) {
+        return new AdminDbError(
+            502,
+            "قاعدة البيانات ما ردتش في الوقت المسموح (ممكن تكون نايمة وبتقوم). التعديل لم يُحفظ — استنى ثواني وحاول مرة أخرى.",
+        );
+    }
     return new AdminDbError(
         502,
         "تعذّر الحفظ في قاعدة البيانات. التعديل لم يُحفظ — حاول مرة أخرى، ولو استمرت المشكلة راجع اتصال قاعدة البيانات.",
     );
+}
+
+/**
+ * Is this database failure worth retrying, or will it fail identically
+ * every time? Retrying a permanent failure (exhausted Neon transfer
+ * quota, bad credentials, missing tables) re-pulls the whole dataset
+ * per attempt for nothing — on the free tier that quota is the scarce
+ * resource — so only genuinely transient failures retry: a sleeping
+ * Neon compute waking up, a reset/timed-out connection, a server that
+ * is still starting (57P03), connection-class SQLSTATEs (08xxx),
+ * too-many-connections (53300), serialization/deadlock (40001/40P01).
+ * Unknown errors do NOT retry: fail fast and let the admin press
+ * retry, rather than burn transfer on a blind triple pull.
+ */
+const TRANSIENT_PG_CODES = new Set([
+    "57P03", // cannot_connect_now: server still starting
+    "53300", // too_many_connections
+    "40001", // serialization_failure
+    "40P01", // deadlock_detected
+]);
+
+export function isTransientDbError(error: unknown): boolean {
+    const text =
+        error instanceof Error
+            ? `${error.name} ${error.message} ${(error as { code?: string }).code ?? ""}`
+            : "";
+    // Permanent by message, whatever code rides along: quota and auth
+    // failures repeat identically until a human fixes the cause.
+    if (
+        /quota|data transfer|exceeded[^.]*limit|payment required|password authentication|authentication failed/i.test(
+            text,
+        )
+    ) {
+        return false;
+    }
+    const code = pgErrorCode(error);
+    if (code) {
+        // 08xxx is the connection-exception class; every other coded
+        // error (28P01 auth, 42P01 missing table, 3D000 no database,
+        // 42501 privilege, constraint violations...) is permanent
+        // until something changes outside this request.
+        return TRANSIENT_PG_CODES.has(code) || code.startsWith("08");
+    }
+    return /timeout|timed out|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|fetch failed|network|socket hang up|temporarily unavailable/i.test(
+        text,
+    );
+}
+
+/** Retry transient Neon failures (sleeping compute, reset connection). */
+async function writeWithRetry(port: AdminDbPort, ops: AdminWriteOp[]): Promise<void> {
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+        try {
+            await port.writeBatch(ops);
+            return;
+        } catch (error) {
+            lastError = error;
+            if (!isTransientDbError(error) || attempt === 2) throw error;
+            await new Promise((resolve) => setTimeout(resolve, 1000 * (attempt + 1)));
+        }
+    }
+    throw lastError;
 }
 
 async function loadDataset(port: AdminDbPort): Promise<AdminDataset> {
@@ -457,7 +575,12 @@ const AUDIT_ACTIONS = new Set(["create", "update", "delete", "reset"]);
 export async function loadAdminFromDb(
     port: AdminDbPort,
 ): Promise<{ dataset: AdminDataset; activity: ActivityEntry[] }> {
-    const [dataset, auditRows] = await Promise.all([loadDataset(port), port.listAudit(50)]);
+    const [dataset, auditRows] = await Promise.all([
+        loadDataset(port),
+        // Audit history is decoration: its failure must never take the
+        // whole dashboard down with it.
+        port.listAudit(50).catch(() => []),
+    ]);
     const activity = auditRows
         .filter((row) => AUDIT_ACTIONS.has(row.action as string))
         .map((row): ActivityEntry => ({
@@ -469,6 +592,122 @@ export async function loadAdminFromDb(
             label: (row.label as string) ?? "",
         }));
     return { dataset, activity };
+}
+
+// ---------------------------------------------------------------------------
+// In-process seed cache (Neon transfer guard)
+//
+// One full dashboard load pulls all eleven tables (~16k rows, ~6 MB
+// raw JSON at current size). On Neon's free tier the monthly transfer
+// quota is what runs out first, so repeat dashboard opens within the
+// TTL are served from this process cache instead of re-pulling.
+//
+// Trade-offs, deliberately:
+// - Freshness is bounded by the TTL for changes made OUTSIDE this
+//   process (another instance, direct SQL, the seed script). Writes
+//   through /api/admin/entities invalidate immediately, and the
+//   dashboard's "إعادة جلب البيانات" button forces a real pull
+//   (?force=1), so the admin is never stuck looking at stale data
+//   without a way out.
+// - A failed load is NEVER cached and never masked by the cache: if
+//   the database cannot be read, the request fails honestly (502 in
+//   the route) instead of presenting an old snapshot as live. A
+//   forced load that fails also evicts the previous snapshot, since
+//   we just learned the database may be unreachable — serving the
+//   pre-failure copy afterwards as if nothing happened would hide
+//   exactly that failure. The cost is one extra full pull on the
+//   next open; honesty wins over transfer here.
+// - Concurrent loads share one in-flight pull (dedupe): two tabs, a
+//   double mount, or a retry storm cost one dataset transfer, not N.
+//   A load that started before a write invalidated the cache is not
+//   joined by later requests and its result is not cached (generation
+//   check), so a write can never be hidden by a pull that began
+//   before it landed.
+// - Single-database assumption: the cache is module-global because
+//   the app has exactly one DATABASE_URL. Per-process on serverless:
+//   each warm instance caches independently, which only reduces the
+//   saving, never correctness (TTL + invalidation still bound it).
+// ---------------------------------------------------------------------------
+
+export const ADMIN_SEED_CACHE_TTL_MS = 5 * 60 * 1000;
+
+type AdminSeedData = Awaited<ReturnType<typeof loadAdminFromDb>>;
+
+let seedCache: { value: AdminSeedData; expiresAt: number } | null = null;
+let seedInFlight: { generation: number; promise: Promise<AdminSeedData> } | null = null;
+let seedGeneration = 0;
+
+/** Drop the cached seed; called after every successful dashboard write. */
+export function invalidateAdminSeedCache(): void {
+    seedGeneration += 1;
+    seedCache = null;
+}
+
+export interface LoadAdminCachedOptions {
+    /** Bypass the cache and pull from the database for real. */
+    force?: boolean;
+    /** Injectable clock/sleep/TTL for tests. */
+    now?: number;
+    ttlMs?: number;
+    sleep?: (ms: number) => Promise<void>;
+}
+
+export async function loadAdminFromDbCached(
+    port: AdminDbPort,
+    options: LoadAdminCachedOptions = {},
+): Promise<AdminSeedData> {
+    const now = options.now ?? Date.now();
+    if (!options.force && seedCache && seedCache.expiresAt > now) {
+        return seedCache.value;
+    }
+    // Join an in-flight pull from the current generation: it is a real
+    // database read that started moments ago, so even a forced request
+    // is honestly served by it. A pull from before the last write
+    // (older generation) must not be joined — it may predate the write.
+    if (seedInFlight && seedInFlight.generation === seedGeneration) {
+        return seedInFlight.promise;
+    }
+
+    const generation = seedGeneration;
+    const sleep =
+        options.sleep ??
+        ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+    const promise = (async (): Promise<AdminSeedData> => {
+        let lastError: unknown;
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+            try {
+                const value = await loadAdminFromDb(port);
+                // Cache only if no write invalidated us mid-pull.
+                if (generation === seedGeneration) {
+                    seedCache = {
+                        value,
+                        expiresAt:
+                            (options.now ?? Date.now()) +
+                            (options.ttlMs ?? ADMIN_SEED_CACHE_TTL_MS),
+                    };
+                }
+                return value;
+            } catch (error) {
+                lastError = error;
+                // Permanent failures (quota/auth/missing tables) fail
+                // identically on retry and each attempt re-pulls the
+                // dataset: fail fast. Transient ones (sleeping Neon
+                // compute) get the same 3 attempts as before.
+                if (!isTransientDbError(error) || attempt === 2) break;
+                await sleep(1000 * (attempt + 1));
+            }
+        }
+        if (options.force) seedCache = null;
+        throw lastError;
+    })();
+
+    seedInFlight = { generation, promise };
+    try {
+        return await promise;
+    } finally {
+        // Only clear our own slot: a newer pull may have replaced it.
+        if (seedInFlight?.promise === promise) seedInFlight = null;
+    }
 }
 
 export async function upsertAdminEntity(
@@ -521,7 +760,7 @@ export async function upsertAdminEntity(
     });
 
     try {
-        await port.writeBatch(ops);
+        await writeWithRetry(port, ops);
     } catch (error) {
         throw mapWriteError(error);
     }
@@ -534,6 +773,96 @@ export async function upsertAdminEntity(
     return { action, entity: rowToEntity(collection, row, ageGroupsByCode) };
 }
 
+/**
+ * The delete guard over reference COUNTS instead of a full dataset.
+ * Messages, counts and check order mirror deleteGuard in
+ * repository.ts exactly (the UI guard); the equivalence is locked by
+ * tests comparing both verdicts, so edit the two together.
+ */
+export function deleteGuardFromCounts(
+    collection: AdminCollection,
+    counts: DeleteReferenceCounts,
+): { ok: boolean; reason?: string } {
+    const blocked = (reason: string) => ({ ok: false, reason });
+    switch (collection) {
+        case "governorates":
+            if (counts.competitions > 0)
+                return blocked(`لا يمكن حذف المحافظة: مرتبطة بـ ${counts.competitions} بطولة.`);
+            if (counts.clubs > 0)
+                return blocked(`لا يمكن حذف المحافظة: مرتبطة بـ ${counts.clubs} نادٍ.`);
+            return { ok: true };
+        case "competitions":
+            if (counts.seasons > 0)
+                return blocked(
+                    `لا يمكن حذف البطولة: لها ${counts.seasons} موسم. احذف المواسم أولًا.`,
+                );
+            if (counts.news > 0)
+                return blocked(`لا يمكن حذف البطولة: مرتبطة بـ ${counts.news} خبر.`);
+            return { ok: true };
+        case "seasons":
+            if (counts.stages > 0)
+                return blocked(
+                    `لا يمكن حذف الموسم: له ${counts.stages} مرحلة. احذف المراحل أولًا.`,
+                );
+            return { ok: true };
+        case "stages":
+            if (counts.groups > 0)
+                return blocked(
+                    `لا يمكن حذف المرحلة: لها ${counts.groups} مجموعة. احذف المجموعات أولًا.`,
+                );
+            if (counts.linkedStages > 0)
+                return blocked(
+                    "لا يمكن حذف المرحلة: مرتبطة كدوري مرتبط بمرحلة أخرى. فك الارتباط أولًا.",
+                );
+            return { ok: true };
+        case "groups":
+            if (counts.matches > 0)
+                return blocked(
+                    `لا يمكن حذف المجموعة: لها ${counts.matches} مباراة. احذف المباريات أولًا.`,
+                );
+            if (counts.participations > 0)
+                return blocked(
+                    `لا يمكن حذف المجموعة: بها ${counts.participations} فريق مشارك. أزل المشاركات أولًا.`,
+                );
+            return { ok: true };
+        case "participations":
+            if (counts.matches > 0)
+                return blocked(
+                    `لا يمكن إزالة مشاركة الفريق: له ${counts.matches} مباراة في هذه المجموعة.`,
+                );
+            return { ok: true };
+        case "clubs":
+            if (counts.teams > 0)
+                return blocked(
+                    `لا يمكن حذف النادي: له ${counts.teams} فريق. احذف الفرق أولًا.`,
+                );
+            if (counts.news > 0)
+                return blocked(`لا يمكن حذف النادي: مرتبط بـ ${counts.news} خبر.`);
+            return { ok: true };
+        case "teams":
+            if (counts.matches > 0)
+                return blocked(
+                    `لا يمكن حذف الفريق: له ${counts.matches} مباراة. احذفها أولًا.`,
+                );
+            if (counts.participations > 0)
+                return blocked(
+                    `لا يمكن حذف الفريق: مشارك في ${counts.participations} مجموعة. أزل المشاركات أولًا.`,
+                );
+            if (counts.news > 0)
+                return blocked(`لا يمكن حذف الفريق: مرتبط بـ ${counts.news} خبر.`);
+            return { ok: true };
+        case "newsCategories":
+            if (counts.news > 0)
+                return blocked(
+                    `لا يمكن حذف التصنيف: به ${counts.news} خبر. انقل الأخبار لتصنيف آخر أولًا.`,
+                );
+            return { ok: true };
+        case "matches":
+        case "news":
+            return { ok: true };
+    }
+}
+
 export async function deleteAdminEntity(
     port: AdminDbPort,
     collection: AdminCollection,
@@ -541,22 +870,34 @@ export async function deleteAdminEntity(
     rawLabel: unknown,
     now: Date = new Date(),
 ): Promise<void> {
-    // Server-side referential guard over the CURRENT database state —
-    // the same pure guard the UI uses, re-checked here so a stale tab
-    // or a hand-made request cannot orphan records.
-    const dataset = await loadDataset(port);
-    if (!dataset[collection].some((entity) => entity.id === id)) {
+    // Server-side referential guard over the CURRENT database state,
+    // re-checked here so a stale tab or a hand-made request cannot
+    // orphan records. Targeted COUNT(*) queries only: this used to
+    // pull all eleven tables (~6 MB) per delete just to count
+    // references, which is exactly the Neon transfer we cannot spend.
+    const existing = await port.findRow(collection, id);
+    if (!existing || existing.deletedAt) {
         throw new AdminDbError(404, "العنصر غير موجود أصلًا في قاعدة البيانات.");
     }
-    const verdict = deleteGuard(dataset, collection, id);
-    if (!verdict.ok) {
-        throw new AdminDbError(
-            409,
-            verdict.reason ?? "لا يمكن حذف العنصر لأنه مرتبط ببيانات أخرى.",
-        );
+    if (collection !== "matches" && collection !== "news") {
+        const participation =
+            collection === "participations"
+                ? {
+                      groupId: existing.groupId as string,
+                      teamId: existing.teamId as string,
+                  }
+                : undefined;
+        const counts = await port.countDeleteReferences(collection, id, participation);
+        const verdict = deleteGuardFromCounts(collection, counts);
+        if (!verdict.ok) {
+            throw new AdminDbError(
+                409,
+                verdict.reason ?? "لا يمكن حذف العنصر لأنه مرتبط ببيانات أخرى.",
+            );
+        }
     }
     try {
-        await port.writeBatch([
+        await writeWithRetry(port, [
             { kind: "softDelete", collection, id, at: now },
             {
                 kind: "audit",
@@ -634,6 +975,109 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                 .limit(1);
             return rows[0] ?? null;
         },
+        async countDeleteReferences(collection, id, participation) {
+            // COUNT(*) over live rows only, mirroring what the old
+            // full-dataset guard saw (listRows filters soft-deleted).
+            const counts: DeleteReferenceCounts = {
+                competitions: 0,
+                clubs: 0,
+                seasons: 0,
+                stages: 0,
+                linkedStages: 0,
+                groups: 0,
+                participations: 0,
+                teams: 0,
+                matches: 0,
+                news: 0,
+            };
+            const countWhere = async (t: any, condition: any): Promise<number> => {
+                const rows = await db
+                    .select({ value: count() })
+                    .from(t)
+                    .where(and(isNull(t.deletedAt), condition));
+                return Number(rows[0]?.value ?? 0);
+            };
+            const {
+                competitions,
+                clubs,
+                seasons,
+                stages,
+                groups,
+                participations,
+                teams,
+                matches,
+                newsArticles,
+            } = schema;
+            switch (collection) {
+                case "governorates":
+                    [counts.competitions, counts.clubs] = await Promise.all([
+                        countWhere(competitions, eq(competitions.governorateId, id)),
+                        countWhere(clubs, eq(clubs.governorateId, id)),
+                    ]);
+                    break;
+                case "competitions":
+                    [counts.seasons, counts.news] = await Promise.all([
+                        countWhere(seasons, eq(seasons.competitionId, id)),
+                        countWhere(newsArticles, eq(newsArticles.competitionId, id)),
+                    ]);
+                    break;
+                case "seasons":
+                    counts.stages = await countWhere(stages, eq(stages.seasonId, id));
+                    break;
+                case "stages":
+                    [counts.groups, counts.linkedStages] = await Promise.all([
+                        countWhere(groups, eq(groups.stageId, id)),
+                        countWhere(stages, eq(stages.linkedStageId, id)),
+                    ]);
+                    break;
+                case "groups":
+                    [counts.matches, counts.participations] = await Promise.all([
+                        countWhere(matches, eq(matches.groupId, id)),
+                        countWhere(participations, eq(participations.groupId, id)),
+                    ]);
+                    break;
+                case "participations":
+                    if (participation) {
+                        counts.matches = await countWhere(
+                            matches,
+                            and(
+                                eq(matches.groupId, participation.groupId),
+                                or(
+                                    eq(matches.homeTeamId, participation.teamId),
+                                    eq(matches.awayTeamId, participation.teamId),
+                                ),
+                            ),
+                        );
+                    }
+                    break;
+                case "clubs":
+                    [counts.teams, counts.news] = await Promise.all([
+                        countWhere(teams, eq(teams.clubId, id)),
+                        countWhere(newsArticles, eq(newsArticles.clubId, id)),
+                    ]);
+                    break;
+                case "teams":
+                    [counts.matches, counts.participations, counts.news] = await Promise.all([
+                        countWhere(
+                            matches,
+                            or(eq(matches.homeTeamId, id), eq(matches.awayTeamId, id)),
+                        ),
+                        countWhere(participations, eq(participations.teamId, id)),
+                        countWhere(newsArticles, eq(newsArticles.teamId, id)),
+                    ]);
+                    break;
+                case "newsCategories":
+                    counts.news = await countWhere(
+                        newsArticles,
+                        eq(newsArticles.categoryId, id),
+                    );
+                    break;
+                case "matches":
+                case "news":
+                    break;
+            }
+            return counts;
+        },
         async listAgeGroups() {
             return db.select().from(schema.ageGroups);
         },
@@ -670,7 +1114,7 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                                 set: { label: op.label },
                             });
                     case "audit":
-                        return db.insert(schema.auditLog).values(op.entry);
+                        return db.insert(schema.auditLog).values(op.entry).onConflictDoNothing();
                 }
             });
             await db.batch(queries as [any, ...any[]]);

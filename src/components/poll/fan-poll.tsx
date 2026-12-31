@@ -58,6 +58,28 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
     );
     const myVote = castVote ?? storedVote;
     const [now, setNow] = useState(() => new Date());
+    const [counts, setCounts] = useState<{ home: number; away: number } | null>(null);
+    const [voteError, setVoteError] = useState<string | null>(null);
+
+    useEffect(() => {
+        let cancelled = false;
+        fetch(`/api/poll?matchId=${encodeURIComponent(match.id)}`, {
+            headers: { accept: "application/json" },
+        })
+            .then(async (response) => {
+                if (!response.ok) return;
+                const payload: unknown = await response.json().catch(() => null);
+                const remote =
+                    typeof payload === "object" && payload !== null
+                        ? (payload as { counts?: { home: number; away: number } | null }).counts
+                        : null;
+                if (!cancelled && remote) setCounts(remote);
+            })
+            .catch(() => {});
+        return () => {
+            cancelled = true;
+        };
+    }, [match.id]);
 
     useEffect(() => {
         const timer = window.setInterval(() => setNow(new Date()), 30000);
@@ -65,12 +87,48 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
     }, []);
 
     const open = isPollOpen(match, now);
-    const percentages = pollPercentages(match.id, myVote);
+    const demo = pollPercentages(match.id, myVote);
+    const total = counts ? counts.home + counts.away : 0;
+    const percentages =
+        counts && total > 0
+            ? {
+                  home: Math.round((counts.home / total) * 100),
+                  away: 100 - Math.round((counts.home / total) * 100),
+                  total,
+              }
+            : counts
+              ? { home: 50, away: 50, total: 0 }
+              : demo;
     const showPercentages = myVote !== null || !open;
 
     const vote = (side: PollSide) => {
         if (!open || myVote) return;
-        setCastVote(castPollVote(match.id, side));
+        setVoteError(null);
+        fetch("/api/poll", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ matchId: match.id, side }),
+        })
+            .then(async (response) => {
+                const payload: unknown = await response.json().catch(() => null);
+                if (!response.ok) {
+                    const error =
+                        typeof payload === "object" &&
+                        payload !== null &&
+                        typeof (payload as { error?: unknown }).error === "string"
+                            ? (payload as { error: string }).error
+                            : "تعذّر تسجيل الصوت. حاول مرة أخرى.";
+                    setVoteError(error);
+                    return;
+                }
+                const remote =
+                    typeof payload === "object" && payload !== null
+                        ? (payload as { counts?: { home: number; away: number } }).counts
+                        : null;
+                if (remote) setCounts(remote);
+                setCastVote(castPollVote(match.id, side));
+            })
+            .catch(() => setVoteError("تعذّر الاتصال بالخادم، فالصوت لم يُسجل."));
     };
 
     const sides: { side: PollSide; team: Team; percent: number }[] = [
@@ -135,10 +193,17 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
                 {!open
                     ? "التصويت مقفول — بيقفل لحظة بداية المباراة."
                     : myVote
-                      ? "صوتك اتسجل على جهازك ومش هيتغير."
-                      : "صوت واحد لكل جهاز، ومش هيتغير بعد ما تصوت."}{" "}
-                <span className="text-ink-soft">النسب بتتحدث مع أصوات الجمهور.</span>
+                      ? "صوتك اتسجل ومش هيتغير."
+                      : "صوت واحد لكل زائر، ومش هيتغير بعد ما تصوت."}{" "}
+                <span className="text-ink-soft">
+                    {counts
+                        ? `النسب من أصوات الجمهور الحقيقية (${percentages.total} صوت).`
+                        : "النسب بتتحدث مع أصوات الجمهور."}
+                </span>
             </p>
+            {voteError ? (
+                <p role="alert" className="mt-2 text-sm font-bold text-status-live">{voteError}</p>
+            ) : null}
         </Card>
     );
 }

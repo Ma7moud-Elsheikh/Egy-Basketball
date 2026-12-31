@@ -236,11 +236,6 @@ describe("row mapping + publish guard", () => {
             guardianConsent: false,
             fromPublicForm: true,
             requestedAt: "2026-12-28",
-            reviewedBy: null,
-            reviewedAt: null,
-            createdAt: new Date(),
-            updatedAt: new Date(),
-            deletedAt: null,
         });
         expect(academy).toMatchObject({ status: "new", gender: "", email: "" });
 
@@ -261,12 +256,6 @@ describe("row mapping + publish guard", () => {
             weightKg: null,
             places: ["الغربية"],
             missingFields: [],
-            status: "pending",
-            reviewedBy: null,
-            reviewedAt: null,
-            createdAt: new Date(),
-            updatedAt: new Date(),
-            deletedAt: null,
         });
         expect(play).toMatchObject({ level: "", heightCm: undefined, guardianConsent: true });
     });

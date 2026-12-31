@@ -73,6 +73,8 @@ export type VenueMatchSummary = {
     upcoming: MatchView[];
     /** Decided matches, most recent first — the «النتائج» tab, uncapped. */
     results: MatchView[];
+    /** Past matches with no recorded result — inspectable, not just a count. */
+    awaiting: MatchView[];
     counts: {
         /** Every valid match recorded at the venue. */
         total: number;
@@ -129,6 +131,7 @@ export async function getVenueMatchSummary(venueId: ID): Promise<VenueMatchSumma
     return {
         upcoming: upcoming.map(buildMatchView),
         results: results.map(buildMatchView),
+        awaiting: [...awaiting].reverse().map(buildMatchView),
         counts: {
             total: venueMatches.length,
             upcoming: upcoming.length,

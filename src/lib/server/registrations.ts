@@ -286,7 +286,85 @@ export function buildRegistrationInsert(
 // Database rows -> dashboard shapes (contact data: admin API only)
 // ---------------------------------------------------------------------------
 
-export function mapAcademyRow(row: typeof academyRequests.$inferSelect): AcademyRequest {
+// Only the columns the dashboard shapes read. Selecting these instead of
+// select() keeps reviewed_by/reviewed_at and the audit timestamps off
+// the wire (Neon transfer is metered; 2026-12-31 audit).
+export const academyRowColumns = {
+    id: academyRequests.id,
+    name: academyRequests.name,
+    age: academyRequests.age,
+    area: academyRequests.area,
+    groupLabel: academyRequests.groupLabel,
+    phone: academyRequests.phone,
+    status: academyRequests.status,
+    schedule: academyRequests.schedule,
+    kind: academyRequests.kind,
+    level: academyRequests.level,
+    language: academyRequests.language,
+    email: academyRequests.email,
+    gender: academyRequests.gender,
+    requestedAt: academyRequests.requestedAt,
+    notes: academyRequests.notes,
+    guardianConsent: academyRequests.guardianConsent,
+    fromPublicForm: academyRequests.fromPublicForm,
+} as const;
+
+export const opportunityRowColumns = {
+    id: opportunityPosts.id,
+    title: opportunityPosts.title,
+    kind: opportunityPosts.kind,
+    governorateLabel: opportunityPosts.governorateLabel,
+    contactName: opportunityPosts.contactName,
+    phone: opportunityPosts.phone,
+    email: opportunityPosts.email,
+    description: opportunityPosts.description,
+    status: opportunityPosts.status,
+    submittedAt: opportunityPosts.submittedAt,
+} as const;
+
+export const playRowColumns = {
+    id: playRegistrations.id,
+    registeredOn: playRegistrations.registeredOn,
+    place: playRegistrations.place,
+    name: playRegistrations.name,
+    phone: playRegistrations.phone,
+    ageCategory: playRegistrations.ageCategory,
+    level: playRegistrations.level,
+    note: playRegistrations.note,
+    noteHidden: playRegistrations.noteHidden,
+    published: playRegistrations.published,
+    hasPhoto: playRegistrations.hasPhoto,
+    heightCm: playRegistrations.heightCm,
+    weightKg: playRegistrations.weightKg,
+    places: playRegistrations.places,
+    missingFields: playRegistrations.missingFields,
+    guardianConsent: playRegistrations.guardianConsent,
+} as const;
+
+export const generalRowColumns = {
+    id: generalRegistrations.id,
+    registeredOn: generalRegistrations.registeredOn,
+    name: generalRegistrations.name,
+    kind: generalRegistrations.kind,
+    governorateLabel: generalRegistrations.governorateLabel,
+    contact: generalRegistrations.contact,
+    email: generalRegistrations.email,
+    bio: generalRegistrations.bio,
+    status: generalRegistrations.status,
+} as const;
+
+type AcademyRow = Pick<typeof academyRequests.$inferSelect, keyof typeof academyRowColumns>;
+type OpportunityRow = Pick<
+    typeof opportunityPosts.$inferSelect,
+    keyof typeof opportunityRowColumns
+>;
+type PlayRow = Pick<typeof playRegistrations.$inferSelect, keyof typeof playRowColumns>;
+type GeneralRow = Pick<
+    typeof generalRegistrations.$inferSelect,
+    keyof typeof generalRowColumns
+>;
+
+export function mapAcademyRow(row: AcademyRow): AcademyRequest {
     return {
         id: row.id,
         name: row.name,
@@ -310,7 +388,7 @@ export function mapAcademyRow(row: typeof academyRequests.$inferSelect): Academy
     };
 }
 
-export function mapOpportunityRow(row: typeof opportunityPosts.$inferSelect): OpportunityPost {
+export function mapOpportunityRow(row: OpportunityRow): OpportunityPost {
     return {
         id: row.id,
         title: row.title,
@@ -325,7 +403,7 @@ export function mapOpportunityRow(row: typeof opportunityPosts.$inferSelect): Op
     };
 }
 
-export function mapPlayRow(row: typeof playRegistrations.$inferSelect): PlayRegistration {
+export function mapPlayRow(row: PlayRow): PlayRegistration {
     return {
         id: row.id,
         date: row.registeredOn,
@@ -346,7 +424,7 @@ export function mapPlayRow(row: typeof playRegistrations.$inferSelect): PlayRegi
     };
 }
 
-export function mapGeneralRow(row: typeof generalRegistrations.$inferSelect): GeneralRegistration {
+export function mapGeneralRow(row: GeneralRow): GeneralRegistration {
     return {
         id: row.id,
         date: row.registeredOn,

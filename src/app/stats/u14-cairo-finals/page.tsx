@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { StatsPageView } from "@/components/stats/stats-page-view";
 import { routes } from "@/lib/routes";
+import { getPublicStatsPages } from "@/lib/server/content";
+import { seedStatsPages } from "@/lib/stats-pages";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -10,6 +13,18 @@ export const metadata: Metadata = buildMetadata({
     path: routes.u14CairoFinalsStats,
 });
 
+async function U14Content() {
+    const pages = await getPublicStatsPages();
+    const page =
+        pages.find((candidate) => candidate.slug === "u14-cairo-finals") ??
+        seedStatsPages()[0];
+    return <StatsPageView page={page} />;
+}
+
 export default function U14CairoFinalsStatsPage() {
-    return <StatsPageView slug="u14-cairo-finals" />;
+    return (
+        <Suspense fallback={<main className="mx-auto max-w-7xl px-4 py-8" />}>
+            <U14Content />
+        </Suspense>
+    );
 }

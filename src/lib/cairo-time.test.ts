@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getCairoDateKey, relativeToCairoISO } from "./cairo-time";
+import { cairoWallTimeToISO, getCairoDateKey, relativeToCairoISO } from "./cairo-time";
 
 // These tests rely on the time zone data of the Node.js version in use.
 // Egypt's daylight saving time (since 2023): from the last Friday of April
@@ -43,5 +43,21 @@ describe("getCairoDateKey", () => {
 
     it("accepts an ISO string with an offset", () => {
         expect(getCairoDateKey("2026-11-02T23:30:00+02:00")).toBe("2026-11-02");
+    });
+});
+
+describe("cairoWallTimeToISO", () => {
+    it("winter wall time gets +02:00 regardless of runtime zone", () => {
+        expect(cairoWallTimeToISO("2026-12-30T18:00")).toBe("2026-12-30T18:00:00+02:00");
+        expect(new Date(cairoWallTimeToISO("2026-12-30T18:00")).toISOString()).toBe(
+            "2026-12-30T16:00:00.000Z",
+        );
+    });
+    it("summer wall time gets +03:00", () => {
+        expect(cairoWallTimeToISO("2026-07-15T18:00")).toBe("2026-07-15T18:00:00+03:00");
+    });
+    it("rejects malformed values", () => {
+        expect(cairoWallTimeToISO("")).toBe("");
+        expect(cairoWallTimeToISO("30/12/2026 18:00")).toBe("");
     });
 });

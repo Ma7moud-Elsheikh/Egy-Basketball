@@ -11,6 +11,7 @@
 // tables, behind the dashboard, and are never published; a minor's record
 // needs guardianConsent before any public exposure (isPublic / published).
 
+import { sql } from "drizzle-orm";
 import {
     boolean,
     date,
@@ -191,7 +192,7 @@ export const competitions = pgTable(
     "competitions",
     {
         id: text("id").primaryKey(),
-        slug: text("slug").notNull().unique(),
+        slug: text("slug").notNull(),
         name: text("name").notNull(),
         nameEn: text("name_en"),
         gender: genderEnum("gender").notNull(),
@@ -205,6 +206,10 @@ export const competitions = pgTable(
     (t) => [
         index("competitions_governorate_idx").on(t.governorateId),
         index("competitions_scope_gender_idx").on(t.scope, t.gender),
+        // Partial: a soft-deleted competition must not block reusing its slug.
+        uniqueIndex("competitions_slug_uq")
+            .on(t.slug)
+            .where(sql`${t.deletedAt} is null`),
     ],
 );
 
@@ -222,7 +227,9 @@ export const seasons = pgTable(
         ...audit,
     },
     (t) => [
-        uniqueIndex("seasons_competition_label_uq").on(t.competitionId, t.label),
+        uniqueIndex("seasons_competition_label_uq")
+            .on(t.competitionId, t.label)
+            .where(sql`${t.deletedAt} is null`),
         index("seasons_competition_idx").on(t.competitionId),
     ],
 );
@@ -293,7 +300,9 @@ export const participations = pgTable(
         ...audit,
     },
     (t) => [
-        uniqueIndex("participations_group_team_uq").on(t.groupId, t.teamId),
+        uniqueIndex("participations_group_team_uq")
+            .on(t.groupId, t.teamId)
+            .where(sql`${t.deletedAt} is null`),
         index("participations_team_idx").on(t.teamId),
     ],
 );
@@ -657,6 +666,108 @@ export const mediaAssets = pgTable(
         ...audit,
     },
     (t) => [index("media_entity_idx").on(t.entityType, t.entityId)],
+);
+
+
+// ---------------------------------------------------------------------------
+// Dashboard content that used to be localStorage-only (2026-12-30):
+// aggregate stats pages, banner overrides, poll votes, weekly attendance.
+// Applied with `npm run db:push` (never db:seed — seed would overwrite
+// dashboard edits). Reads must tolerate these tables being absent until
+// the push runs, falling back honestly instead of crashing.
+// ---------------------------------------------------------------------------
+
+export const statsPages = pgTable(
+    "stats_pages",
+    {
+        id: text("id").primaryKey(),
+        slug: text("slug").notNull().unique(),
+        title: text("title").notNull(),
+        competition: text("competition").notNull().default(""),
+        season: text("season").notNull().default(""),
+        source: text("source").notNull().default(""),
+        updatedLabel: text("updated_label").notNull().default(""),
+        published: boolean("published").notNull().default(true),
+        ...audit,
+    },
+    (t) => [index("stats_pages_slug_idx").on(t.slug)],
+);
+
+export const statsPageTeams = pgTable(
+    "stats_page_teams",
+    {
+        id: text("id").primaryKey(),
+        pageId: text("page_id")
+            .notNull()
+            .references(() => statsPages.id),
+        name: text("name").notNull(),
+        sortOrder: integer("sort_order").notNull().default(0),
+        ...audit,
+    },
+    (t) => [index("stats_page_teams_page_idx").on(t.pageId)],
+);
+
+export const statsPagePlayers = pgTable(
+    "stats_page_players",
+    {
+        id: text("id").primaryKey(),
+        teamId: text("team_id")
+            .notNull()
+            .references(() => statsPageTeams.id),
+        name: text("name").notNull(),
+        jersey: text("jersey").notNull().default(""),
+        played: integer("played").notNull().default(0),
+        minutes: text("minutes").notNull().default(""),
+        points: integer("points").notNull().default(0),
+        rebounds: integer("rebounds").notNull().default(0),
+        assists: integer("assists").notNull().default(0),
+        steals: integer("steals").notNull().default(0),
+        blocks: integer("blocks").notNull().default(0),
+        shooting: text("shooting").notNull().default(""),
+        efficiency: doublePrecision("efficiency").notNull().default(0),
+        sortOrder: integer("sort_order").notNull().default(0),
+        ...audit,
+    },
+    (t) => [index("stats_page_players_team_idx").on(t.teamId)],
+);
+
+/** One row per banner slot: key = "zone:<slug>" | "service:<title>". */
+export const bannerOverrides = pgTable("banner_overrides", {
+    key: text("key").primaryKey(),
+    imageUrl: text("image_url").notNull(),
+    ...audit,
+});
+
+/**
+ * One vote per voter per poll. voter_hash is a salted hash of IP+UA —
+ * never the raw IP — used only to stop repeat voting.
+ */
+export const pollVotes = pgTable(
+    "poll_votes",
+    {
+        id: text("id").primaryKey(),
+        pollId: text("poll_id")
+            .notNull()
+            .references(() => fanPolls.id),
+        side: text("side").notNull(),
+        voterHash: text("voter_hash").notNull(),
+        createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [uniqueIndex("poll_votes_unique_idx").on(t.pollId, t.voterHash)],
+);
+
+export const weeklyAttendance = pgTable(
+    "weekly_attendance",
+    {
+        id: text("id").primaryKey(),
+        place: text("place").notNull(),
+        dayLabel: text("day_label").notNull().default(""),
+        dateLabel: text("date_label").notNull().default(""),
+        coming: integer("coming").notNull().default(0),
+        notComing: integer("not_coming").notNull().default(0),
+        ...audit,
+    },
+    (t) => [index("weekly_attendance_place_idx").on(t.place)],
 );
 
 // Re-exported so seed/verification code can iterate tables in FK order.

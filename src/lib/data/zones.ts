@@ -15,6 +15,12 @@ export type ZoneView = {
     clubsCount: number;
 };
 
+/** Recorded clubs whose region is not known yet (shown honestly on /zones). */
+export async function getUnknownRegionClubsCount(): Promise<number> {
+    const { clubs } = await getStore();
+    return clubs.filter((club) => club.nameIsRecorded && !club.governorateId).length;
+}
+
 export async function getZones(): Promise<ZoneView[]> {
     const { buildCompetitionView, clubs, competitionIdsWithContent, competitions, governorates } =
         await getStore();

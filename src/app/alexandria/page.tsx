@@ -1,17 +1,17 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
 import { ClubCard } from "@/components/clubs/club-card";
 import { SectionSkeleton } from "@/components/home/section-skeleton";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { artworkForSeed } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { EmptyState } from "@/components/ui/states";
 import { TeamLogo } from "@/components/ui/team-logo";
+import { EmptyState } from "@/components/ui/states";
 import { getClubs, getGovernorates, getZones } from "@/lib/data";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
 import { buildMetadata } from "@/lib/seo";
-import type { Metadata } from "next";
-import Link from "next/link";
-import { Suspense } from "react";
 
 export const metadata: Metadata = buildMetadata({
     title: "إسكندرية",
@@ -27,9 +27,11 @@ async function AlexandriaContent() {
     const [zones, governorates] = await Promise.all([getZones(), getGovernorates()]);
     const zone = zones.find((item) => item.governorate.name === "الإسكندرية");
     const governorate = governorates.find((item) => item.name === "الإسكندرية");
-    const clubs = governorate
-        ? (await getClubs({ governorateId: governorate.id }, { limit: 24 })).items
-        : [];
+    const clubsPage = governorate
+        ? await getClubs({ governorateId: governorate.id }, { limit: 100 })
+        : null;
+    const clubs = clubsPage?.items ?? [];
+    const clubsTotal = zone?.clubsCount ?? clubs.length;
 
     if (!zone && clubs.length === 0) {
         return (
@@ -55,12 +57,12 @@ async function AlexandriaContent() {
                                 >
                                     <TeamLogo team={competition} className="size-12" />
                                     <span className="min-w-0">
-                                        <span className="block wrap-break-word font-bold leading-snug">
-                                            {competition.name}
-                                        </span>
-                                        <span className="block text-sm text-ink-muted">
-                                            {getCompetitionFactLabels(competition).join(" · ")}
-                                        </span>
+                                    <span className="block break-words font-bold leading-snug">
+                                        {competition.name}
+                                    </span>
+                                    <span className="block text-sm text-ink-muted">
+                                        {getCompetitionFactLabels(competition).join(" · ")}
+                                    </span>
                                     </span>
                                 </Link>
                             </li>
@@ -71,7 +73,7 @@ async function AlexandriaContent() {
 
             {clubs.length > 0 ? (
                 <section aria-labelledby="alex-clubs">
-                    <SectionHeading id="alex-clubs" title="أندية الإسكندرية" href={routes.clubs} />
+                    <SectionHeading id="alex-clubs" title={`أندية الإسكندرية (${clubsTotal})`} href={routes.clubs} />
                     <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {clubs.map((club) => (
                             <li key={club.id}>

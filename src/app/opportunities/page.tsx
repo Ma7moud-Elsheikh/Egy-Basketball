@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { artworkForSeed } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
 import { routes } from "@/lib/routes";
+import { getApprovedOpportunities } from "@/lib/server/opportunities";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -18,7 +20,8 @@ export const metadata: Metadata = buildMetadata({
 // invented here. The Qatar 2027 volunteering call below is as published on
 // the client site 2026-12-22 (news-qatar-2027-volunteering); it links to
 // the original announcement instead of restating unverified details.
-export default function OpportunitiesPage() {
+async function OpportunitiesPageContent() {
+    const approved = await getApprovedOpportunities();
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner
@@ -53,6 +56,19 @@ export default function OpportunitiesPage() {
                 </div>
             </Card>
 
+            {approved.map((opportunity) => (
+                <Card key={opportunity.id} variant="solid" className="mt-6 flex flex-col gap-3 p-6">
+                    <span className="inline-flex w-fit rounded-chip bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand">
+                        {opportunity.kind}
+                        {opportunity.governorate ? ` — ${opportunity.governorate}` : ""}
+                    </span>
+                    <h2 className="font-display text-2xl">{opportunity.title}</h2>
+                    {opportunity.description.split("\n").filter(Boolean).map((line) => (
+                        <p key={line} className="leading-8 text-ink-soft">{line}</p>
+                    ))}
+                </Card>
+            ))}
+
             <EmptyState
                 className="mt-6"
                 title="فرص أخرى؟"
@@ -60,5 +76,13 @@ export default function OpportunitiesPage() {
                 action={<Button href={routes.postOpportunity}>انشر فرصة</Button>}
             />
         </main>
+    );
+}
+
+export default function OpportunitiesPage() {
+    return (
+        <Suspense fallback={<main className="mx-auto max-w-7xl px-4 py-8" />}>
+            <OpportunitiesPageContent />
+        </Suspense>
     );
 }

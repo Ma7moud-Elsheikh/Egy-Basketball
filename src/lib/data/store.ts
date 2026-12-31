@@ -4,7 +4,7 @@
 //   DATA_SOURCE=mock        the mock fixtures, always local (tests and
 //                           design work never touch the real database);
 //   DATABASE_URL configured the Neon Postgres rows, revalidated every
-//                           60 seconds (see db-source.ts);
+//                           hour (see db-source.ts);
 //   otherwise, or whenever  the imported real data in
 //   the database fails      src/data/imported/ — the whole local
 //                           snapshot, never a mix, so the build and
@@ -38,6 +38,21 @@ import mockNewsJson from "@/data/mock/news.json";
 import mockParticipationsJson from "@/data/mock/participations.json";
 import mockPeopleJson from "@/data/mock/people.json";
 import mockRosterJson from "@/data/mock/roster.json";
+
+/**
+ * Display cleanup for imported venue names: glued words from the source
+ * («صالة نادي الشمسالجيش», «ملعب دجلةالنادي») and bare English court
+ * labels («Court #01») read as broken data. Display only — the stored
+ * record is untouched and no identity is invented.
+ */
+export function cleanVenueName(name: string): string {
+    return name
+        .replace(/^Court\s*#0?(\d+)$/i, "ملعب رقم $1")
+        .replace(/الشمسالجيش/g, "الشمس / الجيش")
+        .replace(/دجلةالنادي/g, "دجلة / النادي")
+        .trim();
+}
+
 import mockSeasonsJson from "@/data/mock/seasons.json";
 import mockStagesJson from "@/data/mock/stages.json";
 import mockTeamsJson from "@/data/mock/teams.json";
@@ -329,6 +344,7 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
      * (st-119, st-233) — so lists, search, home and the sitemap hide
      * them. Their pages stay reachable by URL and explain the empty state.
      */
+    let sitemapIds: ReadonlySet<ID> = new Set();
     const competitionIdsWithContent: ReadonlySet<ID> = (() => {
         const ids = new Set<ID>();
         for (const [groupId, context] of groupContextById) {
@@ -350,6 +366,10 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
         // teams or matches (2026-12-29: Mahmoud's new competition was
         // saved but invisible). The 17 imported empty shells are in
         // the snapshot, so they stay hidden exactly as before.
+        // Sitemap eligibility is stricter (see sitemapCompetitionIds):
+        // snapshot the content-only set before force-including new
+        // dashboard competitions for lists/search.
+        sitemapIds = new Set(ids);
         if (origin === "database") {
             const snapshotIds = new Set(localDataset.competitions.map((c) => c.id));
             for (const competition of competitions) {
@@ -414,7 +434,11 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
     }
 
     function buildVenueView(venue: Venue): VenueView {
-        return { ...venue, governorate: must(governorateById, venue.governorateId, "governorate") };
+        return {
+            ...venue,
+            name: cleanVenueName(venue.name),
+            governorate: must(governorateById, venue.governorateId, "governorate"),
+        };
     }
 
     function buildCompetitionView(competition: Competition): CompetitionView {
@@ -507,6 +531,7 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
         teamsByClubId,
         groupContextById,
         competitionIdsWithContent,
+        sitemapCompetitionIds: sitemapIds,
         must,
         loadMatches,
         loadNews,

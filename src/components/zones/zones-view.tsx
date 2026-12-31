@@ -6,7 +6,7 @@ import { TeamLogo } from "@/components/ui/team-logo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
 import { zoneBannerByGovernorateName } from "@/lib/cinematic-banners";
-import { getCompetitions, getZones } from "@/lib/data";
+import { getCompetitions, getUnknownRegionClubsCount, getZones } from "@/lib/data";
 import { generatedZoneImageBySlug } from "@/lib/data/generated-image-map";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
@@ -37,9 +37,10 @@ function CompetitionLinks({ competitions }: { competitions: readonly Competition
 // from the imported data only. Zone officials/contacts and venues are not
 // shown because that data has not been supplied yet (see docs/GAP_VS_CLIENT.md).
 export async function ZonesView() {
-    const [zones, international] = await Promise.all([
+    const [zones, international, unknownRegionClubs] = await Promise.all([
         getZones(),
         getCompetitions({ scope: "international" }),
+        getUnknownRegionClubsCount(),
     ]);
 
     return (
@@ -52,6 +53,13 @@ export async function ZonesView() {
             ) : (
                 <section aria-labelledby="zones-title">
                     <SectionHeading id="zones-title" title="بطولات المناطق" />
+                    {unknownRegionClubs > 0 ? (
+                        <p className="mt-2 text-sm text-ink-muted">
+                            أعداد الأندية هنا للأندية اللي منطقتها مسجلة في البيانات. فيه كمان{" "}
+                            {unknownRegionClubs} نادٍ لسه منطقته غير محددة في المصدر، فمش محسوب
+                            في أي منطقة لحد ما تتأكد بياناته.
+                        </p>
+                    ) : null}
                     <div className="mt-4 grid gap-4 lg:grid-cols-2">
                         {zones.map((zone) => (
                             <Card key={zone.governorate.id} variant="solid" className="p-5">

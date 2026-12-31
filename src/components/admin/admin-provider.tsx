@@ -182,9 +182,26 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     // State is only set inside promise callbacks, following the pattern
     // in following-view.tsx.
     const [attempt, setAttempt] = useState(0);
+    // Once data has loaded, a failed REFETCH (e.g. the overview
+    // "إعادة جلب البيانات من القاعدة" button during a transient Neon
+    // hiccup) must never brick the dashboard: keep showing the last
+    // good dataset, toast the failure, and auto-retry a few times.
+    const hasLoadedRef = useRef(false);
+    const autoRetriesRef = useRef(0);
+    // The server caches the seed for a few minutes to save Neon
+    // transfer; an explicit user refetch (retry / "إعادة جلب البيانات")
+    // must bypass that cache (?force=1), while the initial mount and
+    // automatic retries may be served from it.
+    const forceNextFetchRef = useRef(false);
+    // One seed fetch at a time: extra retry presses while a fetch is
+    // already running would only abort and restart the same pull.
+    const fetchInFlightRef = useRef(false);
     useEffect(() => {
         const controller = new AbortController();
-        fetch("/api/admin/seed", {
+        const force = forceNextFetchRef.current;
+        forceNextFetchRef.current = false;
+        fetchInFlightRef.current = true;
+        fetch(`/api/admin/seed${force ? "?force=1" : ""}`, {
             headers: { accept: "application/json" },
             signal: controller.signal,
         })
@@ -203,7 +220,20 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                         typeof (payload as { error?: unknown }).error === "string"
                             ? ((payload as { error: string }).error)
                             : null;
-                    throw new Error(serverError ?? `seed request failed: ${response.status}`);
+                    const failure = new Error(
+                        serverError ?? `seed request failed: ${response.status}`,
+                    ) as Error & { retryable?: boolean };
+                    // The server marks permanent failures (quota/auth/
+                    // missing tables) retryable:false — auto-retrying
+                    // those would re-pull the whole dataset for nothing.
+                    if (
+                        typeof payload === "object" &&
+                        payload !== null &&
+                        (payload as { retryable?: unknown }).retryable === false
+                    ) {
+                        failure.retryable = false;
+                    }
+                    throw failure;
                 }
                 if (!isSeedPayload(payload)) {
                     throw new Error("seed payload is not a SeedPayload");
@@ -243,17 +273,42 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                     setSeed(payload.dataset);
                     setOverlay(localOverlay);
                 }
+                hasLoadedRef.current = true;
+                autoRetriesRef.current = 0;
+                setError(null);
                 setStatus("ready");
             })
             .catch((caught: unknown) => {
                 if (controller.signal.aborted) return;
-                setStatus("error");
-                setError(
+                const retryable =
+                    !(caught instanceof Error) ||
+                    (caught as Error & { retryable?: boolean }).retryable !== false;
+                const message =
                     caught instanceof Error &&
-                        /[\u0600-\u06FF]/.test(caught.message)
+                    /[\u0600-\u06FF]/.test(caught.message)
                         ? caught.message
-                        : "تعذّر تحميل بيانات الداشبورد من الخادم. تأكد إن الموقع شغال وحاول مرة أخرى.",
-                );
+                        : "تعذّر تحميل بيانات الداشبورد من الخادم. تأكد إن الموقع شغال وحاول مرة أخرى.";
+                if (hasLoadedRef.current) {
+                    // Refetch failed but we still hold the last good
+                    // dataset: stay ready, warn, auto-retry (max 3).
+                    setStatus("ready");
+                    toast(
+                        `إعادة جلب البيانات فشلت مؤقتًا، والداشبورد شغال بآخر بيانات سليمة. ${message}`,
+                        "error",
+                    );
+                    if (retryable && autoRetriesRef.current < 3) {
+                        autoRetriesRef.current += 1;
+                        window.setTimeout(() => {
+                            setAttempt((current) => current + 1);
+                        }, 5000 * autoRetriesRef.current);
+                    }
+                    return;
+                }
+                setStatus("error");
+                setError(message);
+            })
+            .finally(() => {
+                if (!controller.signal.aborted) fetchInFlightRef.current = false;
             });
         return () => controller.abort();
     }, [attempt, toast]);
@@ -431,8 +486,17 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     );
 
     const retry = useCallback(() => {
-        setStatus("loading");
+        // A fetch is already running (and the server dedupes pulls):
+        // pressing again must not restart the same dataset transfer.
+        if (fetchInFlightRef.current) return;
+        // Explicit refetch = real database pull, bypassing the
+        // server seed cache.
+        forceNextFetchRef.current = true;
+        // Only show the full loading screen when nothing has loaded yet;
+        // a refetch keeps the current dataset on screen.
+        if (!hasLoadedRef.current) setStatus("loading");
         setError(null);
+        autoRetriesRef.current = 0;
         setAttempt((current) => current + 1);
     }, []);
 

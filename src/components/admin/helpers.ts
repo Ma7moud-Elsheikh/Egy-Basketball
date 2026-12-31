@@ -1,3 +1,4 @@
+import { cairoWallTimeToISO } from "@/lib/cairo-time";
 import type { AdminDataset } from "@/lib/admin/types";
 import type {
     Club,
@@ -208,15 +209,13 @@ export function toDateTimeLocal(iso: string | null | undefined): string {
  */
 export function fromDateTimeLocal(value: string): string {
     if (!value) return "";
-    // Treat the wall time as UTC first, then shift by Cairo's offset at
-    // that moment.
-    const asUtc = new Date(`${value}:00Z`);
-    if (Number.isNaN(asUtc.getTime())) return "";
-    const cairoWall = new Date(
-        asUtc.toLocaleString("en-US", { timeZone: "Africa/Cairo" }),
-    );
-    const offsetMs = cairoWall.getTime() - asUtc.getTime();
-    return new Date(asUtc.getTime() - offsetMs).toISOString();
+    // Append Cairo's true offset for that day. Never round-trip through
+    // toLocaleString + new Date(string): that re-parses in the browser's
+    // own zone and cancels out when the browser is in Africa/Cairo,
+    // storing the wall time as UTC (+2h/+3h display shift).
+    const iso = cairoWallTimeToISO(value);
+    if (!iso || Number.isNaN(new Date(iso).getTime())) return "";
+    return new Date(iso).toISOString();
 }
 
 /** Current Cairo wall time as a datetime-local value, for new entities. */

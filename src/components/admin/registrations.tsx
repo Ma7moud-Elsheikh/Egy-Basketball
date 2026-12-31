@@ -27,6 +27,7 @@ import {
     type RegistrationsState,
 } from "@/lib/admin/registrations";
 import { routes } from "@/lib/routes";
+import { fetchAdminContent, saveAdminContent } from "./content-client";
 import { ConfirmDeleteButton, PageHeader, inputClasses } from "./ui";
 
 // Registrations section: the client's three tabs (academy requests /
@@ -39,9 +40,9 @@ import { ConfirmDeleteButton, PageHeader, inputClasses } from "./ui";
 // action is saved there; database records are NOT copied into
 // localStorage. Without a database (or when it is unreachable) the
 // section falls back to this device's local state, demo seed included
-// and badged «بيانات تجريبية» with masked phone/email. Attendance,
-// pending player edits and the edit log have no tables in the current
-// schema yet, so they stay local in both modes (banner says so).
+// and badged «بيانات تجريبية» with masked phone/email. Weekly attendance
+// lives in Neon too (weekly_attendance via /api/admin/content);
+// pending player edits and the edit log stay local (banner says so).
 
 type Tab = "academy" | "opportunities" | "play";
 const PAGE_SIZE = 10;
@@ -116,9 +117,10 @@ export function RegistrationsScreen() {
             if (response.ok && data?.configured) {
                 setMode("database");
                 setModeError(null);
-                // Attendance / pending edits / edit log: no tables yet,
-                // so they start empty here instead of showing demo rows
-                // next to real database records.
+                // Weekly attendance from Neon; pending edits / edit log
+                // have no tables yet, so they start empty instead of
+                // showing demo rows next to real database records.
+                const content = await fetchAdminContent();
                 setState({
                     academy: data.academy ?? [],
                     opportunities: data.opportunities ?? [],
@@ -126,7 +128,7 @@ export function RegistrationsScreen() {
                     general: data.general ?? [],
                     pendingEdits: [],
                     editLog: [],
-                    attendance: [],
+                    attendance: content?.attendance ?? [],
                 });
                 return;
             }
@@ -283,7 +285,7 @@ export function RegistrationsScreen() {
 
             {mode === "database" ? (
                 <p role="status" className="rounded-card border border-emerald-400/40 bg-emerald-400/10 px-4 py-3 font-medium text-emerald-300">
-                    متصل بقاعدة البيانات: التسجيلات المعروضة من القاعدة، وأي تعديل هنا بيتحفظ فيها وبيظهر من أي جهاز. حضور الأسبوع والتعديلات المعلقة وسجل التعديلات لسه محليين على الجهاز ده (مفيش جداول ليهم في المخطط الحالي).
+                    متصل بقاعدة البيانات: التسجيلات وحضور الأسبوع المعروضين من القاعدة، وأي تعديل هنا بيتحفظ فيها وبيظهر من أي جهاز. التعديلات المعلقة وسجل التعديلات لسه محليين على الجهاز ده.
                 </p>
             ) : (
                 <p role="status" className="rounded-card border border-amber/50 bg-amber/10 px-4 py-3 font-medium text-amber">
@@ -429,7 +431,7 @@ export function RegistrationsScreen() {
 
             {tab === "opportunities" ? (
                 <section aria-label="الفرص" className="flex flex-col gap-4">
-                    <p className="text-ink-soft">فرص مقدمة من الجمهور، ما بتتنشرش غير بعد المراجعة والموافقة. ملحوظة صريحة: الموافقة هنا بتسجل قرار المراجعة في القاعدة، لكن صفحة الفرص العامة لسه ما بتقرأش من جدول الفرص، فالفرصة المعتمدة مش هتظهر للزوار تلقائيًا لحد ما الربط ده يتعمل.</p>
+                    <p className="text-ink-soft">فرص مقدمة من الجمهور، ما بتتنشرش غير بعد المراجعة والموافقة. الموافقة هنا بتنشر الفرصة فورًا على صفحة الفرص العامة (من غير رقم الموبايل أو البريد)، والرفض أو الحذف بيخفيها.</p>
                     <ul className="grid gap-4 lg:grid-cols-2">
                         {state.opportunities.map((o) => (
                             <li key={o.id}>
@@ -467,7 +469,7 @@ export function RegistrationsScreen() {
                 <section aria-label="القصص وتسجيلات اللعب" className="flex flex-col gap-6">
                     <div>
                         <h2 className="text-xl font-bold">حضور الأسبوع</h2>
-                        {state.attendance.length === 0 ? <p className="mt-2 text-sm text-ink-soft">حضور الأسبوع لسه محلي على الجهاز ومفيش جدول ليه في قاعدة البيانات، فمش بيظهر هنا في وضع القاعدة.</p> : null}
+                        {state.attendance.length === 0 ? <p className="mt-2 text-sm text-ink-soft">لا توجد سجلات حضور أسبوعي بعد. أضف أول سجل من النموذج تحت وهيتحفظ في قاعدة البيانات.</p> : null}
                         <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                             {state.attendance.map((a) => (
                                 <li key={a.id}>
@@ -475,10 +477,58 @@ export function RegistrationsScreen() {
                                         <p className="flex flex-wrap items-center gap-2 font-bold">{a.place}<DemoBadge id={a.id} /></p>
                                         <p className="mt-1 text-sm text-ink-soft">{a.day} — {a.date}</p>
                                         <p className="mt-2 text-sm"><span className="text-emerald-300">جاي: {a.coming}</span> · <span className="text-ink-soft">مش جاي: {a.notComing}</span></p>
+                                        <div className="mt-3">
+                                            <ConfirmDeleteButton
+                                                buttonLabel="حذف سجل الحضور"
+                                                className={buttonClasses("ghost")}
+                                                title={`حذف حضور «${a.place}»؟`}
+                                                description={<p>سجل الحضور ده هيتشال{mode === "database" ? " من قاعدة البيانات" : " من الجهاز ده"} ومفيش تراجع من الواجهة.</p>}
+                                                onConfirm={() => {
+                                                    const nextAttendance = state.attendance.filter((x) => x.id !== a.id);
+                                                    update({ ...state, attendance: nextAttendance });
+                                                    if (mode === "database") {
+                                                        saveAdminContent("attendance", nextAttendance).then((result) => {
+                                                            if (!result.ok) setActionError(result.error ?? "تعذّر حذف الحضور.");
+                                                        });
+                                                    }
+                                                }}
+                                            />
+                                        </div>
                                     </Card>
                                 </li>
                             ))}
                         </ul>
+                        <form
+                            className="mt-4 grid gap-3 rounded-card border border-white/10 p-4 sm:grid-cols-3"
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                const form = new FormData(event.currentTarget);
+                                const entry = {
+                                    id: `att-${Date.now().toString(36)}`,
+                                    place: String(form.get("place") ?? "").trim(),
+                                    day: String(form.get("day") ?? "").trim(),
+                                    date: String(form.get("date") ?? "").trim(),
+                                    coming: Number(form.get("coming") ?? 0) || 0,
+                                    notComing: Number(form.get("notComing") ?? 0) || 0,
+                                };
+                                if (!entry.place) return;
+                                const nextAttendance = [...state.attendance, entry];
+                                update({ ...state, attendance: nextAttendance });
+                                if (mode === "database") {
+                                    saveAdminContent("attendance", nextAttendance).then((result) => {
+                                        if (!result.ok) setActionError(result.error ?? "تعذّر حفظ الحضور.");
+                                    });
+                                }
+                                event.currentTarget.reset();
+                            }}
+                        >
+                            <input name="place" required placeholder="المكان" className={inputClasses} />
+                            <input name="day" placeholder="اليوم" className={inputClasses} />
+                            <input name="date" placeholder="التاريخ" className={inputClasses} />
+                            <input name="coming" type="number" min="0" defaultValue="0" aria-label="جاي" className={inputClasses} />
+                            <input name="notComing" type="number" min="0" defaultValue="0" aria-label="مش جاي" className={inputClasses} />
+                            <button type="submit" className="min-h-11 rounded-chip bg-brand px-4 font-bold text-navy-900">إضافة حضور</button>
+                        </form>
                     </div>
 
                     {legacyCount > 0 ? (
