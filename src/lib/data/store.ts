@@ -3,8 +3,11 @@
 //
 //   DATA_SOURCE=mock        the mock fixtures, always local (tests and
 //                           design work never touch the real database);
-//   DATABASE_URL configured the Neon Postgres rows, revalidated every
-//                           hour (see db-source.ts);
+//   DATABASE_URL configured the Neon Postgres rows, in two cache
+//                           entries — core (no news) and news —
+//                           revalidated daily and expired per kind
+//                           on dashboard saves (see db-source.ts and
+//                           cache-tags.ts);
 //   otherwise, or whenever  the imported real data in
 //   the database fails      src/data/imported/ — the whole local
 //                           snapshot, never a mix, so the build and
@@ -85,7 +88,8 @@ import {
     type ImportedRaw,
     type MockRaw,
 } from "./adapter";
-import { loadPublicDatasetCached } from "./db-source";
+import { withNewsSlice } from "./db-rows";
+import { loadCoreDatasetCached, loadNewsSliceCached } from "./db-source";
 import { dataSource } from "./source";
 
 // The JSON files are checked by the migration verification (imported) and by
@@ -187,8 +191,17 @@ const SCOPE_RANK = { international: 0, national: 1, regional: 2 } as const;
 /**
  * Builds the queryable store for one dataset. Everything is a closure
  * over the dataset, so callers may destructure the result freely.
+ *
+ * `newsCount` is for the core-only database store: its dataset
+ * carries no articles (they live in the separate news cache entry),
+ * so the count arrives as metadata and availability stays exact
+ * without core readers depending on the news entry.
  */
-export function buildStore(dataset: Dataset, origin: "database" | "local") {
+export function buildStore(
+    dataset: Dataset,
+    origin: "database" | "local",
+    options: { newsCount?: number } = {},
+) {
     const {
         governorates,
         venues,
@@ -355,9 +368,10 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
                         ? dataset.matches.length
                         : dataset.matchFixtures.length,
                 news:
-                    dataset.source === "imported"
+                    options.newsCount ??
+                    (dataset.source === "imported"
                         ? dataset.news.length
-                        : dataset.newsFixtures.length,
+                        : dataset.newsFixtures.length),
             },
         };
     }
@@ -582,32 +596,95 @@ export type Store = ReturnType<typeof buildStore>;
  */
 export const localStore: Store = buildStore(localDataset, "local");
 
-// The last database store built, keyed by the load's timestamp: the
-// cached dataset is deserialized per call, but its indexes are built
-// once per revalidation, not once per public function call.
-let databaseStore: { loadedAt: number; store: Store } | null = null;
+// The last database stores built, keyed by the loads' timestamps:
+// the cached datasets are deserialized per call, but their indexes
+// are built once per revalidation, not once per public function call.
+let databaseCoreStore: { loadedAt: number; store: Store } | null = null;
+let databaseNewsStore: { key: string; store: Store } | null = null;
 
 /**
- * The store every public data function reads. Database-backed when
- * DATABASE_URL is configured and the load succeeds; the local snapshot
- * otherwise. Never throws for a database problem.
+ * Which origin a news reader serves: the database only when BOTH
+ * slices came from it. If either slice fell back to local (database
+ * unreachable at that entry's revalidation, build prerender, not
+ * configured), the reader serves the WHOLE local snapshot — a
+ * database core is never merged with local news, nor local core with
+ * database news. Pure: unit-tested.
+ */
+export function combineSliceOrigins(
+    coreOrigin: "database" | "local",
+    newsOrigin: "database" | "local",
+): "database" | "local" {
+    return coreOrigin === "database" && newsOrigin === "database" ? "database" : "local";
+}
+
+/**
+ * The core store most public data functions read: everything except
+ * news. It reads ONLY the core cache entry, so a page built from it
+ * (matches, clubs, teams, competitions, venues, header/footer
+ * availability) does not depend on the news tag and is not
+ * re-rendered by a news save. Its loadNews/buildNewsView must not be
+ * used — news readers go through getStoreWithNews. Database-backed
+ * when DATABASE_URL is configured and the load succeeds; the whole
+ * local snapshot otherwise. Never throws for a database problem.
  */
 export async function getStore(): Promise<Store> {
     if (dataSource === "mock" || !hasDatabaseUrl()) return localStore;
 
-    const result = await loadPublicDatasetCached();
+    const result = await loadCoreDatasetCached();
     if (result.origin === "local") return localStore;
 
-    if (databaseStore?.loadedAt !== result.loadedAt) {
-        databaseStore = {
+    if (databaseCoreStore?.loadedAt !== result.loadedAt) {
+        databaseCoreStore = {
             loadedAt: result.loadedAt,
-            store: buildStore(result.dataset, "database"),
+            store: buildStore(result.dataset, "database", { newsCount: result.newsCount }),
         };
     }
-    return databaseStore.store;
+    return databaseCoreStore.store;
 }
 
-/** Availability of the dataset the public site is actually serving. */
+/**
+ * The full store for news readers (news pages/article, home
+ * latest-news, club news, search's news section, sitemap): core and
+ * news slices reassembled, so article views join category/club/team/
+ * competition exactly as before the split. Both entries are read, so
+ * these pages re-render on a news save AND on a core-kind save —
+ * correct, since they display both. If either slice is local, the
+ * whole local snapshot serves (combineSliceOrigins), never a mix.
+ *
+ * Honest boundary: a composite page whose OTHER sections read only
+ * the core (home, club page, search) can, during a database outage
+ * that hits exactly a news-entry revalidation, show database core
+ * sections beside a local-snapshot news section until the news
+ * entry's 15-minute retry or the next save. The news section itself
+ * is never a mix, and the reverse outage (core local, news database)
+ * serves local everywhere. Removing even that window would require
+ * every page to read the news entry, which is the coupling this
+ * split exists to break.
+ */
+export async function getStoreWithNews(): Promise<Store> {
+    if (dataSource === "mock" || !hasDatabaseUrl()) return localStore;
+
+    const [core, news] = await Promise.all([loadCoreDatasetCached(), loadNewsSliceCached()]);
+    if (combineSliceOrigins(core.origin, news.origin) === "local") return localStore;
+    // combineSliceOrigins guarantees both are database results here.
+    if (core.origin !== "database" || news.origin !== "database") return localStore;
+
+    const key = `${core.loadedAt}:${news.loadedAt}`;
+    if (databaseNewsStore?.key !== key) {
+        databaseNewsStore = {
+            key,
+            store: buildStore(withNewsSlice(core.dataset, news.news), "database"),
+        };
+    }
+    return databaseNewsStore.store;
+}
+
+/**
+ * Availability of the dataset the public site is actually serving.
+ * Read from the core store: the flags (hasPlayers/hasCoaches/
+ * hasVenues) are core facts, so the header/footer on every page do
+ * not depend on the news entry.
+ */
 export async function getDataAvailability(): Promise<DataAvailability> {
     return (await getStore()).availability();
 }

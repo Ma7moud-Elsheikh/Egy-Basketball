@@ -41,7 +41,10 @@ export async function generateMetadata({
 // <Suspense> skeleton below remains the intentional loading shape for
 // those and for client-side transitions.
 export async function generateStaticParams(): Promise<Array<{ slug: string }>> {
-    const entries = await getSitemapEntries();
+    // Core slice only: the club slug list must not depend on the news
+    // cache tag (a news save should not re-render club pages through
+    // this path; the club-news section reads news on its own).
+    const entries = await getSitemapEntries({ includeNews: false });
     return entries.clubs.map((slug) => ({ slug }));
 }
 

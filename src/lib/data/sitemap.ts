@@ -1,4 +1,4 @@
-import { getStore } from "./store";
+import { getStore, getStoreWithNews } from "./store";
 
 // Identifiers of every public page, for the sitemap.
 // Slugs are used for competitions, teams, venues and news.
@@ -26,11 +26,18 @@ const TEST_SLUG = /muse-test|test-test|^test2$|اختبار-حذف/i;
 const notTest = (slug: string): boolean => !TEST_SLUG.test(slug);
 
 /**
- * Lists every public page of the selected dataset. Team slugs are already
- * unique after adaptation, and empty collections (players/coaches/venues in
- * the imported data) simply contribute nothing.
+ * Lists every public page of the selected dataset. The sitemap
+ * itself reads both cache slices (it advertises news pages too);
+ * `includeNews: false` reads the core slice only, for callers that
+ * need core slugs (club generateStaticParams) without depending on
+ * the news cache tag — the news lists then come back empty. Team
+ * slugs are already unique after adaptation, and empty collections
+ * (players/coaches/venues in the imported data) simply contribute
+ * nothing.
  */
-export async function getSitemapEntries(): Promise<SitemapEntries> {
+export async function getSitemapEntries(
+    options: { includeNews?: boolean } = {},
+): Promise<SitemapEntries> {
     const {
         clubs,
         coachAssignments,
@@ -41,7 +48,7 @@ export async function getSitemapEntries(): Promise<SitemapEntries> {
         publicRoster,
         teams,
         venues,
-    } = await getStore();
+    } = await (options.includeNews === false ? getStore() : getStoreWithNews());
     const [matches, news] = await Promise.all([loadMatches(), loadNews()]);
     return {
         competitions: competitions

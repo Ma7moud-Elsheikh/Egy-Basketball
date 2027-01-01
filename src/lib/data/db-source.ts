@@ -5,16 +5,29 @@
 // The fallback is the WHOLE local dataset, never a mix of the two.
 //
 // Caching (Next 16 Cache Components, enabled in next.config.ts): the
-// loaded dataset is a 'use cache' entry revalidated DAILY. That is
-// safe for freshness because every dashboard mutation invalidates
-// PUBLIC_DATASET_CACHE_TAG with { expire: 0 }, so dashboard edits
-// appear immediately; the daily revalidation is only a backstop for
-// changes made outside the dashboard. A full load is ~3.5 MB of rows
-// (measured from the imported snapshot, narrow columns), so the
-// revalidation after a save is a delta refresh of just the changed
-// rows whenever this process holds a snapshot (see fetchDbRowsOnce);
-// only a cold process or the daily backstop pays the full pull. A
-// failed load retries after 15 minutes instead of 30 seconds (see
+// loaded dataset is TWO 'use cache' entries revalidated DAILY — a
+// core entry (everything except news) carrying the competitions /
+// clubs-teams / matches tags, and a news entry carrying only the
+// news tag (see cache-tags.ts for the taxonomy and its honest
+// limits). Daily revalidation is safe for freshness because every
+// dashboard mutation expires the saved kind's tag with { expire: 0 },
+// so dashboard edits appear immediately; the daily revalidation is
+// only a backstop for changes made outside the dashboard. A news
+// save therefore re-renders only pages that read the news entry
+// (news pages, home latest-news, club news, search, sitemap); match
+// / club / team / competition / venue pages read the core entry only
+// and are untouched. A core-kind save still expires the whole core
+// entry — those kinds are joined together by every core page.
+//
+// Both entries load through the SAME loadPublicDataset / fetchDbRows
+// path, so splitting the cache does not double Neon traffic: a save
+// expires one entry, that entry's revalidation is one delta refresh
+// against the shared in-process snapshot (see fetchDbRowsOnce), and
+// concurrent revalidations of both entries share one in-flight load.
+// A full load is ~3.5 MB of rows (measured from the imported
+// snapshot, narrow columns); only a cold process or the daily
+// backstop pays the full pull. A failed load retries after
+// 15 minutes instead of 30 seconds (see
 // PUBLIC_DATASET_RETRY_CACHE_LIFE).
 //
 // Transfer shape: fetchDbRows selects only the columns db-rows.ts
@@ -52,9 +65,8 @@ import {
     venues,
 } from "@/db/schema";
 import type { Dataset } from "./adapter";
-import { datasetFromDbRows, type DbRows } from "./db-rows";
-
-export const PUBLIC_DATASET_CACHE_TAG = "public-dataset";
+import { CORE_CACHE_TAGS, NEWS_CACHE_TAG } from "./cache-tags";
+import { datasetFromDbRows, splitDatasetNews, type DbRows, type NewsSlice } from "./db-rows";
 
 /**
  * Cache lifetime of a successful database load: revalidate daily,
@@ -654,16 +666,42 @@ export async function loadPublicDataset(
 }
 
 /**
- * The cached load the public site actually uses. A successful
+ * The core slice as cached: the whole dataset minus news, plus the
+ * article count as metadata so availability counts stay exact
+ * without core readers depending on the news entry. A local result
+ * carries no dataset at all — the caller serves the whole local
+ * snapshot, never a mix (see store.ts).
+ */
+export type PublicCoreResult =
+    | { origin: "database"; loadedAt: number; dataset: Dataset; newsCount: number }
+    | { origin: "local"; reason: "not-configured" | "unavailable" | "build" };
+
+/** The news slice as cached: articles + categories only. */
+export type PublicNewsResult =
+    | { origin: "database"; loadedAt: number; news: NewsSlice }
+    | { origin: "local"; reason: "not-configured" | "unavailable" | "build" };
+
+function applyCacheLife(origin: "database" | "local"): void {
+    if (origin === "database") {
+        cacheLife({ ...PUBLIC_DATASET_CACHE_LIFE });
+    } else {
+        cacheLife({ ...PUBLIC_DATASET_RETRY_CACHE_LIFE });
+    }
+}
+
+/**
+ * The cached core load most of the public site uses. A successful
  * database load revalidates daily (stale content may serve while it
- * refreshes in the background); dashboard mutations clear the entry
- * by tag, so dashboard edits still appear immediately. When the
- * local snapshot is serving instead, the entry retries after
- * 15 minutes — see PUBLIC_DATASET_RETRY_CACHE_LIFE for the
- * recovery-vs-transfer trade-off. The build/not-configured cases
- * use the retry lifetime too: neither touches Neon (build guard /
- * env check), and after a deploy the live database is picked up
- * within ~15 minutes instead of a day.
+ * refreshes in the background); a dashboard save of a core kind
+ * expires one of this entry's tags with { expire: 0 }, so edits
+ * still appear immediately — while a news save, expiring only the
+ * news tag, leaves this entry (and every page reading only it)
+ * untouched. When the local snapshot is serving instead, the entry
+ * retries after 15 minutes — see PUBLIC_DATASET_RETRY_CACHE_LIFE
+ * for the recovery-vs-transfer trade-off. The build/not-configured
+ * cases use the retry lifetime too: neither touches Neon (build
+ * guard / env check), and after a deploy the live database is
+ * picked up within ~15 minutes instead of a day.
  *
  * `stale` must stay at 300 (5 minutes): with Cache Components, a
  * shorter stale time excludes this entry from the route's App Shell,
@@ -671,14 +709,43 @@ export async function loadPublicDataset(
  * uncached data during prerendering (the dev overlay's
  * "Blocking Route" error).
  */
-export async function loadPublicDatasetCached(): Promise<PublicDatasetResult> {
+export async function loadCoreDatasetCached(): Promise<PublicCoreResult> {
     "use cache";
-    cacheTag(PUBLIC_DATASET_CACHE_TAG);
+    cacheTag(...CORE_CACHE_TAGS);
     const result = await loadPublicDataset();
-    if (result.origin === "database") {
-        cacheLife({ ...PUBLIC_DATASET_CACHE_LIFE });
-    } else {
-        cacheLife({ ...PUBLIC_DATASET_RETRY_CACHE_LIFE });
-    }
-    return result;
+    applyCacheLife(result.origin);
+    if (result.origin === "local") return result;
+    const { core } = splitDatasetNews(result.dataset);
+    return {
+        origin: "database",
+        loadedAt: result.loadedAt,
+        dataset: core,
+        newsCount:
+            result.dataset.source === "imported"
+                ? result.dataset.news.length
+                : result.dataset.newsFixtures.length,
+    };
+}
+
+/**
+ * The cached news load, a physically separate entry under the news
+ * tag only: a news/category save expires this entry alone, and a
+ * core-kind save never expires it. Same lifetimes and same shared
+ * load path as the core entry (one delta refresh per revalidation,
+ * in-flight loads coalesced — see the header comment), so the split
+ * adds no Neon transfer beyond at most one extra small delta
+ * refresh on the daily backstop when the two entries revalidate at
+ * different times.
+ */
+export async function loadNewsSliceCached(): Promise<PublicNewsResult> {
+    "use cache";
+    cacheTag(NEWS_CACHE_TAG);
+    const result = await loadPublicDataset();
+    applyCacheLife(result.origin);
+    if (result.origin === "local") return result;
+    return {
+        origin: "database",
+        loadedAt: result.loadedAt,
+        news: splitDatasetNews(result.dataset).news,
+    };
 }

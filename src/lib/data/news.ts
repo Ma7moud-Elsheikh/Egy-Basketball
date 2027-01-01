@@ -3,14 +3,17 @@ import type { NewsCategory, NewsFilters, NewsView, Page, PageParams } from "@/ty
 import { dedupeByKey } from "./dedupe";
 import { paginate } from "./paginate";
 import { scoreQuery } from "./query";
-import { getStore } from "./store";
+// News readers use the full store (core + news slices reassembled);
+// see getStoreWithNews in store.ts. Pages that never import this
+// module do not depend on the news cache tag.
+import { getStoreWithNews } from "./store";
 
 /** Lists news, newest first. */
 export async function getNews(
     filters: NewsFilters = {},
     page: PageParams = {},
 ): Promise<Page<NewsView>> {
-    const { buildNewsView, loadNews } = await getStore();
+    const { buildNewsView, loadNews } = await getStoreWithNews();
     const scored = (await loadNews())
         .filter(
             (article) =>
@@ -57,12 +60,12 @@ export async function getLatestNews(limit = 3): Promise<NewsView[]> {
 }
 
 export async function getArticleBySlug(slug: string): Promise<NewsView | null> {
-    const { buildNewsView, loadNews } = await getStore();
+    const { buildNewsView, loadNews } = await getStoreWithNews();
     const article = (await loadNews()).find((item) => item.slug === slug);
     return article ? buildNewsView(article) : null;
 }
 
 export async function getNewsCategories(): Promise<NewsCategory[]> {
-    const { newsCategories } = await getStore();
+    const { newsCategories } = await getStoreWithNews();
     return [...newsCategories];
 }

@@ -425,3 +425,47 @@ export function datasetFromDbRows(rows: DbRows): Dataset {
 
     return dataset;
 }
+
+// ---------------------------------------------------------------------------
+// News slice split (cache separation, see cache-tags.ts)
+//
+// The dataset is built WHOLE above — adapter fixes, the news image
+// rule and the fallback category all run exactly as before — and only
+// then split for caching: the core entry carries no articles or
+// categories, the news entry carries only those. Splitting after the
+// build (instead of building two half-datasets from rows) is what
+// keeps the two slices consistent with each other and with the local
+// snapshot: optional article references were already nulled against
+// the full core, and the fallback category already exists in the
+// slice whenever an article needs it.
+// ---------------------------------------------------------------------------
+
+/** The news-only part of a Dataset: articles, categories, mock fixtures. */
+export type NewsSlice = Pick<Dataset, "newsCategories" | "news" | "newsFixtures">;
+
+/**
+ * Splits a built dataset into the core (no news at all) and the news
+ * slice. Pure; neither input arrays nor the dataset are mutated —
+ * the core is a shallow copy with the news fields emptied, so a core
+ * reader can never observe an article or a category.
+ */
+export function splitDatasetNews(dataset: Dataset): { core: Dataset; news: NewsSlice } {
+    return {
+        core: { ...dataset, newsCategories: [], news: [], newsFixtures: [] },
+        news: {
+            newsCategories: dataset.newsCategories,
+            news: dataset.news,
+            newsFixtures: dataset.newsFixtures,
+        },
+    };
+}
+
+/** Reassembles a full dataset from a core and a news slice (news readers). */
+export function withNewsSlice(core: Dataset, news: NewsSlice): Dataset {
+    return {
+        ...core,
+        newsCategories: news.newsCategories,
+        news: news.news,
+        newsFixtures: news.newsFixtures,
+    };
+}

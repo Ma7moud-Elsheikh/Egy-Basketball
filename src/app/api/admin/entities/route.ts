@@ -3,7 +3,7 @@ import { revalidateTag } from "next/cache";
 import { isSameOriginRequest } from "@/lib/admin/auth";
 import { authorizeAdminRequestFull } from "@/lib/admin/session-store";
 import { logSafeError } from "@/lib/server/safe-log";
-import { PUBLIC_DATASET_CACHE_TAG } from "@/lib/data/db-source";
+import { invalidatePublicDatasetForCollection } from "@/lib/data/cache-tags";
 import {
     AdminDbError,
     applyAdminWriteToSeedCache,
@@ -135,11 +135,11 @@ export async function PUT(request: Request) {
             label: typeof label === "string" ? label : result.entity.id,
             actor: gated.actor,
         });
-        // { expire: 0 }: the next public request must see the edit (or the
-        // deletion) immediately — "max" served stale for up to a year
-        // while revalidating, which hid new entities and kept deleted
-        // ones visible (2026-12-30 test).
-        revalidateTag(PUBLIC_DATASET_CACHE_TAG, { expire: 0 });
+        // Expire only the saved kind's cache tag, immediately
+        // ({ expire: 0 } — see cache-tags.ts): a news save re-renders
+        // news-reading pages only, not the whole site; a core-kind
+        // save expires the core entry its pages join together.
+        invalidatePublicDatasetForCollection(collection, revalidateTag);
         return Response.json(
             { ok: true, action: result.action, entity: result.entity },
             { headers: NO_STORE },
@@ -178,11 +178,11 @@ export async function DELETE(request: Request) {
             label: typeof label === "string" ? label : id,
             actor: gated.actor,
         });
-        // { expire: 0 }: the next public request must see the edit (or the
-        // deletion) immediately — "max" served stale for up to a year
-        // while revalidating, which hid new entities and kept deleted
-        // ones visible (2026-12-30 test).
-        revalidateTag(PUBLIC_DATASET_CACHE_TAG, { expire: 0 });
+        // Expire only the saved kind's cache tag, immediately
+        // ({ expire: 0 } — see cache-tags.ts): a news save re-renders
+        // news-reading pages only, not the whole site; a core-kind
+        // save expires the core entry its pages join together.
+        invalidatePublicDatasetForCollection(collection, revalidateTag);
         return Response.json({ ok: true }, { headers: NO_STORE });
     } catch (error) {
         return failure(error);
