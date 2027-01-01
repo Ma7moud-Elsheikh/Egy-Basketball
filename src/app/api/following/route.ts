@@ -9,19 +9,23 @@ const MAX_SLUGS = 50;
 
 // Built from the daily-revalidated dataset (dashboard saves invalidate
 // it by tag, but this CDN copy is keyed by the slug list and cannot be
-// tag-purged): a 5-minute shared cache keeps repeat visits off the
+// tag-purged): a 1-minute shared cache keeps repeat visits off the
 // function, and a just-edited result appears here within that window
 // instead of instantly — the match/club pages themselves are immediate.
 const CACHE_HEADERS = {
-    "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
 } as const;
 
 function parseSlugs(value: string | null): string[] {
     if (!value) return [];
-    return [...new Set(value.split(",").map((item) => item.trim()).filter(Boolean))].slice(
-        0,
-        MAX_SLUGS,
-    );
+    return [
+        ...new Set(
+            value
+                .split(",")
+                .map((item) => item.trim())
+                .filter(Boolean),
+        ),
+    ].slice(0, MAX_SLUGS);
 }
 
 export async function GET(request: Request) {

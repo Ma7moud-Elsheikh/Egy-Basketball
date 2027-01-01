@@ -1,9 +1,9 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 import { isSameOriginRequest } from "@/lib/admin/auth";
 import { authorizeAdminRequestFull } from "@/lib/admin/session-store";
 import { logSafeError } from "@/lib/server/safe-log";
-import { invalidatePublicDatasetForCollection } from "@/lib/data/cache-tags";
+import { invalidatePublicForEntity } from "@/lib/data/cache-tags";
 import {
     AdminDbError,
     applyAdminWriteToSeedCache,
@@ -40,7 +40,13 @@ function jsonError(error: string, status: number) {
 }
 
 type Gate =
-    | { ok: true; port: AdminDbPort; body: Record<string, unknown>; actor: string; uid: string | null }
+    | {
+          ok: true;
+          port: AdminDbPort;
+          body: Record<string, unknown>;
+          actor: string;
+          uid: string | null;
+      }
     | { ok: false; response: Response };
 
 async function gate(request: Request): Promise<Gate> {
@@ -74,7 +80,13 @@ async function gate(request: Request): Promise<Gate> {
     if (typeof body !== "object" || body === null) {
         return { ok: false, response: jsonError("طلب غير صالح.", 400) };
     }
-    return { ok: true, port, body: body as Record<string, unknown>, actor: verdict.actor, uid: verdict.uid };
+    return {
+        ok: true,
+        port,
+        body: body as Record<string, unknown>,
+        actor: verdict.actor,
+        uid: verdict.uid,
+    };
 }
 
 function parseExpectedVersion(
@@ -134,14 +146,15 @@ export async function PUT(request: Request) {
             entityId: result.entity.id,
             label: typeof label === "string" ? label : result.entity.id,
             actor: gated.actor,
+            auditId: result.auditId,
         });
-        // Expire only the saved kind's cache tag, immediately
-        // ({ expire: 0 } — see cache-tags.ts): a news save re-renders
-        // news-reading pages only, not the whole site; a core-kind
-        // save expires the core entry its pages join together.
-        invalidatePublicDatasetForCollection(collection, revalidateTag);
+        // Expire the saved kind's cache tag immediately
+        // ({ expire: 0 } — see cache-tags.ts) AND the entity's public
+        // paths, so a cached 404 for its direct page (rendered during
+        // a degraded-data window) cannot outlive the save.
+        invalidatePublicForEntity(collection, result.entity, revalidateTag, revalidatePath);
         return Response.json(
-            { ok: true, action: result.action, entity: result.entity },
+            { ok: true, action: result.action, entity: result.entity, auditId: result.auditId },
             { headers: NO_STORE },
         );
     } catch (error) {
@@ -165,11 +178,19 @@ export async function DELETE(request: Request) {
         return jsonError("طلب الحذف ناقص رقم نسخة العنصر. حدّث الصفحة وحاول تاني.", 400);
     }
     try {
-        await deleteAdminEntity(gated.port, collection, id, label, new Date(), gated.actor, {
-            expectedVersion: expected.value,
-            enforceVersion: true,
-            actorId: gated.uid,
-        });
+        const deleted = await deleteAdminEntity(
+            gated.port,
+            collection,
+            id,
+            label,
+            new Date(),
+            gated.actor,
+            {
+                expectedVersion: expected.value,
+                enforceVersion: true,
+                actorId: gated.uid,
+            },
+        );
         applyAdminWriteToSeedCache({
             collection,
             action: "delete",
@@ -177,12 +198,11 @@ export async function DELETE(request: Request) {
             entityId: id,
             label: typeof label === "string" ? label : id,
             actor: gated.actor,
+            auditId: deleted.auditId,
         });
-        // Expire only the saved kind's cache tag, immediately
-        // ({ expire: 0 } — see cache-tags.ts): a news save re-renders
-        // news-reading pages only, not the whole site; a core-kind
-        // save expires the core entry its pages join together.
-        invalidatePublicDatasetForCollection(collection, revalidateTag);
+        // Tag + public paths, as on save: the deleted entity's
+        // section/home/search entries must not keep serving it.
+        invalidatePublicForEntity(collection, { id }, revalidateTag, revalidatePath);
         return Response.json({ ok: true }, { headers: NO_STORE });
     } catch (error) {
         return failure(error);

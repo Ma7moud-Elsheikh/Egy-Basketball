@@ -42,11 +42,7 @@ import type {
     TeamParticipation,
 } from "@/types";
 import { ADMIN_COLLECTIONS, parseAdminEntity, type AdminEntity } from "./entity-schemas";
-import {
-    applyAdminListQuery,
-    normalizeListSearch,
-    type AdminListQuery,
-} from "./list-query";
+import { applyAdminListQuery, normalizeListSearch, type AdminListQuery } from "./list-query";
 import type { ActivityEntry, AdminCollection, AdminDataset } from "./types";
 
 export { hasDatabaseUrl };
@@ -706,13 +702,14 @@ export async function loadAdminFromDb(
 // TTL are served from this process cache instead of re-pulling.
 //
 // Trade-offs, deliberately:
-// - Freshness is bounded by the TTL for changes made OUTSIDE this
-//   process (another instance, direct SQL, the seed script). Writes
-//   through /api/admin/entities patch the cached copy in place
-//   (applyAdminWriteToSeedCache), and the
-//   dashboard's "إعادة جلب البيانات" button forces a real pull
-//   (?force=1), so the admin is never stuck looking at stale data
-//   without a way out.
+// - Freshness across instances: writes through /api/admin/entities
+//   patch the handling instance's copy in place
+//   (applyAdminWriteToSeedCache); other instances detect the write
+//   through the audit-id freshness probe (seedCacheIsFresh) and pull
+//   fresh instead of serving pre-save lists/counts for the TTL.
+//   Changes with no audit row (direct SQL, the seed script) are
+//   still bounded by the TTL, and the dashboard's
+//   "إعادة جلب البيانات" button forces a real pull (?force=1).
 // - A failed load is NEVER cached and never masked by the cache: if
 //   the database cannot be read, the request fails honestly (502 in
 //   the route) instead of presenting an old snapshot as live. A
@@ -741,7 +738,13 @@ export const ADMIN_SEED_CACHE_TTL_MS = 10 * 60 * 1000;
 
 type AdminSeedData = Awaited<ReturnType<typeof loadAdminFromDb>>;
 
-let seedCache: { value: AdminSeedData; expiresAt: number } | null = null;
+let seedCache: {
+    value: AdminSeedData;
+    expiresAt: number;
+    /** Audit id the cached copy is current through; undefined = unknown
+     * (patched without one), null = no audit rows existed at load. */
+    lastAuditId: string | null | undefined;
+} | null = null;
 let seedInFlight: { generation: number; promise: Promise<AdminSeedData> } | null = null;
 let seedGeneration = 0;
 
@@ -800,6 +803,9 @@ export function applyAdminWriteToSeedCache(write: {
     label: string;
     actor: string;
     at?: Date;
+    /** The audit row id the write recorded, so the freshness probe
+     * below can tell this patched copy is current. */
+    auditId?: string;
 }): void {
     seedGeneration += 1;
     // The lite seed holds counts; a write changes them, and re-pulling
@@ -817,7 +823,7 @@ export function applyAdminWriteToSeedCache(write: {
         items.push(write.entity);
     }
     const entry: ActivityEntry = {
-        id: randomUUID(),
+        id: write.auditId ?? randomUUID(),
         at: (write.at ?? new Date()).toISOString(),
         action: write.action,
         collection: write.collection,
@@ -827,6 +833,7 @@ export function applyAdminWriteToSeedCache(write: {
     };
     seedCache = {
         expiresAt: seedCache.expiresAt,
+        lastAuditId: write.auditId ?? undefined,
         value: {
             dataset: {
                 ...dataset,
@@ -835,6 +842,32 @@ export function applyAdminWriteToSeedCache(write: {
             activity: [entry, ...activity].slice(0, 50),
         },
     };
+}
+
+/**
+ * Cross-instance freshness probe (2027-01-01 QA): the seed caches are
+ * per-process, so a save handled by instance A patched only A's copy
+ * while instance B kept serving pre-save lists and counts for up to
+ * the 10-minute TTL — the dashboard showed totals lagging additions
+ * and lists missing new rows after reload. Every dashboard write
+ * records an audit row, so one tiny query (latest audit id) tells
+ * whether this cached copy is still current; a mismatch pulls fresh.
+ * Cost is one indexed row per dashboard open, not a dataset transfer.
+ * A probe failure is treated as stale: the pull that follows either
+ * succeeds honestly or surfaces the failure, never masks it.
+ */
+async function seedCacheIsFresh(
+    port: AdminDbPort,
+    lastAuditId: string | null | undefined,
+): Promise<boolean> {
+    if (lastAuditId === undefined) return true;
+    try {
+        const rows = await port.listAudit(1);
+        const latest = typeof rows[0]?.id === "string" ? rows[0].id : null;
+        return latest === lastAuditId;
+    } catch {
+        return false;
+    }
 }
 
 export interface LoadAdminCachedOptions {
@@ -851,7 +884,12 @@ export async function loadAdminFromDbCached(
     options: LoadAdminCachedOptions = {},
 ): Promise<AdminSeedData> {
     const now = options.now ?? Date.now();
-    if (!options.force && seedCache && seedCache.expiresAt > now) {
+    if (
+        !options.force &&
+        seedCache &&
+        seedCache.expiresAt > now &&
+        (await seedCacheIsFresh(port, seedCache.lastAuditId))
+    ) {
         return seedCache.value;
     }
     // Join an in-flight pull from the current generation: it is a real
@@ -874,6 +912,7 @@ export async function loadAdminFromDbCached(
                 if (generation === seedGeneration) {
                     seedCache = {
                         value,
+                        lastAuditId: value.activity[0]?.id ?? null,
                         expiresAt:
                             (options.now ?? Date.now()) +
                             (options.ttlMs ?? ADMIN_SEED_CACHE_TTL_MS),
@@ -903,7 +942,6 @@ export async function loadAdminFromDbCached(
     }
 }
 
-
 // ---------------------------------------------------------------------------
 // Lite seed + server-paginated lists (Stage 4, growth ×10)
 //
@@ -932,7 +970,11 @@ export type AdminLiteData = {
     matchesByMonth: DashboardCounts["matchesByMonth"];
 };
 
-let liteCache: { value: AdminLiteData; expiresAt: number } | null = null;
+let liteCache: {
+    value: AdminLiteData;
+    expiresAt: number;
+    lastAuditId: string | null | undefined;
+} | null = null;
 let liteInFlight: { generation: number; promise: Promise<AdminLiteData> } | null = null;
 
 async function loadAdminLiteFromDb(port: AdminDbPort): Promise<AdminLiteData> {
@@ -953,14 +995,13 @@ async function loadAdminLiteFromDb(port: AdminDbPort): Promise<AdminLiteData> {
         (dataset as Record<AdminCollection, AdminEntity[]>)[collection] = [];
     }
     reference.forEach((collection, index) => {
-        (dataset as Record<AdminCollection, AdminEntity[]>)[collection] = collections[
-            index
-        ].map((row) => rowToEntity(collection, row, ageGroupsByCode));
+        (dataset as Record<AdminCollection, AdminEntity[]>)[collection] = collections[index].map(
+            (row) => rowToEntity(collection, row, ageGroupsByCode),
+        );
     });
     const counts = {} as Record<AdminCollection, number>;
     for (const collection of ADMIN_COLLECTIONS) {
-        counts[collection] =
-            dashboardCounts?.counts[collection] ?? dataset[collection].length;
+        counts[collection] = dashboardCounts?.counts[collection] ?? dataset[collection].length;
     }
     return {
         dataset,
@@ -987,7 +1028,14 @@ export async function loadAdminLiteFromDbCached(
     options: LoadAdminCachedOptions = {},
 ): Promise<AdminLiteData> {
     const now = options.now ?? Date.now();
-    if (!options.force && liteCache && liteCache.expiresAt > now) return liteCache.value;
+    if (
+        !options.force &&
+        liteCache &&
+        liteCache.expiresAt > now &&
+        (await seedCacheIsFresh(port, liteCache.lastAuditId))
+    ) {
+        return liteCache.value;
+    }
     if (liteInFlight && liteInFlight.generation === seedGeneration) {
         return liteInFlight.promise;
     }
@@ -1002,6 +1050,7 @@ export async function loadAdminLiteFromDbCached(
                 if (generation === seedGeneration) {
                     liteCache = {
                         value,
+                        lastAuditId: value.activity[0]?.id ?? null,
                         expiresAt:
                             (options.now ?? Date.now()) +
                             (options.ttlMs ?? ADMIN_SEED_CACHE_TTL_MS),
@@ -1165,7 +1214,7 @@ export async function upsertAdminEntity(
     now: Date = new Date(),
     actor = "shared-admin",
     options: WriteOptions = {},
-): Promise<{ action: "create" | "update"; entity: AdminEntity }> {
+): Promise<{ action: "create" | "update"; entity: AdminEntity; auditId: string }> {
     const parsed = parseAdminEntity(collection, rawEntity);
     if (!parsed.ok) throw new AdminDbError(400, parsed.error);
     let entity = parsed.entity;
@@ -1248,10 +1297,11 @@ export async function upsertAdminEntity(
                 : null
             : undefined,
     });
+    const auditId = randomUUID();
     ops.push({
         kind: "audit",
         entry: {
-            id: randomUUID(),
+            id: auditId,
             action,
             collection,
             entityId: entity.id,
@@ -1293,7 +1343,7 @@ export async function upsertAdminEntity(
         const ageGroup = (entity as Competition).ageGroup;
         if (ageGroup) ageGroupsByCode.set(ageGroup.code, ageGroup.label);
     }
-    return { action, entity: rowToEntity(collection, row, ageGroupsByCode) };
+    return { action, entity: rowToEntity(collection, row, ageGroupsByCode), auditId };
 }
 
 /**
@@ -1412,7 +1462,7 @@ export async function deleteAdminEntity(
     now: Date = new Date(),
     actor = "shared-admin",
     options: WriteOptions = {},
-): Promise<void> {
+): Promise<{ auditId: string }> {
     // Server-side referential guard over the CURRENT database state,
     // re-checked here so a stale tab or a hand-made request cannot
     // orphan records. Targeted COUNT(*) queries only: this used to
@@ -1441,6 +1491,7 @@ export async function deleteAdminEntity(
             verdict.reason ?? "لا يمكن حذف العنصر لأنه مرتبط ببيانات أخرى.",
         );
     }
+    const auditId = randomUUID();
     try {
         await writeWithRetry(port, [
             {
@@ -1453,7 +1504,7 @@ export async function deleteAdminEntity(
             {
                 kind: "audit",
                 entry: {
-                    id: randomUUID(),
+                    id: auditId,
                     action: "delete",
                     collection,
                     entityId: id,
@@ -1472,6 +1523,7 @@ export async function deleteAdminEntity(
             throw new AdminDbError(409, STALE_WRITE_MESSAGE);
         }
     }
+    return { auditId };
 }
 
 // ---------------------------------------------------------------------------
@@ -1883,7 +1935,11 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                 }
                 const where = and(...conditions);
                 const [rows, totals] = await Promise.all([
-                    joined(db.select(columns("matches"))).where(where).orderBy(...ordering).limit(limit).offset(offset),
+                    joined(db.select(columns("matches")))
+                        .where(where)
+                        .orderBy(...ordering)
+                        .limit(limit)
+                        .offset(offset),
                     joined(db.select({ value: count() })).where(where),
                 ]);
                 return { rows, total: Number(totals[0]?.value ?? 0) };
@@ -1923,7 +1979,13 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
             }
             const where = and(...conditions);
             const [rows, totals] = await Promise.all([
-                db.select(columns(query.collection)).from(t).where(where).orderBy(...ordering).limit(limit).offset(offset),
+                db
+                    .select(columns(query.collection))
+                    .from(t)
+                    .where(where)
+                    .orderBy(...ordering)
+                    .limit(limit)
+                    .offset(offset),
                 db.select({ value: count() }).from(t).where(where),
             ]);
             return { rows, total: Number(totals[0]?.value ?? 0) };
@@ -1931,10 +1993,7 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
         async dashboardCounts() {
             const countLive = async (collection: AdminCollection): Promise<number> => {
                 const t = table(collection);
-                const rows = await db
-                    .select({ value: count() })
-                    .from(t)
-                    .where(isNull(t.deletedAt));
+                const rows = await db.select({ value: count() }).from(t).where(isNull(t.deletedAt));
                 return Number(rows[0]?.value ?? 0);
             };
             const m = schema.matches;

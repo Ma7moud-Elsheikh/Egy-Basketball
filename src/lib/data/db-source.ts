@@ -26,9 +26,10 @@
 // concurrent revalidations of both entries share one in-flight load.
 // A full load is ~3.5 MB of rows (measured from the imported
 // snapshot, narrow columns); only a cold process or the daily
-// backstop pays the full pull. A failed load retries after
-// 15 minutes instead of 30 seconds (see
-// PUBLIC_DATASET_RETRY_CACHE_LIFE).
+// backstop pays the full pull. A failed load retries after a
+// minute and, on a warm process, the last good database dataset
+// serves meanwhile instead of the old snapshot (see
+// PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE).
 //
 // Transfer shape: fetchDbRows selects only the columns db-rows.ts
 // reads (no audit timestamps, no import provenance), filters
@@ -80,18 +81,10 @@ export const PUBLIC_DATASET_CACHE_LIFE = {
 };
 
 /**
- * Cache lifetime when the local snapshot is serving (database
- * unreachable, unseeded, not configured, or build prerender):
- * retry after 15 minutes.
- *
- * Trade-off: a shorter retry recovers the database dataset sooner
- * after Neon comes back, but every retry that reaches Neon
- * transfers rows — at the old 30 seconds, a database that accepts
- * connections but fails the load (or a quota that resets mid-day)
- * could re-burn the monthly transfer allowance within hours while
- * visitors see the same local snapshot either way. 15 minutes caps
- * that at 96 attempts/day, and a dashboard save after recovery
- * invalidates the tag and forces an immediate reload regardless.
+ * Cache lifetime when the local snapshot is serving because the
+ * database is not configured or this is the build prerender: retry
+ * after 15 minutes. Neither case touches Neon, so the longer wait
+ * only bounds how soon a fresh deploy picks the database up.
  */
 export const PUBLIC_DATASET_RETRY_CACHE_LIFE = {
     stale: 300,
@@ -99,12 +92,57 @@ export const PUBLIC_DATASET_RETRY_CACHE_LIFE = {
     expire: 3_600,
 };
 
+/**
+ * Cache lifetime when the database IS configured but the load failed
+ * (unreachable, timed out, unseeded) — or when the last good database
+ * dataset is serving through a failure. This used to be 15 minutes
+ * too, and that was a root cause of the 2027-01-01 QA findings: one
+ * transient Neon hiccup during a revalidation replaced the live
+ * dataset with the old imported snapshot for a quarter of an hour, so
+ * dashboard-added clubs/teams/news/competitions vanished from section
+ * search, general search flipped to «لا توجد نتائج», and their direct
+ * pages 404'd — then everything reappeared on its own. A failure is
+ * not content and must not be cached like content: retry after a
+ * minute. Transfer cost is bounded because the retry is one delta
+ * refresh (kilobytes) on success and a fast-failing query on failure,
+ * and only while visitors are actually arriving.
+ */
+export const PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE = {
+    stale: 300,
+    revalidate: 60,
+    expire: 300,
+};
+
 /** How long a database load may take before the local snapshot serves. */
 export const DB_LOAD_TIMEOUT_MS = 10_000;
 
 export type PublicDatasetResult =
-    | { origin: "database"; loadedAt: number; dataset: Dataset }
+    | {
+          origin: "database";
+          loadedAt: number;
+          dataset: Dataset;
+          /** True when this is the last good load serving through a
+           * fresh failure: correct-but-possibly-stale beats the old
+           * imported snapshot, and the cache lifetime stays short so
+           * recovery is picked up within a minute. */
+          stale?: boolean;
+      }
     | { origin: "local"; reason: "not-configured" | "unavailable" | "build" };
+
+/**
+ * Which cache lifetime a load result gets. Pure: unit-tested.
+ * A fresh database load revalidates daily (dashboard saves expire
+ * the tag); anything degraded retries within a minute; build /
+ * not-configured keep the 15-minute retry.
+ */
+export function cacheLifeForResult(result: PublicDatasetResult): typeof PUBLIC_DATASET_CACHE_LIFE {
+    if (result.origin === "database") {
+        return result.stale ? PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE : PUBLIC_DATASET_CACHE_LIFE;
+    }
+    return result.reason === "unavailable"
+        ? PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE
+        : PUBLIC_DATASET_RETRY_CACHE_LIFE;
+}
 
 /**
  * True while `next build` is prerendering. The build must never wait
@@ -246,10 +284,7 @@ export function mergeDeltaRows(
 }
 
 /** True when a delta refresh may replace a full pull. */
-export function shouldUseDelta(
-    snapshot: { fullPullAtMs: number } | null,
-    nowMs: number,
-): boolean {
+export function shouldUseDelta(snapshot: { fullPullAtMs: number } | null, nowMs: number): boolean {
     return snapshot !== null && nowMs - snapshot.fullPullAtMs < FULL_PULL_MAX_AGE_MS;
 }
 
@@ -259,7 +294,19 @@ let publicSnapshot: PublicSnapshot | null = null;
 /** Test hook: forget the in-process snapshot (next load full-pulls). */
 export function resetPublicSnapshotForTests(): void {
     publicSnapshot = null;
+    lastGoodDataset = null;
 }
+
+/**
+ * The last successful database load in this process. When a fresh
+ * load fails, this serves (marked stale) instead of the imported
+ * local snapshot: it contains every dashboard addition up to the
+ * last success, while the snapshot predates them all — serving the
+ * snapshot is what made new entities vanish and 404 during a Neon
+ * hiccup (2027-01-01 QA). A cold process has none and falls back to
+ * the snapshot exactly as before.
+ */
+let lastGoodDataset: Extract<PublicDatasetResult, { origin: "database" }> | null = null;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type TableSpec = {
@@ -286,11 +333,17 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "clubs",
         table: clubs,
         columns: {
-            id: clubs.id, slug: clubs.slug, name: clubs.name,
-            nameIsRecorded: clubs.nameIsRecorded, regionLabel: clubs.regionLabel,
-            declaredTeamCount: clubs.declaredTeamCount, nameEn: clubs.nameEn,
-            governorateId: clubs.governorateId, city: clubs.city,
-            description: clubs.description, logoUrl: clubs.logoUrl,
+            id: clubs.id,
+            slug: clubs.slug,
+            name: clubs.name,
+            nameIsRecorded: clubs.nameIsRecorded,
+            regionLabel: clubs.regionLabel,
+            declaredTeamCount: clubs.declaredTeamCount,
+            nameEn: clubs.nameEn,
+            governorateId: clubs.governorateId,
+            city: clubs.city,
+            description: clubs.description,
+            logoUrl: clubs.logoUrl,
         },
     },
     {
@@ -298,9 +351,15 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "teams",
         table: teams,
         columns: {
-            id: teams.id, slug: teams.slug, name: teams.name, nameEn: teams.nameEn,
-            shortName: teams.shortName, clubId: teams.clubId, country: teams.country,
-            squadLabel: teams.squadLabel, logoUrl: teams.logoUrl,
+            id: teams.id,
+            slug: teams.slug,
+            name: teams.name,
+            nameEn: teams.nameEn,
+            shortName: teams.shortName,
+            clubId: teams.clubId,
+            country: teams.country,
+            squadLabel: teams.squadLabel,
+            logoUrl: teams.logoUrl,
         },
     },
     {
@@ -308,13 +367,21 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "venues",
         table: venues,
         columns: {
-            id: venues.id, slug: venues.slug, name: venues.name,
-            address: venues.address, area: venues.area,
-            governorateId: venues.governorateId, latitude: venues.latitude,
-            longitude: venues.longitude, mapUrl: venues.mapUrl,
-            imageUrl: venues.imageUrl, description: venues.description,
-            capacity: venues.capacity, courtType: venues.courtType,
-            surface: venues.surface, facilities: venues.facilities,
+            id: venues.id,
+            slug: venues.slug,
+            name: venues.name,
+            address: venues.address,
+            area: venues.area,
+            governorateId: venues.governorateId,
+            latitude: venues.latitude,
+            longitude: venues.longitude,
+            mapUrl: venues.mapUrl,
+            imageUrl: venues.imageUrl,
+            description: venues.description,
+            capacity: venues.capacity,
+            courtType: venues.courtType,
+            surface: venues.surface,
+            facilities: venues.facilities,
             openingHours: venues.openingHours,
         },
     },
@@ -323,10 +390,15 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "competitions",
         table: competitions,
         columns: {
-            id: competitions.id, slug: competitions.slug, name: competitions.name,
-            nameEn: competitions.nameEn, gender: competitions.gender,
-            scope: competitions.scope, ageGroupCode: competitions.ageGroupCode,
-            governorateId: competitions.governorateId, logoUrl: competitions.logoUrl,
+            id: competitions.id,
+            slug: competitions.slug,
+            name: competitions.name,
+            nameEn: competitions.nameEn,
+            gender: competitions.gender,
+            scope: competitions.scope,
+            ageGroupCode: competitions.ageGroupCode,
+            governorateId: competitions.governorateId,
+            logoUrl: competitions.logoUrl,
             description: competitions.description,
         },
     },
@@ -335,8 +407,11 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "seasons",
         table: seasons,
         columns: {
-            id: seasons.id, competitionId: seasons.competitionId, label: seasons.label,
-            startDate: seasons.startDate, endDate: seasons.endDate,
+            id: seasons.id,
+            competitionId: seasons.competitionId,
+            label: seasons.label,
+            startDate: seasons.startDate,
+            endDate: seasons.endDate,
             isCurrent: seasons.isCurrent,
         },
     },
@@ -345,9 +420,13 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "stages",
         table: stages,
         columns: {
-            id: stages.id, seasonId: stages.seasonId, name: stages.name,
-            type: stages.type, order: stages.order,
-            scoringRules: stages.scoringRules, tieBreakers: stages.tieBreakers,
+            id: stages.id,
+            seasonId: stages.seasonId,
+            name: stages.name,
+            type: stages.type,
+            order: stages.order,
+            scoringRules: stages.scoringRules,
+            tieBreakers: stages.tieBreakers,
             linkedStageId: stages.linkedStageId,
         },
     },
@@ -356,9 +435,13 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "groups",
         table: groups,
         columns: {
-            id: groups.id, stageId: groups.stageId, name: groups.name,
-            order: groups.order, zones: groups.zones,
-            isProvisional: groups.isProvisional, notes: groups.notes,
+            id: groups.id,
+            stageId: groups.stageId,
+            name: groups.name,
+            order: groups.order,
+            zones: groups.zones,
+            isProvisional: groups.isProvisional,
+            notes: groups.notes,
         },
     },
     {
@@ -366,7 +449,8 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "participations",
         table: participations,
         columns: {
-            id: participations.id, groupId: participations.groupId,
+            id: participations.id,
+            groupId: participations.groupId,
             teamId: participations.teamId,
         },
     },
@@ -375,17 +459,27 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "matches",
         table: matches,
         columns: {
-            id: matches.id, groupId: matches.groupId, round: matches.round,
-            homeTeamId: matches.homeTeamId, awayTeamId: matches.awayTeamId,
-            venueId: matches.venueId, venueName: matches.venueName,
-            startsAt: matches.startsAt, startsAtIsDateOnly: matches.startsAtIsDateOnly,
-            status: matches.status, statusNote: matches.statusNote,
-            homeScore: matches.homeScore, awayScore: matches.awayScore,
-            quarterScores: matches.quarterScores, period: matches.period,
-            postponedTo: matches.postponedTo, forfeitedByTeamId: matches.forfeitedByTeamId,
+            id: matches.id,
+            groupId: matches.groupId,
+            round: matches.round,
+            homeTeamId: matches.homeTeamId,
+            awayTeamId: matches.awayTeamId,
+            venueId: matches.venueId,
+            venueName: matches.venueName,
+            startsAt: matches.startsAt,
+            startsAtIsDateOnly: matches.startsAtIsDateOnly,
+            status: matches.status,
+            statusNote: matches.statusNote,
+            homeScore: matches.homeScore,
+            awayScore: matches.awayScore,
+            quarterScores: matches.quarterScores,
+            period: matches.period,
+            postponedTo: matches.postponedTo,
+            forfeitedByTeamId: matches.forfeitedByTeamId,
             // sourceName/sourceUrl ARE rendered publicly (match page
             // source link), so they stay selected.
-            sourceName: matches.sourceName, sourceUrl: matches.sourceUrl,
+            sourceName: matches.sourceName,
+            sourceUrl: matches.sourceUrl,
         },
     },
     {
@@ -393,9 +487,12 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "roster_entries",
         table: rosterEntries,
         columns: {
-            id: rosterEntries.id, seasonId: rosterEntries.seasonId,
-            teamId: rosterEntries.teamId, personId: rosterEntries.personId,
-            jerseyNumber: rosterEntries.jerseyNumber, position: rosterEntries.position,
+            id: rosterEntries.id,
+            seasonId: rosterEntries.seasonId,
+            teamId: rosterEntries.teamId,
+            personId: rosterEntries.personId,
+            jerseyNumber: rosterEntries.jerseyNumber,
+            position: rosterEntries.position,
             isPublic: rosterEntries.isPublic,
         },
         // Privacy in SQL: non-public players (many are minors) are
@@ -410,8 +507,10 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "coach_assignments",
         table: coachAssignments,
         columns: {
-            id: coachAssignments.id, seasonId: coachAssignments.seasonId,
-            teamId: coachAssignments.teamId, personId: coachAssignments.personId,
+            id: coachAssignments.id,
+            seasonId: coachAssignments.seasonId,
+            teamId: coachAssignments.teamId,
+            personId: coachAssignments.personId,
             role: coachAssignments.role,
         },
     },
@@ -420,7 +519,9 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "news_categories",
         table: newsCategories,
         columns: {
-            id: newsCategories.id, slug: newsCategories.slug, name: newsCategories.name,
+            id: newsCategories.id,
+            slug: newsCategories.slug,
+            name: newsCategories.name,
         },
     },
     {
@@ -428,13 +529,20 @@ const TABLE_SPECS: TableSpec[] = [
         sqlName: "news_articles",
         table: newsArticles,
         columns: {
-            id: newsArticles.id, slug: newsArticles.slug, title: newsArticles.title,
-            excerpt: newsArticles.excerpt, body: newsArticles.body,
-            categoryId: newsArticles.categoryId, competitionId: newsArticles.competitionId,
-            clubId: newsArticles.clubId, teamId: newsArticles.teamId,
-            imageUrl: newsArticles.imageUrl, publishedAt: newsArticles.publishedAt,
+            id: newsArticles.id,
+            slug: newsArticles.slug,
+            title: newsArticles.title,
+            excerpt: newsArticles.excerpt,
+            body: newsArticles.body,
+            categoryId: newsArticles.categoryId,
+            competitionId: newsArticles.competitionId,
+            clubId: newsArticles.clubId,
+            teamId: newsArticles.teamId,
+            imageUrl: newsArticles.imageUrl,
+            publishedAt: newsArticles.publishedAt,
             // Rendered publicly (article source link/byline).
-            sourceName: newsArticles.sourceName, sourceUrl: newsArticles.sourceUrl,
+            sourceName: newsArticles.sourceName,
+            sourceUrl: newsArticles.sourceUrl,
         },
     },
 ];
@@ -467,16 +575,14 @@ async function fetchReferencedPersons(
 }
 
 async function fetchAgeGroups(): Promise<DbRows["ageGroups"]> {
-    return getDb()
-        .select({ code: ageGroups.code, label: ageGroups.label })
-        .from(ageGroups);
+    return getDb().select({ code: ageGroups.code, label: ageGroups.label }).from(ageGroups);
 }
 
 /** The database clock: the watermark must be in DB time, not ours. */
 async function fetchDbNowMs(): Promise<number> {
-    const result = (await getDb().execute(
-        sql`SELECT now() AS now`,
-    )) as unknown as { rows: { now: string | Date }[] };
+    const result = (await getDb().execute(sql`SELECT now() AS now`)) as unknown as {
+        rows: { now: string | Date }[];
+    };
     const value = result.rows[0]?.now;
     const ms = value instanceof Date ? value.getTime() : Date.parse(String(value));
     if (!Number.isFinite(ms)) throw new Error("database clock unreadable");
@@ -490,9 +596,9 @@ async function fetchLiveCounts(): Promise<Map<string, number>> {
             `SELECT '${spec.key}' AS k, count(*)::int AS c FROM ${spec.sqlName} WHERE deleted_at IS NULL${spec.countWhereSql ?? ""}`,
     );
     parts.push(`SELECT 'ageGroups' AS k, count(*)::int AS c FROM age_groups`);
-    const result = (await getDb().execute(
-        sql.raw(parts.join(" UNION ALL ")),
-    )) as unknown as { rows: { k: string; c: number }[] };
+    const result = (await getDb().execute(sql.raw(parts.join(" UNION ALL ")))) as unknown as {
+        rows: { k: string; c: number }[];
+    };
     return new Map(result.rows.map((row) => [row.k, Number(row.c)]));
 }
 
@@ -528,9 +634,7 @@ async function fetchFullRows(): Promise<DbRows> {
  * contents (a minor's team/jersey) must not ride along just so the
  * merge can drop them.
  */
-async function fetchDeltaRows(
-    sinceMs: number,
-): Promise<Partial<Record<DeltaTableKey, Row[]>>> {
+async function fetchDeltaRows(sinceMs: number): Promise<Partial<Record<DeltaTableKey, Row[]>>> {
     const db = getDb();
     const since = new Date(sinceMs);
     const tableRows = await Promise.all(
@@ -571,12 +675,7 @@ async function fetchDbRowsOnce(): Promise<DbRows> {
             fetchAgeGroups(),
             fetchLiveCounts(),
         ]);
-        const merged = mergeDeltaRows(
-            snapshot.rows,
-            delta,
-            ageGroupRows,
-            snapshot.rows.persons,
-        );
+        const merged = mergeDeltaRows(snapshot.rows, delta, ageGroupRows, snapshot.rows.persons);
         const countsMatch =
             merged.ageGroups.length === counts.get("ageGroups") &&
             DELTA_TABLE_KEYS.every((key) => merged[key].length === counts.get(key));
@@ -628,12 +727,19 @@ export type LoadPublicDatasetDeps = {
     isConfigured?: () => boolean;
     isBuild?: () => boolean;
     timeoutMs?: number;
+    /** Injectable pause between the two fetch attempts (tests). */
+    sleep?: (ms: number) => Promise<void>;
 };
 
 /**
- * One uncached load attempt. Never throws: every failure mode (no
- * DATABASE_URL, connection error, timeout, empty/unseeded tables,
- * broken rows) resolves to the local snapshot marker.
+ * One uncached load. Never throws. A fast fetch failure (Neon cold
+ * start, dropped connection) is retried once — a single transient
+ * error must not flip the whole public site to old data. A timeout
+ * is not retried (the visitor already waited the full budget, and
+ * the in-flight load may still land and warm the snapshot). On
+ * final failure the last good database dataset serves marked stale
+ * when this process has one; only a cold process falls back to the
+ * local snapshot marker.
  */
 export async function loadPublicDataset(
     deps: LoadPublicDatasetDeps = {},
@@ -645,24 +751,43 @@ export async function loadPublicDataset(
     if (!isConfigured()) {
         return { origin: "local", reason: "not-configured" };
     }
-    try {
-        const rows = await withTimeout(
-            (deps.fetchRows ?? fetchDbRows)(),
-            deps.timeoutMs ?? DB_LOAD_TIMEOUT_MS,
-        );
-        return {
-            origin: "database",
-            loadedAt: Date.now(),
-            dataset: datasetFromDbRows(rows),
-        };
-    } catch (error) {
-        // Name only: messages can embed the connection string/host.
-        console.warn(
-            "[data] database read failed; serving the local snapshot instead",
-            error instanceof Error ? error.name : "UnknownError",
-        );
-        return { origin: "local", reason: "unavailable" };
+    const fetchRows = deps.fetchRows ?? fetchDbRows;
+    const sleep =
+        deps.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+        try {
+            const rows = await withTimeout(fetchRows(), deps.timeoutMs ?? DB_LOAD_TIMEOUT_MS);
+            const result: Extract<PublicDatasetResult, { origin: "database" }> = {
+                origin: "database",
+                loadedAt: Date.now(),
+                dataset: datasetFromDbRows(rows),
+            };
+            lastGoodDataset = result;
+            return result;
+        } catch (error) {
+            lastError = error;
+            const timedOut = error instanceof Error && error.name === "DbLoadTimeoutError";
+            // datasetFromDbRows failures (unseeded/broken rows) are
+            // deterministic: retrying fetches the same rows. Only a
+            // fetch-level failure earns the second attempt, which we
+            // detect by the conversion never having run — simplest
+            // honest proxy: retry unless timeout or the empty-table
+            // guard fired.
+            const deterministic = error instanceof Error && /empty core table/.test(error.message);
+            if (timedOut || deterministic || attempt === 1) break;
+            await sleep(500);
+        }
     }
+    // Name only: messages can embed the connection string/host.
+    console.warn(
+        lastGoodDataset
+            ? "[data] database read failed; serving the last good database dataset"
+            : "[data] database read failed; serving the local snapshot instead",
+        lastError instanceof Error ? lastError.name : "UnknownError",
+    );
+    if (lastGoodDataset) return { ...lastGoodDataset, stale: true };
+    return { origin: "local", reason: "unavailable" };
 }
 
 /**
@@ -681,12 +806,8 @@ export type PublicNewsResult =
     | { origin: "database"; loadedAt: number; news: NewsSlice }
     | { origin: "local"; reason: "not-configured" | "unavailable" | "build" };
 
-function applyCacheLife(origin: "database" | "local"): void {
-    if (origin === "database") {
-        cacheLife({ ...PUBLIC_DATASET_CACHE_LIFE });
-    } else {
-        cacheLife({ ...PUBLIC_DATASET_RETRY_CACHE_LIFE });
-    }
+function applyCacheLife(result: PublicDatasetResult): void {
+    cacheLife({ ...cacheLifeForResult(result) });
 }
 
 /**
@@ -696,12 +817,11 @@ function applyCacheLife(origin: "database" | "local"): void {
  * expires one of this entry's tags with { expire: 0 }, so edits
  * still appear immediately — while a news save, expiring only the
  * news tag, leaves this entry (and every page reading only it)
- * untouched. When the local snapshot is serving instead, the entry
- * retries after 15 minutes — see PUBLIC_DATASET_RETRY_CACHE_LIFE
- * for the recovery-vs-transfer trade-off. The build/not-configured
- * cases use the retry lifetime too: neither touches Neon (build
- * guard / env check), and after a deploy the live database is
- * picked up within ~15 minutes instead of a day.
+ * untouched. Degraded results (database unavailable, or last-good
+ * serving through a failure) retry after a minute — a failure must
+ * not be cached like content (see
+ * PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE). Build/not-configured keep
+ * the 15-minute retry: neither touches Neon.
  *
  * `stale` must stay at 300 (5 minutes): with Cache Components, a
  * shorter stale time excludes this entry from the route's App Shell,
@@ -713,7 +833,7 @@ export async function loadCoreDatasetCached(): Promise<PublicCoreResult> {
     "use cache";
     cacheTag(...CORE_CACHE_TAGS);
     const result = await loadPublicDataset();
-    applyCacheLife(result.origin);
+    applyCacheLife(result);
     if (result.origin === "local") return result;
     const { core } = splitDatasetNews(result.dataset);
     return {
@@ -741,7 +861,7 @@ export async function loadNewsSliceCached(): Promise<PublicNewsResult> {
     "use cache";
     cacheTag(NEWS_CACHE_TAG);
     const result = await loadPublicDataset();
-    applyCacheLife(result.origin);
+    applyCacheLife(result);
     if (result.origin === "local") return result;
     return {
         origin: "database",

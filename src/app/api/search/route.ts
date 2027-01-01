@@ -15,67 +15,63 @@ export type SearchSuggestion = {
     href: string;
 };
 
-// Suggestions come from the hourly-revalidated dataset, so a shared
-// cache is safe and keeps keystroke traffic off the function (and,
-// indirectly, off Neon revalidations).
+// Suggestions come from the tag-invalidated dataset, so a short
+// shared cache keeps keystroke traffic off the function. It must
+// stay short: at s-maxage=300 + an hour of stale-while-revalidate, a
+// suggestion list cached before a dashboard save (often the empty
+// list for a brand-new name) kept answering long after the entity
+// existed (2027-01-01 QA search inconsistency).
 const CACHE_HEADERS = {
-    "Cache-Control": "public, s-maxage=300, stale-while-revalidate=3600",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=120",
 } as const;
 
 export async function GET(request: Request) {
     const query = new URL(request.url).searchParams.get("q")?.slice(0, 100) ?? "";
-    if (query.trim().length < 2) return Response.json({ suggestions: [] }, { headers: CACHE_HEADERS });
+    if (query.trim().length < 2)
+        return Response.json({ suggestions: [] }, { headers: CACHE_HEADERS });
 
-    // Per-IP ceiling on origin hits (the CDN serves repeats for 5
-    // minutes): keystroke bursts from one client stay far below this,
+    // Per-IP ceiling on origin hits (the CDN serves repeats for a
+    // minute): keystroke bursts from one client stay far below this,
     // a script enumerating queries does not.
     const limit = searchRateLimiter.consume(getClientIp(request.headers));
     if (!limit.allowed) return rateLimitedResponse(limit.retryAfterMs);
 
     const results = await searchAll(query, 4);
     const suggestions: SearchSuggestion[] = [
-        ...results.clubs.map(
-            (club): SearchSuggestion => ({
-                kind: "club",
-                label: club.name,
-                // Place/branch in the hint: same-named club records must
-                // not read as identical duplicate rows.
-                hint: [
-                    "نادي",
-                    club.nameEn,
-                    club.regionLabel ?? club.governorate?.name,
-                    `${club.teams.length} فريق`,
-                ]
-                    .filter(Boolean)
-                    .join(" · "),
-                href: routes.club(club.slug),
-            }),
-        ),
-        ...results.teams.map(
-            (team): SearchSuggestion => ({
-                kind: "team",
-                label: team.name,
-                // Competition context distinguishes same-named squads.
-                hint: team.contextLabel ? `فريق · ${team.contextLabel}` : "فريق",
-                href: routes.team(team.slug),
-            }),
-        ),
-        ...results.competitions.map(
-            (competition): SearchSuggestion => ({
-                kind: "competition",
-                label: competition.name,
-                hint: "بطولة",
-                href: routes.competition(competition.slug),
-            }),
-        ),
-        ...results.news.map(
-            (article): SearchSuggestion => ({
-                kind: "news",
-                label: article.title,
-                hint: "خبر",
-                href: routes.article(article.slug),
-            }),
-        ),
+        ...results.clubs.map((club): SearchSuggestion => ({
+            kind: "club",
+            label: club.name,
+            // Place/branch in the hint: same-named club records must
+            // not read as identical duplicate rows.
+            hint: [
+                "نادي",
+                club.nameEn,
+                club.regionLabel ?? club.governorate?.name,
+                `${club.teams.length} فريق`,
+            ]
+                .filter(Boolean)
+                .join(" · "),
+            href: routes.club(club.slug),
+        })),
+        ...results.teams.map((team): SearchSuggestion => ({
+            kind: "team",
+            label: team.name,
+            // Competition context distinguishes same-named squads.
+            hint: team.contextLabel ? `فريق · ${team.contextLabel}` : "فريق",
+            href: routes.team(team.slug),
+        })),
+        ...results.competitions.map((competition): SearchSuggestion => ({
+            kind: "competition",
+            label: competition.name,
+            hint: "بطولة",
+            href: routes.competition(competition.slug),
+        })),
+        ...results.news.map((article): SearchSuggestion => ({
+            kind: "news",
+            label: article.title,
+            hint: "خبر",
+            href: routes.article(article.slug),
+        })),
     ];
 
     // No indistinguishable duplicate rows (2026-12-25 live review): two

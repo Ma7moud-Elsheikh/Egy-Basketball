@@ -1,5 +1,5 @@
 import { and, count, desc, eq, isNull, sql } from "drizzle-orm";
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 import { OPPORTUNITIES_CACHE_TAG } from "@/lib/server/opportunities";
 
@@ -257,6 +257,7 @@ export async function PATCH(request: Request) {
         if (patch.collection === "opportunities") {
             // Approval must publish immediately, not after the hourly cache.
             revalidateTag(OPPORTUNITIES_CACHE_TAG, { expire: 0 });
+            revalidatePath("/opportunities");
         }
         return json({ ok: true, version: updated[0].version });
     } catch (error) {
@@ -314,7 +315,7 @@ export async function DELETE(request: Request) {
             }
             await writeAuditEntry({
                 actor: verdict.actor,
-            actorId: verdict.uid,
+                actorId: verdict.uid,
                 action: "delete",
                 collection: `registrations:${collection}`,
                 entityId: id,
@@ -346,7 +347,7 @@ export async function DELETE(request: Request) {
             }
             await writeAuditEntry({
                 actor: verdict.actor,
-            actorId: verdict.uid,
+                actorId: verdict.uid,
                 action: "delete",
                 collection: `registrations:${collection}`,
                 entityId: id,
@@ -355,6 +356,7 @@ export async function DELETE(request: Request) {
         }
         if (collection === "opportunities") {
             revalidateTag(OPPORTUNITIES_CACHE_TAG, { expire: 0 });
+            revalidatePath("/opportunities");
         }
         return json({ ok: true, purged: purge });
     } catch (error) {

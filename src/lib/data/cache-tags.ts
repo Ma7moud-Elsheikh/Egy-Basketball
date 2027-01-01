@@ -96,3 +96,60 @@ export function invalidatePublicDatasetForCollection(
 ): void {
     revalidateTag(cacheTagForCollection(collection), { expire: 0 });
 }
+
+type RevalidatePath = (path: string) => void;
+
+/**
+ * Public paths a saved/deleted entity can appear on, for explicit
+ * path invalidation beside the tag expiry above. Why both: a direct
+ * visit to a new entity's page during a degraded-data window can
+ * cache a 404 for that exact path, and expiring the dataset tag does
+ * not necessarily clear a cached not-found response (2027-01-01 QA:
+ * club/team/news/competition pages 404'd on direct open while search
+ * and navigation already found them). revalidatePath on the literal
+ * path forces the next visit to re-render it. Section, home and
+ * search paths are included for the same reason; marking a path
+ * costs nothing until it is next visited, so ISR writes stay bounded
+ * by real traffic. Pure: unit-tested.
+ */
+export function publicPathsForEntity(
+    collection: AdminCollection,
+    entity: { id: string; slug?: unknown },
+): string[] {
+    const slug =
+        typeof entity.slug === "string" && entity.slug ? encodeURIComponent(entity.slug) : null;
+    switch (collection) {
+        case "clubs":
+            return [...(slug ? [`/clubs/${slug}`] : []), "/clubs", "/search", "/"];
+        case "teams":
+            return [...(slug ? [`/teams/${slug}`] : []), "/teams", "/search", "/"];
+        case "competitions":
+            return [...(slug ? [`/competitions/${slug}`] : []), "/competitions", "/search", "/"];
+        case "matches":
+            return [`/matches/${encodeURIComponent(entity.id)}`, "/matches", "/search", "/"];
+        case "news":
+            return [...(slug ? [`/news/${slug}`] : []), "/news", "/search", "/"];
+        case "newsCategories":
+            return ["/news", "/search"];
+        case "seasons":
+        case "stages":
+        case "groups":
+        case "participations":
+            return ["/competitions", "/matches", "/search", "/"];
+        case "governorates":
+            return ["/zones", "/clubs", "/search"];
+    }
+}
+
+/** Expires the saved kind's tag AND its public paths (see above). */
+export function invalidatePublicForEntity(
+    collection: AdminCollection,
+    entity: { id: string; slug?: unknown },
+    revalidateTag: RevalidateTag,
+    revalidatePath: RevalidatePath,
+): void {
+    invalidatePublicDatasetForCollection(collection, revalidateTag);
+    for (const path of publicPathsForEntity(collection, entity)) {
+        revalidatePath(path);
+    }
+}

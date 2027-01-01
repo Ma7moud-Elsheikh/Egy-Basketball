@@ -8,7 +8,9 @@ import {
     COLLECTION_CACHE_TAG,
     CORE_CACHE_TAGS,
     invalidatePublicDatasetForCollection,
+    invalidatePublicForEntity,
     NEWS_CACHE_TAG,
+    publicPathsForEntity,
     PUBLIC_DATASET_CACHE_TAGS,
 } from "./cache-tags";
 import { splitDatasetNews, withNewsSlice } from "./db-rows";
@@ -99,6 +101,49 @@ describe("invalidatePublicDatasetForCollection", () => {
         invalidatePublicDatasetForCollection(collection, revalidateTag);
         expect(revalidateTag.mock.calls).toEqual([[tag, { expire: 0 }]]);
         expect(revalidateTag).not.toHaveBeenCalledWith(NEWS_CACHE_TAG, expect.anything());
+    });
+});
+
+describe("public path invalidation (cached-404 guard)", () => {
+    it("covers the entity page, its section, search and home", () => {
+        expect(publicPathsForEntity("clubs", { id: "c1", slug: "test-club" })).toEqual([
+            "/clubs/test-club",
+            "/clubs",
+            "/search",
+            "/",
+        ]);
+        expect(publicPathsForEntity("teams", { id: "t1", slug: "test-team" })).toContain(
+            "/teams/test-team",
+        );
+        expect(publicPathsForEntity("competitions", { id: "k1", slug: "test-comp" })).toContain(
+            "/competitions/test-comp",
+        );
+        expect(publicPathsForEntity("news", { id: "n1", slug: "test-news" })).toContain(
+            "/news/test-news",
+        );
+        expect(publicPathsForEntity("matches", { id: "m1" })).toContain("/matches/m1");
+    });
+
+    it("a delete without a slug still clears section, search and home", () => {
+        expect(publicPathsForEntity("clubs", { id: "c1" })).toEqual(["/clubs", "/search", "/"]);
+    });
+
+    it("invalidatePublicForEntity expires the tag and every path", () => {
+        const revalidateTag = vi.fn();
+        const revalidatePath = vi.fn();
+        invalidatePublicForEntity(
+            "clubs",
+            { id: "c1", slug: "test-club" },
+            revalidateTag,
+            revalidatePath,
+        );
+        expect(revalidateTag.mock.calls).toEqual([["public-dataset:clubs-teams", { expire: 0 }]]);
+        expect(revalidatePath.mock.calls.map((call) => call[0])).toEqual([
+            "/clubs/test-club",
+            "/clubs",
+            "/search",
+            "/",
+        ]);
     });
 });
 

@@ -47,21 +47,30 @@ function ModeBadge() {
             <div className="rounded-card border border-brand/40 bg-brand/10 px-4 py-3">
                 <p className="font-bold text-brand">متصل بقاعدة البيانات</p>
                 <p className="mt-1 text-sm text-ink-soft">
-                    تعديلات الأندية والبطولات والمباريات والأخبار
-                    والتسجيلات والإحصائيات والبانرات وحضور الأسبوع بتتحفظ
-                    في قاعدة البيانات مباشرة وبتتنشر للزوار.
+                    تعديلات الأندية والبطولات والمباريات والأخبار والتسجيلات والإحصائيات والبانرات
+                    وحضور الأسبوع بتتحفظ في قاعدة البيانات مباشرة وبتتنشر للزوار.
                 </p>
+            </div>
+        );
+    }
+    if (mode === null) {
+        // Loading: neutral wording only. The local-mode warning below
+        // used to render during load too, telling the admin edits
+        // were device-only seconds before flipping to «متصل بقاعدة
+        // البيانات» — the opposite of the truth (2027-01-01 QA).
+        return (
+            <div className="rounded-card border border-white/10 bg-white/5 px-4 py-3" role="status">
+                <p className="font-bold text-ink-soft">جارٍ الاتصال بالداشبورد...</p>
+                <p className="mt-1 text-sm text-ink-soft">لحظة واحدة لحد ما وضع البيانات يتحدد.</p>
             </div>
         );
     }
     return (
         <div className="rounded-card border border-amber/40 bg-amber/10 px-4 py-3">
-            <p className="font-bold text-amber">
-                {mode === "local" ? "وضع محلي — قاعدة البيانات غير مهيأة" : "جارٍ تحديد وضع البيانات..."}
-            </p>
+            <p className="font-bold text-amber">وضع محلي — قاعدة البيانات غير مهيأة</p>
             <p className="mt-1 text-sm text-ink-soft">
-                التعديلات بتتحفظ على هذا الجهاز فقط للمعاينة، ومش بتتنشر على
-                الموقع العام ولا بتروح أي قاعدة بيانات.
+                التعديلات بتتحفظ على هذا الجهاز فقط للمعاينة، ومش بتتنشر على الموقع العام ولا بتروح
+                أي قاعدة بيانات.
             </p>
         </div>
     );
@@ -119,9 +128,7 @@ function Brand() {
                 >
                     EGY <span className="text-brand">BASKETBALL</span>
                 </span>
-                <span className="block text-sm text-ink-soft">
-                    داشبورد الإدارة
-                </span>
+                <span className="block text-sm text-ink-soft">داشبورد الإدارة</span>
             </span>
         </Link>
     );
@@ -214,9 +221,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                             <ModeBadge />
                             <div className="mt-4">
                                 <Suspense fallback={null}>
-                                    <NavLinks
-                                        onNavigate={() => setMenuOpen(false)}
-                                    />
+                                    <NavLinks onNavigate={() => setMenuOpen(false)} />
                                 </Suspense>
                             </div>
                             <div className="mt-3 flex flex-wrap items-center gap-1">
@@ -240,8 +245,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                             <ErrorState
                                 title="تعذّر تحميل الداشبورد"
                                 description={
-                                    error ??
-                                    "حدث خطأ أثناء تحميل البيانات. حاول مرة أخرى."
+                                    error ?? "حدث خطأ أثناء تحميل البيانات. حاول مرة أخرى."
                                 }
                                 onRetry={retry}
                                 className="w-full max-w-xl"

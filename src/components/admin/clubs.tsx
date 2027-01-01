@@ -2,11 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useRef, useState } from "react";
-import {
-    Controller,
-    useForm,
-    type Resolver,
-} from "react-hook-form";
+import { Controller, useForm, type Resolver } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { Tabs } from "@/components/ui/tabs";
@@ -104,16 +100,23 @@ export function ClubsScreen() {
     if (!dataset || !indexes) return null;
 
     const clubsPage = serverList
-        ? { items: remoteClubs.items, page: clubPage, pageCount: remoteClubs.pageCount, total: remoteClubs.total }
+        ? {
+              items: remoteClubs.items,
+              page: clubPage,
+              pageCount: remoteClubs.pageCount,
+              total: remoteClubs.total,
+          }
         : paginate(filteredClubs, clubPage, PER_PAGE);
     const teamsPage = serverList
-        ? { items: remoteTeams.items, page: teamPage, pageCount: remoteTeams.pageCount, total: remoteTeams.total }
+        ? {
+              items: remoteTeams.items,
+              page: teamPage,
+              pageCount: remoteTeams.pageCount,
+              total: remoteTeams.total,
+          }
         : paginate(filteredTeams, teamPage, PER_PAGE);
     const governorateName = (id: string | null) =>
-        id
-            ? (dataset.governorates.find((item) => item.id === id)?.name ??
-              null)
-            : null;
+        id ? (dataset.governorates.find((item) => item.id === id)?.name ?? null) : null;
 
     const tabs = [
         {
@@ -132,19 +135,19 @@ export function ClubsScreen() {
                             }}
                             className="w-full max-w-xl flex-1"
                         />
-                        <Button onClick={() => setClubForm("new")}>
-                            إضافة نادٍ
-                        </Button>
+                        <Button onClick={() => setClubForm("new")}>إضافة نادٍ</Button>
                     </div>
-                    {clubsPage.items.length === 0 ? (
+                    {serverList && remoteClubs.error ? (
+                        <EmptyState title="تعذّر جلب الأندية" description={remoteClubs.error} />
+                    ) : serverList && remoteClubs.loading && clubsPage.items.length === 0 ? (
+                        <p className="py-10 text-center text-ink-soft" role="status">
+                            جارٍ تحميل الأندية...
+                        </p>
+                    ) : clubsPage.items.length === 0 ? (
                         <EmptyState
                             title="مفيش أندية مطابقة"
                             description="جرّب كلمة بحث تانية أو أضف ناديًا جديدًا."
-                            action={
-                                <Button onClick={() => setClubForm("new")}>
-                                    إضافة نادٍ
-                                </Button>
-                            }
+                            action={<Button onClick={() => setClubForm("new")}>إضافة نادٍ</Button>}
                         />
                     ) : (
                         <>
@@ -164,9 +167,7 @@ export function ClubsScreen() {
                                                 </p>
                                                 <p className="mt-0.5 break-words text-sm text-ink-soft">
                                                     {[
-                                                        governorateName(
-                                                            club.governorateId,
-                                                        ) ??
+                                                        governorateName(club.governorateId) ??
                                                             club.regionLabel ??
                                                             "المنطقة غير محددة",
                                                         club.city,
@@ -177,9 +178,7 @@ export function ClubsScreen() {
                                                         .join(" — ")}
                                                 </p>
                                             </div>
-                                            <RowActions
-                                                onEdit={() => setClubForm(club)}
-                                            >
+                                            <RowActions onEdit={() => setClubForm(club)}>
                                                 <DeleteAction
                                                     collection="clubs"
                                                     id={club.id}
@@ -231,19 +230,19 @@ export function ClubsScreen() {
                                 setTeamPage(1);
                             }}
                         />
-                        <Button onClick={() => setTeamForm("new")}>
-                            إضافة فريق
-                        </Button>
+                        <Button onClick={() => setTeamForm("new")}>إضافة فريق</Button>
                     </div>
-                    {teamsPage.items.length === 0 ? (
+                    {serverList && remoteTeams.error ? (
+                        <EmptyState title="تعذّر جلب الفرق" description={remoteTeams.error} />
+                    ) : serverList && remoteTeams.loading && teamsPage.items.length === 0 ? (
+                        <p className="py-10 text-center text-ink-soft" role="status">
+                            جارٍ تحميل الفرق...
+                        </p>
+                    ) : teamsPage.items.length === 0 ? (
                         <EmptyState
                             title="مفيش فرق مطابقة"
                             description="جرّب تغيير البحث أو فلتر النادي، أو أضف فريقًا جديدًا."
-                            action={
-                                <Button onClick={() => setTeamForm("new")}>
-                                    إضافة فريق
-                                </Button>
-                            }
+                            action={<Button onClick={() => setTeamForm("new")}>إضافة فريق</Button>}
                         />
                     ) : (
                         <>
@@ -259,7 +258,10 @@ export function ClubsScreen() {
                                                 className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3"
                                             >
                                                 <TeamLogo
-                                                    team={{ logoUrl: team.logoUrl ?? club?.logoUrl, name: team.name }}
+                                                    team={{
+                                                        logoUrl: team.logoUrl ?? club?.logoUrl,
+                                                        name: team.name,
+                                                    }}
                                                     className="size-11"
                                                 />
                                                 <div className="min-w-0 flex-1 basis-64">
@@ -268,8 +270,7 @@ export function ClubsScreen() {
                                                     </p>
                                                     <p className="mt-0.5 break-words text-sm text-ink-soft">
                                                         {[
-                                                            club?.name ??
-                                                                "بدون نادٍ",
+                                                            club?.name ?? "بدون نادٍ",
                                                             team.squadLabel,
                                                             team.country,
                                                             `/${team.slug}`,
@@ -278,11 +279,7 @@ export function ClubsScreen() {
                                                             .join(" — ")}
                                                     </p>
                                                 </div>
-                                                <RowActions
-                                                    onEdit={() =>
-                                                        setTeamForm(team)
-                                                    }
-                                                >
+                                                <RowActions onEdit={() => setTeamForm(team)}>
                                                     <DeleteAction
                                                         collection="teams"
                                                         id={team.id}
@@ -331,13 +328,7 @@ export function ClubsScreen() {
     );
 }
 
-function FormActions({
-    submitLabel,
-    onClose,
-}: {
-    submitLabel: string;
-    onClose: () => void;
-}) {
+function FormActions({ submitLabel, onClose }: { submitLabel: string; onClose: () => void }) {
     return (
         <div className="flex flex-wrap gap-3 border-t border-white/10 pt-5">
             <Button type="submit">{submitLabel}</Button>
@@ -364,13 +355,7 @@ type ClubFormValues = {
     logoUrl: string;
 };
 
-function ClubForm({
-    club,
-    onClose,
-}: {
-    club: Club | null;
-    onClose: () => void;
-}) {
+function ClubForm({ club, onClose }: { club: Club | null; onClose: () => void }) {
     const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(club));
 
@@ -425,11 +410,7 @@ function ClubForm({
             control={control}
             name={name}
             render={({ field }) => (
-                <Field
-                    label={label}
-                    error={errors[name]?.message}
-                    hint={options?.hint}
-                >
+                <Field label={label} error={errors[name]?.message} hint={options?.hint}>
                     <input
                         type={options?.type ?? "text"}
                         dir={options?.dir}
@@ -438,10 +419,7 @@ function ClubForm({
                             field.onChange(event.target.value);
                             if (name === "slug") slugTouched.current = true;
                             if (name === "name" && !slugTouched.current) {
-                                setValue(
-                                    "slug",
-                                    slugify(event.target.value, "club"),
-                                );
+                                setValue("slug", slugify(event.target.value, "club"));
                             }
                         }}
                         className={`${inputClasses} ${options?.dir === "ltr" ? "text-start" : ""}`}
@@ -453,11 +431,7 @@ function ClubForm({
 
     return (
         <Modal title={club ? "تعديل نادٍ" : "إضافة نادٍ"} onClose={onClose} wide>
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-5"
-                noValidate
-            >
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5" noValidate>
                 <div className="grid gap-4 sm:grid-cols-2">
                     {textField("name", "اسم النادي")}
                     {textField("slug", "الرابط المختصر (slug)", {
@@ -476,15 +450,11 @@ function ClubForm({
                                 value={field.value ?? ""}
                                 placeholder="بدون محافظة محددة"
                                 error={errors.governorateId?.message}
-                                options={dataset.governorates.map(
-                                    (governorate) => ({
-                                        value: governorate.id,
-                                        label: governorate.name,
-                                    }),
-                                )}
-                                onChange={(value) =>
-                                    field.onChange(value || null)
-                                }
+                                options={dataset.governorates.map((governorate) => ({
+                                    value: governorate.id,
+                                    label: governorate.name,
+                                }))}
+                                onChange={(value) => field.onChange(value || null)}
                             />
                         )}
                     />
@@ -516,18 +486,24 @@ function ClubForm({
                             </Field>
                         )}
                     />
-                    <Controller control={control} name="logoUrl" render={({ field }) => (
-                            <ImageUploadField label="شعار (لوجو) — ارفع من جهازك أو رابط" value={field.value} onChange={field.onChange} error={errors.logoUrl?.message} />
-                        )} />
+                    <Controller
+                        control={control}
+                        name="logoUrl"
+                        render={({ field }) => (
+                            <ImageUploadField
+                                label="شعار (لوجو) — ارفع من جهازك أو رابط"
+                                value={field.value}
+                                onChange={field.onChange}
+                                error={errors.logoUrl?.message}
+                            />
+                        )}
+                    />
                 </div>
                 <Controller
                     control={control}
                     name="description"
                     render={({ field }) => (
-                        <Field
-                            label="نبذة عن النادي (اختياري)"
-                            error={errors.description?.message}
-                        >
+                        <Field label="نبذة عن النادي (اختياري)" error={errors.description?.message}>
                             <textarea
                                 rows={3}
                                 value={field.value}
@@ -561,13 +537,7 @@ type TeamFormValues = {
     logoUrl: string;
 };
 
-function TeamForm({
-    team,
-    onClose,
-}: {
-    team: Team | null;
-    onClose: () => void;
-}) {
+function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void }) {
     const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(team));
 
@@ -619,11 +589,7 @@ function TeamForm({
             control={control}
             name={name}
             render={({ field }) => (
-                <Field
-                    label={label}
-                    error={errors[name]?.message}
-                    hint={options?.hint}
-                >
+                <Field label={label} error={errors[name]?.message} hint={options?.hint}>
                     <input
                         type={options?.type ?? "text"}
                         dir={options?.dir}
@@ -632,10 +598,7 @@ function TeamForm({
                             field.onChange(event.target.value);
                             if (name === "slug") slugTouched.current = true;
                             if (name === "name" && !slugTouched.current) {
-                                setValue(
-                                    "slug",
-                                    slugify(event.target.value, "team"),
-                                );
+                                setValue("slug", slugify(event.target.value, "team"));
                             }
                         }}
                         className={`${inputClasses} ${options?.dir === "ltr" ? "text-start" : ""}`}
@@ -646,16 +609,8 @@ function TeamForm({
     );
 
     return (
-        <Modal
-            title={team ? "تعديل فريق" : "إضافة فريق"}
-            onClose={onClose}
-            wide
-        >
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col gap-5"
-                noValidate
-            >
+        <Modal title={team ? "تعديل فريق" : "إضافة فريق"} onClose={onClose} wide>
+            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5" noValidate>
                 <div className="grid gap-4 sm:grid-cols-2">
                     {textField("name", "اسم الفريق")}
                     {textField("slug", "الرابط المختصر (slug)", {
@@ -676,9 +631,7 @@ function TeamForm({
                                     value: club.id,
                                     label: club.name,
                                 }))}
-                                onChange={(value) =>
-                                    field.onChange(value || null)
-                                }
+                                onChange={(value) => field.onChange(value || null)}
                             />
                         )}
                     />
@@ -690,9 +643,18 @@ function TeamForm({
                         dir: "ltr",
                     })}
                     {textField("country", "الدولة (للفرق الأجنبية فقط)")}
-                    <Controller control={control} name="logoUrl" render={({ field }) => (
-                            <ImageUploadField label="شعار (لوجو) — ارفع من جهازك أو رابط" value={field.value} onChange={field.onChange} error={errors.logoUrl?.message} />
-                        )} />
+                    <Controller
+                        control={control}
+                        name="logoUrl"
+                        render={({ field }) => (
+                            <ImageUploadField
+                                label="شعار (لوجو) — ارفع من جهازك أو رابط"
+                                value={field.value}
+                                onChange={field.onChange}
+                                error={errors.logoUrl?.message}
+                            />
+                        )}
+                    />
                 </div>
                 <FormActions
                     submitLabel={team ? "حفظ التعديل" : "إضافة الفريق"}

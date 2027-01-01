@@ -20,6 +20,11 @@ import {
     resetOverlay,
     saveOverlay,
 } from "@/lib/admin/repository";
+import {
+    adjustMatchStatusCounts,
+    adjustNewsCategoryCounts,
+    type MatchLike,
+} from "@/lib/admin/counts-sync";
 import type { ActivityEntry, AdminCollection, AdminDataset, AdminOverlay } from "@/lib/admin/types";
 import { buildIndexes, type AdminIndexes } from "./helpers";
 
@@ -269,11 +274,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                     setNewsCategoryCounts(payload.newsCategoryCounts ?? {});
                     setMatchesByMonth(payload.matchesByMonth ?? []);
                     if (payload.lite !== true) {
-                        loadedHeavyRef.current = new Set([
-                            "matches",
-                            "participations",
-                            "news",
-                        ]);
+                        loadedHeavyRef.current = new Set(["matches", "participations", "news"]);
                     }
                     if (payload.warning) toast(payload.warning, "error");
                     // An old local overlay is NOT applied and NOT deleted:
@@ -458,6 +459,31 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                             : current,
                     );
                 }
+                // Derived buckets follow the save in this tab too, so
+                // overview/news counts never lag the lists just edited.
+                if (collection === "matches") {
+                    setMatchStatusCounts((counts) =>
+                        adjustMatchStatusCounts(
+                            counts,
+                            result.action === "create"
+                                ? null
+                                : ((current as unknown as MatchLike | undefined) ?? null),
+                            saved as unknown as MatchLike,
+                        ),
+                    );
+                }
+                if (collection === "news") {
+                    setNewsCategoryCounts((counts) =>
+                        adjustNewsCategoryCounts(
+                            counts,
+                            result.action === "create"
+                                ? null
+                                : ((current as { categoryId?: string } | undefined)?.categoryId ??
+                                      null),
+                            (saved as { categoryId?: string }).categoryId ?? null,
+                        ),
+                    );
+                }
                 setDbActivity((current) =>
                     [
                         {
@@ -534,6 +560,20 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                           }
                         : current,
                 );
+                if (collection === "matches" && current) {
+                    setMatchStatusCounts((counts) =>
+                        adjustMatchStatusCounts(counts, current as unknown as MatchLike, null),
+                    );
+                }
+                if (collection === "news" && current) {
+                    setNewsCategoryCounts((counts) =>
+                        adjustNewsCategoryCounts(
+                            counts,
+                            (current as { categoryId?: string }).categoryId ?? null,
+                            null,
+                        ),
+                    );
+                }
                 setDbActivity((current) =>
                     [
                         {

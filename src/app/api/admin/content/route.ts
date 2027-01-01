@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 import { hasDatabaseUrl } from "@/db/index";
 import { isSameOriginRequest } from "@/lib/admin/auth";
@@ -37,7 +37,9 @@ function json(body: unknown, status = 200) {
     return Response.json(body, { status, headers: NO_STORE });
 }
 
-async function gate(request: Request): Promise<{ response: Response } | { actor: string; uid: string | null }> {
+async function gate(
+    request: Request,
+): Promise<{ response: Response } | { actor: string; uid: string | null }> {
     if (!isSameOriginRequest(request.headers)) {
         return { response: json({ error: "طلب غير مسموح من مصدر مختلف." }, 403) };
     }
@@ -163,8 +165,17 @@ export async function PUT(request: Request) {
             entityId: null,
             label: auditLabel,
         });
-        if (kind === "stats") revalidateTag(STATS_CACHE_TAG, { expire: 0 });
-        if (kind === "banners") revalidateTag(BANNERS_CACHE_TAG, { expire: 0 });
+        if (kind === "stats") {
+            revalidateTag(STATS_CACHE_TAG, { expire: 0 });
+            // Clear any cached 404/list entry for stats pages too.
+            revalidatePath("/stats");
+            revalidatePath("/stats/[slug]", "page");
+        }
+        if (kind === "banners") {
+            revalidateTag(BANNERS_CACHE_TAG, { expire: 0 });
+            revalidatePath("/zones");
+            revalidatePath("/");
+        }
         return json({ ok: true, revision });
     } catch (error) {
         logSafeError("admin content save failed", error);

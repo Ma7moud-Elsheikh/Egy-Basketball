@@ -10,6 +10,7 @@ import {
     isTransientDbError,
     loadAdminFromDb,
     loadAdminFromDbCached,
+    loadAdminLiteFromDbCached,
     rowToEntity,
     upsertAdminEntity,
     type AdminDbPort,
@@ -902,6 +903,50 @@ describe("loadAdminFromDbCached (seed cache + dedupe + retry policy)", () => {
         expect(after.dataset.matches[0].id).toBe("match-early"); // startsAt order
         expect(after.dataset.clubs).toHaveLength(0);
         expect(after.activity.map((entry) => entry.action)).toEqual(["delete", "create"]);
+    });
+
+    it("a write from another instance is seen on the next open, not after the TTL", async () => {
+        const fake = fakePort();
+        const first = await loadAdminFromDbCached(fake.port, { now: T0, sleep: noSleep });
+        expect(first.dataset.clubs).toHaveLength(1);
+        // Simulate instance B handling the save: the row + audit land
+        // in the database, but THIS instance's cache is not patched.
+        const saved = await upsertAdminEntity(
+            fake.port,
+            "clubs",
+            { ...dataset.clubs[0], id: "club-2", slug: "club-2", name: "نادي جديد" },
+            "نادي جديد",
+            NOW,
+        );
+        expect(saved.auditId).toBeTruthy();
+        const second = await loadAdminFromDbCached(fake.port, {
+            now: T0 + 1000,
+            sleep: noSleep,
+        });
+        expect(fake.stats.loadAttempts).toBe(2); // probe detected it, pulled fresh
+        expect(second.dataset.clubs.map((club) => club.id)).toContain("club-2");
+        // And the fresh copy is cached again: next open probes, no pull.
+        await loadAdminFromDbCached(fake.port, { now: T0 + 2000, sleep: noSleep });
+        expect(fake.stats.loadAttempts).toBe(2);
+    });
+
+    it("lite seed counts follow a write from another instance", async () => {
+        const fake = fakePort();
+        const first = await loadAdminLiteFromDbCached(fake.port, { now: T0, sleep: noSleep });
+        expect(first.counts.clubs).toBe(1);
+        await upsertAdminEntity(
+            fake.port,
+            "clubs",
+            { ...dataset.clubs[0], id: "club-2", slug: "club-2", name: "نادي جديد" },
+            "نادي جديد",
+            NOW,
+        );
+        const second = await loadAdminLiteFromDbCached(fake.port, {
+            now: T0 + 1000,
+            sleep: noSleep,
+        });
+        expect(second.counts.clubs).toBe(2);
+        expect(second.dataset.clubs.map((club) => club.id)).toContain("club-2");
     });
 
     it("patch-on-write with no cache is a no-op; next open pulls once", async () => {

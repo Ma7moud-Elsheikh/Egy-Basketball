@@ -2,10 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { datasetFromDbRows, type DbRows } from "./db-rows";
 import {
+    cacheLifeForResult,
     createInFlightDeduper,
     loadPublicDataset,
     PUBLIC_DATASET_CACHE_LIFE,
     PUBLIC_DATASET_RETRY_CACHE_LIFE,
+    PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE,
+    resetPublicSnapshotForTests,
 } from "./db-source";
 import { buildStore } from "./store";
 
@@ -348,7 +351,10 @@ describe("datasetFromDbRows", () => {
 });
 
 describe("loadPublicDataset fallback", () => {
+    // Each test starts cold: no last-good dataset from a previous test.
+    const reset = () => resetPublicSnapshotForTests();
     it("serves local without touching the database during build", async () => {
+        reset();
         const fetchRows = vi.fn(async () => minimalRows());
         const result = await loadPublicDataset({
             isBuild: () => true,
@@ -360,6 +366,7 @@ describe("loadPublicDataset fallback", () => {
     });
 
     it("serves local without touching the database when not configured", async () => {
+        reset();
         const fetchRows = vi.fn(async () => minimalRows());
         const result = await loadPublicDataset({
             isConfigured: () => false,
@@ -370,6 +377,7 @@ describe("loadPublicDataset fallback", () => {
     });
 
     it("serves the database dataset when the load succeeds", async () => {
+        reset();
         const result = await loadPublicDataset({
             isConfigured: () => true,
             fetchRows: async () => minimalRows(),
@@ -382,6 +390,7 @@ describe("loadPublicDataset fallback", () => {
     });
 
     it("falls back to local when the database throws", async () => {
+        reset();
         const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
         const result = await loadPublicDataset({
             isConfigured: () => true,
@@ -397,6 +406,7 @@ describe("loadPublicDataset fallback", () => {
     });
 
     it("falls back to local when the database is too slow", async () => {
+        reset();
         const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
         const result = await loadPublicDataset({
             isConfigured: () => true,
@@ -408,6 +418,7 @@ describe("loadPublicDataset fallback", () => {
     });
 
     it("falls back to local when the database is unseeded", async () => {
+        reset();
         const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
         const rows = minimalRows();
         rows.clubs = [];
@@ -417,6 +428,47 @@ describe("loadPublicDataset fallback", () => {
         });
         expect(result).toEqual({ origin: "local", reason: "unavailable" });
         warn.mockRestore();
+    });
+
+    it("retries one fast failure, then serves the database dataset", async () => {
+        reset();
+        let calls = 0;
+        const result = await loadPublicDataset({
+            isConfigured: () => true,
+            sleep: async () => {},
+            fetchRows: async () => {
+                calls += 1;
+                if (calls === 1) throw new Error("fetch failed");
+                return minimalRows();
+            },
+        });
+        expect(calls).toBe(2);
+        expect(result.origin).toBe("database");
+    });
+
+    it("serves the last good database dataset through a later failure, marked stale", async () => {
+        reset();
+        const good = await loadPublicDataset({
+            isConfigured: () => true,
+            fetchRows: async () => minimalRows(),
+        });
+        expect(good.origin).toBe("database");
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        const degraded = await loadPublicDataset({
+            isConfigured: () => true,
+            sleep: async () => {},
+            fetchRows: async () => {
+                throw new Error("connection refused");
+            },
+        });
+        warn.mockRestore();
+        // Not the old local snapshot: dashboard additions stay visible.
+        expect(degraded.origin).toBe("database");
+        if (degraded.origin === "database" && good.origin === "database") {
+            expect(degraded.stale).toBe(true);
+            expect(degraded.loadedAt).toBe(good.loadedAt);
+            expect(degraded.dataset.clubs).toHaveLength(1);
+        }
     });
 });
 
@@ -430,12 +482,39 @@ describe("public dataset cache lifetimes (Neon transfer guard)", () => {
         expect(PUBLIC_DATASET_CACHE_LIFE.stale).toBe(300);
     });
 
-    it("retries a failed load after at least 15 minutes, never 30 seconds", () => {
-        expect(PUBLIC_DATASET_RETRY_CACHE_LIFE.revalidate).toBeGreaterThanOrEqual(900);
+    it("retries build/not-configured after 15 minutes", () => {
+        expect(PUBLIC_DATASET_RETRY_CACHE_LIFE.revalidate).toBe(900);
         expect(PUBLIC_DATASET_RETRY_CACHE_LIFE.expire).toBeGreaterThan(
             PUBLIC_DATASET_RETRY_CACHE_LIFE.revalidate,
         );
         expect(PUBLIC_DATASET_RETRY_CACHE_LIFE.stale).toBe(300);
+    });
+
+    it("never caches a database failure like content: retry within a minute", () => {
+        // 2027-01-01 QA: a 15-minute failure cache made dashboard
+        // additions vanish from search and 404 directly.
+        expect(PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE.revalidate).toBeLessThanOrEqual(60);
+        expect(PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE.expire).toBeGreaterThan(
+            PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE.revalidate,
+        );
+        expect(PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE.stale).toBe(300);
+        expect(cacheLifeForResult({ origin: "local", reason: "unavailable" })).toBe(
+            PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE,
+        );
+        expect(cacheLifeForResult({ origin: "local", reason: "build" })).toBe(
+            PUBLIC_DATASET_RETRY_CACHE_LIFE,
+        );
+        expect(
+            cacheLifeForResult({
+                origin: "database",
+                loadedAt: 1,
+                dataset: {} as never,
+                stale: true,
+            }),
+        ).toBe(PUBLIC_DATASET_UNAVAILABLE_CACHE_LIFE);
+        expect(cacheLifeForResult({ origin: "database", loadedAt: 1, dataset: {} as never })).toBe(
+            PUBLIC_DATASET_CACHE_LIFE,
+        );
     });
 });
 
