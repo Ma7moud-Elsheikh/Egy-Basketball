@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 // Stage 4 (growth ×10) tests: server-paginated list contract, named
 // admin accounts + roles, split sitemap, dangerous-route gates
@@ -161,11 +161,25 @@ describe("split sitemap sections", () => {
 });
 
 describe("dangerous routes fail closed without a session", () => {
+    // Route modules pull in the whole data layer; importing them inside
+    // the test counted module loading against the 5s test timeout and
+    // flaked on CI. Preload them once in a hook with its own budget so
+    // the test itself only measures the refusal behaviour.
+    let content: typeof import("@/app/api/admin/content/route");
+    let upload: typeof import("@/app/api/admin/upload/route");
+    let registrations: typeof import("@/app/api/admin/registrations/route");
+    let list: typeof import("@/app/api/admin/list/route");
+
+    beforeAll(async () => {
+        [content, upload, registrations, list] = await Promise.all([
+            import("@/app/api/admin/content/route"),
+            import("@/app/api/admin/upload/route"),
+            import("@/app/api/admin/registrations/route"),
+            import("@/app/api/admin/list/route"),
+        ]);
+    }, 60_000);
+
     it("content PUT, upload POST, registrations PATCH/DELETE all refuse", async () => {
-        const content = await import("@/app/api/admin/content/route");
-        const upload = await import("@/app/api/admin/upload/route");
-        const registrations = await import("@/app/api/admin/registrations/route");
-        const list = await import("@/app/api/admin/list/route");
 
         const put = await content.PUT(
             new Request("http://localhost/api/admin/content", {
