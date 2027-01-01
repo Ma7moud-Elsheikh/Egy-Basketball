@@ -143,7 +143,20 @@ describe("public path invalidation (cached-404 guard)", () => {
             "/clubs",
             "/search",
             "/",
+            // Detail-route patterns: a cached 404 for a DIFFERENT
+            // entity (pre-migration rows, round 3) must not survive
+            // an unrelated save.
+            "/clubs/[slug]",
+            "/teams/[slug]",
+            "/competitions/[slug]",
+            "/news/[slug]",
+            "/matches/[id]",
+            "/venues/[slug]",
+            "/api/search",
         ]);
+        // Patterns carry the required "page" type; literal paths don't.
+        expect(revalidatePath).toHaveBeenCalledWith("/clubs/[slug]", "page");
+        expect(revalidatePath).toHaveBeenCalledWith("/news/[slug]", "page");
     });
 });
 

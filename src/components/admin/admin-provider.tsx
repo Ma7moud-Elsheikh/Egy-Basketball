@@ -116,6 +116,13 @@ type AdminContextValue = {
             field?: string;
             message: string;
         }) => void,
+        /** Picker-resolution guards the server enforces (team club). */
+        selectionGuards?: {
+            clubId?: {
+                state: "selected" | "explicit-none" | "pending" | "undecided";
+                typedText?: string;
+            };
+        },
     ) => Promise<boolean>;
     /** Referential-integrity check before offering a delete. */
     guard: (collection: AdminCollection, id: string) => DeleteGuardResult;
@@ -474,6 +481,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                 field?: string;
                 message: string;
             }) => void,
+            selectionGuards?: {
+                clubId?: {
+                    state: "selected" | "explicit-none" | "pending" | "undecided";
+                    typedText?: string;
+                };
+            },
         ): Promise<boolean> => {
             if (mode === "database") {
                 // Optimistic lock: send the version this tab read
@@ -492,6 +505,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                         entity,
                         label,
                         expectedVersion,
+                        ...(selectionGuards ? { selectionGuards } : {}),
                     },
                     onFieldError,
                 );

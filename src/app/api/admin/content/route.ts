@@ -183,6 +183,9 @@ export async function PUT(request: Request) {
             // Every placement path from the slot registry: home and
             // zone cards plus each service destination page header.
             for (const path of BANNER_REVALIDATE_PATHS) revalidatePath(path);
+            // The public JSON the client banner component fetches:
+            // without this, a CDN-cached empty answer outlived the save.
+            revalidatePath("/api/content/banners");
         }
         return json({ ok: true, revision });
     } catch (error) {

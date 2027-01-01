@@ -97,7 +97,26 @@ export function invalidatePublicDatasetForCollection(
     revalidateTag(cacheTagForCollection(collection), { expire: 0 });
 }
 
-type RevalidatePath = (path: string) => void;
+type RevalidatePath = (path: string, type?: "page" | "layout") => void;
+
+/**
+ * Dynamic detail-route patterns cleared on EVERY dashboard save.
+ * Literal-path invalidation only clears the saved entity's own page;
+ * a 404 cached for a DIFFERENT entity during a degraded window
+ * (pre-migration rows, 2027-01-01 round 3: dashboard-visible
+ * competition/club/news/team 404'd publicly and missed search while
+ * a newly saved club appeared instantly) survived every unrelated
+ * save. Pattern invalidation marks matching pages for re-render on
+ * next visit only, so ISR writes stay bounded by real traffic.
+ */
+export const PUBLIC_DETAIL_ROUTE_PATTERNS: readonly string[] = [
+    "/clubs/[slug]",
+    "/teams/[slug]",
+    "/competitions/[slug]",
+    "/news/[slug]",
+    "/matches/[id]",
+    "/venues/[slug]",
+];
 
 /**
  * Public paths a saved/deleted entity can appear on, for explicit
@@ -152,4 +171,10 @@ export function invalidatePublicForEntity(
     for (const path of publicPathsForEntity(collection, entity)) {
         revalidatePath(path);
     }
+    // Clear cached 404s for other entities too (see patterns above),
+    // plus the suggestion API whose CDN answer can predate the save.
+    for (const pattern of PUBLIC_DETAIL_ROUTE_PATTERNS) {
+        revalidatePath(pattern, "page");
+    }
+    revalidatePath("/api/search");
 }

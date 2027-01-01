@@ -53,6 +53,17 @@ export const PUBLIC_CONTENT_RETRY_CACHE_LIFE = {
     revalidate: 900,
     expire: 3_600,
 };
+/**
+ * Banner reads are one tiny table, and an empty/failure answer cached
+ * as truth is exactly what made saved banners vanish publicly
+ * (2027-01-01 round 3: API returned {} while the dashboard showed the
+ * banners saved). Degraded banner results retry within a minute.
+ */
+export const BANNERS_UNAVAILABLE_CACHE_LIFE = {
+    stale: 300,
+    revalidate: 60,
+    expire: 300,
+};
 
 export type AttendanceEntry = {
     id: string;
@@ -313,16 +324,41 @@ export async function loadBannerOverridesFromDb(): Promise<Record<string, string
     }
 }
 
+/** Last successful banner read in this process (failure fallback). */
+let lastGoodBannerOverrides: Record<string, string> | null = null;
+
+/**
+ * Resolve a banner read for public serving. Pure: unit-tested.
+ * A failed read (null) serves the last good overrides when this
+ * process has them and is always degraded (short cache life) — a
+ * failure is never cached as "no banners". A successful EMPTY read
+ * is also short-lived: it may predate the first banner save whose
+ * tag invalidation was missed, and re-checking one tiny table each
+ * minute costs almost no Neon transfer.
+ */
+export function resolveBannerOverrides(
+    fromDb: Record<string, string> | null,
+    lastGood: Record<string, string> | null,
+): { overrides: Record<string, string>; degraded: boolean } {
+    if (fromDb === null) {
+        return { overrides: lastGood ?? {}, degraded: true };
+    }
+    return { overrides: fromDb, degraded: Object.keys(fromDb).length === 0 };
+}
+
 export async function getPublicBannerOverrides(): Promise<Record<string, string>> {
     "use cache";
     cacheTag(BANNERS_CACHE_TAG);
     const fromDb = await loadBannerOverridesFromDb();
-    if (fromDb === null) {
-        cacheLife({ ...PUBLIC_CONTENT_RETRY_CACHE_LIFE });
-        return {};
-    }
-    cacheLife({ ...PUBLIC_CONTENT_CACHE_LIFE });
-    return fromDb;
+    if (fromDb !== null) lastGoodBannerOverrides = fromDb;
+    const { overrides, degraded } = resolveBannerOverrides(
+        fromDb,
+        lastGoodBannerOverrides,
+    );
+    cacheLife({
+        ...(degraded ? BANNERS_UNAVAILABLE_CACHE_LIFE : PUBLIC_CONTENT_CACHE_LIFE),
+    });
+    return overrides;
 }
 
 export async function saveBannerOverridesToDb(overrides: Record<string, string>): Promise<void> {
@@ -347,6 +383,9 @@ export async function saveBannerOverridesToDb(overrides: Record<string, string>)
         );
     }
     await db.batch(ops as never);
+    lastGoodBannerOverrides = Object.fromEntries(
+        Object.entries(overrides).filter(([, imageUrl]) => Boolean(imageUrl)),
+    );
 }
 
 // ---------------------------------------------------------------------------

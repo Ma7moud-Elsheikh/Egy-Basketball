@@ -13,6 +13,7 @@ import {
     loadAdminLiteFromDbCached,
     mapWriteError,
     rowToEntity,
+    teamClubSelectionError,
     upsertAdminEntity,
     type AdminDbPort,
     type AdminWriteOp,
@@ -558,6 +559,86 @@ describe("upsertAdminEntity", () => {
         expect(error).toBeInstanceOf(AdminDbError);
         expect((error as AdminDbError).status).toBe(502);
         expect((error as AdminDbError).message).not.toContain("secret-host");
+    });
+});
+
+describe("team club selection guard (round 3 silent unlink)", () => {
+    const teamNoClub = {
+        ...dataset.teams[1],
+        id: "team-new",
+        slug: "team-new",
+        clubId: null,
+    };
+
+    it("pure guard: only explicit-none may save club-less", () => {
+        expect(teamClubSelectionError(null, undefined)).not.toBeNull();
+        expect(teamClubSelectionError(null, { state: "undecided" })).not.toBeNull();
+        expect(
+            teamClubSelectionError(null, { state: "pending", typedText: "الزمالك" }),
+        ).not.toBeNull();
+        expect(
+            teamClubSelectionError(null, { state: "explicit-none", typedText: "الزمالك" }),
+        ).not.toBeNull();
+        expect(teamClubSelectionError(null, { state: "explicit-none" })).toBeNull();
+        expect(teamClubSelectionError("club-1", { state: "selected" })).toBeNull();
+        expect(teamClubSelectionError("club-1", { state: "explicit-none" })).not.toBeNull();
+        expect(teamClubSelectionError(null, { state: "selected" })).not.toBeNull();
+    });
+
+    it("HTTP-path upsert refuses typed-but-unpicked and missing guard, writes nothing", async () => {
+        for (const clubSelection of [
+            undefined,
+            { state: "undecided" as const },
+            { state: "pending" as const, typedText: "الزمالك" },
+        ]) {
+            const fake = fakePort();
+            await expect(
+                upsertAdminEntity(fake.port, "teams", teamNoClub, "فريق", NOW, "admin", {
+                    enforceVersion: true,
+                    expectedVersion: null,
+                    clubSelection,
+                }),
+            ).rejects.toMatchObject({
+                status: 422,
+                code: "club_selection_unresolved",
+                field: "clubId",
+            });
+            expect(fake.batches).toHaveLength(0);
+        }
+    });
+
+    it("explicit-none and selected saves proceed", async () => {
+        const fakeNone = fakePort();
+        const none = await upsertAdminEntity(
+            fakeNone.port,
+            "teams",
+            teamNoClub,
+            "فريق",
+            NOW,
+            "admin",
+            {
+                enforceVersion: true,
+                expectedVersion: null,
+                clubSelection: { state: "explicit-none" },
+            },
+        );
+        expect(none.action).toBe("create");
+
+        const fakeSelected = fakePort();
+        const selected = await upsertAdminEntity(
+            fakeSelected.port,
+            "teams",
+            { ...teamNoClub, id: "team-new-2", slug: "team-new-2", clubId: "club-1" },
+            "فريق",
+            NOW,
+            "admin",
+            {
+                enforceVersion: true,
+                expectedVersion: null,
+                clubSelection: { state: "selected" },
+            },
+        );
+        expect(selected.action).toBe("create");
     });
 });
 

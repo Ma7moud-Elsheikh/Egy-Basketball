@@ -191,6 +191,7 @@ export function SearchableSelect({
     disabled,
     className,
     onPendingChange,
+    onQueryChange,
 }: {
     label: string;
     value: string;
@@ -205,6 +206,8 @@ export function SearchableSelect({
     className?: string;
     /** Fires when typed-but-unpicked text appears/disappears. */
     onPendingChange?: (pending: boolean) => void;
+    /** Fires with the raw typed text (null after a pick). */
+    onQueryChange?: (query: string | null) => void;
 }) {
     const id = useId();
     const listboxId = `${id}-listbox`;
@@ -258,6 +261,7 @@ export function SearchableSelect({
     function pick(next: string) {
         onChange(next);
         setQuery(null);
+        onQueryChange?.(null);
         setOpen(false);
         setActiveIndex(-1);
         setShowPendingError(false);
@@ -376,6 +380,7 @@ export function SearchableSelect({
                     onKeyDown={onKeyDown}
                     onChange={(event) => {
                         setQuery(event.target.value);
+                        onQueryChange?.(event.target.value);
                         setOpen(true);
                         setActiveIndex(-1);
                     }}

@@ -11,6 +11,7 @@ import {
     getAdminDbPort,
     upsertAdminEntity,
     type AdminDbPort,
+    type ClubSelectionGuard,
 } from "@/lib/admin/db-repository";
 import { isAdminCollection } from "@/lib/admin/entity-schemas";
 
@@ -136,6 +137,25 @@ export async function PUT(request: Request) {
     }
     const expected = parseExpectedVersion(gated.body);
     if (!expected.ok) return expected.response;
+    // Team club-picker resolution (see ClubSelectionGuard): parsed
+    // defensively; a missing/malformed guard stays undefined and the
+    // repository refuses the team save rather than guessing intent.
+    const rawGuard = (gated.body.selectionGuards as Record<string, unknown> | undefined)
+        ?.clubId as Record<string, unknown> | undefined;
+    const clubSelection: ClubSelectionGuard | undefined =
+        rawGuard &&
+        (rawGuard.state === "selected" ||
+            rawGuard.state === "explicit-none" ||
+            rawGuard.state === "pending" ||
+            rawGuard.state === "undecided")
+            ? {
+                  state: rawGuard.state,
+                  typedText:
+                      typeof rawGuard.typedText === "string"
+                          ? rawGuard.typedText.slice(0, 200)
+                          : undefined,
+              }
+            : undefined;
     try {
         const result = await upsertAdminEntity(
             gated.port,
@@ -144,7 +164,12 @@ export async function PUT(request: Request) {
             label,
             new Date(),
             gated.actor,
-            { expectedVersion: expected.value, enforceVersion: true, actorId: gated.uid },
+            {
+                expectedVersion: expected.value,
+                enforceVersion: true,
+                actorId: gated.uid,
+                clubSelection,
+            },
         );
         // Patch the seed cache with the stored entity: the next
         // dashboard open serves it without re-pulling ~6 MB from Neon.

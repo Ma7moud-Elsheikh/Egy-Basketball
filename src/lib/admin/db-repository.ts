@@ -1258,6 +1258,52 @@ export interface WriteOptions {
     enforceVersion?: boolean;
     /** admin_users.id of the acting account, for the audit log. */
     actorId?: string | null;
+    /**
+     * How the team form's club picker was resolved. Required on the
+     * HTTP path for teams: clubId alone cannot distinguish an explicit
+     * «بدون نادٍ» choice from a typed-but-unpicked club name, and the
+     * latter saved silently unlinked live (2027-01-01 round 3) even
+     * with the UI pending guard — automation/DOM fills can bypass the
+     * picker's React state entirely.
+     */
+    clubSelection?: ClubSelectionGuard;
+}
+
+export type ClubSelectionState = "selected" | "explicit-none" | "pending" | "undecided";
+
+export interface ClubSelectionGuard {
+    state: ClubSelectionState;
+    /** Text left in the picker input at submit time, if any. */
+    typedText?: string;
+}
+
+/**
+ * Server-side team→club guard. Returns an Arabic refusal message, or
+ * null when the save may proceed. A team may be club-less ONLY by the
+ * explicit «بدون نادٍ» pick; typed text, an unresolved picker, or a
+ * missing guard (stale/foreign client) all refuse.
+ */
+export function teamClubSelectionError(
+    clubId: string | null,
+    guard: ClubSelectionGuard | undefined,
+): string | null {
+    const typed = guard?.typedText?.trim() ?? "";
+    if (!guard) {
+        return "اختر النادي من الاقتراحات أو اختر «بدون نادٍ» صراحة قبل الحفظ.";
+    }
+    if (guard.state === "pending" || guard.state === "undecided") {
+        return "اختر النادي من الاقتراحات أو اختر «بدون نادٍ» صراحة قبل الحفظ.";
+    }
+    if (typed && guard.state !== "selected") {
+        return `اسم النادي المكتوب «${typed}» لم يُختر من الاقتراحات، فلم يُحفظ الفريق. اختره من القائمة أو امسح الاسم واختر «بدون نادٍ».`;
+    }
+    if (clubId === null && guard.state !== "explicit-none") {
+        return "الفريق بلا نادٍ لا يُحفظ إلا باختيار «بدون نادٍ» صراحة من القائمة.";
+    }
+    if (clubId !== null && guard.state !== "selected") {
+        return "اختر النادي من الاقتراحات قبل الحفظ.";
+    }
+    return null;
 }
 
 const STALE_WRITE_MESSAGE =
@@ -1279,6 +1325,23 @@ export async function upsertAdminEntity(
     const parsed = parseAdminEntity(collection, rawEntity);
     if (!parsed.ok) throw new AdminDbError(400, parsed.error);
     let entity = parsed.entity;
+
+    // Team→club: on the HTTP path the picker resolution is mandatory
+    // (see ClubSelectionGuard). Direct in-process callers (tests, seed
+    // tooling) that pass a guard get the same check; without one they
+    // keep the old behaviour, since they never had a picker.
+    if (collection === "teams" && (options.enforceVersion || options.clubSelection)) {
+        const message = teamClubSelectionError(
+            (entity as Team).clubId,
+            options.clubSelection,
+        );
+        if (message) {
+            throw new AdminDbError(422, message, {
+                code: "club_selection_unresolved",
+                field: "clubId",
+            });
+        }
+    }
 
     let existing = await port.findRow(collection, entity.id);
     let resurrectingParticipation = false;

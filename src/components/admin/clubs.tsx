@@ -24,7 +24,6 @@ import {
     RowActions,
     SearchInput,
     SearchableSelect,
-    pendingSelectionMessage,
     SelectField,
     inputClasses,
     paginate,
@@ -561,6 +560,15 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
     // Typed-but-unpicked club name: submitting would silently save the
     // old/empty club, so the form refuses until it is resolved.
     const [clubPending, setClubPending] = useState(false);
+    // Picker resolution tracked explicitly, not inferred from clubId:
+    // a new team starts "undecided" and only an actual pick moves it to
+    // "selected"/"explicit-none". A DOM/automation fill that never
+    // reaches React state therefore stays undecided and is refused
+    // here AND on the server (2027-01-01 round 3 silent unlink).
+    const [clubChoice, setClubChoice] = useState<
+        "selected" | "explicit-none" | "pending" | "undecided"
+    >(team?.clubId ? "selected" : "undecided");
+    const [clubTypedText, setClubTypedText] = useState("");
 
     const form = useForm<TeamFormValues>({
         resolver: zodResolver(teamFormSchema) as Resolver<TeamFormValues>,
@@ -582,8 +590,11 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
     if (!dataset) return null;
 
     async function onSubmit(values: TeamFormValues) {
-        if (clubPending) {
-            setError("clubId", { message: pendingSelectionMessage("النادي") });
+        if (clubPending || clubChoice === "pending" || clubChoice === "undecided") {
+            setError("clubId", {
+                message:
+                    "اختر النادي من الاقتراحات أو اختر «بدون نادٍ» صراحة قبل الحفظ.",
+            });
             return;
         }
         const entity: Team = {
@@ -598,10 +609,23 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
             logoUrl: textOrNull(values.logoUrl),
         };
         if (
-            !(await upsert("teams", entity, entity.name, (info) => {
+            !(await upsert(
+                "teams",
+                entity,
+                entity.name,
+                (info) => {
                     if (info.field === "slug")
                         setError("slug", { message: info.message });
-                }))
+                    if (info.field === "clubId")
+                        setError("clubId", { message: info.message });
+                },
+                {
+                    clubId: {
+                        state: clubChoice,
+                        typedText: clubTypedText || undefined,
+                    },
+                },
+            ))
         )
             return;
         toast(
@@ -674,9 +698,18 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
                                 }))}
                                 onPendingChange={(pending) => {
                                     setClubPending(pending);
+                                    if (pending) setClubChoice("pending");
                                     if (!pending) clearErrors("clubId");
                                 }}
-                                onChange={(value) => field.onChange(value || null)}
+                                onQueryChange={(query) =>
+                                    setClubTypedText(query ?? "")
+                                }
+                                onChange={(value) => {
+                                    field.onChange(value || null);
+                                    setClubChoice(value ? "selected" : "explicit-none");
+                                    setClubTypedText("");
+                                    clearErrors("clubId");
+                                }}
                             />
                         )}
                     />
