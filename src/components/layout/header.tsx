@@ -14,7 +14,7 @@ export async function Header() {
 
     return (
         <header className="glass-strong sticky top-0 z-50">
-            <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:h-20 lg:px-6 xl:gap-5">
+            <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-3 min-[400px]:gap-4 min-[400px]:px-4 sm:px-6 lg:h-20 lg:px-6 xl:gap-5">
                 <Logo priority />
                 {/* The navigation reads the current path, so it sits in its own Suspense boundary */}
                 <Suspense fallback={null}>

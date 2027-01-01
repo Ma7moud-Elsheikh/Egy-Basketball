@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useTransition, type FormEvent, type ReactNode } from "react";
 import { buildFilterHref } from "@/lib/filter-params";
 
 // One filter behaviour for every public list page (phase 4):
@@ -24,6 +24,10 @@ type FilterFormProps = {
 export function FilterForm({ action, ariaLabel, className, children }: FilterFormProps) {
     const router = useRouter();
     const timer = useRef<number | null>(null);
+    // Pending state while the filtered page streams in: without it the
+    // previous (possibly empty) list stays on screen with no signal,
+    // which reads as a false "no results" during search.
+    const [pending, startTransition] = useTransition();
 
     useEffect(
         () => () => {
@@ -41,7 +45,7 @@ export function FilterForm({ action, ariaLabel, className, children }: FilterFor
             ([name, value]) => [name, String(value)] as const,
         );
         const href = buildFilterHref(action, window.location.search, entries);
-        router.replace(href, { scroll: false });
+        startTransition(() => router.replace(href, { scroll: false }));
     };
 
     const onChange = (event: FormEvent<HTMLFormElement>) => {
@@ -73,8 +77,14 @@ export function FilterForm({ action, ariaLabel, className, children }: FilterFor
             className={className}
             onChange={onChange}
             onSubmit={onSubmit}
+            aria-busy={pending}
         >
             {children}
+            {pending ? (
+                <p role="status" className="text-sm font-bold text-brand sm:col-span-2 lg:col-span-4">
+                    جارٍ التحميل…
+                </p>
+            ) : null}
         </form>
     );
 }

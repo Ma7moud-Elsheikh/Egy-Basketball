@@ -6,7 +6,7 @@ import { EmptyState } from "@/components/ui/states";
 import { artworkForSeed } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
 import { routes } from "@/lib/routes";
-import { serviceBannerKey } from "@/lib/banner-slots";
+import { bannerSlotByKey, serviceBannerKey } from "@/lib/banner-slots";
 import { getPublicBannerOverrides } from "@/lib/server/content";
 import { getApprovedOpportunities } from "@/lib/server/opportunities";
 import { buildMetadata } from "@/lib/seo";
@@ -30,7 +30,11 @@ async function OpportunitiesPageContent() {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner
-                image={bannerOverrides[serviceBannerKey("الفرص")] ?? artworkForSeed("opportunities")}
+                image={
+                    bannerOverrides[serviceBannerKey("الفرص")] ??
+                    bannerSlotByKey(serviceBannerKey("الفرص"))?.defaultImage ??
+                    artworkForSeed("opportunities")
+                }
                 title="الفرص"
                 description="اختبارات أندية، تجارب أداء، ووظائف في كرة السلة المصرية. كل فرصة تُراجَع قبل نشرها هنا."
             >

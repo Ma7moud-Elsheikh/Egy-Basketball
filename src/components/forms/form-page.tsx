@@ -4,6 +4,7 @@ import { PageBanner } from "@/components/ui/page-banner";
 import { RegistrationForm } from "./registration-form";
 import type { RegistrationFormDef } from "@/lib/forms";
 import { getPublicBannerOverrides } from "@/lib/server/content";
+import { bannerSlotByKey } from "@/lib/banner-slots";
 
 // Shared shell for every registration page: title, honest description of
 // what happens with the data, then the form itself. The header image is
@@ -15,7 +16,11 @@ async function FormPageContent({ def }: { def: RegistrationFormDef }) {
     return (
         <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner
-                image={overrides[def.bannerKey] ?? artworkForSeed(def.title)}
+                image={
+                    overrides[def.bannerKey] ??
+                    bannerSlotByKey(def.bannerKey)?.defaultImage ??
+                    artworkForSeed(def.title)
+                }
                 title={def.title}
                 description={def.description}
             />

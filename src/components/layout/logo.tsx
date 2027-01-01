@@ -20,7 +20,7 @@ export function Logo({ showTagline = true, priority = false, className = "" }: L
     return (
         <Link
             href={routes.home}
-            className={`flex shrink-0 items-center gap-3 ${className}`}
+            className={`flex min-w-0 shrink items-center gap-2 min-[400px]:gap-3 ${className}`}
             aria-label={`${siteConfig.name} - الصفحة الرئيسية`}
         >
             {/* The link already has an accessible name, so the image itself is decorative.
@@ -30,12 +30,12 @@ export function Logo({ showTagline = true, priority = false, className = "" }: L
                 alt=""
                 priority={priority}
                 sizes="160px"
-                className="h-10 w-auto shrink-0 [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.6))]"
+                className="h-8 w-auto shrink-0 min-[400px]:h-10 [filter:drop-shadow(0_0_1px_rgba(255,255,255,0.6))]"
             />
             {/* The Latin wordmark is always laid out left to right and marked as English,
                 so screen readers pronounce it with an English voice */}
             <span dir="ltr" lang="en" className="flex flex-col leading-none whitespace-nowrap">
-                <span className="font-score text-2xl font-bold uppercase tracking-wide">
+                <span className="font-score text-base font-bold uppercase tracking-normal min-[400px]:text-2xl min-[400px]:tracking-wide">
                     {firstWord} <span className="text-brand">{otherWords.join(" ")}</span>
                 </span>
                 {showTagline ? (

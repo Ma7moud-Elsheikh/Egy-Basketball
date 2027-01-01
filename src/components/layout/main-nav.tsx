@@ -200,7 +200,7 @@ export function MainNav({
                 ) : null}
             </nav>
 
-            <div className="ms-auto flex items-center gap-2">
+            <div className="ms-auto flex shrink-0 items-center gap-1 min-[400px]:gap-2">
                 {/* Wide screens have room for the full search box */}
                 <SearchField id="header-search" className="hidden w-64 xl:block" />
 
