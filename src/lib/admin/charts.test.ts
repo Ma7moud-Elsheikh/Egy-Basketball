@@ -20,6 +20,7 @@ function dataset(partial: Partial<AdminDataset>): AdminDataset {
         participations: [],
         clubs: [],
         teams: [],
+        venues: [],
         matches: [],
         newsCategories: [],
         news: [],

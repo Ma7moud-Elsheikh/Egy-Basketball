@@ -46,7 +46,9 @@ async function AlexandriaContent({ searchParams }: { searchParams: Promise<Searc
           )
         : null;
     const clubs = clubsPage?.items ?? [];
-    const clubsTotal = zone?.clubsCount ?? clubs.length;
+    // The displayed (de-duplicated) list total, so the heading, the cards
+    // and the page counter always agree.
+    const clubsTotal = clubsPage?.total ?? zone?.clubsCount ?? clubs.length;
 
     if (!zone && clubs.length === 0) {
         return (
@@ -72,12 +74,12 @@ async function AlexandriaContent({ searchParams }: { searchParams: Promise<Searc
                                 >
                                     <TeamLogo team={competition} className="size-12" />
                                     <span className="min-w-0">
-                                    <span className="block break-words font-bold leading-snug">
-                                        {competition.name}
-                                    </span>
-                                    <span className="block text-sm text-ink-muted">
-                                        {getCompetitionFactLabels(competition).join(" · ")}
-                                    </span>
+                                        <span className="block break-words font-bold leading-snug">
+                                            {competition.name}
+                                        </span>
+                                        <span className="block text-sm text-ink-muted">
+                                            {getCompetitionFactLabels(competition).join(" · ")}
+                                        </span>
                                     </span>
                                 </Link>
                             </li>
@@ -88,7 +90,11 @@ async function AlexandriaContent({ searchParams }: { searchParams: Promise<Searc
 
             {clubs.length > 0 ? (
                 <section aria-labelledby="alex-clubs">
-                    <SectionHeading id="alex-clubs" title={`أندية الإسكندرية (${clubsTotal})`} href={routes.clubs} />
+                    <SectionHeading
+                        id="alex-clubs"
+                        title={`أندية الإسكندرية (${clubsTotal})`}
+                        href={routes.clubs}
+                    />
                     <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {clubs.map((club) => (
                             <li key={club.id}>
@@ -98,6 +104,9 @@ async function AlexandriaContent({ searchParams }: { searchParams: Promise<Searc
                     </ul>
                     <PaginationNav
                         page={clubsPageNumber}
+                        totalPages={
+                            clubsPage ? Math.ceil(clubsPage.total / CLUBS_PER_PAGE) : undefined
+                        }
                         hasNext={clubsPage?.nextCursor !== null && clubsPage !== null}
                         hrefForPage={(page) =>
                             buildHref(routes.alexandria, {
@@ -112,11 +121,7 @@ async function AlexandriaContent({ searchParams }: { searchParams: Promise<Searc
     );
 }
 
-export default function AlexandriaPage({
-    searchParams,
-}: {
-    searchParams: Promise<SearchParams>;
-}) {
+export default function AlexandriaPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner

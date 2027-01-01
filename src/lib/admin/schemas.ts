@@ -7,6 +7,7 @@
 import { z } from "zod";
 import {
     COMPETITION_SCOPES,
+    COURT_TYPES,
     GENDERS,
     MATCH_STATUSES,
     STAGE_TYPES,
@@ -360,6 +361,57 @@ export const teamFormSchema = z.object({
 });
 
 export type TeamFormValues = z.infer<typeof teamFormSchema>;
+
+export const venueFormSchema = z
+    .object({
+        name: requiredText("اسم الملعب"),
+        slug,
+        // venues.governorate_id is NOT NULL, unlike clubs: required.
+        governorateId: requiredId("المحافظة"),
+        address: optionalText(300),
+        area: optionalText(100),
+        latitude: z
+            .number({ error: "خط العرض يكون رقمًا." })
+            .min(-90, "خط العرض بين -90 و90.")
+            .max(90, "خط العرض بين -90 و90.")
+            .nullable()
+            .optional(),
+        longitude: z
+            .number({ error: "خط الطول يكون رقمًا." })
+            .min(-180, "خط الطول بين -180 و180.")
+            .max(180, "خط الطول بين -180 و180.")
+            .nullable()
+            .optional(),
+        mapUrl: optionalUrl,
+        imageUrl: optionalUrl,
+        description: optionalText(2000),
+        capacity: z
+            .number()
+            .int("السعة تكون عددًا صحيحًا.")
+            .min(0, "السعة لا تقل عن صفر.")
+            .max(1_000_000, "السعة غير منطقية.")
+            .nullable()
+            .optional(),
+        courtType: z.enum(COURT_TYPES).nullable().optional(),
+        surface: optionalText(100),
+        // Edited as one comma-separated text field; the screen splits
+        // it into the facilities array the entity carries.
+        facilitiesText: optionalText(500),
+        openingHours: optionalText(100),
+    })
+    .superRefine((values, ctx) => {
+        const hasLat = values.latitude !== null && values.latitude !== undefined;
+        const hasLng = values.longitude !== null && values.longitude !== undefined;
+        if (hasLat !== hasLng) {
+            ctx.addIssue({
+                code: "custom",
+                path: [hasLat ? "longitude" : "latitude"],
+                message: "الإحداثيات تُدخل كاملة (خط العرض وخط الطول معًا) أو تُترك فارغة.",
+            });
+        }
+    });
+
+export type VenueFormValues = z.infer<typeof venueFormSchema>;
 
 export const participationFormSchema = z.object({
     groupId: requiredId("المجموعة"),

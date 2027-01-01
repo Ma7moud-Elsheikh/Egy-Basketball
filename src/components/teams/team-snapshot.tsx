@@ -92,7 +92,13 @@ export async function TeamSnapshot({ teamId, id, title, seasonId }: TeamSnapshot
 
     const stats: Stat[] = row
         ? [
-              { label: "المركز", value: row.rank, hint: participation.group.name },
+              {
+                  label: "المركز",
+                  // No matches played yet: there is no rank to show, and
+                  // the computed row would otherwise read as «الأول».
+                  value: row.played === 0 ? "—" : row.rank,
+                  hint: participation.group.name,
+              },
               { label: "لعب", value: row.played },
               { label: "فاز", value: row.won },
               { label: "خسر", value: row.lost },

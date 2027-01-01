@@ -46,6 +46,29 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                   ),
               ].slice(0, 3);
 
+    // Competition/club/team the article is linked to in the data
+    // (NewsView already resolves them; retry4/6258: the links were
+    // never rendered on the article page). Only real links with a
+    // recorded name are shown — nothing is invented here.
+    const linkedEntities = [
+        article.competition
+            ? {
+                  kind: "البطولة",
+                  name: article.competition.name,
+                  href: routes.competition(article.competition.slug),
+              }
+            : null,
+        article.club
+            ? { kind: "النادي", name: article.club.name, href: routes.club(article.club.slug) }
+            : null,
+        article.team
+            ? { kind: "الفريق", name: article.team.name, href: routes.team(article.team.slug) }
+            : null,
+    ].filter(
+        (entity): entity is { kind: string; name: string; href: string } =>
+            entity !== null && entity.name.trim().length > 0,
+    );
+
     return (
         <>
             <article>
@@ -54,7 +77,7 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                         href={buildHref(routes.news, { category: article.category.slug })}
                         className="inline-flex rounded-chip bg-brand/15 px-3 py-1 text-sm font-bold text-brand transition-colors hover:bg-brand/25"
                     >
-                        {article.category.name}
+                        التصنيف: {article.category.name}
                     </Link>
                     <h1 className="font-display mt-4 text-3xl leading-tight sm:text-5xl">
                         {article.title}
@@ -103,6 +126,27 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                                 </p>
                             ))}
                         </div>
+                    </section>
+                ) : null}
+
+                {linkedEntities.length > 0 ? (
+                    <section aria-labelledby="article-linked-title" className="mt-8">
+                        <h2 id="article-linked-title" className="font-display text-xl">
+                            روابط مرتبطة بالخبر
+                        </h2>
+                        <ul className="mt-3 flex flex-wrap gap-2">
+                            {linkedEntities.map((entity) => (
+                                <li key={entity.href}>
+                                    <Link
+                                        href={entity.href}
+                                        title={`${entity.kind}: ${entity.name}`}
+                                        className="inline-flex min-h-11 max-w-full items-center break-words rounded-chip bg-brand/15 px-3 py-1 text-sm font-bold text-brand transition-colors hover:bg-brand/25"
+                                    >
+                                        {entity.kind}: {entity.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
                     </section>
                 ) : null}
 

@@ -55,14 +55,18 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
         label: value === "male" ? "بنين / رجال" : "بنات / سيدات",
     }));
     const ages = [
-        ...new Map(
-            everything.flatMap((item) =>
-                item.ageGroup ? [[item.ageGroup.code, item.ageGroup.label] as const] : [],
-            ),
-        ).entries(),
-    ]
-        .map(([value, label]) => ({ value, label }))
-        .sort(byLabel);
+        // «كبار»: competitions with no age group (senior), when the data has any
+        ...(everything.some((item) => !item.ageGroup) ? [{ value: "senior", label: "كبار" }] : []),
+        ...[
+            ...new Map(
+                everything.flatMap((item) =>
+                    item.ageGroup ? [[item.ageGroup.code, item.ageGroup.label] as const] : [],
+                ),
+            ).entries(),
+        ]
+            .map(([value, label]) => ({ value, label }))
+            .sort(byLabel),
+    ];
     const governorates = [
         ...new Map(
             everything.flatMap((item) =>
@@ -116,6 +120,7 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
 
             <PaginationNav
                 page={page}
+                totalPages={Math.ceil(filtered.length / PAGE_SIZE)}
                 hasNext={hasNext}
                 hrefForPage={hrefForPage}
                 label="صفحات البطولات"

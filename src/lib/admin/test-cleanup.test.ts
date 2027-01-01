@@ -15,6 +15,7 @@ function dataset(partial: Partial<Record<keyof AdminDataset, unknown[]>>): Admin
         participations: [],
         clubs: [],
         teams: [],
+        venues: [],
         matches: [],
         newsCategories: [],
         news: [],
@@ -82,6 +83,19 @@ describe("scanTestCleanupCandidates", () => {
         expect(ids).not.toContain("m-real");
         expect(ids).not.toContain("p-real");
         expect(scan.excludedLinked).toBe(2);
+    });
+
+    it("lists a marked venue as a candidate", () => {
+        const scan = scanTestCleanupCandidates(
+            dataset({
+                venues: [
+                    { id: "v1", name: "اختبار ملعب QA0101X7", slug: "qa-test-venue-0101x7" },
+                    { id: "v2", name: "صالة القاهرة", slug: "cairo-hall" },
+                ],
+            }),
+        );
+        expect(scan.candidates).toHaveLength(1);
+        expect(scan.candidates[0]).toMatchObject({ id: "v1", collection: "venues" });
     });
 
     it("orders matches before the teams they reference", () => {

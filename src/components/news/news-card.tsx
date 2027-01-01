@@ -100,8 +100,13 @@ export function NewsCard({ article, className = "" }: NewsCardProps) {
             <NewsImage article={article} />
 
             <div className="flex flex-col gap-2 px-1 pb-2">
-                <span className="inline-flex w-fit rounded-chip bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand">
-                    {article.category.name}
+                {/* Category name labelled as such (retry4/6258: the bare
+                    chip was not recognised as the category on the card). */}
+                <span
+                    title={`التصنيف: ${article.category.name}`}
+                    className="inline-flex w-fit max-w-full break-words rounded-chip bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand"
+                >
+                    التصنيف: {article.category.name}
                 </span>
                 <h3 title={article.title} className="line-clamp-3 break-words font-bold leading-7">
                     {article.title}

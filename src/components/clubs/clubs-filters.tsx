@@ -29,8 +29,8 @@ export function ClubsFilters({ query, governorate, governorates }: ClubsFiltersP
             <FilterSelect
                 id="clubs-filter-governorate"
                 name="governorate"
-                label="المحافظة"
-                allLabel="كل المحافظات"
+                label="المحافظة / المنطقة"
+                allLabel="كل المناطق"
                 value={governorate}
                 options={governorates}
             />

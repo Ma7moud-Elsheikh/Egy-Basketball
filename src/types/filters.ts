@@ -24,6 +24,10 @@ export type MatchFilters = {
     /** Age-group code (e.g. "u18"), or "senior" for competitions without one. */
     ageGroupCode?: string;
     venueId?: ID;
+    /** Displayed venue name (record name or the match's own venue text):
+     * most imported matches carry the venue as text with no venueId, so
+     * filtering by id alone would miss them. */
+    venueName?: string;
     /** Exclude scheduled matches whose kick-off time already passed
      * (awaiting result, not upcoming). Date-only matches stay. */
     notStartedYet?: boolean;
@@ -75,6 +79,11 @@ export type VenueFilters = {
 
 export type ClubFilters = {
     governorateId?: ID;
+    /** Region as displayed on the club card (region label or governorate
+     * name, e.g. «كفر الشيخ» / «الدقهلية ودمياط»), or the unknown-region
+     * sentinel exported by the data layer. Card regions are not all
+     * governorates, so the clubs filter cannot be governorate ids only. */
+    regionLabel?: string;
     /** Only clubs that field at least one team. */
     withTeams?: boolean;
     query?: string;

@@ -184,7 +184,14 @@ export function CompetitionForm({
     });
     const { control, handleSubmit, setValue, getValues, setError, formState } = form;
     const errors = formState.errors;
-    const scope = useWatch({ control, name: "scope" });
+    // Scope mirrored in local state, updated in the scope select's own
+    // onChange: the governorate select's disabled flag must not depend
+    // on useWatch alone (retry4/6258: at scope «منطقة» every
+    // governorate option stayed disabled while the schema already saw
+    // regional and refused the save for the missing governorate).
+    const [scope, setScope] = useState<CompetitionScope>(
+        competition?.scope ?? "national",
+    );
     const ageGroup = useWatch({ control, name: "ageGroup" });
 
     if (!dataset) return null;
@@ -328,6 +335,7 @@ export function CompetitionForm({
                                 }))}
                                 onChange={(value) => {
                                     field.onChange(value as CompetitionScope);
+                                    setScope(value as CompetitionScope);
                                     if (value !== "regional") {
                                         setValue("governorateId", null);
                                     }
@@ -343,6 +351,11 @@ export function CompetitionForm({
                                 label="المحافظة (لبطولات المناطق)"
                                 value={field.value ?? ""}
                                 placeholder="اختر المحافظة"
+                                hint={
+                                    scope === "regional"
+                                        ? "اختر محافظة المنطقة — مطلوبة لحفظ بطولة المنطقة."
+                                        : "تتفعّل لما يكون نطاق البطولة «منطقة»."
+                                }
                                 disabled={scope !== "regional"}
                                 error={errors.governorateId?.message}
                                 options={dataset.governorates.map(

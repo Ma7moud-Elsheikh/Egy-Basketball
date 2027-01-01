@@ -7,7 +7,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
 import { zoneBannerKey } from "@/lib/banner-slots";
 import { zoneBannerByGovernorateName } from "@/lib/cinematic-banners";
-import { getCompetitions, getUnknownRegionClubsCount, getZones } from "@/lib/data";
+import { getClubRegions, getCompetitions, getZones } from "@/lib/data";
 import { generatedZoneImageBySlug } from "@/lib/data/generated-image-map";
 import { getCompetitionFactLabels } from "@/lib/labels";
 import { routes } from "@/lib/routes";
@@ -38,10 +38,12 @@ function CompetitionLinks({ competitions }: { competitions: readonly Competition
 // from the imported data only. Zone officials/contacts and venues are not
 // shown because that data has not been supplied yet (see docs/GAP_VS_CLIENT.md).
 export async function ZonesView() {
-    const [zones, international, unknownRegionClubs] = await Promise.all([
+    const [zones, international, distribution] = await Promise.all([
         getZones(),
         getCompetitions({ scope: "international" }),
-        getUnknownRegionClubsCount(),
+        // Same de-duplicated displayed-clubs list as the clubs page, so
+        // the distribution below sums exactly to the displayed total.
+        getClubRegions(),
     ]);
 
     return (
@@ -54,12 +56,32 @@ export async function ZonesView() {
             ) : (
                 <section aria-labelledby="zones-title">
                     <SectionHeading id="zones-title" title="بطولات المناطق" />
-                    {unknownRegionClubs > 0 ? (
-                        <p className="mt-2 text-sm text-ink-muted">
-                            أعداد الأندية هنا للأندية اللي منطقتها مسجلة في البيانات. فيه كمان{" "}
-                            {unknownRegionClubs} نادٍ لسه منطقته غير محددة في المصدر، فمش محسوب
-                            في أي منطقة لحد ما تتأكد بياناته.
-                        </p>
+                    {distribution.total > 0 ? (
+                        <div className="mt-2">
+                            <p className="text-sm text-ink-muted">
+                                إجمالي الأندية المعروضة {distribution.total} نادٍ، موزعة حسب المنطقة
+                                كما تظهر على بطاقة النادي
+                                {distribution.unknownCount > 0
+                                    ? `، منها ${distribution.unknownCount} غير محدد المنطقة لسه في المصدر`
+                                    : ""}
+                                . مجموع التوزيع = الإجمالي.
+                            </p>
+                            <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+                                {distribution.regions.map((region) => (
+                                    <li
+                                        key={region.label}
+                                        className="rounded-chip bg-white/10 px-3 py-1"
+                                    >
+                                        {region.label} ({region.count})
+                                    </li>
+                                ))}
+                                {distribution.unknownCount > 0 ? (
+                                    <li className="rounded-chip bg-white/10 px-3 py-1">
+                                        غير محدد ({distribution.unknownCount})
+                                    </li>
+                                ) : null}
+                            </ul>
+                        </div>
                     ) : null}
                     <div className="mt-4 grid gap-4 lg:grid-cols-2">
                         {zones.map((zone) => (
@@ -94,7 +116,8 @@ export async function ZonesView() {
                                     <CompetitionLinks competitions={zone.competitions} />
                                 ) : (
                                     <p className="mt-3 text-sm leading-7 text-ink-muted">
-                                        أندية المنطقة مسجلة عندنا، وبطولاتها هتظهر هنا أول ما تتسجل في الداش بورد.
+                                        أندية المنطقة مسجلة عندنا، وبطولاتها هتظهر هنا أول ما تتسجل
+                                        في الداش بورد.
                                     </p>
                                 )}
                                 {zone.clubsCount > 0 ? (

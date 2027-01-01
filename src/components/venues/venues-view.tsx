@@ -1,5 +1,6 @@
 import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
 import { getAllVenues, getDataAvailability } from "@/lib/data";
 import { dedupeVenues } from "@/lib/data/dedupe";
@@ -10,10 +11,6 @@ import { VenueCard } from "./venue-card";
 import { VenuesFilters } from "./venues-filters";
 
 const PAGE_SIZE = 24;
-// 108 venues in the imported data: the load-more ceiling must stay above
-// the real total, or the last venues can never be reached (the old 96 cap
-// hid 12 of them). getAllVenues has no page cap; this only bounds the URL.
-const MAX_LIMIT = 240;
 
 // Content of the venues page. It reads the URL, so the page wraps it in <Suspense>.
 export async function VenuesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
@@ -33,18 +30,33 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
 
     const query = firstParam(params.q);
     const governorate = firstParam(params.governorate);
-    const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
+    // Real pages (?page=), like every other list. A legacy ?limit= link
+    // (the old «عرض المزيد») lands on the page that held that many items.
+    const legacyLimit = intParam(firstParam(params.limit), 0, 0, 100_000);
+    const pageNumber = intParam(
+        firstParam(params.page),
+        legacyLimit > PAGE_SIZE ? Math.ceil(legacyLimit / PAGE_SIZE) : 1,
+        1,
+        1000,
+    );
 
     const [matching, everything] = await Promise.all([
         getAllVenues({ query, governorateId: governorate }),
         getAllVenues(),
     ]);
     const deduped = dedupeVenues(matching);
-    const page = { items: deduped.slice(0, limit) };
+    const page = {
+        items: deduped.slice((pageNumber - 1) * PAGE_SIZE, pageNumber * PAGE_SIZE),
+        total: deduped.length,
+    };
 
-    // Filter options come from ALL venues, so they do not disappear after filtering
+    // Filter options and the summary come from ALL displayed venues (the
+    // same de-duplicated list the cards show), so the counts sum to the
+    // displayed total and every governorate in the data is named — never
+    // a hard-coded «القاهرة والإسكندرية فقط».
+    const displayedEverything = dedupeVenues(everything);
     const governorateCounts = new Map<string, { name: string; count: number }>();
-    for (const venue of everything) {
+    for (const venue of displayedEverything) {
         const entry = governorateCounts.get(venue.governorate.id) ?? {
             name: venue.governorate.name,
             count: 0,
@@ -57,7 +69,9 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
         .sort((a, b) => a.label.localeCompare(b.label, "ar"));
 
     const hasFilters = Boolean(query || governorate);
-    const canLoadMore = deduped.length > limit && limit < MAX_LIMIT;
+    const distribution = [...governorateCounts.values()].sort(
+        (a, b) => b.count - a.count || a.name.localeCompare(b.name, "ar"),
+    );
 
     return (
         <>
@@ -68,6 +82,13 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
                 governorate={governorate}
                 governorates={governorates}
             />
+
+            {displayedEverything.length > 0 ? (
+                <p className="mt-4 text-sm text-ink-muted">
+                    {displayedEverything.length} ملعبًا معروضًا في{" "}
+                    {distribution.map((entry) => `${entry.name} (${entry.count})`).join("، ")}.
+                </p>
+            ) : null}
 
             {page.items.length === 0 ? (
                 <EmptyState
@@ -96,21 +117,19 @@ export async function VenuesView({ searchParams }: { searchParams: Promise<Searc
                 </Stagger>
             )}
 
-            {canLoadMore ? (
-                <div className="mt-10 flex justify-center">
-                    <Button
-                        href={buildHref(routes.venues, {
-                            q: query,
-                            governorate,
-                            limit: Math.min(limit + PAGE_SIZE, MAX_LIMIT),
-                        })}
-                        variant="secondary"
-                        scroll={false}
-                    >
-                        عرض المزيد
-                    </Button>
-                </div>
-            ) : null}
+            <PaginationNav
+                page={pageNumber}
+                totalPages={Math.ceil(page.total / PAGE_SIZE)}
+                hasNext={pageNumber * PAGE_SIZE < page.total}
+                hrefForPage={(target) =>
+                    buildHref(routes.venues, {
+                        q: query,
+                        governorate,
+                        page: target > 1 ? target : undefined,
+                    })
+                }
+                label="صفحات الملاعب"
+            />
         </>
     );
 }

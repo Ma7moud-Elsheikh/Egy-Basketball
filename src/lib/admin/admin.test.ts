@@ -11,7 +11,7 @@ import {
     mergeDataset,
     resetOverlay,
 } from "./repository";
-import { clubFormSchema, matchFormSchema } from "./schemas";
+import { clubFormSchema, matchFormSchema, venueFormSchema } from "./schemas";
 import type { AdminDataset } from "./types";
 
 // Small hand-built fixture (not real data): three teams in one group.
@@ -150,11 +150,32 @@ function seedDataset(): AdminDataset {
             },
         ],
         teams: [team("team-a", "فريق أ"), team("team-b", "فريق ب"), team("team-c", "فريق ج")],
+    venues: [
+        {
+            id: "venue-1",
+            slug: "cairo-hall",
+            name: "صالة القاهرة",
+            address: "شارع الاستاد",
+            area: "مدينة نصر",
+            governorateId: "gov-1",
+            latitude: 30.05,
+            longitude: 31.32,
+            mapUrl: "https://maps.example.com/hall",
+            imageUrl: "/images/venues/hall.webp",
+            description: "صالة مغطاة",
+            capacity: 5000,
+            courtType: "indoor",
+            surface: "باركيه خشبي",
+            facilities: ["موقف سيارات", "غرف ملابس"],
+            openingHours: "يوميًا 9 صباحًا - 11 مساءً",
+        },
+    ],
         matches: [
             match({
                 id: "m1",
                 homeTeamId: "team-a",
                 awayTeamId: "team-b",
+                venueId: "venue-1",
                 homeScore: 80,
                 awayScore: 70,
             }),
@@ -280,6 +301,7 @@ describe("deleteGuard", () => {
             ["newsCategories", "cat-1"], // has news
             ["governorates", "gov-1"], // has a club
             ["participations", "part-team-a"], // team has matches in the group
+            ["venues", "venue-1"], // match m1 is played there
         ];
         for (const [collection, id] of cases) {
             const result = deleteGuard(dataset, collection, id);
@@ -293,6 +315,11 @@ describe("deleteGuard", () => {
         expect(deleteGuard(dataset, "matches", "m1").ok).toBe(true);
         expect(deleteGuard(dataset, "news", "news-1").ok).toBe(true);
         expect(deleteGuard(dataset, "teams", "team-missing").ok).toBe(false);
+        const unlinked: AdminDataset = {
+            ...dataset,
+            venues: [{ ...dataset.venues[0], id: "venue-2" }],
+        };
+        expect(deleteGuard(unlinked, "venues", "venue-2").ok).toBe(true);
     });
 });
 
@@ -397,7 +424,7 @@ describe("standings recompute after an admin edit", () => {
 });
 
 describe("getAdminSeed", () => {
-    it("returns exactly the editable collections, with no people or venues", async () => {
+    it("returns exactly the editable collections, with venues and no people", async () => {
         const seed = await getAdminSeed();
         expect(Object.keys(seed).sort()).toEqual(
             [
@@ -412,10 +439,50 @@ describe("getAdminSeed", () => {
                 "seasons",
                 "stages",
                 "teams",
+                "venues",
             ].sort(),
         );
         expect(seed.teams.length).toBeGreaterThan(0);
         expect(seed.matches.length).toBeGreaterThan(0);
+        expect(seed.venues.length).toBeGreaterThan(0);
+    });
+});
+
+describe("venueFormSchema", () => {
+    const valid = { name: "صالة القاهرة", slug: "cairo-hall", governorateId: "gov-1" };
+
+    it("accepts a venue with only the required fields (optionals stay optional)", () => {
+        expect(venueFormSchema.safeParse(valid).success).toBe(true);
+        expect(
+            venueFormSchema.safeParse({
+                ...valid,
+                address: "",
+                latitude: null,
+                longitude: null,
+                capacity: null,
+                courtType: null,
+            }).success,
+        ).toBe(true);
+    });
+
+    it("requires a governorate (venues.governorate_id is NOT NULL)", () => {
+        expect(venueFormSchema.safeParse({ ...valid, governorateId: "" }).success).toBe(false);
+    });
+
+    it("requires coordinates as a pair, in range", () => {
+        expect(venueFormSchema.safeParse({ ...valid, latitude: 30.05 }).success).toBe(false);
+        expect(venueFormSchema.safeParse({ ...valid, longitude: 31.32 }).success).toBe(false);
+        expect(
+            venueFormSchema.safeParse({ ...valid, latitude: 30.05, longitude: 31.32 }).success,
+        ).toBe(true);
+        expect(
+            venueFormSchema.safeParse({ ...valid, latitude: 91, longitude: 31.32 }).success,
+        ).toBe(false);
+    });
+
+    it("rejects a negative capacity and an unknown court type", () => {
+        expect(venueFormSchema.safeParse({ ...valid, capacity: -1 }).success).toBe(false);
+        expect(venueFormSchema.safeParse({ ...valid, courtType: "roof" }).success).toBe(false);
     });
 });
 

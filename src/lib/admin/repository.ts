@@ -29,6 +29,7 @@ const COLLECTIONS: readonly AdminCollection[] = [
     "participations",
     "clubs",
     "teams",
+    "venues",
     "matches",
     "newsCategories",
     "news",
@@ -249,6 +250,9 @@ export function deleteGuard(
                 return blocked(`لا يمكن حذف المحافظة: مرتبطة بـ ${competitions} بطولة.`);
             const clubs = dataset.clubs.filter((c) => c.governorateId === id).length;
             if (clubs > 0) return blocked(`لا يمكن حذف المحافظة: مرتبطة بـ ${clubs} نادٍ.`);
+            const venues = dataset.venues.filter((v) => v.governorateId === id).length;
+            if (venues > 0)
+                return blocked(`لا يمكن حذف المحافظة: بها ${venues} ملعب.`);
             return allowed;
         }
         case "competitions": {
@@ -331,6 +335,14 @@ export function deleteGuard(
             if (news > 0)
                 return blocked(
                     `لا يمكن حذف التصنيف: به ${news} خبر. انقل الأخبار لتصنيف آخر أولًا.`,
+                );
+            return allowed;
+        }
+        case "venues": {
+            const matches = dataset.matches.filter((m) => m.venueId === id).length;
+            if (matches > 0)
+                return blocked(
+                    `لا يمكن حذف الملعب: مرتبط بـ ${matches} مباراة. انقل المباريات لملعب آخر أو احذفها أولًا.`,
                 );
             return allowed;
         }

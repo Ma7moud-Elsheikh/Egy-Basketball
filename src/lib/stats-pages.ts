@@ -75,6 +75,7 @@ export function seedStatsPages(): StatsPage[] {
     ];
 }
 
+
 export function readStatsPages(): StatsPage[] {
     try {
         const raw = window.localStorage.getItem(STATS_PAGES_KEY);

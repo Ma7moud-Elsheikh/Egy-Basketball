@@ -4,12 +4,17 @@ import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getAllVenues, getCompetitions, getMatches, upcomingMatchFilters } from "@/lib/data";
+import {
+    getAllVenues,
+    getCompetitions,
+    getMatches,
+    getMatchVenueOptions,
+    upcomingMatchFilters,
+} from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { getCairoDateKey, getNow } from "@/lib/time";
 import { competitionFilterOptions, matchStatusLabels } from "@/lib/labels";
-import { venueDisplayKey } from "@/lib/data/dedupe";
 import type { CompetitionScope, Gender, MatchFilters, MatchStatus, MatchView } from "@/types";
 import { MatchesFilters } from "./matches-filters";
 import { buildMatchesHref, MATCH_TABS, parseTab, type MatchesTab } from "./matches-tabs";
@@ -98,29 +103,41 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
 
     const today = getCairoDateKey(await getNow());
 
-    const [page, competitions, allVenues] = await Promise.all([
-        getMatches(
-            {
-                ...getTabFilters(tab, today),
-                ...(status ? { status: [status] } : {}),
-                competitionId: competition,
-                teamId: team,
-                venueId: venue,
-                query,
-                gender,
-                scope,
-                ageGroupCode: age,
-            },
-            { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
-        ),
+    const [competitions, allVenues, venueNames] = await Promise.all([
         getCompetitions(),
-        // All 108 venues, not a 100-item page: every venue must be selectable.
+        // Venue records, to resolve legacy venue=<id> links (venue page).
         getAllVenues(),
+        // Every venue name shown on a match card, from ALL matches and
+        // venue records — most matches carry the venue as text, so the
+        // records alone missed venues visible in the results.
+        getMatchVenueOptions(),
     ]);
+    // The filter value is the full displayed venue name; a legacy venue id
+    // still filters by that record. An unknown value is ignored so the
+    // select and the results never disagree.
+    const venueRecord = allVenues.find((item) => item.id === venue);
+    const venueName = !venueRecord && venue && venueNames.includes(venue) ? venue : undefined;
+    const effectiveVenue = venueRecord ? venue : venueName;
+
+    const page = await getMatches(
+        {
+            ...getTabFilters(tab, today),
+            ...(status ? { status: [status] } : {}),
+            competitionId: competition,
+            teamId: team,
+            venueId: venueRecord?.id,
+            venueName,
+            query,
+            gender,
+            scope,
+            ageGroupCode: age,
+        },
+        { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
+    );
 
     const groups = groupByDay(page.items);
     const hasFilters = Boolean(
-        competition || team || venue || query || gender || scope || age || status,
+        competition || team || effectiveVenue || query || gender || scope || age || status,
     );
     const ageGroups = [
         { value: "senior", label: "كبار" },
@@ -137,7 +154,16 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
     const statusOptions = (tabStatuses ?? (Object.keys(matchStatusLabels) as MatchStatus[])).map(
         (value) => ({ value, label: matchStatusLabels[value] }),
     );
-    const filterQuery = { competition, team, venue, query, gender, scope, age, status };
+    const filterQuery = {
+        competition,
+        team,
+        venue: effectiveVenue,
+        query,
+        gender,
+        scope,
+        age,
+        status,
+    };
 
     return (
         <>
@@ -168,26 +194,24 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
 
             <MatchesFilters
                 // A new key resets the fields after every navigation
-                key={`${tab}|${competition ?? ""}|${query ?? ""}|${venue ?? ""}|${gender ?? ""}|${scope ?? ""}|${age ?? ""}|${status ?? ""}`}
+                key={`${tab}|${competition ?? ""}|${query ?? ""}|${effectiveVenue ?? ""}|${gender ?? ""}|${scope ?? ""}|${age ?? ""}|${status ?? ""}`}
                 tab={tab}
                 competition={competition}
                 query={query}
-                venue={venue}
+                venue={effectiveVenue}
                 gender={gender}
                 scope={scope}
                 age={age}
                 status={status}
                 competitions={competitionFilterOptions(competitions)}
                 venues={[
-                    ...new Map(
-                        allVenues.map((item) => [venueDisplayKey(item.name), item] as const),
-                    ).values(),
-                ]
-                    .map((item) => ({
-                        value: item.id,
-                        label: item.name.replace(/\s*\([^)]*\)\s*/g, " ").trim(),
-                    }))
-                    .sort((a, b) => a.label.localeCompare(b.label, "ar"))}
+                    // A legacy venue id needs its own option so the select
+                    // shows the active filter instead of «كل الملاعب».
+                    ...(venueRecord ? [{ value: venueRecord.id, label: venueRecord.name }] : []),
+                    // Full names, parenthetical part included — never
+                    // stripped down to a glued/truncated label.
+                    ...venueNames.map((name) => ({ value: name, label: name })),
+                ]}
                 ageGroups={ageGroups}
                 statuses={statusOptions}
             />
@@ -236,6 +260,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
 
             <PaginationNav
                 page={pageNumber}
+                totalPages={Math.ceil(page.total / PAGE_SIZE)}
                 hasNext={page.nextCursor !== null}
                 hrefForPage={(target) => buildMatchesHref({ tab, ...filterQuery, page: target })}
                 label="صفحات المباريات"

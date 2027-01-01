@@ -10,6 +10,7 @@
 import { z } from "zod";
 import {
     COMPETITION_SCOPES,
+    COURT_TYPES,
     GENDERS,
     MATCH_STATUSES,
     STAGE_TYPES,
@@ -27,6 +28,7 @@ export const ADMIN_COLLECTIONS = [
     "participations",
     "clubs",
     "teams",
+    "venues",
     "matches",
     "newsCategories",
     "news",
@@ -259,6 +261,67 @@ const teamSchema = z.object({
     logoUrl: nullableImage,
 });
 
+const venueSchema = z
+    .object({
+        id,
+        slug,
+        name: text("اسم الملعب", 300),
+        // Domain type keeps address a string ("" = unknown, as in the
+        // imported snapshot); the DB column is nullable and the row
+        // mapping converts "" <-> null.
+        address: z
+            .string()
+            .max(500, "العنوان طويل جدًا.")
+            .nullable()
+            .optional()
+            .transform((value) => value?.trim() ?? ""),
+        area: nullableText(200),
+        // venues.governorate_id is NOT NULL: a venue always belongs to
+        // a governorate (the public pages group venues by it).
+        governorateId: id,
+        latitude: z
+            .number()
+            .min(-90, "خط العرض بين -90 و90.")
+            .max(90, "خط العرض بين -90 و90.")
+            .nullable()
+            .optional()
+            .transform((value) => value ?? null),
+        longitude: z
+            .number()
+            .min(-180, "خط الطول بين -180 و180.")
+            .max(180, "خط الطول بين -180 و180.")
+            .nullable()
+            .optional()
+            .transform((value) => value ?? null),
+        mapUrl: nullableUrl,
+        imageUrl: nullableImage,
+        description: nullableText(5000),
+        capacity: z
+            .number()
+            .int("السعة تكون عددًا صحيحًا.")
+            .min(0, "السعة لا تقل عن صفر.")
+            .max(1_000_000, "السعة غير منطقية.")
+            .nullable()
+            .optional()
+            .transform((value) => value ?? null),
+        courtType: z
+            .enum(COURT_TYPES)
+            .nullable()
+            .optional()
+            .transform((value) => value ?? null),
+        surface: nullableText(200),
+        facilities: z
+            .array(z.string().trim().min(1).max(100))
+            .max(50)
+            .optional()
+            .default([]),
+        openingHours: nullableText(200),
+    })
+    .refine((venue) => (venue.latitude === null) === (venue.longitude === null), {
+        message: "الإحداثيات تُدخل كاملة (خط العرض وخط الطول معًا) أو تُترك فارغة.",
+        path: ["longitude"],
+    });
+
 const matchSchema = z
     .object({
         id,
@@ -344,6 +407,7 @@ const ENTITY_SCHEMAS = {
     participations: participationSchema,
     clubs: clubSchema,
     teams: teamSchema,
+    venues: venueSchema,
     matches: matchSchema,
     newsCategories: newsCategorySchema,
     news: newsSchema,

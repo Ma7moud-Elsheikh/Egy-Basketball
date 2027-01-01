@@ -97,7 +97,7 @@ export async function getTeams(
         // that would render identically are shown once; the records and
         // their pages stay untouched.
         const result = paginate(dedupeTeams(items.map(buildTeamView)), page);
-        return { items: result.items, nextCursor: result.nextCursor };
+        return { items: result.items, nextCursor: result.nextCursor, total: result.total };
     }
 
     // Ranked search: exact/prefix name matches first; the competition
@@ -125,14 +125,13 @@ export async function getTeams(
                 // tells the visitor nothing; at equal score it ranks below
                 // every same-named squad that does (batch 6: canonical
                 // «الأهلي» spelling made such a record an exact match).
-                Number(b.team.contextLabel !== null) -
-                    Number(a.team.contextLabel !== null) ||
+                Number(b.team.contextLabel !== null) - Number(a.team.contextLabel !== null) ||
                 compareNames(a.team.contextLabel ?? "", b.team.contextLabel ?? ""),
         );
 
     const ranked = dedupeTeams(scored.map((entry) => entry.team));
     const result = paginate(ranked, page);
-    return { items: result.items, nextCursor: result.nextCursor };
+    return { items: result.items, nextCursor: result.nextCursor, total: result.total };
 }
 
 export async function getTeamBySlug(slug: string): Promise<TeamView | null> {
@@ -184,8 +183,7 @@ export function dedupeAndRankParticipations(
         (a, b) =>
             Number(b.season.isCurrent) - Number(a.season.isCurrent) ||
             b.season.label.localeCompare(a.season.label) ||
-            Number(a.competition.ageGroup !== null) -
-                Number(b.competition.ageGroup !== null) ||
+            Number(a.competition.ageGroup !== null) - Number(b.competition.ageGroup !== null) ||
             SCOPE_RANK[a.competition.scope] - SCOPE_RANK[b.competition.scope] ||
             played(b) - played(a) ||
             compareNames(a.competition.name, b.competition.name),
@@ -359,6 +357,79 @@ export async function getTeamFilterOptions(
 // Clubs
 // ---------------------------------------------------------------------------
 
+/** Filter value for clubs whose region is not recorded («غير محدد»). */
+export const UNKNOWN_CLUB_REGION = "__unknown__";
+
+type ClubRegionFields = { regionLabel: string | null; governorateId: ID | null };
+
+/** The region a club card leads with: its region label, else its governorate. */
+function displayedClubRegion(
+    club: ClubRegionFields,
+    governorateById: ReadonlyMap<ID, { name: string }>,
+): string | null {
+    return (
+        club.regionLabel ??
+        (club.governorateId ? (governorateById.get(club.governorateId)?.name ?? null) : null)
+    );
+}
+
+/**
+ * Does the club belong to a filter region? The card can show both a region
+ * label («الدقهلية ودمياط») and its governorate («الدقهلية»), so either
+ * visible name matches; the unknown sentinel matches clubs with neither.
+ */
+function clubMatchesRegion(
+    club: ClubRegionFields,
+    region: string,
+    governorateById: ReadonlyMap<ID, { name: string }>,
+): boolean {
+    if (region === UNKNOWN_CLUB_REGION) return displayedClubRegion(club, governorateById) === null;
+    const governorateName = club.governorateId
+        ? governorateById.get(club.governorateId)?.name
+        : undefined;
+    return club.regionLabel === region || governorateName === region;
+}
+
+export type ClubRegionDistribution = {
+    /** One entry per displayed region, sorted by name. `count` partitions
+     * the displayed clubs (sums with `unknownCount` to `total`);
+     * `filterCount` is how many displayed clubs the region filter returns. */
+    regions: { label: string; count: number; filterCount: number }[];
+    /** Displayed clubs with no recorded region («غير محدد»). */
+    unknownCount: number;
+    /** Displayed clubs in total — the same de-duplicated list getClubs pages. */
+    total: number;
+};
+
+/**
+ * Region distribution of ALL displayed clubs (never just the current
+ * page), for the clubs filter options and the zones summary. Built from
+ * the same de-duplicated card list as getClubs, so the distribution sums
+ * to the clubs list total. Card regions include non-governorate labels
+ * («كفر الشيخ», «الدقهلية ودمياط», «أولمبياد الجامعات المصرية»…) that a
+ * governorate-only filter used to miss.
+ */
+export async function getClubRegions(): Promise<ClubRegionDistribution> {
+    const { governorateById } = await getStore();
+    const displayed = await getDisplayedClubs();
+    const counts = new Map<string, number>();
+    let unknownCount = 0;
+    for (const club of displayed) {
+        const region = displayedClubRegion(club, governorateById);
+        if (region === null) unknownCount += 1;
+        else counts.set(region, (counts.get(region) ?? 0) + 1);
+    }
+    const regions = [...counts.entries()]
+        .map(([label, count]) => ({
+            label,
+            count,
+            filterCount: displayed.filter((club) => clubMatchesRegion(club, label, governorateById))
+                .length,
+        }))
+        .sort((a, b) => compareNames(a.label, b.label));
+    return { regions, unknownCount, total: displayed.length };
+}
+
 /** Every governorate in the dataset, sorted by name (club/competition filters). */
 export async function getGovernorates() {
     const { governorates } = await getStore();
@@ -372,16 +443,20 @@ export async function getGovernorates() {
  * in docs/migration stay separate records until a human decides. Only
  * cards that would render indistinguishable are shown once (dedupe.ts).
  */
-export async function getClubs(
-    filters: ClubFilters = {},
-    page: PageParams = {},
-): Promise<Page<ClubView>> {
+/**
+ * The displayed club cards: recorded clubs, search-scored, sorted and
+ * display-de-duplicated. ONE pipeline behind getClubs and
+ * getClubRegions, so filter counts, the region distribution and the
+ * paginated list total can never disagree.
+ */
+async function getDisplayedClubs(
+    filters: Pick<ClubFilters, "query" | "withTeams"> = {},
+): Promise<ClubView[]> {
     const { buildClubView, clubs } = await getStore();
     const items = clubs
         // Nameless source records never appear as blank cards; their pages
         // stay reachable by URL with a fallback label.
         .filter((club) => club.nameIsRecorded)
-        .filter((club) => !filters.governorateId || club.governorateId === filters.governorateId)
         .map(buildClubView)
         .filter((club) => !filters.withTeams || club.teams.length > 0)
         .map((club) => ({
@@ -404,8 +479,23 @@ export async function getClubs(
                 b.club.teams.length - a.club.teams.length,
         )
         .map((entry) => entry.club);
+    return dedupeClubs(items);
+}
 
-    return paginate(dedupeClubs(items), page);
+export async function getClubs(
+    filters: ClubFilters = {},
+    page: PageParams = {},
+): Promise<Page<ClubView>> {
+    const { governorateById } = await getStore();
+    const displayed = await getDisplayedClubs(filters);
+    // Governorate/region filtering runs on the displayed cards, so a
+    // region's result total equals its count in getClubRegions.
+    const items = displayed.filter(
+        (club) =>
+            (!filters.governorateId || club.governorateId === filters.governorateId) &&
+            (!filters.regionLabel || clubMatchesRegion(club, filters.regionLabel, governorateById)),
+    );
+    return paginate(items, page);
 }
 
 export async function getClubBySlug(slug: string): Promise<ClubView | null> {
@@ -447,7 +537,10 @@ export async function resolveFollowedTeamIds(
     }
     const ids: ID[] = [];
     for (const team of teams) {
-        if (wantedTeams.has(team.slug) || (team.clubId !== null && followedClubIds.has(team.clubId))) {
+        if (
+            wantedTeams.has(team.slug) ||
+            (team.clubId !== null && followedClubIds.has(team.clubId))
+        ) {
             ids.push(team.id);
         }
     }

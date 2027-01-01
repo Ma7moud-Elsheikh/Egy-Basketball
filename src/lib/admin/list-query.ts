@@ -10,6 +10,7 @@ export const ADMIN_LIST_COLLECTIONS = [
     "matches",
     "teams",
     "clubs",
+    "venues",
     "news",
     "participations",
 ] as const;
@@ -31,6 +32,7 @@ export const LIST_FILTER_FIELDS: Record<AdminListCollection, readonly string[]> 
     matches: ["status", "groupId", "homeTeamId", "awayTeamId"],
     teams: ["clubId"],
     clubs: ["governorateId"],
+    venues: ["governorateId"],
     news: ["categoryId", "competitionId", "clubId", "teamId"],
     participations: ["groupId", "teamId"],
 };
@@ -43,6 +45,7 @@ export const LIST_VIRTUAL_FILTERS: Record<AdminListCollection, readonly string[]
     matches: ["competitionId"],
     teams: [],
     clubs: [],
+    venues: [],
     news: [],
     participations: [],
 };
@@ -52,6 +55,7 @@ export const LIST_SORT_FIELDS: Record<AdminListCollection, readonly string[]> = 
     matches: ["startsAt", "round"],
     teams: ["name"],
     clubs: ["name"],
+    venues: ["name"],
     news: ["publishedAt", "title"],
     participations: ["groupId"],
 };
@@ -60,6 +64,7 @@ const DEFAULT_DIR: Record<AdminListCollection, "asc" | "desc"> = {
     matches: "desc",
     teams: "asc",
     clubs: "asc",
+    venues: "asc",
     news: "desc",
     participations: "asc",
 };

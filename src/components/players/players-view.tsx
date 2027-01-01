@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { EmptyState, Skeleton } from "@/components/ui/states";
 import { getDataAvailability, getPlayers, getTeamFilterOptions } from "@/lib/data";
 import { positionLabels } from "@/lib/labels";
@@ -10,8 +11,6 @@ import { PlayerList } from "./player-list";
 import { PlayersFilters } from "./players-filters";
 
 const PAGE_SIZE = 24;
-// The data layer never returns more than 100 items per request.
-const MAX_LIMIT = 96;
 
 // Content of the players page. It reads the URL, so the page wraps it in <Suspense>.
 // PRIVACY: getPlayers only returns public players, so hidden ones can never show up here.
@@ -34,16 +33,26 @@ export async function PlayersView({ searchParams }: { searchParams: Promise<Sear
     const team = firstParam(params.team);
     // The position comes from the URL, so it is checked against the allowed values
     const position = PLAYER_POSITIONS.find((item) => item === firstParam(params.position));
-    const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
+    // Real pages (?page=), like every other list. A legacy ?limit= link
+    // (the old «عرض المزيد») lands on the page that held that many items.
+    const legacyLimit = intParam(firstParam(params.limit), 0, 0, 100_000);
+    const pageNumber = intParam(
+        firstParam(params.page),
+        legacyLimit > PAGE_SIZE ? Math.ceil(legacyLimit / PAGE_SIZE) : 1,
+        1,
+        1000,
+    );
 
     const [page, teamOptions] = await Promise.all([
-        getPlayers({ query, teamId: team, position }, { limit }),
+        getPlayers(
+            { query, teamId: team, position },
+            { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
+        ),
         // Complete list of teams with public players (was first 100 only).
         getTeamFilterOptions("players"),
     ]);
 
     const hasFilters = Boolean(query || team || position);
-    const canLoadMore = page.nextCursor !== null && limit < MAX_LIMIT;
 
     return (
         <>
@@ -83,22 +92,20 @@ export async function PlayersView({ searchParams }: { searchParams: Promise<Sear
                 </div>
             )}
 
-            {canLoadMore ? (
-                <div className="mt-10 flex justify-center">
-                    <Button
-                        href={buildHref(routes.players, {
-                            q: query,
-                            team,
-                            position,
-                            limit: Math.min(limit + PAGE_SIZE, MAX_LIMIT),
-                        })}
-                        variant="secondary"
-                        scroll={false}
-                    >
-                        عرض المزيد
-                    </Button>
-                </div>
-            ) : null}
+            <PaginationNav
+                page={pageNumber}
+                totalPages={Math.ceil(page.total / PAGE_SIZE)}
+                hasNext={page.nextCursor !== null}
+                hrefForPage={(target) =>
+                    buildHref(routes.players, {
+                        q: query,
+                        team,
+                        position,
+                        page: target > 1 ? target : undefined,
+                    })
+                }
+                label="صفحات اللاعبين"
+            />
         </>
     );
 }

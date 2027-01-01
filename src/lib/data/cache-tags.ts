@@ -15,7 +15,7 @@
 // loadNewsSliceCached vs loadCoreDatasetCached), so a news save no
 // longer forces match/club/team/competition/venue pages to
 // re-render. The remaining kinds (competitions, clubs/teams,
-// matches) still share ONE core entry carrying all three core tags,
+// matches, venues) still share ONE core entry carrying all core tags,
 // because public pages join them together (a match view needs its
 // teams, competition and venue; standings need groups, participations
 // and matches). Saving any core kind therefore still expires the
@@ -35,6 +35,8 @@ export const PUBLIC_DATASET_CACHE_TAGS = {
     clubsTeams: "public-dataset:clubs-teams",
     /** matches */
     matches: "public-dataset:matches",
+    /** venues */
+    venues: "public-dataset:venues",
     /** news articles + news categories */
     news: "public-dataset:news",
 } as const;
@@ -51,6 +53,7 @@ export const CORE_CACHE_TAGS: readonly PublicDatasetCacheTag[] = [
     PUBLIC_DATASET_CACHE_TAGS.competitions,
     PUBLIC_DATASET_CACHE_TAGS.clubsTeams,
     PUBLIC_DATASET_CACHE_TAGS.matches,
+    PUBLIC_DATASET_CACHE_TAGS.venues,
 ];
 
 /** The one tag carried by the separate news cache entry. */
@@ -71,6 +74,7 @@ export const COLLECTION_CACHE_TAG: Record<AdminCollection, PublicDatasetCacheTag
     clubs: PUBLIC_DATASET_CACHE_TAGS.clubsTeams,
     teams: PUBLIC_DATASET_CACHE_TAGS.clubsTeams,
     matches: PUBLIC_DATASET_CACHE_TAGS.matches,
+    venues: PUBLIC_DATASET_CACHE_TAGS.venues,
     newsCategories: PUBLIC_DATASET_CACHE_TAGS.news,
     news: PUBLIC_DATASET_CACHE_TAGS.news,
 };
@@ -146,6 +150,9 @@ export function publicPathsForEntity(
             return [...(slug ? [`/competitions/${slug}`] : []), "/competitions", "/search", "/"];
         case "matches":
             return [`/matches/${encodeURIComponent(entity.id)}`, "/matches", "/search", "/"];
+        case "venues":
+            // Match pages render the venue, so /matches clears too.
+            return [...(slug ? [`/venues/${slug}`] : []), "/venues", "/matches", "/search", "/"];
         case "news":
             return [...(slug ? [`/news/${slug}`] : []), "/news", "/search", "/"];
         case "newsCategories":

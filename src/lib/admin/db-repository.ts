@@ -13,14 +13,14 @@
 // entity write and its audit row land together or not at all.
 //
 // Deletes are SOFT (deleted_at): rows stay for audit/FK integrity
-// (venues, rosters, stats reference dashboard entities) and reads
+// (rosters, stats reference dashboard entities) and reads
 // filter them out. Stage 3 (2026-12-31): re-saving a soft-deleted id
 // from a stale tab is REFUSED (409), never a silent resurrection;
 // writes carry an optimistic-lock version so last-writer-wins tab
 // races lose loudly instead of losing data; parent references must
 // exist and be live; the delete guard counts EVERY referencing table
-// (roster, coaches, match stats, featured/polls, venues,
-// registrations, media), not just the eleven dashboard collections.
+// (roster, coaches, match stats, featured/polls, registrations,
+// media), not just the twelve dashboard collections.
 
 import { randomUUID } from "node:crypto";
 import { and, asc, count, desc, eq, isNull, or, sql } from "drizzle-orm";
@@ -40,6 +40,7 @@ import type {
     Stage,
     Team,
     TeamParticipation,
+    Venue,
 } from "@/types";
 import { ADMIN_COLLECTIONS, parseAdminEntity, type AdminEntity } from "./entity-schemas";
 import { applyAdminListQuery, normalizeListSearch, type AdminListQuery } from "./list-query";
@@ -107,7 +108,7 @@ export type AdminWriteOp =
  * referencing collection. Only the counts relevant to the deleted
  * collection are queried; the rest stay 0. This is what lets the
  * server-side delete guard run on a handful of COUNT(*) queries
- * (bytes) instead of pulling all eleven tables (~6 MB of Neon
+ * (bytes) instead of pulling all twelve tables (~6 MB of Neon
  * transfer) just to check references.
  */
 export interface DeleteReferenceCounts {
@@ -122,7 +123,7 @@ export interface DeleteReferenceCounts {
     teams: number;
     matches: number;
     news: number;
-    /** Venues in the governorate (venues are not a dashboard collection). */
+    /** Venues in the governorate (blocks a governorate delete). */
     venues: number;
     /** Roster entries (players) referencing the season/team. */
     roster: number;
@@ -140,8 +141,8 @@ export interface DeleteReferenceCounts {
     media: number;
 }
 
-/** Tables a dashboard entity can point at (venues included). */
-export type ReferenceTable = AdminCollection | "venues";
+/** Tables a dashboard entity can point at. */
+export type ReferenceTable = AdminCollection;
 
 export interface ParentReference {
     table: ReferenceTable;
@@ -332,6 +333,29 @@ export function entityToRow(collection: AdminCollection, entity: AdminEntity, no
                 ...audit,
             };
         }
+        case "venues": {
+            const e = entity as Venue;
+            return {
+                id: e.id,
+                slug: e.slug,
+                name: e.name,
+                // "" (unknown) is stored as null, like the seed did.
+                address: e.address?.trim() ? e.address.trim() : null,
+                area: e.area,
+                governorateId: e.governorateId,
+                latitude: e.latitude,
+                longitude: e.longitude,
+                mapUrl: e.mapUrl,
+                imageUrl: e.imageUrl ?? null,
+                description: e.description ?? null,
+                capacity: e.capacity ?? null,
+                courtType: e.courtType ?? null,
+                surface: e.surface ?? null,
+                facilities: e.facilities ?? [],
+                openingHours: e.openingHours ?? null,
+                ...audit,
+            };
+        }
         case "matches": {
             const e = entity as Match;
             return {
@@ -487,6 +511,27 @@ function rowToEntityFields(
                 squadLabel: strOrNull(row.squadLabel),
                 logoUrl: strOrNull(row.logoUrl),
             } satisfies Team;
+        case "venues":
+            return {
+                id: row.id as string,
+                slug: row.slug as string,
+                name: row.name as string,
+                address: strOrNull(row.address) ?? "",
+                area: strOrNull(row.area),
+                governorateId: row.governorateId as string,
+                latitude: numOrNull(row.latitude),
+                longitude: numOrNull(row.longitude),
+                mapUrl: strOrNull(row.mapUrl),
+                imageUrl: strOrNull(row.imageUrl),
+                description: strOrNull(row.description),
+                capacity: numOrNull(row.capacity),
+                courtType: (strOrNull(row.courtType) as Venue["courtType"]) ?? null,
+                surface: strOrNull(row.surface),
+                facilities: Array.isArray(row.facilities)
+                    ? (row.facilities as string[])
+                    : [],
+                openingHours: strOrNull(row.openingHours),
+            } satisfies Venue;
         case "matches":
             return {
                 id: row.id as string,
@@ -758,7 +803,7 @@ export async function loadAdminFromDb(
 // ---------------------------------------------------------------------------
 // In-process seed cache (Neon transfer guard)
 //
-// One full dashboard load pulls all eleven tables (~16k rows, ~6 MB
+// One full dashboard load pulls all twelve tables (~16k rows, ~6 MB
 // raw JSON at current size). On Neon's free tier the monthly transfer
 // quota is what runs out first, so repeat dashboard opens within the
 // TTL are served from this process cache instead of re-pulling.
@@ -846,7 +891,7 @@ function sortSeedCollection(collection: AdminCollection, items: AdminEntity[]): 
 /**
  * Patch the cached seed after a successful dashboard write instead of
  * invalidating it. The old behaviour — invalidate on every save —
- * meant the next dashboard open/reload re-pulled all eleven tables
+ * meant the next dashboard open/reload re-pulled all twelve tables
  * (~6 MB of Neon transfer) after EVERY edit; a 50-save editing day
  * with reloads between saves could burn hundreds of MB for data this
  * process already knows. The write response carries the exact entity
@@ -1010,7 +1055,7 @@ export async function loadAdminFromDbCached(
 // The cold dashboard open used to pull all eleven tables (~5.5 MB of
 // Neon transfer; matches alone 3.8 MB). The lite seed pulls only the
 // reference collections the chrome/forms need (governorates,
-// competitions, seasons, stages, groups, clubs, teams, news
+// competitions, seasons, stages, groups, clubs, teams, venues, news
 // categories ≈ 0.9 MB) plus COUNT(*)s; matches / participations / news
 // arrive page by page through listAdminPage. The full seed remains
 // available (?full=1) for the screens that genuinely need everything
@@ -1146,7 +1191,9 @@ function listSearchText(collection: AdminCollection, entity: AdminEntity): strin
               ? ["id", "venueName", "status", "statusNote"]
               : collection === "participations"
                 ? ["id", "groupId", "teamId"]
-                : ["name", "nameEn", "slug", "city", "squadLabel"];
+                : collection === "venues"
+                  ? ["name", "slug", "area", "address"]
+                  : ["name", "nameEn", "slug", "city", "squadLabel"];
     return fields.map((field) => String(record[field] ?? "")).join(" ");
 }
 
@@ -1223,6 +1270,9 @@ export function parentReferences(
             break;
         case "teams":
             add("clubs", (entity as Team).clubId, "النادي");
+            break;
+        case "venues":
+            add("governorates", (entity as Venue).governorateId, "المحافظة");
             break;
         case "matches": {
             const e = entity as Match;
@@ -1605,6 +1655,12 @@ export function deleteGuardFromCounts(
             if (counts.polls > 0)
                 return blocked("لا يمكن حذف المباراة: لها استطلاع جمهور بأصوات مسجلة.");
             return { ok: true };
+        case "venues":
+            if (counts.matches > 0)
+                return blocked(
+                    `لا يمكن حذف الملعب: مرتبط بـ ${counts.matches} مباراة. انقل المباريات لملعب آخر أو احذفها أولًا.`,
+                );
+            return { ok: true };
         case "newsCategories":
             if (counts.news > 0)
                 return blocked(
@@ -1628,7 +1684,7 @@ export async function deleteAdminEntity(
     // Server-side referential guard over the CURRENT database state,
     // re-checked here so a stale tab or a hand-made request cannot
     // orphan records. Targeted COUNT(*) queries only: this used to
-    // pull all eleven tables (~6 MB) per delete just to count
+    // pull all twelve tables (~6 MB) per delete just to count
     // references, which is exactly the Neon transfer we cannot spend.
     const existing = await port.findRow(collection, id);
     if (!existing || existing.deletedAt) {
@@ -1701,6 +1757,7 @@ const TABLES: Record<AdminCollection, unknown> = {
     participations: schema.participations,
     clubs: schema.clubs,
     teams: schema.teams,
+    venues: schema.venues,
     matches: schema.matches,
     newsCategories: schema.newsCategories,
     news: schema.newsArticles,
@@ -1771,6 +1828,25 @@ const ADMIN_ROW_COLUMNS: Record<AdminCollection, readonly string[]> = {
         "logoUrl",
         "version",
     ],
+    venues: [
+        "id",
+        "slug",
+        "name",
+        "address",
+        "area",
+        "governorateId",
+        "latitude",
+        "longitude",
+        "mapUrl",
+        "imageUrl",
+        "description",
+        "capacity",
+        "courtType",
+        "surface",
+        "facilities",
+        "openingHours",
+        "version",
+    ],
     matches: [
         "id",
         "groupId",
@@ -1815,9 +1891,9 @@ const ADMIN_ROW_COLUMNS: Record<AdminCollection, readonly string[]> = {
 };
 
 export function createDrizzleAdminPort(db: Db): AdminDbPort {
-    // The eleven tables share id/createdAt/updatedAt/deletedAt but differ
+    // The twelve tables share id/createdAt/updatedAt/deletedAt but differ
     // otherwise; the port boundary is Row-shaped on purpose, so the
-    // adapter casts once here instead of threading eleven generics.
+    // adapter casts once here instead of threading twelve generics.
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const table = (collection: AdminCollection): any => TABLES[collection];
     const columns = (collection: AdminCollection, extra: readonly string[] = []): any =>
@@ -1870,7 +1946,7 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
         async checkReferences(refs) {
             return Promise.all(
                 refs.map(async (ref): Promise<ReferenceState> => {
-                    const t = ref.table === "venues" ? schema.venues : table(ref.table);
+                    const t = table(ref.table);
                     const rows = await db
                         .select({ deletedAt: t.deletedAt })
                         .from(t)
@@ -2027,6 +2103,9 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                         countWhere(matchPlayerStats, eq(matchPlayerStats.teamId, id)),
                     ]);
                     break;
+                case "venues":
+                    counts.matches = await countWhere(matches, eq(matches.venueId, id));
+                    break;
                 case "newsCategories":
                     counts.news = await countWhere(newsArticles, eq(newsArticles.categoryId, id));
                     break;
@@ -2111,6 +2190,7 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                 const searchColumns: Record<string, string[]> = {
                     teams: ["name", "nameEn", "squadLabel", "slug"],
                     clubs: ["name", "nameEn", "city", "slug", "regionLabel"],
+                    venues: ["name", "slug", "area", "address"],
                     news: ["title", "excerpt", "slug"],
                     participations: ["id", "groupId", "teamId"],
                 };

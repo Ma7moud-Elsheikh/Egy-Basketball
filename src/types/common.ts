@@ -25,4 +25,6 @@ export type PageParams = {
 export type Page<T> = {
     items: T[];
     nextCursor: string | null;
+    /** Total items matching the filters, across every page (for «الصفحة X من Y»). */
+    total: number;
 };

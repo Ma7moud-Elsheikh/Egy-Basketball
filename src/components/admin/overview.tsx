@@ -25,6 +25,7 @@ const COLLECTION_LABELS: Record<string, string> = {
     participations: "المشاركات",
     clubs: "الأندية",
     teams: "الفرق",
+    venues: "الملاعب",
     matches: "المباريات",
     newsCategories: "تصنيفات الأخبار",
     news: "الأخبار",
@@ -114,6 +115,7 @@ export function OverviewScreen() {
         },
         { label: "الأندية", value: total("clubs"), href: "/admin/clubs" },
         { label: "الفرق", value: total("teams"), href: "/admin/clubs" },
+        { label: "الملاعب", value: total("venues"), href: "/admin/venues" },
         { label: "الأخبار", value: total("news"), href: "/admin/news" },
         { label: "المحافظات", value: total("governorates") },
     ];
@@ -245,7 +247,7 @@ export function OverviewScreen() {
                                         key={index}
                                         className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
                                     >
-                                        <span className="min-w-0 wrap-break-word">
+                                        <span className="min-w-0 break-words">
                                             {title}
                                         </span>
                                         {when ? (

@@ -5,9 +5,10 @@
 // (imported snapshot + a localStorage OVERLAY of upserts/deletes merged
 // by mergeDataset in "./repository"). AdminDataset is the shared shape.
 //
-// PRIVACY: players, coaches and venues are deliberately NOT part of the
+// PRIVACY: players and coaches are deliberately NOT part of the
 // admin dataset — many players are minors, and the dashboard never needs
-// person data. Do not add them here.
+// person data. Do not add them here. Venues ARE editable (2027-01-01):
+// they are public places, not people.
 
 import type {
     Club,
@@ -21,6 +22,7 @@ import type {
     Stage,
     Team,
     TeamParticipation,
+    Venue,
 } from "@/types";
 
 /** Every collection the admin dashboard can view and edit. */
@@ -33,6 +35,7 @@ export type AdminDataset = {
     participations: TeamParticipation[];
     clubs: Club[];
     teams: Team[];
+    venues: Venue[];
     matches: Match[];
     newsCategories: NewsCategory[];
     news: NewsArticle[];

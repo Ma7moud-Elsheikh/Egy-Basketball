@@ -10,12 +10,14 @@ describe("paginate", () => {
         const page = paginate(items, { limit: 10 });
         expect(page.items).toEqual(numbers(10));
         expect(page.nextCursor).toBe("10");
+        expect(page.total).toBe(25);
     });
 
     it("returns the last page without a cursor", () => {
         const page = paginate(items, { limit: 10, cursor: "20" });
         expect(page.items).toEqual([21, 22, 23, 24, 25]);
         expect(page.nextCursor).toBeNull();
+        expect(page.total).toBe(25);
     });
 
     it("uses a default limit of 20", () => {
@@ -42,6 +44,6 @@ describe("paginate", () => {
     });
 
     it("returns an empty page for an empty list", () => {
-        expect(paginate([], { limit: 10 })).toEqual({ items: [], nextCursor: null });
+        expect(paginate([], { limit: 10 })).toEqual({ items: [], nextCursor: null, total: 0 });
     });
 });

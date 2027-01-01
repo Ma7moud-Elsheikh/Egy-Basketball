@@ -12,6 +12,7 @@ import {
     CloseIcon,
     MenuIcon,
     NewspaperIcon,
+    PinIcon,
     ShareIcon,
     ShieldIcon,
     StarIcon,
@@ -33,6 +34,7 @@ const NAV_ITEMS = [
     { href: "/admin/matches", label: "المباريات", icon: CalendarIcon },
     { href: "/admin/competitions", label: "البطولات", icon: TrophyIcon },
     { href: "/admin/clubs", label: "الأندية والفرق", icon: ShieldIcon },
+    { href: "/admin/venues", label: "الملاعب", icon: PinIcon },
     { href: "/admin/news", label: "الأخبار", icon: NewspaperIcon },
     { href: "/admin/registrations", label: "التسجيلات", icon: UsersIcon },
     { href: "/admin/tools", label: "التصويت والمشاركة", icon: ShareIcon },
@@ -47,7 +49,7 @@ function ModeBadge() {
             <div className="rounded-card border border-brand/40 bg-brand/10 px-4 py-3">
                 <p className="font-bold text-brand">متصل بقاعدة البيانات</p>
                 <p className="mt-1 text-sm text-ink-soft">
-                    تعديلات الأندية والبطولات والمباريات والأخبار والتسجيلات والإحصائيات والبانرات
+                    تعديلات الأندية والملاعب والبطولات والمباريات والأخبار والتسجيلات والإحصائيات والبانرات
                     وحضور الأسبوع بتتحفظ في قاعدة البيانات مباشرة وبتتنشر للزوار.
                 </p>
             </div>

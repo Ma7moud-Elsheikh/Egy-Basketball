@@ -4,7 +4,7 @@ import { getAdminDbPort, listAdminPage } from "@/lib/admin/db-repository";
 import { applyAdminListQuery, parseAdminListQuery } from "@/lib/admin/list-query";
 import { getAdminSeed } from "@/lib/data";
 
-// GET /api/admin/list?collection=matches|teams|clubs|news|participations
+// GET /api/admin/list?collection=matches|teams|clubs|venues|news|participations
 //     &q=&page=&pageSize=&sort=&dir=&<filter>=
 //
 // Server-side search/sort/pagination for the heavy dashboard lists
@@ -69,6 +69,9 @@ export async function GET(request: Request) {
                 if (query.collection === "news") return `${item.title ?? ""} ${item.excerpt ?? ""}`;
                 if (query.collection === "clubs") {
                     return `${item.name ?? ""} ${item.nameEn ?? ""} ${item.city ?? ""} ${item.slug ?? ""}`;
+                }
+                if (query.collection === "venues") {
+                    return `${item.name ?? ""} ${item.area ?? ""} ${item.address ?? ""} ${item.slug ?? ""}`;
                 }
                 return `${item.id ?? ""} ${item.groupId ?? ""} ${item.teamId ?? ""}`;
             };

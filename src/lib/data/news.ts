@@ -57,7 +57,11 @@ export async function getNews(
     );
 
     const result = paginate(items, page);
-    return { items: result.items.map(buildNewsView), nextCursor: result.nextCursor };
+    return {
+        items: result.items.map(buildNewsView),
+        nextCursor: result.nextCursor,
+        total: result.total,
+    };
 }
 
 /** The newest articles, for cards on the home page. */

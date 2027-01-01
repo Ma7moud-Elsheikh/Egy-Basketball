@@ -454,6 +454,23 @@ export function AdminStats() {
             </section>
 
             <div className="flex flex-wrap gap-2">
+                {/* retry4/6258: a dashboard save replaced the whole set
+                    and the published U14 page vanished from /stats.
+                    Re-adding it stays an explicit admin action (minors'
+                    names never resurrect on their own). */}
+                {pages.some((p) => p.slug === "u14-cairo-finals") ? null : (
+                    <button
+                        type="button"
+                        className="min-h-11 rounded-chip bg-white/10 px-4 font-bold text-ink"
+                        onClick={() => {
+                            const seed = seedStatsPages();
+                            update([...seed, ...pages]);
+                            setSelectedId(seed[0]?.id ?? null);
+                        }}
+                    >
+                        استيراد صفحة تحت 14 المنشورة سابقًا ونشرها من جديد
+                    </button>
+                )}
                 {pages.map((p) => (
                     <button
                         key={p.id}

@@ -51,6 +51,20 @@ describe("admin list query contract", () => {
         expect(parsed.query.filters).toEqual({ status: "finished", competitionId: "c1" });
     });
 
+    it("accepts venues with governorate filter and name sort only", async () => {
+        const { parseAdminListQuery } = await import("./admin/list-query");
+        const parsed = parseAdminListQuery(
+            new URLSearchParams(
+                "collection=venues&q=صالة&governorateId=gov-1&sort=capacity&status=finished",
+            ),
+        );
+        expect(parsed.ok).toBe(true);
+        if (!parsed.ok) return;
+        expect(parsed.query.sort).toBe("name");
+        expect(parsed.query.dir).toBe("asc");
+        expect(parsed.query.filters).toEqual({ governorateId: "gov-1" });
+    });
+
     it("rejects unknown collections", async () => {
         const { parseAdminListQuery } = await import("./admin/list-query");
         expect(parseAdminListQuery(new URLSearchParams("collection=players")).ok).toBe(false);

@@ -27,7 +27,12 @@ export async function getCompetitions(
             (competition) =>
                 (!filters.scope || competition.scope === filters.scope) &&
                 (!filters.gender || competition.gender === filters.gender) &&
-                (!filters.ageGroupCode || competition.ageGroup?.code === filters.ageGroupCode) &&
+                (!filters.ageGroupCode ||
+                    // «كبار»: senior competitions carry no age group at all
+                    // (same convention as the matches age filter).
+                    (filters.ageGroupCode === "senior"
+                        ? !competition.ageGroup
+                        : competition.ageGroup?.code === filters.ageGroupCode)) &&
                 (!filters.governorateId || competition.governorateId === filters.governorateId),
         )
         .map((competition) => ({

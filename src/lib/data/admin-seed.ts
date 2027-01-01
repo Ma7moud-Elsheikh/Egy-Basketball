@@ -1,9 +1,9 @@
 // Seed dataset for the admin dashboard demo (see src/lib/admin/).
 //
 // Returns the LOCAL snapshot collections (imported real data by
-// default, mock with DATA_SOURCE=mock), minus players/coaches/venues:
-// the dashboard never edits people (many players are minors) and venue
-// editing is out of scope for the demo.
+// default, mock with DATA_SOURCE=mock), minus players/coaches: the
+// dashboard never edits people (many players are minors). Venues are
+// editable like every other public collection (2027-01-01).
 //
 // Deliberately local even when the public site reads Neon: switching
 // the dashboard's own reads/writes is a separate stage, and the seed
@@ -26,6 +26,7 @@ export async function getAdminSeed(): Promise<AdminDataset> {
         seasons,
         stages,
         teams,
+        venues,
     } = localStore;
     const [matches, news] = await Promise.all([loadMatches(), loadNews()]);
     return {
@@ -37,6 +38,7 @@ export async function getAdminSeed(): Promise<AdminDataset> {
         participations: [...participations],
         clubs: [...clubs],
         teams: [...teams],
+        venues: [...venues],
         matches: [...matches],
         newsCategories: [...newsCategories],
         news: [...news],

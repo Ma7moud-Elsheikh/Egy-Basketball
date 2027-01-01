@@ -95,18 +95,19 @@ export async function NewsView({ searchParams }: { searchParams: Promise<SearchP
             )}
 
             {page.items.length > 0 ? (
-            <PaginationNav
-                page={pageNumber}
-                hasNext={page.nextCursor !== null}
-                hrefForPage={(target) =>
-                    buildHref(routes.news, {
-                        category: category?.slug,
-                        q: query,
-                        page: target > 1 ? target : undefined,
-                    })
-                }
-                label="صفحات الأخبار"
-            />
+                <PaginationNav
+                    page={pageNumber}
+                    totalPages={Math.ceil(page.total / PAGE_SIZE)}
+                    hasNext={page.nextCursor !== null}
+                    hrefForPage={(target) =>
+                        buildHref(routes.news, {
+                            category: category?.slug,
+                            q: query,
+                            page: target > 1 ? target : undefined,
+                        })
+                    }
+                    label="صفحات الأخبار"
+                />
             ) : null}
         </>
     );

@@ -22,5 +22,6 @@ export function paginate<T>(items: readonly T[], params: PageParams = {}): Page<
     return {
         items: items.slice(start, end),
         nextCursor: end < items.length ? String(end) : null,
+        total: items.length,
     };
 }

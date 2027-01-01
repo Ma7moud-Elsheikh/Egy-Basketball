@@ -44,6 +44,14 @@ export async function getMatches(
         }
         if (filters.groupId && match.groupId !== filters.groupId) return false;
         if (filters.venueId && match.venueId !== filters.venueId) return false;
+        if (filters.venueName) {
+            // The name the match card shows: the venue record's name, or
+            // the venue text the match itself carries (no venueId).
+            const displayedVenue = match.venueId
+                ? venueById.get(match.venueId)?.name
+                : match.venueName;
+            if (displayedVenue !== filters.venueName) return false;
+        }
         if (
             filters.teamId &&
             match.homeTeamId !== filters.teamId &&
@@ -113,7 +121,28 @@ export async function getMatches(
         : filtered;
 
     const result = paginate(ranked, page);
-    return { items: result.items.map(buildMatchView), nextCursor: result.nextCursor };
+    return {
+        items: result.items.map(buildMatchView),
+        nextCursor: result.nextCursor,
+        total: result.total,
+    };
+}
+
+/**
+ * Every venue name a match card can show, for the matches filter: the
+ * union of all venue records and every venue text carried by a match
+ * (most imported matches name their venue as text with no venueId, so
+ * venue records alone missed venues visible in the results). Full names,
+ * never stripped of their parenthetical part. Sorted by name.
+ */
+export async function getMatchVenueOptions(): Promise<string[]> {
+    const { loadMatches, venueById, venues } = await getStore();
+    const names = new Set<string>(venues.map((venue) => venue.name));
+    for (const match of await loadMatches()) {
+        const displayed = match.venueId ? venueById.get(match.venueId)?.name : match.venueName;
+        if (displayed) names.add(displayed);
+    }
+    return [...names].sort((a, b) => a.localeCompare(b, "ar"));
 }
 
 /** One match with everything needed to render its page, or null when it does not exist. */

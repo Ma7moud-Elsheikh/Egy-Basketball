@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Card } from "@/components/ui/card";
 import { CardSkeleton, Skeleton } from "@/components/ui/states";
 import { Tabs, type TabItem } from "@/components/ui/tabs";
+import { FanPoll } from "@/components/poll/fan-poll";
 import { ShareButton } from "@/components/share/share-button";
 import { getMatchById, getTeamRoster } from "@/lib/data";
 import { formatFullDate, formatMatchTime } from "@/lib/format";
@@ -96,6 +97,31 @@ export async function MatchDetails({ params }: { params: Promise<{ id: string }>
                         shareText={`${match.homeTeam.name} ضد ${match.awayTeam.name} | ${match.competition.name} — Egy Basketball`}
                     />
                 </div>
+            ) : null}
+
+            {/* «مين هيكسب؟» on this match itself (retry4/6258: the poll
+                only existed on the home page, bound to the featured
+                match). Same FanPoll mechanism and /api/poll votes, keyed
+                by this match's id; only while it is still upcoming —
+                FanPoll itself closes voting at kick-off. */}
+            {match.status === "scheduled" && !match.awaitingResult ? (
+                <section aria-label="تصويت الجمهور" className="mt-8">
+                    <FanPoll
+                        match={{
+                            id: match.id,
+                            status: match.status,
+                            startsAt: match.startsAt,
+                            startsAtIsDateOnly: match.startsAtIsDateOnly,
+                            competitionName: match.competition.name,
+                            dateLabel: formatFullDate(match.startsAt),
+                            timeLabel: match.startsAtIsDateOnly
+                                ? null
+                                : formatMatchTime(match.startsAt),
+                            homeTeam: match.homeTeam,
+                            awayTeam: match.awayTeam,
+                        }}
+                    />
+                </section>
             ) : null}
 
             <Tabs className="mt-8" label="تفاصيل المباراة" tabs={tabs} />

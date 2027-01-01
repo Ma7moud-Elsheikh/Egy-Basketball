@@ -2,7 +2,7 @@ import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getClubs, getGovernorates } from "@/lib/data";
+import { getClubRegions, getClubs, getGovernorates, UNKNOWN_CLUB_REGION } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { ClubCard } from "./club-card";
@@ -29,16 +29,50 @@ export async function ClubsView({ searchParams }: { searchParams: Promise<Search
     const query = firstParam(params.q);
     const pageNumber = intParam(firstParam(params.page), 1, 1, 1000);
 
-    const governorates = await getGovernorates();
-    // An unknown governorate id in the URL is ignored instead of filtering to nothing,
-    // so the select and the results never disagree.
+    const [governorates, distribution] = await Promise.all([
+        getGovernorates(),
+        // Options from ALL displayed clubs, not the current page: card
+        // regions include non-governorate labels («كفر الشيخ»,
+        // «الدقهلية ودمياط»…) that a governorate list misses.
+        getClubRegions(),
+    ]);
+    // The filter value is the displayed region label. Legacy links carry a
+    // governorate id (zones page); resolve it to the governorate name.
+    // An unknown value is ignored instead of filtering to nothing, so the
+    // select and the results never disagree.
     const requestedGovernorate = firstParam(params.governorate);
-    const governorate = governorates.some((item) => item.id === requestedGovernorate)
-        ? requestedGovernorate
-        : undefined;
+    const legacyGovernorate = governorates.find((item) => item.id === requestedGovernorate);
+    const governorate = legacyGovernorate
+        ? legacyGovernorate.name
+        : requestedGovernorate === UNKNOWN_CLUB_REGION ||
+            distribution.regions.some((item) => item.label === requestedGovernorate)
+          ? requestedGovernorate
+          : undefined;
+
+    const regionOptions = [
+        // A legacy governorate with no plain region label (its clubs carry
+        // a composite label) still needs a selectable option.
+        ...(governorate &&
+        governorate !== UNKNOWN_CLUB_REGION &&
+        !distribution.regions.some((item) => item.label === governorate)
+            ? [{ value: governorate, label: governorate }]
+            : []),
+        ...distribution.regions.map((item) => ({
+            value: item.label,
+            label: `${item.label} (${item.filterCount})`,
+        })),
+        ...(distribution.unknownCount > 0
+            ? [
+                  {
+                      value: UNKNOWN_CLUB_REGION,
+                      label: `غير محدد (${distribution.unknownCount})`,
+                  },
+              ]
+            : []),
+    ];
 
     const page = await getClubs(
-        { query, governorateId: governorate },
+        { query, regionLabel: governorate },
         { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
     );
 
@@ -51,7 +85,7 @@ export async function ClubsView({ searchParams }: { searchParams: Promise<Search
                 key={`${query ?? ""}|${governorate ?? ""}`}
                 query={query}
                 governorate={governorate}
-                governorates={governorates.map((item) => ({ value: item.id, label: item.name }))}
+                governorates={regionOptions}
             />
 
             {page.items.length === 0 ? (
@@ -83,6 +117,7 @@ export async function ClubsView({ searchParams }: { searchParams: Promise<Search
 
             <PaginationNav
                 page={pageNumber}
+                totalPages={Math.ceil(page.total / PAGE_SIZE)}
                 hasNext={page.nextCursor !== null}
                 hrefForPage={(target) => buildClubsHref(query, governorate, target)}
                 label="صفحات الأندية"

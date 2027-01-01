@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { EmptyState, Skeleton } from "@/components/ui/states";
 import { getCoaches, getDataAvailability, getTeamFilterOptions } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
@@ -8,8 +9,6 @@ import { CoachList } from "./coach-list";
 import { CoachesFilters } from "./coaches-filters";
 
 const PAGE_SIZE = 24;
-// The data layer never returns more than 100 items per request.
-const MAX_LIMIT = 96;
 
 // Content of the coaches page. It reads the URL, so the page wraps it in <Suspense>.
 export async function CoachesView({ searchParams }: { searchParams: Promise<SearchParams> }) {
@@ -27,16 +26,26 @@ export async function CoachesView({ searchParams }: { searchParams: Promise<Sear
 
     const query = firstParam(params.q);
     const team = firstParam(params.team);
-    const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
+    // Real pages (?page=), like every other list. A legacy ?limit= link
+    // (the old «عرض المزيد») lands on the page that held that many items.
+    const legacyLimit = intParam(firstParam(params.limit), 0, 0, 100_000);
+    const pageNumber = intParam(
+        firstParam(params.page),
+        legacyLimit > PAGE_SIZE ? Math.ceil(legacyLimit / PAGE_SIZE) : 1,
+        1,
+        1000,
+    );
 
     const [page, teamOptions] = await Promise.all([
-        getCoaches({ query, teamId: team }, { limit }),
+        getCoaches(
+            { query, teamId: team },
+            { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
+        ),
         // Complete list of teams with coaches (was first 100 only).
         getTeamFilterOptions("coaches"),
     ]);
 
     const hasFilters = Boolean(query || team);
-    const canLoadMore = page.nextCursor !== null && limit < MAX_LIMIT;
 
     return (
         <>
@@ -71,21 +80,19 @@ export async function CoachesView({ searchParams }: { searchParams: Promise<Sear
                 </div>
             )}
 
-            {canLoadMore ? (
-                <div className="mt-10 flex justify-center">
-                    <Button
-                        href={buildHref(routes.coaches, {
-                            q: query,
-                            team,
-                            limit: Math.min(limit + PAGE_SIZE, MAX_LIMIT),
-                        })}
-                        variant="secondary"
-                        scroll={false}
-                    >
-                        عرض المزيد
-                    </Button>
-                </div>
-            ) : null}
+            <PaginationNav
+                page={pageNumber}
+                totalPages={Math.ceil(page.total / PAGE_SIZE)}
+                hasNext={page.nextCursor !== null}
+                hrefForPage={(target) =>
+                    buildHref(routes.coaches, {
+                        q: query,
+                        team,
+                        page: target > 1 ? target : undefined,
+                    })
+                }
+                label="صفحات المدربين"
+            />
         </>
     );
 }

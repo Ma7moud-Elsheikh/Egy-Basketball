@@ -16,7 +16,9 @@ export const metadata: Metadata = buildMetadata({
 });
 
 // Statistics centre: every published stats page from the database
-// (seed fallback). /stats itself must never 404.
+// (the U14 page included when it exists there). No seed merge here:
+// a stats page deleted in the dashboard — minors' names — must stay
+// deleted, and a card must never link to a 404. /stats never 404s.
 async function StatsIndexContent() {
     const pages = await getPublicStatsPages();
     return (

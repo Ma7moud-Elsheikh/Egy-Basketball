@@ -168,6 +168,7 @@ const COLLECTION_KEYS = [
     "participations",
     "clubs",
     "teams",
+    "venues",
     "matches",
     "newsCategories",
     "news",

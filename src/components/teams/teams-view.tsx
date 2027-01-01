@@ -80,6 +80,7 @@ export async function TeamsView({ searchParams }: { searchParams: Promise<Search
 
             <PaginationNav
                 page={pageNumber}
+                totalPages={Math.ceil(page.total / PAGE_SIZE)}
                 hasNext={page.nextCursor !== null}
                 hrefForPage={(target) => buildTeamsHref(query, competition, target)}
                 label="صفحات الفرق"

@@ -172,14 +172,15 @@ export function StandingsTable({
                             >
                                 <td className="font-score px-3 py-3 text-lg text-ink-muted">
                                     <span className="inline-flex items-center gap-1.5">
-                                        {row.zone ? (
+                                        {row.zone && row.played > 0 ? (
                                             <span
                                                 aria-hidden="true"
                                                 className={`size-2 rounded-full ${zoneDotClasses[row.zone]}`}
                                             />
                                         ) : null}
-                                        {row.rank}
-                                        {row.zone ? (
+                                        {/* No matches played yet: no rank. */}
+                                        {row.played === 0 ? "—" : row.rank}
+                                        {row.zone && row.played > 0 ? (
                                             <span className="sr-only">
                                                 ({standingZoneLabels[row.zone]})
                                             </span>

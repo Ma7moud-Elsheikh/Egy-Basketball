@@ -17,6 +17,7 @@ export const TEST_CLEANUP_MAX_BATCH = 100;
 
 const ORDER: { collection: AdminCollection; label: string }[] = [
     { collection: "matches", label: "مباراة" },
+    { collection: "venues", label: "ملعب" },
     { collection: "participations", label: "مشاركة" },
     { collection: "news", label: "خبر" },
     { collection: "newsCategories", label: "تصنيف خبر" },

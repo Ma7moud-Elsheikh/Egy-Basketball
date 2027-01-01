@@ -144,7 +144,7 @@ const dataset: AdminDataset = {
             round: 1,
             homeTeamId: "team-1",
             awayTeamId: "team-2",
-            venueId: null,
+            venueId: "venue-1",
             venueName: "صالة مغطاة",
             startsAt: "2026-12-01T18:00:00.000Z",
             startsAtIsDateOnly: false,
@@ -159,6 +159,26 @@ const dataset: AdminDataset = {
             sourceName: null,
             sourceUrl: null,
             updatedAt: NOW.toISOString(),
+        },
+    ],
+    venues: [
+        {
+            id: "venue-1",
+            slug: "cairo-hall",
+            name: "صالة القاهرة",
+            address: "شارع الاستاد",
+            area: "مدينة نصر",
+            governorateId: "gov-1",
+            latitude: 30.05,
+            longitude: 31.32,
+            mapUrl: "https://maps.example.com/hall",
+            imageUrl: "/images/venues/hall.webp",
+            description: "صالة مغطاة",
+            capacity: 5000,
+            courtType: "indoor",
+            surface: "باركيه خشبي",
+            facilities: ["موقف سيارات", "غرف ملابس"],
+            openingHours: "يوميًا 9 صباحًا - 11 مساءً",
         },
     ],
     newsCategories: [{ id: "cat-1", slug: "local", name: "محلي" }],
@@ -237,6 +257,10 @@ function fakePort(seed: AdminDataset = dataset) {
                 case "governorates":
                     counts.competitions = countLive("competitions", (r) => r.governorateId === id);
                     counts.clubs = countLive("clubs", (r) => r.governorateId === id);
+                    counts.venues = countLive("venues", (r) => r.governorateId === id);
+                    break;
+                case "venues":
+                    counts.matches = countLive("matches", (r) => r.venueId === id);
                     break;
                 case "competitions":
                     counts.seasons = countLive("seasons", (r) => r.competitionId === id);
@@ -767,6 +791,21 @@ describe("deleteAdminEntity", () => {
             },
             // participation with no matches: allowed
             { ...dataset, matches: [] },
+            // governorate blocked by venues only
+            {
+                ...dataset,
+                competitions: dataset.competitions.map((c) => ({ ...c, governorateId: null })),
+                clubs: dataset.clubs.map((c) => ({ ...c, governorateId: null })),
+            },
+            // venue blocked by 3 matches: count reported exactly
+            {
+                ...dataset,
+                matches: [
+                    dataset.matches[0],
+                    { ...dataset.matches[0], id: "match-2" },
+                    { ...dataset.matches[0], id: "match-3" },
+                ],
+            },
             // counts above 1 are reported exactly
             {
                 ...dataset,
@@ -786,6 +825,8 @@ describe("deleteAdminEntity", () => {
             ["teams", "team-1"],
             ["teams", "team-1"],
             ["participations", "part-1"],
+            ["governorates", "gov-1"],
+            ["venues", "venue-1"],
             ["teams", "team-1"],
         ];
         for (const [index, variant] of variants.entries()) {
@@ -1316,5 +1357,80 @@ describe("Phase 2: match teams must participate in the group", () => {
         await expect(
             upsertAdminEntity(fake.port, "matches", newMatch, "مباراة", NOW),
         ).rejects.toMatchObject({ status: 422, code: "team_not_in_group" });
+    });
+});
+
+describe("venues collection (dashboard CRUD)", () => {
+    it("creates a venue with only the required fields, optionals null/empty", async () => {
+        const fake = fakePort();
+        const result = await upsertAdminEntity(
+            fake.port,
+            "venues",
+            { id: "venue-2", slug: "new-hall", name: "صالة جديدة", governorateId: "gov-1" },
+            "صالة جديدة",
+            NOW,
+        );
+        expect(result.action).toBe("create");
+        expect(result.entity).toMatchObject({
+            id: "venue-2",
+            address: "",
+            area: null,
+            latitude: null,
+            longitude: null,
+            capacity: null,
+            courtType: null,
+            facilities: [],
+        });
+        // "" address is stored as null, like the seed.
+        const row = fake.tables.get("venues")!.find((r) => r.id === "venue-2")!;
+        expect(row.address).toBeNull();
+        expect(fake.audit[0]).toMatchObject({ collection: "venues", action: "create" });
+    });
+
+    it("refuses a venue under a missing governorate", async () => {
+        const fake = fakePort();
+        await expect(
+            upsertAdminEntity(
+                fake.port,
+                "venues",
+                { id: "venue-3", slug: "x-hall", name: "صالة", governorateId: "gov-missing" },
+                "صالة",
+                NOW,
+            ),
+        ).rejects.toMatchObject({ status: 422 });
+        expect(fake.batches).toHaveLength(0);
+    });
+
+    it("rejects half coordinates and a missing governorate at parse time", () => {
+        const base = { id: "v", slug: "v-hall", name: "صالة", governorateId: "gov-1" };
+        expect(parseAdminEntity("venues", { ...base, latitude: 30 }).ok).toBe(false);
+        expect(parseAdminEntity("venues", { ...base, longitude: 31 }).ok).toBe(false);
+        expect(parseAdminEntity("venues", { ...base, latitude: 30, longitude: 31 }).ok).toBe(
+            true,
+        );
+        expect(parseAdminEntity("venues", { ...base, governorateId: null }).ok).toBe(false);
+        expect(parseAdminEntity("venues", { ...base, courtType: "roof" }).ok).toBe(false);
+    });
+
+    it("blocks deleting a venue linked to matches, allows an unlinked one", async () => {
+        const fake = fakePort();
+        await expect(
+            deleteAdminEntity(fake.port, "venues", "venue-1", "صالة القاهرة", NOW),
+        ).rejects.toMatchObject({
+            status: 409,
+            message:
+                "لا يمكن حذف الملعب: مرتبط بـ 1 مباراة. انقل المباريات لملعب آخر أو احذفها أولًا.",
+        });
+
+        await upsertAdminEntity(
+            fake.port,
+            "venues",
+            { id: "venue-free", slug: "free-hall", name: "صالة حرة", governorateId: "gov-1" },
+            "صالة حرة",
+            NOW,
+        );
+        await deleteAdminEntity(fake.port, "venues", "venue-free", "صالة حرة", NOW);
+        const row = fake.tables.get("venues")!.find((r) => r.id === "venue-free")!;
+        expect(row.deletedAt).toBeTruthy();
     });
 });

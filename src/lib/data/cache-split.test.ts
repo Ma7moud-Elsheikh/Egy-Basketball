@@ -43,6 +43,7 @@ describe("collection -> cache tag mapping", () => {
             clubs: "public-dataset:clubs-teams",
             teams: "public-dataset:clubs-teams",
             matches: "public-dataset:matches",
+            venues: "public-dataset:venues",
             newsCategories: "public-dataset:news",
             news: "public-dataset:news",
         };
@@ -62,10 +63,11 @@ describe("collection -> cache tag mapping", () => {
                 PUBLIC_DATASET_CACHE_TAGS.clubsTeams,
                 PUBLIC_DATASET_CACHE_TAGS.competitions,
                 PUBLIC_DATASET_CACHE_TAGS.matches,
+                PUBLIC_DATASET_CACHE_TAGS.venues,
             ].sort(),
         );
-        // Four distinct tags, one per kind.
-        expect(new Set(Object.values(PUBLIC_DATASET_CACHE_TAGS)).size).toBe(4);
+        // Five distinct tags, one per kind.
+        expect(new Set(Object.values(PUBLIC_DATASET_CACHE_TAGS)).size).toBe(5);
     });
 });
 
@@ -96,6 +98,7 @@ describe("invalidatePublicDatasetForCollection", () => {
         ["stages", "public-dataset:competitions"],
         ["groups", "public-dataset:competitions"],
         ["participations", "public-dataset:competitions"],
+        ["venues", "public-dataset:venues"],
     ] as const)("a %s save expires %s only (never the news tag)", (collection, tag) => {
         const revalidateTag = vi.fn();
         invalidatePublicDatasetForCollection(collection, revalidateTag);
@@ -122,6 +125,13 @@ describe("public path invalidation (cached-404 guard)", () => {
             "/news/test-news",
         );
         expect(publicPathsForEntity("matches", { id: "m1" })).toContain("/matches/m1");
+        expect(publicPathsForEntity("venues", { id: "v1", slug: "cairo-hall" })).toEqual([
+            "/venues/cairo-hall",
+            "/venues",
+            "/matches",
+            "/search",
+            "/",
+        ]);
     });
 
     it("a delete without a slug still clears section, search and home", () => {
