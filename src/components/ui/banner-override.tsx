@@ -4,9 +4,12 @@ import { useEffect, useState, type ReactNode } from "react";
 
 // Banner overrides uploaded from the dashboard, stored in Neon
 // (banner_overrides) and served to every visitor via
-// /api/content/banners. Key format: "zone:<slug>" / "service:<title>".
-// The old localStorage copy is only a fallback when the database has
-// no override for the slot (pre-migration device edits).
+// /api/content/banners. Slots and keys come from the shared registry
+// (lib/banner-slots.ts); this client component serves the card sites
+// (home services, /zones), while destination page headers read the
+// same overrides server-side. The old localStorage copy is only a
+// fallback when the database has no override for the slot
+// (pre-migration device edits).
 export const BANNER_OVERRIDES_KEY = "egy-banner-overrides";
 
 export function readBannerOverrides(): Record<string, string> {

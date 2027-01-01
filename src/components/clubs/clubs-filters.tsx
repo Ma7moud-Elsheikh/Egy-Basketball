@@ -1,4 +1,4 @@
-import Form from "next/form";
+import { FilterForm } from "@/components/ui/filter-form";
 import { Button } from "@/components/ui/button";
 import { FilterSearch } from "@/components/ui/filter-search";
 import { FilterSelect, type FilterOption } from "@/components/ui/filter-select";
@@ -10,13 +10,13 @@ type ClubsFiltersProps = {
     governorates: readonly FilterOption[];
 };
 
-// Filter bar: a plain GET form that keeps the choices in the URL.
+// Filter bar: instant search/select via FilterForm, GET form without JS.
 // The parent gives it a `key` built from the filters, so it resets after navigation.
 export function ClubsFilters({ query, governorate, governorates }: ClubsFiltersProps) {
     return (
-        <Form
+        <FilterForm
             action={routes.clubs}
-            aria-label="فلاتر الأندية"
+            ariaLabel="فلاتر الأندية"
             className="surface-solid rounded-card mt-6 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-3 lg:items-end"
         >
             <FilterSearch
@@ -41,6 +41,6 @@ export function ClubsFilters({ query, governorate, governorates }: ClubsFiltersP
                     مسح الفلاتر
                 </Button>
             </div>
-        </Form>
+        </FilterForm>
     );
 }

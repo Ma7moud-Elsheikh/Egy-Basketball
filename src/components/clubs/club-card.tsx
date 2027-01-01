@@ -48,13 +48,18 @@ export function ClubCard({ club }: { club: ClubView }) {
     return (
         <Link
             href={routes.club(club.slug)}
-            className="surface-solid rounded-card flex min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
+            className="surface-solid rounded-card flex h-full min-h-16 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
         >
             <TeamLogo team={club} className="size-12" />
             <span className="min-w-0">
-                <span className="block break-words font-bold leading-snug">{club.name}</span>
+                <span title={club.name} className="block break-words font-bold leading-snug">
+                    {club.name}
+                </span>
                 {club.nameEn ? (
-                    <span dir="ltr" className="block break-words text-right text-xs leading-snug text-ink-muted">
+                    <span
+                        dir="ltr"
+                        className="block break-words text-right text-xs leading-snug text-ink-muted"
+                    >
                         {club.nameEn}
                     </span>
                 ) : null}

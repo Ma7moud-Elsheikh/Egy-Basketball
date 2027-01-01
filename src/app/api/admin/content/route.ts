@@ -18,7 +18,8 @@ import {
     type ContentKind,
 } from "@/lib/server/content";
 import { validateAttendance, validateBanners } from "@/lib/server/content-validation";
-import { validateStatsPages, type StatsPage } from "@/lib/stats-pages";
+import { BANNER_REVALIDATE_PATHS } from "@/lib/banner-slots";
+import { normalizeStatsPages, validateStatsPages, type StatsPage } from "@/lib/stats-pages";
 
 // Dashboard content that used to be localStorage-only: stats pages,
 // banner overrides, weekly attendance.
@@ -103,9 +104,15 @@ export async function PUT(request: Request) {
     let auditCollection: string;
     let auditLabel: string;
     if (kind === "stats") {
-        const problem = validateStatsPages(data);
+        // Normalize composite row ids BEFORE validating: pages saved
+        // by older builds carry ids bloated past the length limit by
+        // repeated save/read cycles (see lib/stats-pages.ts), and
+        // rejecting them here would lock the admin out of saving at
+        // all. Malformed shapes pass through untouched for the
+        // validator to refuse.
+        const pages = normalizeStatsPages(data as StatsPage[]);
+        const problem = validateStatsPages(pages);
         if (problem) return json({ error: problem }, 400);
-        const pages = data as StatsPage[];
         save = () => saveStatsPagesToDb(pages);
         auditCollection = "statsPages";
         auditLabel = `حفظ صفحات الإحصائيات (${pages.length})`;
@@ -173,8 +180,9 @@ export async function PUT(request: Request) {
         }
         if (kind === "banners") {
             revalidateTag(BANNERS_CACHE_TAG, { expire: 0 });
-            revalidatePath("/zones");
-            revalidatePath("/");
+            // Every placement path from the slot registry: home and
+            // zone cards plus each service destination page header.
+            for (const path of BANNER_REVALIDATE_PATHS) revalidatePath(path);
         }
         return json({ ok: true, revision });
     } catch (error) {

@@ -10,7 +10,7 @@ export function VenueCard({ venue }: { venue: VenueView }) {
     return (
         <Link
             href={routes.venue(venue.slug)}
-            className="surface-solid rounded-card flex min-h-20 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
+            className="surface-solid rounded-card flex h-full min-h-20 items-center gap-4 p-4 transition-colors hover:bg-navy-700"
         >
             <EntityArtwork
                 seed={venue.name}
@@ -20,9 +20,21 @@ export function VenueCard({ venue }: { venue: VenueView }) {
                 imageClassName="object-cover object-right"
             />
             <span className="min-w-0">
-                <span className="block truncate font-bold">{venue.name}</span>
-                <span className="block truncate text-sm text-ink-muted">{venue.address}</span>
-                <span className="block truncate text-sm text-ink-muted">{location}</span>
+                <span title={venue.name} className="block line-clamp-2 break-words font-bold">
+                    {venue.name}
+                </span>
+                <span
+                    title={venue.address ?? undefined}
+                    className="block line-clamp-2 break-words text-sm text-ink-muted"
+                >
+                    {venue.address}
+                </span>
+                <span
+                    title={location}
+                    className="block line-clamp-2 break-words text-sm text-ink-muted"
+                >
+                    {location}
+                </span>
             </span>
         </Link>
     );

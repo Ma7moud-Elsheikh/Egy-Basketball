@@ -74,7 +74,10 @@ export function MatchScoreboard({ match }: { match: MatchView }) {
             </h1>
 
             <div className="flex min-w-0 items-center justify-between gap-3">
-                <p className="min-w-0 truncate text-sm text-ink-soft">
+                <p
+                    title={`${match.competition.name} · ${match.group.name}`}
+                    className="min-w-0 line-clamp-2 break-words text-sm text-ink-soft"
+                >
                     <Link
                         href={routes.competition(match.competition.slug)}
                         className="underline-offset-4 hover:text-ink hover:underline"
@@ -84,7 +87,11 @@ export function MatchScoreboard({ match }: { match: MatchView }) {
                     {" · "}
                     {match.group.name}
                 </p>
-                <StatusBadge status={match.status} awaitingResult={match.awaitingResult} className="shrink-0" />
+                <StatusBadge
+                    status={match.status}
+                    awaitingResult={match.awaitingResult}
+                    className="shrink-0"
+                />
             </div>
 
             {/* minmax(0, 1fr) lets the team columns shrink, so long names never push the layout wider than the screen */}

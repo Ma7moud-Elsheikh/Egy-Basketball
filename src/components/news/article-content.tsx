@@ -70,14 +70,20 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                     </div>
                 </header>
 
-                <NewsImage article={article} className="mt-6 w-full" sizes="(min-width: 1024px) 800px, 100vw" />
+                <NewsImage
+                    article={article}
+                    className="mt-6 w-full"
+                    sizes="(min-width: 1024px) 800px, 100vw"
+                />
 
-                {/* The summary is the article's own excerpt, shown in full
-                    so the reader only needs the source for the complete
-                    text. Nothing is added beyond what the source published. */}
+                {/* The excerpt is the introduction; the full summary heading
+                    belongs to the body paragraphs below it, not to the
+                    excerpt (phase 4: the heading used to sit over the
+                    excerpt while the body had no heading at all). Without
+                    a body the excerpt is the whole piece: «مختصر الخبر». */}
                 <section aria-labelledby="article-summary-title" className="mt-6">
                     <h2 id="article-summary-title" className="font-display text-xl">
-                        {paragraphs.length > 0 ? "تلخيص الخبر الكامل" : "مختصر الخبر"}
+                        {paragraphs.length > 0 ? "ملخص الخبر" : "مختصر الخبر"}
                     </h2>
                     <p className="mt-2 border-s-4 border-brand ps-4 text-lg leading-8">
                         {article.excerpt}
@@ -85,14 +91,19 @@ export async function ArticleContent({ params }: { params: Promise<{ slug: strin
                 </section>
 
                 {paragraphs.length > 0 ? (
-                    <div className="mt-4 flex flex-col gap-4 leading-8 text-ink-muted">
-                        {paragraphs.map((paragraph, index) => (
-                            // Single line breaks inside a paragraph are kept
-                            <p key={index} className="whitespace-pre-line">
-                                {paragraph}
-                            </p>
-                        ))}
-                    </div>
+                    <section aria-labelledby="article-body-title" className="mt-8">
+                        <h2 id="article-body-title" className="font-display text-xl">
+                            تلخيص الخبر الكامل
+                        </h2>
+                        <div className="mt-3 flex flex-col gap-4 leading-8 text-ink-muted">
+                            {paragraphs.map((paragraph, index) => (
+                                // Single line breaks inside a paragraph are kept
+                                <p key={index} className="whitespace-pre-line">
+                                    {paragraph}
+                                </p>
+                            ))}
+                        </div>
+                    </section>
                 ) : null}
 
                 {sourceUrl ? (

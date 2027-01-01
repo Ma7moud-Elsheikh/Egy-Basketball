@@ -11,6 +11,7 @@ import {
     loadAdminFromDb,
     loadAdminFromDbCached,
     loadAdminLiteFromDbCached,
+    mapWriteError,
     rowToEntity,
     upsertAdminEntity,
     type AdminDbPort,
@@ -1086,5 +1087,153 @@ describe("Stage 3: optimistic lock, deleted parents, complete delete guard", () 
         expect(deleteGuardFromCounts("governorates", { ...zero, registrations: 2 }).ok).toBe(false);
         expect(deleteGuardFromCounts("news", { ...zero, media: 1 }).ok).toBe(false);
         expect(deleteGuardFromCounts("matches", zero).ok).toBe(true);
+    });
+});
+
+describe("Phase 2: unique-violation distinction (23505 by constraint)", () => {
+    const pgError = (constraint: string) =>
+        Object.assign(new Error("duplicate key"), { code: "23505", constraint });
+
+    it("duplicate slug -> slug_taken on the slug field, with a suggestion", () => {
+        for (const constraint of ["clubs_slug_unique", "competitions_slug_uq", "news_articles_slug_unique"]) {
+            const error = mapWriteError(pgError(constraint), { slug: "zamalek" });
+            expect(error.status).toBe(409);
+            expect(error.code).toBe("slug_taken");
+            expect(error.field).toBe("slug");
+            expect(error.message).toContain("مستخدم أصلًا");
+            expect(error.message).toContain("zamalek-2");
+        }
+    });
+
+    it("finds the constraint through the cause chain / message text", () => {
+        const wrapped = Object.assign(new Error("wrap"), {
+            cause: pgError("clubs_slug_unique"),
+        });
+        expect(mapWriteError(wrapped, { slug: "x" }).code).toBe("slug_taken");
+        const embedded = Object.assign(
+            new Error('duplicate key value violates unique constraint "seasons_competition_label_uq"'),
+            { code: "23505" },
+        );
+        expect(mapWriteError(embedded).code).toBe("season_duplicate");
+    });
+
+    it("duplicate participation and season get their own messages", () => {
+        const participation = mapWriteError(pgError("participations_group_team_uq"));
+        expect(participation.code).toBe("participation_duplicate");
+        expect(participation.field).toBe("teamId");
+        expect(participation.message).toContain("مشارك أصلًا");
+
+        const season = mapWriteError(pgError("seasons_competition_label_uq"));
+        expect(season.code).toBe("season_duplicate");
+        expect(season.field).toBe("label");
+    });
+
+    it("unknown unique constraint stays a clear generic 409", () => {
+        const error = mapWriteError(pgError("venues_slug_unique"), { slug: "hall" });
+        expect(error.code).toBe("slug_taken");
+        const other = mapWriteError(pgError("something_else_uq"));
+        expect(other.status).toBe(409);
+        expect(other.code).toBe("unique_violation");
+    });
+
+    it("a slug conflict on create surfaces as slug_taken, not stale-tab", async () => {
+        const fake = fakePort();
+        fake.failWritesWith(pgError("clubs_slug_unique"));
+        await expect(
+            upsertAdminEntity(
+                fake.port,
+                "clubs",
+                { ...dataset.clubs[0], id: "club-new" },
+                "نادي",
+                NOW,
+                "shared-admin",
+                { expectedVersion: null, enforceVersion: true },
+            ),
+        ).rejects.toMatchObject({ status: 409, code: "slug_taken", field: "slug" });
+    });
+});
+
+describe("Phase 2: match teams must participate in the group", () => {
+    // Fixture: group-1 has only team-1 participating; match-1 already
+    // pairs team-1 (home) with team-2 (away) historically.
+    const newMatch = {
+        ...dataset.matches[0],
+        id: "match-20261205-zamalek-vs-ahly-abc123",
+    };
+
+    it("rejects creating a match whose away team does not participate", async () => {
+        const fake = fakePort();
+        await expect(
+            upsertAdminEntity(fake.port, "matches", newMatch, "مباراة", NOW),
+        ).rejects.toMatchObject({
+            status: 422,
+            code: "team_not_in_group",
+            field: "awayTeamId",
+        });
+        expect(fake.batches).toHaveLength(0);
+        expect(fake.audit).toHaveLength(0);
+    });
+
+    it("allows creating when both teams participate", async () => {
+        const seed: AdminDataset = {
+            ...dataset,
+            participations: [
+                ...dataset.participations,
+                { id: "part-2", groupId: "group-1", teamId: "team-2" },
+            ],
+        };
+        const fake = fakePort(seed);
+        const result = await upsertAdminEntity(fake.port, "matches", newMatch, "مباراة", NOW);
+        expect(result.action).toBe("create");
+        expect(result.entity.id).toBe(newMatch.id);
+    });
+
+    it("keeps historical matches editable when the pairing is unchanged", async () => {
+        const fake = fakePort();
+        const result = await upsertAdminEntity(
+            fake.port,
+            "matches",
+            { ...dataset.matches[0], homeScore: 91 },
+            "مباراة",
+            NOW,
+        );
+        expect(result.action).toBe("update");
+    });
+
+    it("rejects changing a historical match to a non-participating team", async () => {
+        const fake = fakePort();
+        await expect(
+            upsertAdminEntity(
+                fake.port,
+                "matches",
+                {
+                    ...dataset.matches[0],
+                    homeTeamId: "team-2",
+                    awayTeamId: "team-1",
+                },
+                "مباراة",
+                NOW,
+            ),
+        ).rejects.toMatchObject({
+            status: 422,
+            code: "team_not_in_group",
+            field: "homeTeamId",
+        });
+        expect(fake.batches).toHaveLength(0);
+    });
+
+    it("a soft-deleted participation does not count", async () => {
+        const seed: AdminDataset = {
+            ...dataset,
+            participations: [
+                ...dataset.participations,
+                { id: "part-2", groupId: "group-1", teamId: "team-2" },
+            ],
+        };
+        const fake = fakePort(seed);
+        fake.tables.get("participations")![1].deletedAt = NOW;
+        await expect(
+            upsertAdminEntity(fake.port, "matches", newMatch, "مباراة", NOW),
+        ).rejects.toMatchObject({ status: 422, code: "team_not_in_group" });
     });
 });

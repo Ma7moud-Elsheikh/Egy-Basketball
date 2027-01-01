@@ -12,6 +12,8 @@
 // docs/DATABASE_SETUP.md). Definitions and validation here are shared
 // by the browser form and the server endpoint.
 
+import { serviceBannerKey } from "@/lib/banner-slots";
+
 export type FormFieldType =
     "text" | "tel" | "email" | "number" | "select" | "textarea" | "checkboxes";
 
@@ -32,6 +34,13 @@ export type RegistrationFormDef = {
     title: string;
     description: string;
     submitLabel: string;
+    /**
+     * Banner-override slot for this form's page header, from the
+     * shared registry (lib/banner-slots.ts). Explicit because a form
+     * title need not equal its service title (the academy form is
+     * «احجز تقييمك المجاني», its service slot «أكاديمية العودة للسلة»).
+     */
+    bannerKey: string;
     /** Ask for age and require guardian consent under 18. */
     asksAge?: boolean;
     fields: readonly FormField[];
@@ -124,6 +133,7 @@ export const academyForm: RegistrationFormDef = {
     description:
         "أكاديمية «العودة للسلة» للتدريب الخاص والمجموعات الصغيرة. املأ بياناتك وسيتواصل معك فريق الأكاديمية لتحديد موعد التقييم.",
     submitLabel: "إرسال طلب الحجز",
+    bannerKey: serviceBannerKey("أكاديمية العودة للسلة"),
     asksAge: true,
     fields: [
         nameField,
@@ -157,6 +167,7 @@ export const returnToBasketForm: RegistrationFormDef = {
     description:
         "سجّل للعب المجتمعي والعودة إلى كرة السلة مع لاعبين في منطقتك ومستواك. بياناتك للتواصل والتنظيم فقط ولا تُنشر علنًا.",
     submitLabel: "إرسال التسجيل",
+    bannerKey: serviceBannerKey("ارجع للباسكت"),
     asksAge: true,
     fields: [
         nameField,
@@ -187,6 +198,7 @@ export const directoryForm: RegistrationFormDef = {
     description:
         "للمدربين والحكام والإداريين والأندية والأكاديميات والملاعب. كل تسجيل يُراجَع قبل النشر، ولن تظهر بيانات التواصل الخاصة علنًا.",
     submitLabel: "إرسال التسجيل",
+    bannerKey: serviceBannerKey("سجّل نفسك في الدليل"),
     fields: [
         {
             id: "kind",
@@ -241,6 +253,7 @@ export const venueForm: RegistrationFormDef = {
     description:
         "أضف ملعبك أو أكاديميتك إلى الدليل. كل تسجيل يُراجَع قبل النشر، وبيانات التواصل الخاصة لا تظهر علنًا إلا بموافقتك.",
     submitLabel: "إرسال التسجيل",
+    bannerKey: serviceBannerKey("سجّل ملعبك أو أكاديميتك"),
     fields: [
         {
             id: "name",
@@ -292,6 +305,7 @@ export const opportunityForm: RegistrationFormDef = {
     description:
         "اختبارات، تجارب أداء، أو وظائف في كرة السلة. كل فرصة تُراجَع قبل النشر، ورقم التواصل لا يظهر علنًا إلا بموافقتك.",
     submitLabel: "إرسال الفرصة",
+    bannerKey: serviceBannerKey("الفرص"),
     fields: [
         {
             id: "organization",

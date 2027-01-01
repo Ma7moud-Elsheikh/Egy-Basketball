@@ -1,12 +1,25 @@
 "use client";
 
+import {
+    useEffect,
+    useId,
+    useMemo,
+    useRef,
+    useState,
+    type KeyboardEvent as ReactKeyboardEvent,
+    type ReactNode,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { CloseIcon, PencilIcon, SearchIcon, TrashIcon } from "@/components/ui/icons";
 import type { AdminCollection } from "@/lib/admin/types";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import { useAdmin } from "./admin-provider";
-import { matchesSearch } from "./helpers";
+import {
+    exactOptionMatch,
+    isPendingSelection,
+    matchesSearch,
+    normalizeSearch,
+} from "./helpers";
 
 // Shared building blocks for the admin screens: form fields, modal,
 // confirm dialog, pagination and the guarded delete action. All copy is
@@ -27,9 +40,16 @@ export function PageHeader({
     return (
         <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-                <h1 className="font-display text-3xl leading-tight sm:text-4xl">{title}</h1>
-                <span aria-hidden="true" className="mt-2 block h-1 w-20 rounded-full bg-brand" />
-                {description ? <p className="mt-3 max-w-2xl text-ink-soft">{description}</p> : null}
+                <h1 className="font-display text-3xl leading-tight sm:text-4xl">
+                    {title}
+                </h1>
+                <span
+                    aria-hidden="true"
+                    className="mt-2 block h-1 w-20 rounded-full bg-brand"
+                />
+                {description ? (
+                    <p className="mt-3 max-w-2xl text-ink-soft">{description}</p>
+                ) : null}
             </div>
             {action ? <div className="shrink-0">{action}</div> : null}
         </div>
@@ -42,27 +62,49 @@ export function Field({
     hint,
     children,
     className = "",
+    describedById,
 }: {
     label: string;
     error?: string;
     hint?: string;
     children: ReactNode;
     className?: string;
+    /**
+     * Id of the control inside; the hint/error get `${describedById}-hint`
+     * / `-error` ids so the control can point aria-describedby at them.
+     */
+    describedById?: string;
 }) {
     return (
         <div className={`min-w-0 ${className}`}>
-            <span className="mb-1.5 block text-sm font-bold text-ink-soft">{label}</span>
+            <span className="mb-1.5 block text-sm font-bold text-ink-soft">
+                {label}
+            </span>
             {children}
             {hint && !error ? (
-                <span className="mt-1 block text-sm text-ink-soft">{hint}</span>
+                <span
+                    id={describedById ? `${describedById}-hint` : undefined}
+                    className="mt-1 block text-sm text-ink-soft"
+                >
+                    {hint}
+                </span>
             ) : null}
             {error ? (
-                <span role="alert" className="mt-1 block text-sm text-status-live">
+                <span
+                    id={describedById ? `${describedById}-error` : undefined}
+                    role="alert"
+                    className="mt-1 block text-sm text-status-live"
+                >
                     {error}
                 </span>
             ) : null}
         </div>
     );
+}
+
+/** The one pending-picker message, shared by the picker and its forms. */
+export function pendingSelectionMessage(label: string): string {
+    return `اختر ${label} من الاقتراحات أو امسح الاسم المكتوب.`;
 }
 
 export type SelectOption = { value: string; label: string };
@@ -91,7 +133,13 @@ export function SelectField({
 }) {
     const id = useId();
     return (
-        <Field label={label} error={error} hint={hint} className={className}>
+        <Field
+            label={label}
+            error={error}
+            hint={hint}
+            className={className}
+            describedById={id}
+        >
             <label htmlFor={id} className="sr-only">
                 {label}
             </label>
@@ -99,10 +147,16 @@ export function SelectField({
                 id={id}
                 value={value}
                 disabled={disabled}
+                aria-invalid={error ? true : undefined}
+                aria-describedby={
+                    error ? `${id}-error` : hint ? `${id}-hint` : undefined
+                }
                 onChange={(event) => onChange(event.target.value)}
                 className={inputClasses}
             >
-                {placeholder !== undefined ? <option value="">{placeholder}</option> : null}
+                {placeholder !== undefined ? (
+                    <option value="">{placeholder}</option>
+                ) : null}
                 {options.map((option) => (
                     <option key={option.value} value={option.value}>
                         {option.label}
@@ -114,9 +168,16 @@ export function SelectField({
 }
 
 /**
- * Searchable picker for long lists (teams, clubs). Typing filters the
- * options; the chosen value is only set by picking from the list, so an
- * id can never be typed by hand.
+ * Searchable picker for long lists (teams, clubs) — a full combobox.
+ * Typing filters the options but is NOT a selection: while the typed
+ * text differs from the current selection the field is "pending",
+ * reported through onPendingChange so the owning form refuses to
+ * submit instead of silently saving the old/empty value (the Phase 2
+ * «فريق بلا نادي» bug). The typed text is never wiped silently: on
+ * blur/Enter an exact (Arabic-normalized) unique match auto-picks,
+ * anything else stays visible with a clear error until the admin
+ * picks from the suggestions or clears the text. Picking the explicit
+ * emptyLabel («بدون نادٍ») remains a real, saveable choice.
  */
 export function SearchableSelect({
     label,
@@ -129,6 +190,7 @@ export function SearchableSelect({
     hint,
     disabled,
     className,
+    onPendingChange,
 }: {
     label: string;
     value: string;
@@ -141,97 +203,230 @@ export function SearchableSelect({
     hint?: string;
     disabled?: boolean;
     className?: string;
+    /** Fires when typed-but-unpicked text appears/disappears. */
+    onPendingChange?: (pending: boolean) => void;
 }) {
     const id = useId();
+    const listboxId = `${id}-listbox`;
     const [query, setQuery] = useState<string | null>(null);
     const [open, setOpen] = useState(false);
-    const rootRef = useRef<HTMLDivElement>(null);
+    const [activeIndex, setActiveIndex] = useState(-1);
+    const [showPendingError, setShowPendingError] = useState(false);
+    const listRef = useRef<HTMLUListElement>(null);
 
     const selected = options.find((option) => option.value === value);
     const shownQuery = query ?? selected?.label ?? "";
+    const pending = isPendingSelection(query, selected?.label);
 
     const filtered = useMemo(() => {
         const base =
-            query === null || query === selected?.label
+            query === null ||
+            normalizeSearch(query) === normalizeSearch(selected?.label ?? "")
                 ? options
                 : options.filter((option) => matchesSearch(option.label, query));
         return base.slice(0, 40);
     }, [options, query, selected?.label]);
 
+    /** Visible rows: the explicit empty choice first, then matches. */
+    const rows = useMemo<SelectOption[]>(
+        () =>
+            emptyLabel !== undefined
+                ? [{ value: "", label: emptyLabel }, ...filtered]
+                : [...filtered],
+        [emptyLabel, filtered],
+    );
+
+    // Report pending transitions to the owning form (submit guard).
+    const lastPendingRef = useRef(false);
     useEffect(() => {
-        function onDocumentClick(event: MouseEvent) {
-            if (!rootRef.current?.contains(event.target as Node)) {
-                setOpen(false);
-                setQuery(null);
-            }
+        if (lastPendingRef.current !== pending) {
+            lastPendingRef.current = pending;
+            onPendingChange?.(pending);
         }
-        document.addEventListener("mousedown", onDocumentClick);
-        return () => document.removeEventListener("mousedown", onDocumentClick);
-    }, []);
+        // showPendingError is only read while pending, so it needs no
+        // reset here; pick()/resolveTyped() clear it explicitly.
+    }, [pending, onPendingChange]);
+
+    // Keep the keyboard-highlighted row visible inside the dropdown.
+    useEffect(() => {
+        if (!open || activeIndex < 0) return;
+        listRef.current
+            ?.querySelector(`#${CSS.escape(`${id}-option-${activeIndex}`)}`)
+            ?.scrollIntoView({ block: "nearest" });
+    }, [open, activeIndex, id]);
 
     function pick(next: string) {
         onChange(next);
         setQuery(null);
         setOpen(false);
+        setActiveIndex(-1);
+        setShowPendingError(false);
     }
 
+    /** Blur/Enter resolution: exact unique match picks, else stay pending. */
+    function resolveTyped(): boolean {
+        if (query === null) return true;
+        const exact = exactOptionMatch(options, query, emptyLabel);
+        if (exact) {
+            pick(exact.value);
+            return true;
+        }
+        if (pending) setShowPendingError(true);
+        return !pending;
+    }
+
+    function onKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
+        if (disabled) return;
+        switch (event.key) {
+            case "ArrowDown":
+                event.preventDefault();
+                setOpen(true);
+                setActiveIndex((index) =>
+                    Math.min(index + 1, rows.length - 1),
+                );
+                break;
+            case "ArrowUp":
+                event.preventDefault();
+                setOpen(true);
+                setActiveIndex((index) =>
+                    index <= 0 ? rows.length - 1 : index - 1,
+                );
+                break;
+            case "Home":
+                if (open) {
+                    event.preventDefault();
+                    setActiveIndex(0);
+                }
+                break;
+            case "End":
+                if (open) {
+                    event.preventDefault();
+                    setActiveIndex(rows.length - 1);
+                }
+                break;
+            case "Enter": {
+                // Never let Enter submit the form from inside the picker:
+                // it picks the highlighted/exact option, or surfaces the
+                // pending error.
+                event.preventDefault();
+                if (open && activeIndex >= 0 && rows[activeIndex]) {
+                    pick(rows[activeIndex].value);
+                } else {
+                    resolveTyped();
+                    setOpen(false);
+                }
+                break;
+            }
+            case "Escape":
+                if (open) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    setOpen(false);
+                    setActiveIndex(-1);
+                }
+                break;
+        }
+    }
+
+    const visibleError =
+        error ?? (pending && showPendingError ? pendingSelectionMessage(label) : undefined);
+
     return (
-        <Field label={label} error={error} hint={hint} className={className}>
-            <div ref={rootRef} className="relative">
+        <Field
+            label={label}
+            error={visibleError}
+            hint={hint}
+            className={className}
+            describedById={id}
+        >
+            <div className="relative">
                 <label htmlFor={id} className="sr-only">
                     {label}
                 </label>
                 <input
                     id={id}
                     type="text"
+                    role="combobox"
+                    aria-expanded={open && !disabled}
+                    aria-controls={listboxId}
+                    aria-autocomplete="list"
+                    aria-activedescendant={
+                        open && activeIndex >= 0
+                            ? `${id}-option-${activeIndex}`
+                            : undefined
+                    }
+                    aria-invalid={visibleError ? true : undefined}
+                    aria-describedby={
+                        visibleError
+                            ? `${id}-error`
+                            : hint
+                              ? `${id}-hint`
+                              : undefined
+                    }
                     autoComplete="off"
                     disabled={disabled}
                     value={shownQuery}
                     placeholder={placeholder}
                     onFocus={() => setOpen(true)}
+                    onBlur={() => {
+                        resolveTyped();
+                        setOpen(false);
+                        setActiveIndex(-1);
+                    }}
+                    onKeyDown={onKeyDown}
                     onChange={(event) => {
                         setQuery(event.target.value);
                         setOpen(true);
+                        setActiveIndex(-1);
                     }}
                     className={inputClasses}
                 />
                 {open && !disabled ? (
-                    <ul className="glass-strong absolute inset-x-0 top-full z-40 mt-1 max-h-64 overflow-y-auto rounded-card p-1 shadow-glass">
-                        {emptyLabel !== undefined ? (
-                            <li>
-                                <button
-                                    type="button"
-                                    onClick={() => pick("")}
-                                    className="flex min-h-11 w-full items-center rounded-chip px-3 text-start text-ink-soft hover:bg-white/10"
+                    <div className="glass-strong absolute inset-x-0 top-full z-40 mt-1 rounded-card p-1 shadow-glass">
+                        <ul
+                            ref={listRef}
+                            id={listboxId}
+                            role="listbox"
+                            aria-label={label}
+                            className="max-h-64 overflow-y-auto"
+                        >
+                            {rows.map((option, index) => (
+                                <li
+                                    key={`${option.value}-${index}`}
+                                    id={`${id}-option-${index}`}
+                                    role="option"
+                                    aria-selected={option.value === value}
+                                    onMouseDown={(event) => {
+                                        // Pick before blur can resolve/close.
+                                        event.preventDefault();
+                                        pick(option.value);
+                                    }}
+                                    onMouseEnter={() => setActiveIndex(index)}
+                                    className={`flex min-h-11 cursor-pointer items-center rounded-chip px-3 text-start ${
+                                        index === activeIndex ? "bg-white/10" : ""
+                                    } ${
+                                        option.value === ""
+                                            ? "text-ink-soft"
+                                            : option.value === value
+                                              ? "font-bold text-brand"
+                                              : "text-ink"
+                                    }`}
                                 >
-                                    {emptyLabel}
-                                </button>
-                            </li>
-                        ) : null}
-                        {filtered.length === 0 ? (
-                            <li className="px-3 py-3 text-sm text-ink-soft">
-                                مفيش نتائج مطابقة للبحث.
-                            </li>
-                        ) : (
-                            filtered.map((option) => (
-                                <li key={option.value}>
-                                    <button
-                                        type="button"
-                                        onClick={() => pick(option.value)}
-                                        className={`flex min-h-11 w-full items-center rounded-chip px-3 text-start hover:bg-white/10 ${
-                                            option.value === value
-                                                ? "font-bold text-brand"
-                                                : "text-ink"
-                                        }`}
-                                    >
-                                        <span className="min-w-0 wrap-break-word">
-                                            {option.label}
-                                        </span>
-                                    </button>
+                                    <span className="min-w-0 break-words">
+                                        {option.label}
+                                    </span>
                                 </li>
-                            ))
-                        )}
-                    </ul>
+                            ))}
+                        </ul>
+                        {filtered.length === 0 ? (
+                            <p
+                                role="status"
+                                className="px-3 py-3 text-sm text-ink-soft"
+                            >
+                                مفيش نتائج مطابقة للبحث.
+                            </p>
+                        ) : null}
+                    </div>
                 ) : null}
             </div>
         </Field>
@@ -244,17 +439,23 @@ export function SearchInput({
     placeholder,
     label,
     className = "",
+    busy = false,
 }: {
     value: string;
     onChange: (value: string) => void;
     placeholder: string;
     label: string;
     className?: string;
+    /** A search is in flight (debounce or fetch): spinner + aria-busy. */
+    busy?: boolean;
 }) {
     const id = useId();
     return (
         <div className={`min-w-0 ${className}`}>
-            <label htmlFor={id} className="mb-1.5 block text-sm font-bold text-ink-soft">
+            <label
+                htmlFor={id}
+                className="mb-1.5 block text-sm font-bold text-ink-soft"
+            >
                 {label}
             </label>
             <div className="relative">
@@ -264,9 +465,21 @@ export function SearchInput({
                     type="search"
                     value={value}
                     placeholder={placeholder}
+                    aria-busy={busy || undefined}
                     onChange={(event) => onChange(event.target.value)}
-                    className={`${inputClasses} ps-10`}
+                    className={`${inputClasses} pe-10 ps-10`}
                 />
+                {busy ? (
+                    <>
+                        <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute end-3 top-1/2 size-5 -translate-y-1/2 animate-spin rounded-full border-2 border-white/20 border-t-brand"
+                        />
+                        <span role="status" className="sr-only">
+                            جارٍ البحث...
+                        </span>
+                    </>
+                ) : null}
             </div>
         </div>
     );
@@ -312,7 +525,9 @@ export function Modal({
                 }`}
             >
                 <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-4">
-                    <h2 className="min-w-0 wrap-break-word font-display text-2xl">{title}</h2>
+                    <h2 className="min-w-0 break-words font-display text-2xl">
+                        {title}
+                    </h2>
                     <button
                         type="button"
                         onClick={onClose}
@@ -387,7 +602,11 @@ export function ConfirmDeleteButton({
 
     return (
         <>
-            <button type="button" onClick={() => setConfirming(true)} className={className}>
+            <button
+                type="button"
+                onClick={() => setConfirming(true)}
+                className={className}
+            >
                 {buttonLabel}
             </button>
             {confirming ? (
@@ -432,7 +651,8 @@ export function DeleteAction({
         const verdict = guard(collection, id);
         if (!verdict.ok) {
             toast(
-                verdict.reason ?? "مش ممكن حذف العنصر ده دلوقتي لأنه مرتبط ببيانات تانية.",
+                verdict.reason ??
+                    "مش ممكن حذف العنصر ده دلوقتي لأنه مرتبط ببيانات تانية.",
                 "error",
             );
             return;
@@ -444,7 +664,10 @@ export function DeleteAction({
         const verdict = await remove(collection, id, label);
         setConfirming(false);
         if (!verdict.ok) {
-            toast(verdict.reason ?? "تعذّر الحذف لأنه مرتبط ببيانات تانية.", "error");
+            toast(
+                verdict.reason ?? "تعذّر الحذف لأنه مرتبط ببيانات تانية.",
+                "error",
+            );
             return;
         }
         toast(
@@ -512,11 +735,15 @@ export function Pagination({
         >
             <p className="text-sm text-ink-soft">
                 صفحة <span className="font-score tabular-nums">{page}</span> من{" "}
-                <span className="font-score tabular-nums">{pageCount}</span> — إجمالي النتائج:{" "}
-                <span className="font-score tabular-nums">{total}</span>
+                <span className="font-score tabular-nums">{pageCount}</span> — إجمالي
+                النتائج: <span className="font-score tabular-nums">{total}</span>
             </p>
             <div className="flex gap-2">
-                <Button variant="secondary" disabled={page <= 1} onClick={() => onPage(page - 1)}>
+                <Button
+                    variant="secondary"
+                    disabled={page <= 1}
+                    onClick={() => onPage(page - 1)}
+                >
                     السابق
                 </Button>
                 <Button
@@ -552,7 +779,13 @@ export function ListCard({ children }: { children: ReactNode }) {
     );
 }
 
-export function RowActions({ onEdit, children }: { onEdit: () => void; children?: ReactNode }) {
+export function RowActions({
+    onEdit,
+    children,
+}: {
+    onEdit: () => void;
+    children?: ReactNode;
+}) {
     return (
         <div className="flex shrink-0 flex-wrap items-center gap-2">
             <button

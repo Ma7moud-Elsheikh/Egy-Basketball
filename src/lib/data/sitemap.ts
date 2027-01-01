@@ -1,3 +1,5 @@
+import { getNow } from "@/lib/time";
+import { selectPublicNews } from "./news-list";
 import { getStore, getStoreWithNews } from "./store";
 
 // Identifiers of every public page, for the sitemap.
@@ -49,12 +51,19 @@ export async function getSitemapEntries(
         teams,
         venues,
     } = await (options.includeNews === false ? getStore() : getStoreWithNews());
-    const [matches, news] = await Promise.all([loadMatches(), loadNews()]);
+    const [matches, allNews] = await Promise.all([loadMatches(), loadNews()]);
+    // Future-dated articles are not public yet: never advertise them.
+    const news =
+        options.includeNews === false ? allNews : selectPublicNews(allNews, await getNow());
     return {
         competitions: competitions
             .filter((item) => sitemapCompetitionIds.has(item.id))
-            .map((item) => item.slug).filter(notTest),
-        clubs: clubs.filter((item) => item.nameIsRecorded).map((item) => item.slug).filter(notTest),
+            .map((item) => item.slug)
+            .filter(notTest),
+        clubs: clubs
+            .filter((item) => item.nameIsRecorded)
+            .map((item) => item.slug)
+            .filter(notTest),
         teams: teams.map((item) => item.slug).filter(notTest),
         venues: venues.map((item) => item.slug),
         coaches: unique(coachAssignments.map((item) => item.personId)),

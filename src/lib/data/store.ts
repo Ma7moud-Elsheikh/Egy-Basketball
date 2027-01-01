@@ -384,6 +384,7 @@ export function buildStore(
      * them. Their pages stay reachable by URL and explain the empty state.
      */
     let sitemapIds: ReadonlySet<ID> = new Set();
+    let dashboardIds: ReadonlySet<ID> = new Set();
     const competitionIdsWithContent: ReadonlySet<ID> = (() => {
         const ids = new Set<ID>();
         for (const [groupId, context] of groupContextById) {
@@ -411,9 +412,14 @@ export function buildStore(
         sitemapIds = new Set(ids);
         if (origin === "database") {
             const snapshotIds = new Set(localDataset.competitions.map((c) => c.id));
+            const added = new Set<ID>();
             for (const competition of competitions) {
-                if (!snapshotIds.has(competition.id)) ids.add(competition.id);
+                if (!snapshotIds.has(competition.id)) {
+                    ids.add(competition.id);
+                    added.add(competition.id);
+                }
             }
+            dashboardIds = added;
         }
         return ids;
     })();
@@ -570,6 +576,10 @@ export function buildStore(
         teamsByClubId,
         groupContextById,
         competitionIdsWithContent,
+        // Competitions created in the dashboard (not in the imported
+        // snapshot). Filter option lists include them even before they
+        // have teams or matches; imported empty shells stay excluded.
+        dashboardCompetitionIds: dashboardIds,
         sitemapCompetitionIds: sitemapIds,
         must,
         loadMatches,

@@ -19,6 +19,7 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
     const params = await searchParams;
 
     // The gender comes from the URL, so it is checked against the allowed values
+    const query = firstParam(params.q);
     const gender = GENDERS.find((item) => item === firstParam(params.gender));
     const age = firstParam(params.age);
     const governorate = firstParam(params.governorate);
@@ -26,7 +27,7 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
 
     const [everything, filtered] = await Promise.all([
         getCompetitions(),
-        getCompetitions({ gender, ageGroupCode: age, governorateId: governorate }),
+        getCompetitions({ query, gender, ageGroupCode: age, governorateId: governorate }),
     ]);
 
     // One page of cards at a time (146 competitions in the imported data);
@@ -39,12 +40,13 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
 
     const hrefForPage = (target: number): string => {
         const search = new URLSearchParams();
+        if (query) search.set("q", query);
         if (gender) search.set("gender", gender);
         if (age) search.set("age", age);
         if (governorate) search.set("governorate", governorate);
         if (target > 1) search.set("page", String(target));
-        const query = search.toString();
-        return query ? `${routes.competitions}?${query}` : routes.competitions;
+        const searchString = search.toString();
+        return searchString ? `${routes.competitions}?${searchString}` : routes.competitions;
     };
 
     // Filter options come from ALL competitions, so they do not disappear after filtering
@@ -71,13 +73,14 @@ export async function CompetitionsView({ searchParams }: { searchParams: Promise
         .map(([value, label]) => ({ value, label }))
         .sort(byLabel);
 
-    const hasFilters = Boolean(gender || age || governorate);
+    const hasFilters = Boolean(query || gender || age || governorate);
 
     return (
         <>
             <CompetitionsFilters
                 // A new key resets the selects after every navigation
-                key={`${gender ?? ""}|${age ?? ""}|${governorate ?? ""}`}
+                key={`${query ?? ""}|${gender ?? ""}|${age ?? ""}|${governorate ?? ""}`}
+                query={query}
                 gender={gender}
                 age={age}
                 governorate={governorate}

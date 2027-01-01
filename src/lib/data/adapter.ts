@@ -224,9 +224,7 @@ export function cleanStageName(name: string): string {
 
 const ARABIC_MONTHS =
     "يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر";
-const TRAILING_DATE = new RegExp(
-    `\\s+\\d{1,2}\\s+(?:${ARABIC_MONTHS})(?:\\s+\\d{4})?\\s*$`,
-);
+const TRAILING_DATE = new RegExp(`\\s+\\d{1,2}\\s+(?:${ARABIC_MONTHS})(?:\\s+\\d{4})?\\s*$`);
 
 /**
  * Removes a match date glued to the end of a team name by the extractor
@@ -455,7 +453,11 @@ export function classifyCompetition(
         }
     }
 
-    if (gender === competition.gender && scope === competition.scope && governorateId === competition.governorateId) {
+    if (
+        gender === competition.gender &&
+        scope === competition.scope &&
+        governorateId === competition.governorateId
+    ) {
         return competition;
     }
     return { ...competition, gender, scope, governorateId };
@@ -479,16 +481,25 @@ export function withUniqueTeamSlugs(teams: readonly Team[]): Team[] {
     });
 }
 
-const EXTRACTION_NOTE = "وقت الاستخراج";
+// The extractor's exact note texts (all three wordings in the imported
+// snapshot). Phase 4: only these literal notes are replaced — an admin
+// note that merely mentions «وقت الاستخراج» is the admin's own words and
+// must survive.
+const EXTRACTION_NOTES: ReadonlySet<string> = new Set([
+    "لا يوجد جدول ترتيب منشور على الصفحة وقت الاستخراج.",
+    "لا يوجد جدول ترتيب منشور على صفحة البطولة وقت الاستخراج.",
+    "لا يوجد جدول ترتيب منشور على صفحة المرحلة وقت الاستخراج.",
+]);
+
+/** True only for the extractor's literal notes, never for admin wording. */
+export function isExtractionNote(note: string): boolean {
+    return EXTRACTION_NOTES.has(note.trim());
+}
 const INCOMPLETE_TABLE_NOTE =
     "جدول مؤقت: محسوب من النتائج المسجلة حتى الآن، وقد لا يشمل كل مباريات الجولات السابقة.";
 const RECORDED_TABLE_NOTE = "جدول محسوب من النتائج المسجلة حتى الآن.";
 
-const COUNTED_STATUSES: ReadonlySet<Match["status"]> = new Set([
-    "finished",
-    "forfeit",
-    "awarded",
-]);
+const COUNTED_STATUSES: ReadonlySet<Match["status"]> = new Set(["finished", "forfeit", "awarded"]);
 
 /**
  * Replaces extractor notes with visitor-facing ones and marks a group
@@ -521,20 +532,18 @@ function adaptGroups(
     }
     for (const table of publishedStandings) {
         const groupId =
-            table.groupId ??
-            (table.heading ? groupsByUniqueName.get(table.heading) : undefined);
+            table.groupId ?? (table.heading ? groupsByUniqueName.get(table.heading) : undefined);
         if (!groupId) continue;
         const played = table.rows.reduce((sum, row) => sum + (row.played ?? 0), 0);
         publishedPlayedByGroup.set(groupId, played);
     }
 
     return groups.map((group) => {
-        const notes = group.notes.filter((note) => !note.includes(EXTRACTION_NOTE));
+        const notes = group.notes.filter((note) => !isExtractionNote(note));
         const hadExtractionNote = notes.length !== group.notes.length;
         const publishedPlayed = publishedPlayedByGroup.get(group.id);
         const counted = countedByGroup.get(group.id) ?? 0;
-        const incomplete =
-            publishedPlayed !== undefined && publishedPlayed > counted * 2;
+        const incomplete = publishedPlayed !== undefined && publishedPlayed > counted * 2;
 
         if (incomplete && !notes.includes(INCOMPLETE_TABLE_NOTE)) {
             notes.push(INCOMPLETE_TABLE_NOTE);
@@ -562,11 +571,7 @@ function adaptImportedMatch(match: RawMatch): Match {
         homeTeamId: match.homeTeamId,
         awayTeamId: match.awayTeamId,
         venueId: match.venueId,
-        venueName: match.venueId
-            ? null
-            : match.venueName
-              ? cleanVenueName(match.venueName)
-              : null,
+        venueName: match.venueId ? null : match.venueName ? cleanVenueName(match.venueName) : null,
         startsAt: match.startsAt,
         // Source cards are date-only for these: midnight is a placeholder.
         startsAtIsDateOnly: match.startsAt.slice(11, 19) === "00:00:00",
@@ -590,14 +595,20 @@ const byStartsAtThenId = (a: Match, b: Match): number =>
 const byPublishedAtDescThenId = (a: NewsArticle, b: NewsArticle): number =>
     Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || a.id.localeCompare(b.id);
 
-
 // ---------------------------------------------------------------------------
 // Structural display fixes: duplicate stages, missing participations,
 // matches recorded under a group neither team belongs to.
 // ---------------------------------------------------------------------------
 
 const GENERIC_TEAM_TOKENS = new Set([
-    "women", "woman", "bbc", "club", "basketball", "team", "نادي", "فريق",
+    "women",
+    "woman",
+    "bbc",
+    "club",
+    "basketball",
+    "team",
+    "نادي",
+    "فريق",
 ]);
 
 function teamNameTokens(name: string): Set<string> {
@@ -925,10 +936,7 @@ function repairStructure(raw: ImportedRaw, structure: Structure): Structure {
  * bracket placeholders «فائز (1)»/«يُعلن لاحقاً», the rest foreign or
  * otherwise club-less squads). No identity is guessed.
  */
-export function linkConfirmedTeams(
-    teams: readonly Team[],
-    clubs: readonly Club[],
-): Team[] {
+export function linkConfirmedTeams(teams: readonly Team[], clubs: readonly Club[]): Team[] {
     const keyOf = (name: string): string => {
         const normalized = normalizeSearchText(fixNameSpelling(name))
             .replace(/[^\p{L}\p{N}\s]/gu, " ")
@@ -947,16 +955,17 @@ export function linkConfirmedTeams(
         const match = team.name.match(/^(.*?)\s*\([^()]+\)\s*$/);
         if (!match) return team;
         const candidates = clubsByKey.get(keyOf(match[1].trim())) ?? [];
-        return candidates.length === 1
-            ? { ...team, clubId: candidates[0].id }
-            : team;
+        return candidates.length === 1 ? { ...team, clubId: candidates[0].id } : team;
     });
 }
 
 /** First sentences of the article body, capped — an honest excerpt. */
 export function excerptFromBody(body: string | null): string | null {
     if (!body) return null;
-    const firstParagraph = body.split(/\n\s*\n/)[0].replace(/\s+/g, " ").trim();
+    const firstParagraph = body
+        .split(/\n\s*\n/)[0]
+        .replace(/\s+/g, " ")
+        .trim();
     if (!firstParagraph) return null;
     if (firstParagraph.length <= 220) return firstParagraph;
     const cut = firstParagraph.slice(0, 220);
@@ -1067,9 +1076,7 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
         clubs,
     ).map((team) => ({
         ...team,
-        logoUrl:
-            team.logoUrl ??
-            (team.clubId ? (clubLogoById.get(team.clubId) ?? null) : null),
+        logoUrl: team.logoUrl ?? (team.clubId ? (clubLogoById.get(team.clubId) ?? null) : null),
     }));
     return {
         source: "imported",
@@ -1126,9 +1133,7 @@ export function adaptImportedData(raw: ImportedRaw): Dataset {
             .map((article) => ({
                 ...article,
                 imageUrl:
-                    newsImageBySlug[article.slug] ??
-                    newsBannerImageBySlug[article.slug] ??
-                    null,
+                    newsImageBySlug[article.slug] ?? newsBannerImageBySlug[article.slug] ?? null,
             }))
             .sort(byPublishedAtDescThenId),
         newsFixtures: [],

@@ -27,6 +27,14 @@ import {
 } from "@/lib/admin/counts-sync";
 import type { ActivityEntry, AdminCollection, AdminDataset, AdminOverlay } from "@/lib/admin/types";
 import { buildIndexes, type AdminIndexes } from "./helpers";
+import {
+    heavyStateAfterFullSeed,
+    heavyStateAfterLiteSeed,
+    initialHeavyState,
+    missingHeavyCollections,
+    withHeavyState,
+    type HeavyCollectionsState,
+} from "./heavy-collections";
 
 // Admin data provider with two explicit modes, announced by
 // GET /api/admin/seed:
@@ -79,9 +87,18 @@ type AdminContextValue = {
     mergeItems: (collection: AdminCollection, items: readonly { id: string }[]) => void;
     /**
      * Load heavy collections in full, on demand (tools, participations
-     * tab). No-op in local mode or once loaded.
+     * tab). No-op in local mode or once loaded. Resolves false when
+     * the load failed (state is "error"; calling again retries).
      */
-    ensureCollections: (collections: readonly AdminCollection[]) => Promise<void>;
+    ensureCollections: (collections: readonly AdminCollection[]) => Promise<boolean>;
+    /** Per-heavy-collection load state, reset by every lite seed. */
+    heavyState: HeavyCollectionsState;
+    /**
+     * Bumped on every successful seed load. Screens that ensure heavy
+     * collections depend on it, so a lite re-seed (which empties them)
+     * re-triggers their load instead of leaving an empty dataset.
+     */
+    seedGeneration: number;
     retry: () => void;
     /**
      * Insert or update one entity. Resolves true only when the save is
@@ -93,6 +110,12 @@ type AdminContextValue = {
         collection: AdminCollection,
         entity: T,
         label: string,
+        /** Server field error (e.g. slug_taken) for form setError. */
+        onFieldError?: (info: {
+            code?: string;
+            field?: string;
+            message: string;
+        }) => void,
     ) => Promise<boolean>;
     /** Referential-integrity check before offering a delete. */
     guard: (collection: AdminCollection, id: string) => DeleteGuardResult;
@@ -191,7 +214,10 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     const [matchStatusCounts, setMatchStatusCounts] = useState<Record<string, number>>({});
     const [newsCategoryCounts, setNewsCategoryCounts] = useState<Record<string, number>>({});
     const [matchesByMonth, setMatchesByMonth] = useState<AdminContextValue["matchesByMonth"]>([]);
-    const loadedHeavyRef = useRef<Set<AdminCollection>>(new Set());
+    const [heavyState, setHeavyState] = useState<HeavyCollectionsState>(initialHeavyState);
+    const [seedGeneration, setSeedGeneration] = useState(0);
+    const seedGenerationRef = useRef(0);
+    const ensureInFlightRef = useRef<Map<string, Promise<boolean>>>(new Map());
     const [toasts, setToasts] = useState<Toast[]>([]);
     const toastId = useRef(0);
 
@@ -273,9 +299,15 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                     setMatchStatusCounts(payload.matchStatusCounts ?? {});
                     setNewsCategoryCounts(payload.newsCategoryCounts ?? {});
                     setMatchesByMonth(payload.matchesByMonth ?? []);
-                    if (payload.lite !== true) {
-                        loadedHeavyRef.current = new Set(["matches", "participations", "news"]);
-                    }
+                    // A lite seed REPLACES the dataset with empty heavy
+                    // collections, so their load state resets too —
+                    // otherwise ensureCollections() would no-op over
+                    // matches: [] forever (the empty poll-tools bug).
+                    setHeavyState(
+                        payload.lite === true
+                            ? heavyStateAfterLiteSeed()
+                            : heavyStateAfterFullSeed(),
+                    );
                     if (payload.warning) toast(payload.warning, "error");
                     // An old local overlay is NOT applied and NOT deleted:
                     // say so once, so nobody wonders where edits went.
@@ -306,7 +338,10 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                     }
                     setSeed(payload.dataset);
                     setOverlay(localOverlay);
+                    setHeavyState(heavyStateAfterFullSeed());
                 }
+                seedGenerationRef.current += 1;
+                setSeedGeneration(seedGenerationRef.current);
                 hasLoadedRef.current = true;
                 autoRetriesRef.current = 0;
                 setError(null);
@@ -377,6 +412,11 @@ export function AdminProvider({ children }: { children: ReactNode }) {
         async (
             method: "PUT" | "DELETE",
             body: Record<string, unknown>,
+            onFieldError?: (info: {
+                code?: string;
+                field?: string;
+                message: string;
+            }) => void,
         ): Promise<Record<string, unknown> | null> => {
             let response: Response;
             try {
@@ -405,6 +445,17 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                     typeof (payload as { error?: unknown }).error === "string"
                         ? (payload as { error: string }).error
                         : "رفض الخادم الحفظ من غير سبب واضح. التعديل لم يُحفظ.";
+                if (onFieldError && typeof payload === "object" && payload !== null) {
+                    const code = (payload as { code?: unknown }).code;
+                    const field = (payload as { field?: unknown }).field;
+                    if (typeof field === "string") {
+                        onFieldError({
+                            code: typeof code === "string" ? code : undefined,
+                            field,
+                            message: serverError,
+                        });
+                    }
+                }
                 toast(serverError, "error");
                 return null;
             }
@@ -418,6 +469,11 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             collection: AdminCollection,
             entity: { id: string },
             label: string,
+            onFieldError?: (info: {
+                code?: string;
+                field?: string;
+                message: string;
+            }) => void,
         ): Promise<boolean> => {
             if (mode === "database") {
                 // Optimistic lock: send the version this tab read
@@ -429,12 +485,16 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                 )?.find((item) => item.id === entity.id);
                 const expectedVersion =
                     current && typeof current.version === "number" ? current.version : null;
-                const result = await mutate("PUT", {
-                    collection,
-                    entity,
-                    label,
-                    expectedVersion,
-                });
+                const result = await mutate(
+                    "PUT",
+                    {
+                        collection,
+                        entity,
+                        label,
+                        expectedVersion,
+                    },
+                    onFieldError,
+                );
                 if (!result) return false;
                 // Apply exactly what the server saved (it may normalize
                 // fields, e.g. a participation id or match updatedAt).
@@ -620,37 +680,56 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     );
 
     const ensureCollections = useCallback(
-        async (collections: readonly AdminCollection[]) => {
-            if (mode !== "database") return;
-            const missing = collections.filter(
-                (collection) => !loadedHeavyRef.current.has(collection),
-            );
-            if (missing.length === 0) return;
-            try {
-                const response = await fetch("/api/admin/seed?full=1", {
-                    headers: { accept: "application/json" },
-                });
-                if (!response.ok) throw new Error(`seed full failed: ${response.status}`);
-                const payload: unknown = await response.json();
-                if (!isSeedPayload(payload)) throw new Error("seed payload invalid");
-                setDbDataset((current) => {
-                    if (!current) return payload.dataset;
-                    const next = { ...current };
-                    for (const collection of missing) {
-                        (next as Record<AdminCollection, unknown>)[collection] =
-                            payload.dataset[collection];
+        async (collections: readonly AdminCollection[]): Promise<boolean> => {
+            if (mode !== "database") return true;
+            const missing = missingHeavyCollections(heavyState, collections);
+            if (missing.length === 0) return true;
+            const flightKey = [...missing].sort().join(",");
+            const inFlight = ensureInFlightRef.current.get(flightKey);
+            if (inFlight) return inFlight;
+            const generation = seedGenerationRef.current;
+            setHeavyState((current) => withHeavyState(current, missing, "loading"));
+            const flight = (async (): Promise<boolean> => {
+                try {
+                    const response = await fetch("/api/admin/seed?full=1", {
+                        headers: { accept: "application/json" },
+                    });
+                    if (!response.ok) throw new Error(`seed full failed: ${response.status}`);
+                    const payload: unknown = await response.json();
+                    if (!isSeedPayload(payload)) throw new Error("seed payload invalid");
+                    // A newer seed landed mid-flight and reset the
+                    // heavy state; its screens re-ensure on the new
+                    // generation, so this stale payload must not mark
+                    // anything ready over it.
+                    if (seedGenerationRef.current !== generation) return false;
+                    setDbDataset((current) => {
+                        if (!current) return payload.dataset;
+                        const next = { ...current };
+                        for (const collection of missing) {
+                            (next as Record<AdminCollection, unknown>)[collection] =
+                                payload.dataset[collection];
+                        }
+                        return next;
+                    });
+                    setHeavyState((current) => withHeavyState(current, missing, "ready"));
+                    return true;
+                } catch {
+                    if (seedGenerationRef.current === generation) {
+                        setHeavyState((current) => withHeavyState(current, missing, "error"));
+                        toast(
+                            "تعذّر تحميل البيانات الكاملة لهذه الشاشة من قاعدة البيانات. حاول مرة أخرى.",
+                            "error",
+                        );
                     }
-                    return next;
-                });
-                for (const collection of missing) loadedHeavyRef.current.add(collection);
-            } catch {
-                toast(
-                    "تعذّر تحميل البيانات الكاملة لهذه الشاشة من قاعدة البيانات. حاول مرة أخرى.",
-                    "error",
-                );
-            }
+                    return false;
+                } finally {
+                    ensureInFlightRef.current.delete(flightKey);
+                }
+            })();
+            ensureInFlightRef.current.set(flightKey, flight);
+            return flight;
         },
-        [mode, toast],
+        [mode, toast, heavyState],
     );
 
     const retry = useCallback(() => {
@@ -696,6 +775,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             matchesByMonth,
             mergeItems,
             ensureCollections,
+            heavyState,
+            seedGeneration,
             retry,
             upsert,
             guard,
@@ -718,6 +799,8 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             matchesByMonth,
             mergeItems,
             ensureCollections,
+            heavyState,
+            seedGeneration,
             retry,
             upsert,
             guard,

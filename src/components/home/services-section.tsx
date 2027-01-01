@@ -1,5 +1,4 @@
-import { BannerOverride } from "@/components/ui/banner-override";
-import { EntityArtwork } from "@/components/ui/entity-artwork";
+import Link from "next/link";
 import {
     ArrowLeftIcon,
     BasketballIcon,
@@ -9,64 +8,62 @@ import {
     UserIcon,
     UsersIcon,
 } from "@/components/ui/icons";
+import { EntityArtwork } from "@/components/ui/entity-artwork";
+import { BannerOverride } from "@/components/ui/banner-override";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { routes } from "@/lib/routes";
-import Link from "next/link";
+import { SERVICE_BANNER_SLOTS, serviceBannerKey } from "@/lib/banner-slots";
 
 // Community services mirrored from the client's home page banners:
 // academy training, return to basket, directory/venue registration,
-// opportunities, learning, history and Alexandria.
-const services = [
-    {
-        title: "أكاديمية العودة للسلة",
+// opportunities, learning, history and Alexandria. Title, destination,
+// default image and the banner-override key come from the shared slot
+// registry (lib/banner-slots.ts) — the same slot the destination page
+// header reads — so the card and the page can never drift apart; only
+// the card copy and icon live here, keyed by slot.
+const serviceCopy: Record<
+    string,
+    { description: string; Icon: typeof BasketballIcon }
+> = {
+    [serviceBannerKey("أكاديمية العودة للسلة")]: {
         description: "احجز تقييمك المجاني وابدأ التدريب الخاص أو في مجموعات صغيرة.",
-        href: routes.academy,
-        image: "/images/services/academy.webp",
         Icon: BasketballIcon,
     },
-    {
-        title: "ارجع للباسكت",
+    [serviceBannerKey("ارجع للباسكت")]: {
         description: "سجّل للعب المجتمعي مع لاعبين في منطقتك ومستواك.",
-        href: routes.returnToBasket,
-        image: "/images/services/return-to-basket.webp",
         Icon: UsersIcon,
     },
-    {
-        title: "سجّل نفسك في الدليل",
+    [serviceBannerKey("سجّل نفسك في الدليل")]: {
         description: "مدرب، حكم، إداري، نادٍ أو أكاديمية — التسجيل يُراجَع قبل النشر.",
-        href: routes.register,
-        image: "/images/services/register-directory.webp",
         Icon: UserIcon,
     },
-    {
-        title: "سجّل ملعبك أو أكاديميتك",
+    [serviceBannerKey("سجّل ملعبك أو أكاديميتك")]: {
         description: "أضف مكانك إلى الدليل ليصل إليه اللاعبون والفرق.",
-        href: routes.registerVenue,
-        image: "/images/services/register-venue.webp",
         Icon: PinIcon,
     },
-    {
-        title: "الفرص",
+    [serviceBannerKey("الفرص")]: {
         description: "اختبارات وتجارب أداء ووظائف في كرة السلة المصرية.",
-        href: routes.opportunities,
-        image: "/images/services/opportunities.webp",
         Icon: TrophyIcon,
     },
-    {
-        title: "تعلّم كرة السلة",
+    [serviceBannerKey("تعلّم كرة السلة")]: {
         description: "أساسيات ومهارات وقوانين وسلامة للمبتدئين والعائدين.",
-        href: routes.learn,
-        image: "/images/services/learn.webp",
         Icon: StarIcon,
     },
-] as const;
+};
+
+const services = SERVICE_BANNER_SLOTS.map((slot) => ({
+    title: slot.title,
+    href: slot.href,
+    image: slot.defaultImage,
+    bannerKey: slot.key,
+    ...serviceCopy[slot.key],
+}));
 
 export function ServicesSection() {
     return (
         <section aria-labelledby="home-services" className="mt-14">
             <SectionHeading id="home-services" title="خدمات المجتمع والتسجيل" />
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {services.map(({ title, description, href, image, Icon }) => (
+                {services.map(({ title, description, href, image, bannerKey, Icon }) => (
                     <li key={href}>
                         <Link
                             href={href}
@@ -77,7 +74,7 @@ export function ServicesSection() {
                                 className="absolute inset-x-0 top-0 h-1 origin-right scale-x-0 bg-[linear-gradient(to_left,#f26a1b,#ffb347)] transition-transform duration-300 group-hover:scale-x-100"
                             />
                             <BannerOverride
-                                overrideKey={`service:${title}`}
+                                overrideKey={bannerKey}
                                 className="h-36 w-full rounded-card"
                             >
                                 <EntityArtwork
@@ -94,10 +91,10 @@ export function ServicesSection() {
                                 </span>
                                 <ArrowLeftIcon className="size-5 text-ink-muted transition-all duration-300 group-hover:-translate-x-1 group-hover:text-brand" />
                             </span>
-                            <span className="wrap-break-word text-lg font-bold leading-snug">
+                            <span className="break-words text-lg font-bold leading-snug">
                                 {title}
                             </span>
-                            <span className="wrap-break-word text-sm leading-7 text-ink-muted">
+                            <span className="break-words text-sm leading-7 text-ink-muted">
                                 {description}
                             </span>
                         </Link>

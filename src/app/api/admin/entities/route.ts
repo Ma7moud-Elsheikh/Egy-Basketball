@@ -108,7 +108,16 @@ function parseExpectedVersion(
 
 function failure(error: unknown): Response {
     if (error instanceof AdminDbError) {
-        return jsonError(error.message, error.status);
+        // Structured code/field (e.g. slug_taken -> slug) so the form
+        // can pin the message on the exact field, not just toast it.
+        return Response.json(
+            {
+                error: error.message,
+                ...(error.code ? { code: error.code } : {}),
+                ...(error.field ? { field: error.field } : {}),
+            },
+            { status: error.status, headers: NO_STORE },
+        );
     }
     // Never echo the raw error: it can carry connection details.
     logSafeError("admin entities write failed", error);

@@ -1,3 +1,8 @@
+"use client";
+
+import { useRef } from "react";
+import { useFilterFocusRestore } from "./filter-focus";
+
 export type FilterOption = { value: string; label: string };
 
 type FilterSelectProps = {
@@ -11,14 +16,18 @@ type FilterSelectProps = {
 };
 
 // A labeled native <select> for filter forms. It is uncontrolled: the selected value
-// comes from the URL, and the parent form resets it through a `key` after navigation.
+// comes from the URL, and the parent form resets it through a `key` after
+// navigation. Focus survives that reset (filter-focus.ts).
 export function FilterSelect({ id, name, label, allLabel, value, options }: FilterSelectProps) {
+    const selectRef = useRef<HTMLSelectElement>(null);
+    useFilterFocusRestore(id, selectRef);
     return (
         <div className="flex min-w-0 flex-col gap-1.5">
             <label htmlFor={id} className="text-sm text-ink-muted">
                 {label}
             </label>
             <select
+                ref={selectRef}
                 id={id}
                 name={name}
                 defaultValue={value ?? ""}

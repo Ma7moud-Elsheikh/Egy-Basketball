@@ -32,9 +32,11 @@ export function isFanPollOpen(poll: FanPoll, match: Match, now: Date): boolean {
  * soonest scheduled match with a real time, then to any scheduled match,
  * so the mock data keeps working. Null when nothing is scheduled ahead.
  *
- * NOTE: there is no backend yet (Phase 4). The poll UI stores one vote per
- * device in localStorage and labels itself a local demo; it must not claim
- * to be a real collective vote.
+ * Votes are real: cast and counted by the server (/api/poll,
+ * poll_votes table); localStorage only remembers this device's vote.
+ * The match is chosen automatically (soonest headline game) — letting
+ * the admin pick the poll match instead is an open decision for
+ * Mahmoud, not implemented here.
  */
 export async function getFeaturedPollMatch(now?: Date): Promise<MatchView | null> {
     const { buildMatchView, groupContextById, loadMatches } = await getStore();

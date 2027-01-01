@@ -1,4 +1,4 @@
-import Form from "next/form";
+import { FilterForm } from "@/components/ui/filter-form";
 import { Button } from "@/components/ui/button";
 import { FilterSearch } from "@/components/ui/filter-search";
 import { FilterSelect, type FilterOption } from "@/components/ui/filter-select";
@@ -22,8 +22,8 @@ type MatchesFiltersProps = {
     statuses: readonly FilterOption[];
 };
 
-// Filter bar. It is a plain GET form: submitting it puts the choices in the URL,
-// so results can be shared and the page works the same on every visit.
+// Filter bar: instant search/select via FilterForm (choices stay in the
+// URL, shareable); a plain GET form without JS.
 // The parent gives this component a `key` built from the filters, so it resets after navigation.
 export function MatchesFilters({
     tab,
@@ -40,9 +40,9 @@ export function MatchesFilters({
     statuses,
 }: MatchesFiltersProps) {
     return (
-        <Form
+        <FilterForm
             action={routes.matches}
-            aria-label="فلاتر المباريات"
+            ariaLabel="فلاتر المباريات"
             className="surface-solid rounded-card mt-6 grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4 lg:items-end"
         >
             <input type="hidden" name="tab" value={tab} />
@@ -119,6 +119,6 @@ export function MatchesFilters({
                     مسح الفلاتر
                 </Button>
             </div>
-        </Form>
+        </FilterForm>
     );
 }

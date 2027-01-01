@@ -68,8 +68,8 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                                         title="ابدأ البحث"
                     description={
                         hasPlayers
-                            ? "اكتب اسم نادٍ أو فريق أو لاعب أو مدرب أو بطولة أو ملعب أو مباراة أو خبر."
-                            : "اكتب اسم نادٍ أو فريق أو بطولة أو ملعب أو مباراة أو خبر."
+                            ? "اكتب اسم نادٍ أو فريق أو لاعب أو مدرب أو بطولة أو ملعب أو مباراة أو خبر أو صفحة إحصائيات."
+                            : "اكتب اسم نادٍ أو فريق أو بطولة أو ملعب أو مباراة أو خبر أو صفحة إحصائيات."
                     }
                 />
             </>
@@ -91,8 +91,6 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
     }
 
     const results = await searchAll(query, LIMIT_PER_TYPE);
-    const statsMatch = normalizeSearchText(query).includes("احصا")
-        || normalizeSearchText(query).includes("stats");
 
     const total =
         results.clubs.length +
@@ -103,7 +101,7 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
         results.venues.length +
         results.matches.length +
         results.news.length +
-        (statsMatch ? 1 : 0);
+        results.statsPages.length;
 
     if (total === 0) {
         return (
@@ -126,11 +124,29 @@ export async function SearchView({ searchParams }: { searchParams: Promise<Searc
                 نتائج البحث عن «<span className="font-medium text-ink">{query}</span>»
             </p>
 
-            {statsMatch ? (
-                <ResultSection id="search-stats" title="الإحصائيات">
-                    <Link href={routes.u14CairoFinalsStats} className="block rounded-card border border-white/10 bg-white/5 px-4 py-3 font-medium transition-colors hover:bg-white/10">
-                        إحصائيات نهائيات منطقة القاهرة — ناشئين تحت 14
-                    </Link>
+            {results.statsPages.length > 0 ? (
+                <ResultSection
+                    id="search-stats"
+                    title="الإحصائيات"
+                    viewAllHref={routes.stats}
+                >
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                        {results.statsPages.map((page) => (
+                            <li key={page.id}>
+                                <Link
+                                    href={routes.statsPage(page.slug)}
+                                    className="surface-solid rounded-card flex min-h-16 flex-col justify-center gap-1 p-4 transition-colors hover:bg-navy-700"
+                                >
+                                    <span className="block break-words font-bold leading-snug">
+                                        {page.title}
+                                    </span>
+                                    <span className="block break-words text-sm leading-snug text-ink-muted">
+                                        {page.matchedLabel}
+                                    </span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
                 </ResultSection>
             ) : null}
 

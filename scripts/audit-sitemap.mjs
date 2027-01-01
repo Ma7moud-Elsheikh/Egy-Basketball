@@ -1,7 +1,10 @@
 // Local sitemap link audit — no dependence on the published site.
 //
-// Default mode (data/build): reads the sitemap produced by `npm run build`
-// (.next/server/app/sitemap.xml.body) and checks that every advertised
+// The sitemap is split (Stage 4): /sitemap.xml is an index of sections
+// at /sitemaps/sitemap/<id>.xml, generated on demand, so there is no
+// single built sitemap body to read. Run a local production server and
+// pass --http; the audit fetches the index and every section from it,
+// then checks that every advertised
 // path maps to a page that can actually open:
 //   - static paths must be real built routes (.next/routes-manifest.json);
 //   - dynamic paths must match a built dynamic route AND their slug/id
@@ -13,13 +16,14 @@
 // every legacy redirect present in the build manifest as permanent (308)
 // with a destination that opens, and club/team/venue/news sitemap sets
 // exactly matching the dataset sets they are built from.
-// Assumes the default imported dataset; build first, then run:
-//   npm run build && npm run audit-sitemap
-//
-// Optional HTTP mode additionally fetches paths from a locally running
-// server (e.g. `npm run start`) and expects 200s, plus 308s with the
-// right Location for the legacy URLs:
+// Assumes the default imported dataset; build and start first, then run:
+//   npm run build && npm run start -- -p 3000
 //   npm run audit-sitemap -- --http http://localhost:3000 --sample 300
+//
+// The HTTP pass also fetches sampled paths from the local server and
+// expects 200s, plus 308s with the right Location for legacy URLs.
+// A legacy single-file sitemap can still be audited with --sitemap <path>
+// (build manifest checks still apply).
 // --sample N checks a deterministic stride sample of N sitemap paths
 // (all static paths and legacy redirects are always checked); omit it to
 // fetch every path, which renders thousands of pages on demand.
@@ -42,17 +46,24 @@ if (args.includes("--help")) {
     process.exit(0);
 }
 
-const sitemapPath = argValue("--sitemap") ?? join(root, ".next/server/app/sitemap.xml.body");
+const sitemapPath = argValue("--sitemap");
+const httpBase = argValue("--http")?.replace(/\/$/, "");
 const manifestPath = join(root, ".next/routes-manifest.json");
 
-for (const [path, hint] of [
-    [sitemapPath, "built sitemap not found"],
-    [manifestPath, "routes manifest not found"],
-]) {
-    if (!existsSync(path)) {
-        console.error(`audit-sitemap: ${hint}: ${path}\nRun \`npm run build\` first.`);
-        process.exit(2);
-    }
+if (!existsSync(manifestPath)) {
+    console.error(`audit-sitemap: routes manifest not found: ${manifestPath}\nRun \`npm run build\` first.`);
+    process.exit(2);
+}
+if (sitemapPath && !existsSync(sitemapPath)) {
+    console.error(`audit-sitemap: sitemap file not found: ${sitemapPath}`);
+    process.exit(2);
+}
+if (!sitemapPath && !httpBase) {
+    console.error(
+        "audit-sitemap: the split sitemap is generated on demand; start the local " +
+            "production server and pass --http http://localhost:3000 (or --sitemap <file>).",
+    );
+    process.exit(2);
 }
 
 // ---------------------------------------------------------------------------
@@ -124,14 +135,39 @@ const legacyRedirects = [
 // Sitemap paths + built routes
 // ---------------------------------------------------------------------------
 
-const sitemapXml = readFileSync(sitemapPath, "utf8");
-const paths = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => {
-    try {
-        return new URL(match[1]).pathname;
-    } catch {
-        return match[1];
+const locPaths = (xml) =>
+    [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => {
+        try {
+            return new URL(match[1]).pathname;
+        } catch {
+            return match[1];
+        }
+    });
+
+async function loadSitemapPaths() {
+    if (sitemapPath) return locPaths(readFileSync(sitemapPath, "utf8"));
+    const indexResponse = await fetch(`${httpBase}/sitemap.xml`);
+    if (!indexResponse.ok) {
+        throw new Error(`sitemap index HTTP ${indexResponse.status}`);
     }
-});
+    const indexXml = await indexResponse.text();
+    const sectionPaths = locPaths(indexXml).filter((path) =>
+        /^\/sitemaps\/sitemap\/\d+\.xml$/.test(path),
+    );
+    if (sectionPaths.length === 0) return locPaths(indexXml);
+    const paths = [];
+    for (const sectionPath of sectionPaths) {
+        const response = await fetch(`${httpBase}${sectionPath}`);
+        if (!response.ok) {
+            throw new Error(`sitemap section ${sectionPath} HTTP ${response.status}`);
+        }
+        paths.push(...locPaths(await response.text()));
+    }
+    console.log(`Sitemap index: ${sectionPaths.length} sections`);
+    return paths;
+}
+
+const paths = await loadSitemapPaths();
 
 const manifest = readJson(".next/routes-manifest.json");
 const staticRoutes = new Set((manifest.staticRoutes ?? []).map((route) => route.page));
@@ -300,7 +336,6 @@ for (const [section, count] of [...counts.entries()].sort()) {
 }
 
 let httpFailures = [];
-const httpBase = argValue("--http");
 if (httpBase) {
     const sample = Number(argValue("--sample")) || undefined;
     httpFailures = await httpPass(httpBase, sample);

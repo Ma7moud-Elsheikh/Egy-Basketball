@@ -46,9 +46,11 @@ export function useAdminList<T extends { id: string }>(
     const refresh = useCallback(() => setRefreshTick((tick) => tick + 1), []);
 
     // Debounce the search text so typing does not fire a query per key.
+    // 180ms keeps the list feeling live; `loading` below covers this
+    // window too, so the spinner never claims "done" mid-typing.
     const [debouncedQ, setDebouncedQ] = useState(params.q ?? "");
     useEffect(() => {
-        const timer = window.setTimeout(() => setDebouncedQ(params.q ?? ""), 300);
+        const timer = window.setTimeout(() => setDebouncedQ(params.q ?? ""), 180);
         return () => window.clearTimeout(timer);
     }, [params.q]);
 
@@ -165,7 +167,11 @@ export function useAdminList<T extends { id: string }>(
         items,
         total: state.total,
         pageCount: Math.max(1, Math.ceil(state.total / params.pageSize)),
-        loading: enabled && state.settledKey !== currentKey,
+        // Loading covers the debounce window as well as the fetch:
+        // typed-but-not-yet-queried text means results are stale.
+        loading:
+            enabled &&
+            ((params.q ?? "") !== debouncedQ || state.settledKey !== currentKey),
         error: state.error,
         refresh,
     };

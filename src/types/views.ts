@@ -178,6 +178,17 @@ export type HeadToHead = {
     meetings: MatchView[];
 };
 
+/** One published stats page matched by search (see lib/stats-search.ts). */
+export type StatsSearchResult = {
+    id: string;
+    slug: string;
+    title: string;
+    competition: string;
+    season: string;
+    /** What matched, e.g. «لاعب: ... · فريق ...» — shown under the title. */
+    matchedLabel: string;
+};
+
 export type SearchResults = {
     query: string;
     clubs: ClubView[];
@@ -188,4 +199,5 @@ export type SearchResults = {
     venues: VenueView[];
     matches: MatchView[];
     news: NewsView[];
+    statsPages: StatsSearchResult[];
 };

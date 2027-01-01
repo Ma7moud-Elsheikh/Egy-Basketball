@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { contactIcons } from "@/components/ui/contact-icons";
 import { socialIcons, WhatsAppIcon } from "@/components/ui/social-icons";
@@ -13,7 +14,9 @@ import {
 import { siteConfig } from "@/config/site";
 import { getContactMethods } from "@/lib/contact";
 import { getDataAvailability } from "@/lib/data";
+import { copyrightYearLabel, getCairoYear } from "@/lib/cairo-time";
 import { routes } from "@/lib/routes";
+import { getNow } from "@/lib/time";
 import { Logo } from "./logo";
 import { SearchField } from "./search-field";
 
@@ -57,7 +60,9 @@ function LinkColumn({
 }) {
     return (
         <nav aria-label={title}>
-            <h2 className="text-sm font-bold text-ink"><span className="border-b-2 border-brand pb-1">{title}</span></h2>
+            <h2 className="text-sm font-bold text-ink">
+                <span className="border-b-2 border-brand pb-1">{title}</span>
+            </h2>
             <ul className="mt-3 flex flex-col">
                 {links.map((item) => (
                     <li key={item.href}>
@@ -78,6 +83,12 @@ function LinkColumn({
     );
 }
 
+/** Current Cairo year for the copyright line; request-time, hence Suspense. */
+async function CopyrightYear() {
+    const currentYear = getCairoYear(await getNow());
+    return <>{copyrightYearLabel(siteConfig.copyrightStartYear, currentYear)}</>;
+}
+
 export async function Footer() {
     const contactMethods = getContactMethods();
     const browseNav = filterNavByAvailability(footerNav, await getDataAvailability());
@@ -95,7 +106,10 @@ export async function Footer() {
                 <div className="lg:col-span-3">
                     <Logo showTagline />
                     <p className="font-display mt-6 text-xl">{siteConfig.footerSlogan}</p>
-                    <span className="mt-2 block h-1 w-24 rounded-full bg-brand" aria-hidden="true" />
+                    <span
+                        className="mt-2 block h-1 w-24 rounded-full bg-brand"
+                        aria-hidden="true"
+                    />
                     <SearchField id="footer-search" className="mt-6 max-w-sm" />
                     {siteConfig.socialLinks.length > 0 ? (
                         <ul className="mt-6 flex gap-3">
@@ -135,7 +149,9 @@ export async function Footer() {
 
                     {/* Contact: real values appear here once they are set in src/config/site.ts */}
                     <div className="col-span-2 lg:col-span-2">
-                        <h2 className="text-sm font-bold text-ink"><span className="border-b-2 border-brand pb-1">تواصل معنا</span></h2>
+                        <h2 className="text-sm font-bold text-ink">
+                            <span className="border-b-2 border-brand pb-1">تواصل معنا</span>
+                        </h2>
 
                         {contactMethods.length > 0 ? (
                             <ul className="mt-3 flex flex-col">
@@ -148,7 +164,10 @@ export async function Footer() {
                                             <a
                                                 href={method.href}
                                                 {...(isExternal
-                                                    ? { target: "_blank", rel: "noopener noreferrer" }
+                                                    ? {
+                                                          target: "_blank",
+                                                          rel: "noopener noreferrer",
+                                                      }
                                                     : {})}
                                                 className={`${linkClasses} gap-2`}
                                             >
@@ -162,9 +181,17 @@ export async function Footer() {
                                                     <Icon className="size-5 shrink-0 text-brand" />
                                                 )}
                                                 <span className="sr-only">{method.label}: </span>
-                                                <span dir="ltr" className="whitespace-nowrap text-[13px]">{method.value}</span>
+                                                <span
+                                                    dir="ltr"
+                                                    className="whitespace-nowrap text-[13px]"
+                                                >
+                                                    {method.value}
+                                                </span>
                                                 {isExternal ? (
-                                                    <span className="sr-only"> (يفتح في تبويب جديد)</span>
+                                                    <span className="sr-only">
+                                                        {" "}
+                                                        (يفتح في تبويب جديد)
+                                                    </span>
                                                 ) : null}
                                             </a>
                                         </li>
@@ -180,7 +207,6 @@ export async function Footer() {
                         <Button href={routes.contact} variant="secondary" className="mt-4">
                             صفحة التواصل
                         </Button>
-
                     </div>
                 </div>
             </div>
@@ -189,7 +215,11 @@ export async function Footer() {
                 <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-5 text-sm text-ink-muted sm:px-6 lg:flex-row lg:justify-between lg:px-8">
                     <p>
                         <span dir="ltr" lang="en">
-                            © {siteConfig.copyrightYear} {siteConfig.name}
+                            ©{" "}
+                            <Suspense fallback={siteConfig.copyrightStartYear}>
+                                <CopyrightYear />
+                            </Suspense>{" "}
+                            {siteConfig.name}
                         </span>
                         . جميع الحقوق محفوظة
                     </p>

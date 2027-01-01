@@ -16,7 +16,6 @@ type NewsImageProps = {
     sizes?: string;
 };
 
-
 // The article image, category artwork while there is no image yet, or the
 // branded placeholder for a category with no artwork.
 export function NewsImage({
@@ -89,9 +88,12 @@ export function NewsCard({ article, className = "" }: NewsCardProps) {
         <Card
             as="article"
             variant="solid"
-            className={`relative flex flex-col gap-3 p-3 transition-colors hover:bg-navy-700 ${className}`}
+            className={`relative flex h-full flex-col gap-3 p-3 transition-colors hover:bg-navy-700 ${className}`}
         >
-            <Link href={routes.article(article.slug)} className="absolute inset-0 z-10 rounded-card">
+            <Link
+                href={routes.article(article.slug)}
+                className="absolute inset-0 z-10 rounded-card"
+            >
                 <span className="sr-only">{article.title}</span>
             </Link>
 
@@ -101,11 +103,19 @@ export function NewsCard({ article, className = "" }: NewsCardProps) {
                 <span className="inline-flex w-fit rounded-chip bg-brand/15 px-2.5 py-0.5 text-sm font-bold text-brand">
                     {article.category.name}
                 </span>
-                <h3 className="line-clamp-3 break-words font-bold leading-7">{article.title}</h3>
-                <p className="line-clamp-2 text-sm leading-6 text-ink-muted">
+                <h3 title={article.title} className="line-clamp-3 break-words font-bold leading-7">
+                    {article.title}
+                </h3>
+                <p
+                    title={article.excerpt}
+                    className="line-clamp-2 break-words text-sm leading-6 text-ink-muted"
+                >
                     {article.excerpt}
                 </p>
-                <p className="truncate text-sm text-ink-muted">
+                <p
+                    title={article.sourceName ?? undefined}
+                    className="line-clamp-2 break-words text-sm text-ink-muted"
+                >
                     {formatShortDate(article.publishedAt)}
                     {article.sourceName ? ` · المصدر: ${article.sourceName}` : ""}
                 </p>

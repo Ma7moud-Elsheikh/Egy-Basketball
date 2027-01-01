@@ -1,5 +1,7 @@
+import { seedStatsPages } from "@/lib/stats-pages";
+import { searchStatsPages } from "@/lib/stats-search";
 import { normalizeSearchText } from "@/lib/text";
-import type { SearchResults } from "@/types";
+import type { SearchResults, StatsSearchResult } from "@/types";
 import { dedupeByKey, dedupeClubs, dedupeTeams } from "./dedupe";
 import { getClubs, getCoaches, getPlayers, getTeams } from "./teams";
 import { getCompetitions } from "./competitions";
@@ -8,6 +10,31 @@ import { getNews } from "./news";
 import { getVenues } from "./venues";
 
 const MIN_QUERY_LENGTH = 2;
+
+/**
+ * Published stats pages matching the query. getPublicStatsPages() is
+ * tag-cached (daily revalidate; dashboard saves invalidate the tag),
+ * so this is a cache read, not a Neon pull per search. A failure here
+ * must never take the whole search down with it: stats results are
+ * simply absent, exactly as when no page is published.
+ */
+async function searchPublishedStatsPages(
+    query: string,
+    limit: number,
+): Promise<StatsSearchResult[]> {
+    try {
+        const { getPublicStatsPages } = await import("@/lib/server/content");
+        return searchStatsPages(await getPublicStatsPages(), query, limit);
+    } catch {
+        // Outside the Next runtime (unit tests) the cached reader
+        // cannot run. With no database configured its answer would
+        // be the seed anyway, so mirror exactly that; with a
+        // database, never resurrect seed pages over a failure.
+        return process.env.DATABASE_URL
+            ? []
+            : searchStatsPages(seedStatsPages(), query, limit);
+    }
+}
 
 /** Searches every public entity type at once. Short queries return empty results. */
 export async function searchAll(query: string, limitPerType = 5): Promise<SearchResults> {
@@ -24,6 +51,7 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
             venues: [],
             matches: [],
             news: [],
+            statsPages: [],
         };
     }
 
@@ -34,16 +62,18 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
     // wider ranked page for them and de-duplicate for display below BEFORE
     // cutting to the per-type limit; otherwise duplicates fill the slots.
     const widePage = { limit: 100 };
-    const [clubs, teams, competitions, players, coaches, venues, matches, news] = await Promise.all([
-        getClubs(filters, widePage),
-        getTeams(filters, widePage),
-        getCompetitions(filters, 100),
-        getPlayers(filters, page),
-        getCoaches(filters, page),
-        getVenues(filters, page),
-        getMatches(filters, page),
-        getNews(filters, widePage),
-    ]);
+    const [clubs, teams, competitions, players, coaches, venues, matches, news, statsPages] =
+        await Promise.all([
+            getClubs(filters, widePage),
+            getTeams(filters, widePage),
+            getCompetitions(filters, 100),
+            getPlayers(filters, page),
+            getCoaches(filters, page),
+            getVenues(filters, page),
+            getMatches(filters, page),
+            getNews(filters, widePage),
+            searchPublishedStatsPages(trimmed, limitPerType),
+        ]);
 
     // Display de-duplication only (see dedupe.ts for the limits): cards
     // that would render indistinguishable are shown once, while same-named
@@ -68,5 +98,6 @@ export async function searchAll(query: string, limitPerType = 5): Promise<Search
         venues: uniqueVenues.slice(0, limitPerType),
         matches: matches.items,
         news: uniqueNews.slice(0, limitPerType),
+        statsPages,
     };
 }

@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { BANNER_OVERRIDES_KEY, readBannerOverrides } from "@/components/ui/banner-override";
-import { zoneBannerByGovernorateName } from "@/lib/cinematic-banners";
+import {
+    SERVICE_BANNER_SLOTS,
+    ZONE_BANNER_SLOTS,
+    bannerPlacementSummary,
+    unknownBannerKeys,
+    type BannerSlot,
+} from "@/lib/banner-slots";
 import { fetchAdminContent, saveAdminContent } from "./content-client";
 import { ImageUploadField } from "./image-upload";
 import { PageHeader } from "./ui";
@@ -12,29 +18,9 @@ const REMOVE_EFFECT =
 
 // Zone + service banner uploads, saved to Neon (banner_overrides) and
 // published to all visitors. LocalStorage is only the honest fallback
-// when the database/tables are unavailable.
-const ZONES: [string, string][] = [
-    ["القاهرة", "gov-93019aa0"],
-    ["الإسكندرية", "gov-a26da63f"],
-    ["الجيزة", "gov-593d7ba1"],
-    ["الشرقية", "gov-70eaaa7f"],
-    ["الغربية", "gov-12aecc71"],
-    ["أسيوط", "gov-d9089b01"],
-    ["قنا", "gov-b9f26db1"],
-    ["الدقهلية", "gov-c4e48a82"],
-    ["الإسماعيلية", "gov-20c0f2ee"],
-    ["البحيرة", "gov-b7530320"],
-    ["بورسعيد", "gov-611cd8e7"],
-];
-const SERVICES: [string, string][] = [
-    ["أكاديمية العودة للسلة", "/images/services/academy.webp"],
-    ["ارجع للباسكت", "/images/services/return-to-basket.webp"],
-    ["سجّل نفسك في الدليل", "/images/services/register-directory.webp"],
-    ["سجّل ملعبك أو أكاديميتك", "/images/services/register-venue.webp"],
-    ["الفرص", "/images/services/opportunities.webp"],
-    ["تعلّم كرة السلة", "/images/services/learn.webp"],
-];
-
+// when the database/tables are unavailable. The slots come from the
+// shared registry (lib/banner-slots.ts): every slot here has a real
+// display site, and each field states where its banner appears.
 export function AdminBanners() {
     const [overrides, setOverrides] = useState<Record<string, string>>(() =>
         typeof window === "undefined" ? {} : readBannerOverrides(),
@@ -76,6 +62,22 @@ export function AdminBanners() {
         }
     }
 
+    const orphanKeys = unknownBannerKeys(overrides);
+
+    function slotField(slot: BannerSlot) {
+        return (
+            <ImageUploadField
+                key={slot.key}
+                label={slot.label}
+                value={overrides[slot.key] ?? ""}
+                onChange={(value) => set(slot.key, value)}
+                confirmRemoveEffect={REMOVE_EFFECT}
+                hint={bannerPlacementSummary(slot)}
+                defaultPreviewUrl={slot.defaultImage}
+            />
+        );
+    }
+
     return (
         <div className="flex flex-col gap-8">
             <PageHeader
@@ -104,35 +106,37 @@ export function AdminBanners() {
             <section className="flex flex-col gap-4">
                 <h2 className="font-display text-xl">بانرات المناطق</h2>
                 <div className="grid gap-4 md:grid-cols-2">
-                    {ZONES.map(([name, slug]) => (
-                        <ImageUploadField
-                            key={slug}
-                            label={`بانر منطقة ${name}`}
-                            value={overrides[`zone:${slug}`] ?? ""}
-                            onChange={(value) => set(`zone:${slug}`, value)}
-                            confirmRemoveEffect={REMOVE_EFFECT}
-                            hint=""
-                            defaultPreviewUrl={zoneBannerByGovernorateName[name]}
-                        />
-                    ))}
+                    {ZONE_BANNER_SLOTS.map(slotField)}
                 </div>
             </section>
             <section className="flex flex-col gap-4">
                 <h2 className="font-display text-xl">بانرات الخدمات</h2>
                 <div className="grid gap-4 md:grid-cols-2">
-                    {SERVICES.map(([title, defaultUrl]) => (
-                        <ImageUploadField
-                            key={title}
-                            label={`بانر خدمة ${title}`}
-                            value={overrides[`service:${title}`] ?? ""}
-                            onChange={(value) => set(`service:${title}`, value)}
-                            confirmRemoveEffect={REMOVE_EFFECT}
-                            hint=""
-                            defaultPreviewUrl={defaultUrl}
-                        />
-                    ))}
+                    {SERVICE_BANNER_SLOTS.map(slotField)}
                 </div>
             </section>
+            {orphanKeys.length > 0 ? (
+                <section className="flex flex-col gap-4">
+                    <h2 className="font-display text-xl">خانات محفوظة بلا موضع عرض</h2>
+                    <p className="rounded-card border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-7 text-ink">
+                        الخانات دي محفوظة من قبل لكن مفيش أي صفحة بتعرضها، فهي مش ظاهرة لأي
+                        زائر. مش هنمسحها لوحدنا: احذفها بنفسك لو مش محتاجها، أو سيبها محفوظة
+                        زي ما هي.
+                    </p>
+                    <div className="grid gap-4 md:grid-cols-2">
+                        {orphanKeys.map((key) => (
+                            <ImageUploadField
+                                key={key}
+                                label={`خانة قديمة: ${key}`}
+                                value={overrides[key] ?? ""}
+                                onChange={(value) => set(key, value)}
+                                confirmRemoveEffect={REMOVE_EFFECT}
+                                hint="مواضع الظهور: لا يوجد — هذه الخانة لا تظهر في أي صفحة."
+                            />
+                        ))}
+                    </div>
+                </section>
+            ) : null}
         </div>
     );
 }

@@ -8,6 +8,7 @@ import {
     seedStatsPages,
     saveStatsPages,
     validateStatsPage,
+    validateStatsPages,
     type StatPlayer,
     type StatsPage,
 } from "@/lib/stats-pages";
@@ -65,6 +66,9 @@ export function AdminStats() {
             if (content?.configured && content.statsPages !== null) {
                 setDbMode(true);
                 setPages(content.statsPages);
+                // Surface pre-existing invalid data immediately instead
+                // of only when the next save is refused.
+                setError(validateStatsPages(content.statsPages));
             } else {
                 setDbMode(false);
             }
@@ -146,12 +150,25 @@ export function AdminStats() {
 
     function update(next: StatsPage[]) {
         setPages(next);
+        // The draft stays on screen so typing is never fought, but an
+        // invalid draft is NEVER persisted — not to Neon, not to
+        // localStorage — and the «غير محفوظ» status below says so next
+        // to the fields. Before this, a refused save left the preview
+        // showing values the public page did not have.
+        const problem = validateStatsPages(next);
+        setError(problem);
+        if (problem) {
+            setSaved(false);
+            setDirty(true);
+            return;
+        }
         if (dbMode) {
             setSaved(false);
             setDirty(true);
         } else {
             saveStatsPages(next);
             setSaved(true);
+            setDirty(false);
         }
     }
 
@@ -159,6 +176,9 @@ export function AdminStats() {
     // write follows once typing pauses.
     useEffect(() => {
         if (!dbMode || !dirty) return;
+        // Invalid draft: do not even attempt the save; the error and
+        // «غير محفوظ» status already explain what to fix.
+        if (validateStatsPages(pages)) return;
         const timer = window.setTimeout(() => {
             saveAdminContent("stats", pages).then((result) => {
                 if (result.ok) {
@@ -175,8 +195,7 @@ export function AdminStats() {
     function patchPage(patch: Partial<StatsPage>) {
         if (!page) return;
         const nextPage = { ...page, ...patch };
-        const err = validateStatsPage(nextPage);
-        setError(err);
+        // update() validates the whole set and owns the error state.
         update(pages.map((p) => (p.id === page.id ? nextPage : p)));
     }
     function patchTeam(teamId: string, patch: Partial<StatsPage["teams"][number]>) {
@@ -289,7 +308,16 @@ export function AdminStats() {
                     ومش هيظهر لباقي الزوار. شغّل npm run db:migrate ثم حدّث الصفحة.
                 </p>
             ) : null}
-            {saved && !error ? (
+            {error ? (
+                <p role="alert" className="text-sm font-bold text-status-live">
+                    غير محفوظ — صلّح الخطأ اللي فوق الأول، والتعديلات دي مش ظاهرة للزوار لحد ما
+                    تتحفظ.
+                </p>
+            ) : dirty ? (
+                <p className="text-sm font-bold text-amber-300">
+                    غير محفوظ لسه — جارٍ الحفظ، استنى ثواني.
+                </p>
+            ) : saved ? (
                 <p className="text-sm font-bold text-emerald-300">
                     {dbMode ? "اتحفظ في قاعدة البيانات ✅" : "اتحفظ على هذا الجهاز ✅"}
                 </p>

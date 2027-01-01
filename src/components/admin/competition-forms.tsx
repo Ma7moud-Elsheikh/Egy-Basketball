@@ -43,9 +43,9 @@ import {
 import { savedWhere, useAdmin } from "./admin-provider";
 import { CascadeFields, emptyCascade, type CascadeValue } from "./cascade-fields";
 import {
+    deriveSlug,
     groupContextLabel,
     newAdminId,
-    slugify,
     textOrNull,
 } from "./helpers";
 import {
@@ -54,6 +54,7 @@ import {
     SearchableSelect,
     SelectField,
     inputClasses,
+    pendingSelectionMessage,
 } from "./ui";
 
 // Add/edit forms for the competition hierarchy. Field names mirror the
@@ -181,7 +182,7 @@ export function CompetitionForm({
             description: competition?.description ?? "",
         },
     });
-    const { control, handleSubmit, setValue, formState } = form;
+    const { control, handleSubmit, setValue, getValues, setError, formState } = form;
     const errors = formState.errors;
     const scope = useWatch({ control, name: "scope" });
     const ageGroup = useWatch({ control, name: "ageGroup" });
@@ -207,7 +208,13 @@ export function CompetitionForm({
             logoUrl: textOrNull(values.logoUrl),
             description: textOrNull(values.description),
         };
-        if (!(await upsert("competitions", entity, entity.name))) return;
+        if (
+            !(await upsert("competitions", entity, entity.name, (info) => {
+                    if (info.field === "slug")
+                        setError("slug", { message: info.message });
+                }))
+        )
+            return;
         toast(
             competition
                 ? `اتحفظ تعديل بطولة «${entity.name}» ${savedWhere(mode)}.`
@@ -241,7 +248,7 @@ export function CompetitionForm({
                                     if (!slugTouched.current) {
                                         setValue(
                                             "slug",
-                                            slugify(value, "competition"),
+                                            deriveSlug(value, getValues("nameEn")),
                                         );
                                     }
                                 }}
@@ -257,7 +264,7 @@ export function CompetitionForm({
                                 value={field.value}
                                 dir="ltr"
                                 error={errors.slug?.message}
-                                hint="حروف إنجليزية صغيرة وأرقام وشرطات فقط."
+                                hint="حروف إنجليزية صغيرة وأرقام وشرطات فقط. بيتولد من الاسم بالإنجليزية لو موجود؛ لو الاسم عربي بس، اكتبه هنا بالإنجليزية."
                                 onChange={(value) => {
                                     slugTouched.current = true;
                                     field.onChange(value);
@@ -274,7 +281,15 @@ export function CompetitionForm({
                                 value={field.value}
                                 dir="ltr"
                                 error={errors.nameEn?.message}
-                                onChange={field.onChange}
+                                onChange={(value) => {
+                                    field.onChange(value);
+                                    if (!slugTouched.current) {
+                                        setValue(
+                                            "slug",
+                                            deriveSlug(getValues("name"), value),
+                                        );
+                                    }
+                                }}
                             />
                         )}
                     />
@@ -461,7 +476,7 @@ export function SeasonForm({
             isCurrent: season?.isCurrent ?? false,
         },
     });
-    const { control, handleSubmit, formState } = form;
+    const { control, handleSubmit, setError, formState } = form;
     const errors = formState.errors;
 
     if (!dataset) return null;
@@ -475,7 +490,13 @@ export function SeasonForm({
             endDate: textOrNull(values.endDate),
             isCurrent: values.isCurrent,
         };
-        if (!(await upsert("seasons", entity, `موسم ${entity.label}`))) return;
+        if (
+            !(await upsert("seasons", entity, `موسم ${entity.label}`, (info) => {
+                if (info.field === "label")
+                    setError("label", { message: info.message });
+            }))
+        )
+            return;
         toast(
             season
                 ? `اتحفظ تعديل موسم «${entity.label}» ${savedWhere(mode)}.`
@@ -669,9 +690,10 @@ export function StageForm({
             linkedStageId: stage?.linkedStageId ?? null,
         },
     });
-    const { control, handleSubmit, setValue, formState } = form;
+    const { control, handleSubmit, setValue, setError, clearErrors, formState } = form;
     const errors = formState.errors;
     const tieBreakers = useWatch({ control, name: "tieBreakers" });
+    const [linkedPending, setLinkedPending] = useState(false);
 
     if (!dataset || !indexes) return null;
 
@@ -691,6 +713,12 @@ export function StageForm({
         });
 
     async function onSubmit(values: StageFormValues) {
+        if (linkedPending) {
+            setError("linkedStageId", {
+                message: pendingSelectionMessage("المرحلة المرتبطة"),
+            });
+            return;
+        }
         const entity: Stage = {
             id: stage?.id ?? newAdminId("stage"),
             seasonId: values.seasonId,
@@ -867,6 +895,10 @@ export function StageForm({
                             hint="لما تكون نقاط مرحلتين بتتجمع على مستوى النادي (مثل الكبار + تحت 16)."
                             error={errors.linkedStageId?.message}
                             options={linkedOptions}
+                            onPendingChange={(pending) => {
+                                setLinkedPending(pending);
+                                if (!pending) clearErrors("linkedStageId");
+                            }}
                             onChange={(value) => field.onChange(value || null)}
                         />
                     )}
@@ -1209,8 +1241,9 @@ export function ParticipationForm({
         ) as Resolver<ParticipationFormValues>,
         defaultValues: { groupId: preset?.groupId ?? "", teamId: "" },
     });
-    const { control, handleSubmit, setValue, setError, formState } = form;
+    const { control, handleSubmit, setValue, setError, clearErrors, formState } = form;
     const errors = formState.errors;
+    const [teamPending, setTeamPending] = useState(false);
 
     if (!dataset || !indexes) return null;
 
@@ -1224,6 +1257,10 @@ export function ParticipationForm({
 
     async function onSubmit(values: ParticipationFormValues) {
         if (!dataset || !indexes) return;
+        if (teamPending) {
+            setError("teamId", { message: pendingSelectionMessage("الفريق") });
+            return;
+        }
         const duplicate = dataset.participations.some(
             (participation) =>
                 participation.groupId === values.groupId &&
@@ -1245,6 +1282,10 @@ export function ParticipationForm({
                 teamId: values.teamId,
             },
             `${teamName} في ${groupContextLabel(indexes, values.groupId)}`,
+            (info) => {
+                if (info.field === "teamId")
+                    setError("teamId", { message: info.message });
+            },
         ))) return;
         toast(`اتضافت مشاركة «${teamName}» في المجموعة ${savedWhere(mode)}.`);
         onClose();
@@ -1278,6 +1319,10 @@ export function ParticipationForm({
                             error={errors.teamId?.message}
                             hint="لو الفريق مش موجود، أضفه الأول من شاشة الأندية والفرق."
                             options={teamOptions}
+                            onPendingChange={(pending) => {
+                                setTeamPending(pending);
+                                if (!pending) clearErrors("teamId");
+                            }}
                             onChange={field.onChange}
                         />
                     )}

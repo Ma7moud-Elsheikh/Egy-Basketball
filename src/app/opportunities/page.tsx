@@ -6,6 +6,8 @@ import { EmptyState } from "@/components/ui/states";
 import { artworkForSeed } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
 import { routes } from "@/lib/routes";
+import { serviceBannerKey } from "@/lib/banner-slots";
+import { getPublicBannerOverrides } from "@/lib/server/content";
 import { getApprovedOpportunities } from "@/lib/server/opportunities";
 import { buildMetadata } from "@/lib/seo";
 
@@ -21,11 +23,14 @@ export const metadata: Metadata = buildMetadata({
 // the client site 2026-12-22 (news-qatar-2027-volunteering); it links to
 // the original announcement instead of restating unverified details.
 async function OpportunitiesPageContent() {
-    const approved = await getApprovedOpportunities();
+    const [approved, bannerOverrides] = await Promise.all([
+        getApprovedOpportunities(),
+        getPublicBannerOverrides(),
+    ]);
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner
-                image={artworkForSeed("opportunities")}
+                image={bannerOverrides[serviceBannerKey("الفرص")] ?? artworkForSeed("opportunities")}
                 title="الفرص"
                 description="اختبارات أندية، تجارب أداء، ووظائف في كرة السلة المصرية. كل فرصة تُراجَع قبل نشرها هنا."
             >

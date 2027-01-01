@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { EmptyState } from "@/components/ui/states";
+import { EmptyState, LoadingState } from "@/components/ui/states";
 import { FanPoll } from "@/components/poll/fan-poll";
 // Type-only: the canvas generator loads lazily on generate (Stage 4).
 import type { ShareCardPayload } from "@/components/share/share-card";
@@ -17,6 +17,7 @@ import {
     teamName,
     teamsOfGroup,
 } from "./helpers";
+import { toolsViewState, upcomingScheduledMatches } from "./heavy-collections";
 import { TestCleanup } from "./test-cleanup";
 import { PageHeader, SearchableSelect, SelectField } from "./ui";
 
@@ -28,24 +29,29 @@ import { PageHeader, SearchableSelect, SelectField } from "./ui";
 type CardKind = "upcoming" | "result" | "leader";
 
 export function ToolsScreen() {
-    const { dataset, indexes, toast, ensureCollections } = useAdmin();
+    const { dataset, indexes, toast, ensureCollections, mode, heavyState, seedGeneration } =
+        useAdmin();
 
     // Lite seed (Stage 4): this screen needs matches + participations
     // in full; load them on demand instead of on every dashboard open.
+    // seedGeneration re-triggers the load after a lite re-seed empties
+    // the heavy collections again.
     useEffect(() => {
         void ensureCollections(["matches", "participations"]);
-    }, [ensureCollections]);
+    }, [ensureCollections, seedGeneration]);
     const [selectedMatchId, setSelectedMatchId] = useState("");
     const [cardKind, setCardKind] = useState<CardKind>("upcoming");
     const [cardUrl, setCardUrl] = useState<string | null>(null);
     const [generating, setGenerating] = useState(false);
 
-    const upcoming = useMemo(() => {
-        if (!dataset) return [];
-        return dataset.matches
-            .filter((match) => match.status === "scheduled")
-            .sort((a, b) => a.startsAt.localeCompare(b.startsAt));
-    }, [dataset]);
+    const upcoming = useMemo(
+        () => (dataset ? upcomingScheduledMatches(dataset.matches) : []),
+        [dataset],
+    );
+    // «مفيش مباريات قادمة» only after the matches actually loaded:
+    // missing/loading is a loading state, a failed load is an error
+    // with a retry (Phase 3 — the empty message used to cover both).
+    const viewState = toolsViewState({ mode, heavyState, upcomingCount: upcoming.length });
 
     const [now] = useState(() => Date.now());
     const defaultMatchId = useMemo(() => {
@@ -172,7 +178,23 @@ export function ToolsScreen() {
                 description="اختر مباراة قادمة لمعاينة تصويت الجمهور «مين هيكسب؟» زي ما الزائر بيشوفه، وولّد بطاقة مشاركة من بيانات المباراة أو جدول مجموعتها."
             />
 
-            {upcoming.length === 0 || !match ? (
+            {viewState === "loading" ? (
+                <LoadingState label="جارٍ تحميل المباريات القادمة من قاعدة البيانات..." />
+            ) : viewState === "error" ? (
+                <EmptyState
+                    title="تعذّر تحميل المباريات"
+                    description="المباريات القادمة ما اتحمّلتش من قاعدة البيانات، فمش هنقول إن مفيش مباريات. حاول التحميل تاني."
+                    action={
+                        <Button
+                            onClick={() =>
+                                void ensureCollections(["matches", "participations"])
+                            }
+                        >
+                            إعادة محاولة التحميل
+                        </Button>
+                    }
+                />
+            ) : viewState === "empty" || !match ? (
                 <EmptyState
                     title="مفيش مباريات قادمة"
                     description="التصويت وبطاقات المشاركة بيشتغلوا على مباراة قادمة. أضف مباراة بحالة «قادمة» من شاشة المباريات الأول."

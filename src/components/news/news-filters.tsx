@@ -1,4 +1,4 @@
-import Form from "next/form";
+import { FilterForm } from "@/components/ui/filter-form";
 import { Button } from "@/components/ui/button";
 import { FilterSearch } from "@/components/ui/filter-search";
 import { routes } from "@/lib/routes";
@@ -9,13 +9,13 @@ type NewsFiltersProps = {
     category?: string;
 };
 
-// Search bar: a plain GET form that keeps the choices in the URL.
+// Search bar: instant search via FilterForm, GET form without JS.
 // The parent gives it a `key` built from the filters, so it resets after navigation.
 export function NewsFilters({ query, category }: NewsFiltersProps) {
     return (
-        <Form
+        <FilterForm
             action={routes.news}
-            aria-label="البحث في الأخبار"
+            ariaLabel="البحث في الأخبار"
             className="surface-solid rounded-card mt-6 grid gap-4 p-4 sm:grid-cols-2 sm:items-end"
         >
             {category ? <input type="hidden" name="category" value={category} /> : null}
@@ -34,6 +34,6 @@ export function NewsFilters({ query, category }: NewsFiltersProps) {
                     مسح الفلاتر
                 </Button>
             </div>
-        </Form>
+        </FilterForm>
     );
 }

@@ -42,9 +42,11 @@ export const siteConfig = {
     // The `-u-nu-latn` extension forces Western digits (0-9) instead of Arabic-Indic digits.
     formatLocale: "ar-EG-u-nu-latn",
 
-    // Fixed on purpose: reading the current year in a Server Component is not allowed
-    // when Cache Components is enabled.
-    copyrightYear: 2026,
+    // First copyright year. The footer shows "2026–{current}" once Cairo's
+    // year moves past it; the current year is read at request time inside
+    // a small <Suspense> boundary (Cache Components forbids clock reads in
+    // the static shell).
+    copyrightStartYear: 2026,
 
     // Footer credit: "Made with <name>", where the name links to the portfolio.
     credit: {

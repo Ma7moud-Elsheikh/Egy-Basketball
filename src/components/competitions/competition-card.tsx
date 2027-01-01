@@ -24,7 +24,7 @@ export function CompetitionCard({ details }: { details: CompetitionDetails }) {
         <Card
             as="article"
             variant="solid"
-            className="relative flex flex-col gap-4 p-5 transition-colors hover:bg-navy-700"
+            className="relative flex h-full flex-col gap-4 p-5 transition-colors hover:bg-navy-700"
         >
             <Link
                 href={routes.competition(competition.slug)}
@@ -36,7 +36,12 @@ export function CompetitionCard({ details }: { details: CompetitionDetails }) {
             <div className="flex items-start gap-4">
                 {/* Real logo, or a branded initials badge when none exists */}
                 <TeamLogo team={competition} className="size-14" />
-                <h3 className="min-w-0 flex-1 text-lg font-bold leading-snug">{competition.name}</h3>
+                <h3
+                    title={competition.name}
+                    className="min-w-0 flex-1 break-words text-lg font-bold leading-snug"
+                >
+                    {competition.name}
+                </h3>
                 <ArrowLeftIcon className="size-5 shrink-0 text-ink-muted" />
             </div>
 
@@ -56,9 +61,7 @@ export function CompetitionCard({ details }: { details: CompetitionDetails }) {
                         "لا توجد مواسم بعد"
                     )}
                 </span>
-                <span>
-                    {teamsCount > 0 ? `عدد الفرق: ${teamsCount}` : "لم يُعلن عن الفرق بعد"}
-                </span>
+                <span>{teamsCount > 0 ? `عدد الفرق: ${teamsCount}` : "لم يُعلن عن الفرق بعد"}</span>
             </div>
         </Card>
     );

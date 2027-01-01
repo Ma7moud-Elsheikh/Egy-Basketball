@@ -2,7 +2,7 @@ import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getCompetitions, getTeams } from "@/lib/data";
+import { getCompetitionsForFilter, getTeams } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { competitionFilterOptions } from "@/lib/labels";
 import { routes } from "@/lib/routes";
@@ -35,7 +35,8 @@ export async function TeamsView({ searchParams }: { searchParams: Promise<Search
             { query, competitionId: competition },
             { limit: PAGE_SIZE, cursor: String((pageNumber - 1) * PAGE_SIZE) },
         ),
-        getCompetitions(),
+        // Dashboard-added competitions are selectable even with no content yet.
+        getCompetitionsForFilter(),
     ]);
 
     const hasFilters = Boolean(query || competition);
@@ -68,10 +69,7 @@ export async function TeamsView({ searchParams }: { searchParams: Promise<Search
                     }
                 />
             ) : (
-                <Stagger
-                    as="ul"
-                    className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
-                >
+                <Stagger as="ul" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {page.items.map((team) => (
                         <li key={team.id}>
                             <TeamCard team={team} />

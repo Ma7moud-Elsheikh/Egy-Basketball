@@ -1,16 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { competitionFilterOptions } from "./labels";
 
-// Near-duplicate competition filter options (2026-12-25 live review):
-// spelling/punctuation variants collapse, real differences stay.
+// Competition filter options. Phase 4: de-duplication is by identity
+// (id/gender/age/governorate), never by name alone — a dashboard
+// competition sharing a name with an imported one must stay selectable,
+// with labels told apart.
 describe("competitionFilterOptions", () => {
-    it("shows a spelling variant of the same competition once", () => {
+    it("keeps spelling variants as separate, distinguishable options", () => {
         const options = competitionFilterOptions([
             { id: "a", name: "بطولة القاهرة ناشئين تحت 18 سنة", seasonLabel: "2026/2027" },
             { id: "b", name: "بطوله القاهره ناشئين تحت 18 سنه", seasonLabel: "2026/2027" },
             { id: "c", name: "بطولة القاهرة ناشئين تحت 16 سنة", seasonLabel: "2026/2027" },
         ]);
-        expect(options.map((option) => option.value)).toEqual(["a", "c"]);
+        expect(options.map((option) => option.value)).toEqual(["a", "b", "c"]);
+        expect(new Set(options.map((option) => option.label)).size).toBe(3);
     });
 
     it("tells same-named records apart by season", () => {

@@ -15,7 +15,7 @@ type SearchFieldProps = {
 };
 
 type Suggestion = {
-    kind: "club" | "team" | "competition" | "news";
+    kind: "club" | "team" | "competition" | "news" | "stats";
     label: string;
     hint: string;
     href: string;

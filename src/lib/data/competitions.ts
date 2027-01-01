@@ -17,12 +17,8 @@ export async function getCompetitions(
     filters: CompetitionFilters = {},
     limit?: number,
 ): Promise<CompetitionView[]> {
-    const {
-        buildCompetitionView,
-        competitionIdsWithContent,
-        competitions,
-        governorateById,
-    } = await getStore();
+    const { buildCompetitionView, competitionIdsWithContent, competitions, governorateById } =
+        await getStore();
     const items = competitions
         // Empty shells (no teams, no matches — e.g. the phantom
         // "Egy Basketball") never appear in lists or search.
@@ -55,6 +51,29 @@ export async function getCompetitions(
         .map((entry) => entry.competition);
 
     return (limit === undefined ? items : items.slice(0, limit)).map(buildCompetitionView);
+}
+
+/**
+ * Competitions offered in filter dropdowns (teams page): everything with
+ * content PLUS competitions added from the dashboard, even before they
+ * have a season, teams or matches (phase 4 — a new dashboard competition
+ * must be selectable immediately). Imported empty shells stay out.
+ */
+export async function getCompetitionsForFilter(): Promise<CompetitionView[]> {
+    const {
+        buildCompetitionView,
+        competitionIdsWithContent,
+        competitions,
+        dashboardCompetitionIds,
+    } = await getStore();
+    return competitions
+        .filter(
+            (competition) =>
+                competitionIdsWithContent.has(competition.id) ||
+                dashboardCompetitionIds.has(competition.id),
+        )
+        .sort((a, b) => compareNames(a.name, b.name))
+        .map(buildCompetitionView);
 }
 
 export async function getCompetitionBySlug(slug: string): Promise<CompetitionView | null> {
@@ -98,16 +117,12 @@ export async function getCompetitionDetails(
                   ...stage,
                   groups: [...(groupsByStageId.get(stage.id) ?? [])]
                       .sort((a, b) => a.order - b.order)
-                      .map(
-                          (group): GroupView => ({
-                              ...group,
-                              teams: (participationsByGroupId.get(group.id) ?? [])
-                                  .map((participation) =>
-                                      must(teamById, participation.teamId, "team"),
-                                  )
-                                  .sort((a, b) => compareNames(a.name, b.name)),
-                          }),
-                      ),
+                      .map((group): GroupView => ({
+                          ...group,
+                          teams: (participationsByGroupId.get(group.id) ?? [])
+                              .map((participation) => must(teamById, participation.teamId, "team"))
+                              .sort((a, b) => compareNames(a.name, b.name)),
+                      })),
               }))
         : [];
 
@@ -136,14 +151,8 @@ export async function getCompetitionDetails(
  * exact same logic.
  */
 export async function getStandings(groupId: ID): Promise<StandingView[]> {
-    const {
-        groupById,
-        loadMatchesByGroupId,
-        must,
-        participationsByGroupId,
-        stageById,
-        teams,
-    } = await getStore();
+    const { groupById, loadMatchesByGroupId, must, participationsByGroupId, stageById, teams } =
+        await getStore();
     const group = groupById.get(groupId);
     if (!group) return [];
 

@@ -49,12 +49,19 @@ export { hasDatabaseUrl };
 
 /** Error with an HTTP status and an Arabic message safe to show as-is. */
 export class AdminDbError extends Error {
+    /** Machine-readable cause (e.g. "slug_taken") for field-level UI. */
+    readonly code?: string;
+    /** Form field the error belongs to, when it is field-specific. */
+    readonly field?: string;
     constructor(
         readonly status: number,
         message: string,
+        options?: { code?: string; field?: string },
     ) {
         super(message);
         this.name = "AdminDbError";
+        this.code = options?.code;
+        this.field = options?.field;
     }
 }
 
@@ -546,12 +553,66 @@ function pgErrorCode(error: unknown): string | null {
     return null;
 }
 
-function mapWriteError(error: unknown): AdminDbError {
+/** Postgres constraint/index name, walking the cause chain. */
+function pgErrorConstraint(error: unknown): string | null {
+    let current: unknown = error;
+    for (let depth = 0; depth < 5 && current; depth += 1) {
+        const constraint = (current as { constraint?: unknown }).constraint;
+        if (typeof constraint === "string" && constraint) return constraint;
+        // Some drivers only embed it in detail/message text.
+        const text = `${(current as { detail?: unknown }).detail ?? ""} ${
+            current instanceof Error ? current.message : ""
+        }`;
+        const named = text.match(/"([a-z0-9_]+(?:_uq|_unique|_pkey))"/i);
+        if (named) return named[1];
+        current = (current as { cause?: unknown }).cause;
+    }
+    return null;
+}
+
+/**
+ * Map a write failure to an Arabic AdminDbError. Unique violations
+ * (23505) are distinguished by constraint name (Phase 2): a duplicate
+ * slug, a duplicate participation and a duplicate season label each
+ * get their own message + structured code/field, instead of one vague
+ * «slug أو ارتباط فريد» — or worse, the stale-tab message the old
+ * target-less onConflictDoNothing produced by swallowing the conflict.
+ */
+export function mapWriteError(
+    error: unknown,
+    context?: { slug?: string },
+): AdminDbError {
     const code = pgErrorCode(error);
     if (code === "23505") {
+        const constraint = pgErrorConstraint(error) ?? "";
+        if (/slug/.test(constraint)) {
+            const slug = context?.slug?.trim();
+            return new AdminDbError(
+                409,
+                slug
+                    ? `الرابط المختصر «${slug}» مستخدم أصلًا في عنصر تاني. جرّب «${slug}-2» أو غيّره وحاول مرة أخرى.`
+                    : "الرابط المختصر (slug) مستخدم أصلًا في عنصر تاني. غيّره وحاول مرة أخرى.",
+                { code: "slug_taken", field: "slug" },
+            );
+        }
+        if (/participations_group_team/.test(constraint)) {
+            return new AdminDbError(
+                409,
+                "الفريق ده مشارك أصلًا في المجموعة دي، فمش ممكن إضافة المشاركة مرتين.",
+                { code: "participation_duplicate", field: "teamId" },
+            );
+        }
+        if (/seasons_competition_label/.test(constraint)) {
+            return new AdminDbError(
+                409,
+                "فيه موسم بنفس الاسم مسجل أصلًا للبطولة دي. غيّر اسم الموسم أو عدّل الموسم الموجود.",
+                { code: "season_duplicate", field: "label" },
+            );
+        }
         return new AdminDbError(
             409,
-            "فيه عنصر تاني مستخدم نفس الرابط المختصر (slug) أو نفس الارتباط الفريد. غيّر الرابط المختصر وحاول مرة أخرى.",
+            "فيه عنصر تاني مستخدم نفس القيمة الفريدة (رابط مختصر أو ارتباط مكرر). راجع البيانات وحاول مرة أخرى.",
+            { code: "unique_violation" },
         );
     }
     if (code === "23503") {
@@ -1274,6 +1335,39 @@ export async function upsertAdminEntity(
         }
     }
 
+    // A match's teams must participate in its group (Phase 2) — but
+    // only enforced on create, or when the group/teams actually change:
+    // historical matches whose teams never had a participation row must
+    // stay editable (score/status fixes) instead of becoming unsavable.
+    if (collection === "matches") {
+        const match = entity as Match;
+        const pairingChanged =
+            action === "create" ||
+            !existing ||
+            existing.groupId !== match.groupId ||
+            existing.homeTeamId !== match.homeTeamId ||
+            existing.awayTeamId !== match.awayTeamId;
+        if (pairingChanged) {
+            const sides = [
+                { teamId: match.homeTeamId, label: "الفريق المضيف", field: "homeTeamId" },
+                { teamId: match.awayTeamId, label: "الفريق الضيف", field: "awayTeamId" },
+            ] as const;
+            for (const side of sides) {
+                const participation = await port.findParticipation(
+                    match.groupId,
+                    side.teamId,
+                );
+                if (!participation || participation.deletedAt) {
+                    throw new AdminDbError(
+                        422,
+                        `«${side.label}» مش مشارك في المجموعة دي، فمش ممكن حفظ المباراة. أضف مشاركته في المجموعة الأول من شاشة البطولات، أو اختر فريقًا مشاركًا.`,
+                        { code: "team_not_in_group", field: side.field },
+                    );
+                }
+            }
+        }
+    }
+
     const nextVersion = existing ? rowVersion(existing) + 1 : 1;
     const row = { ...entityToRow(collection, entity, now), version: nextVersion };
     const ops: AdminWriteOp[] = [];
@@ -1314,7 +1408,11 @@ export async function upsertAdminEntity(
     try {
         await writeWithRetry(port, ops);
     } catch (error) {
-        throw mapWriteError(error);
+        const slug =
+            "slug" in entity && typeof entity.slug === "string"
+                ? entity.slug
+                : undefined;
+        throw mapWriteError(error, { slug });
     }
 
     if (options.enforceVersion) {
@@ -2090,7 +2188,16 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                         if (op.expectedVersion === null) {
                             // Create-only: never overwrite an existing
                             // (or soft-deleted) row with the same id.
-                            return db.insert(t).values(op.row).onConflictDoNothing();
+                            // The conflict target is the id ONLY: a
+                            // duplicate slug/participation/season must
+                            // throw 23505 (mapped to a clear message),
+                            // not be swallowed by a target-less
+                            // onConflictDoNothing into a phantom audit
+                            // row and a misleading stale-tab error.
+                            return db
+                                .insert(t)
+                                .values(op.row)
+                                .onConflictDoNothing({ target: t.id });
                         }
                         if (typeof op.expectedVersion === "number") {
                             // The optimistic lock itself: the update

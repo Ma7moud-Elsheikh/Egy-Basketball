@@ -1,6 +1,11 @@
 "use client";
 
 import { useRef, useState } from "react";
+import {
+    IMAGE_REPLACE_EFFECT,
+    imageUploadButtonLabel,
+    shouldCommitImageUrl,
+} from "./image-upload-state";
 import { ConfirmDeleteButton, Field, inputClasses } from "./ui";
 
 // Image upload from the admin's device: the file is validated and
@@ -65,6 +70,20 @@ export function ImageUploadField({
     const inputRef = useRef<HTMLInputElement>(null);
     const [localError, setLocalError] = useState<string | null>(null);
     const isDataUrl = value.startsWith("data:image/");
+    // The pasted URL is a draft until blur / «تطبيق الرابط»: committing
+    // on every keystroke used to replace the live banner with each
+    // half-typed character. The draft resyncs whenever the saved
+    // value changes from outside (upload, removal).
+    const [urlDraft, setUrlDraft] = useState(isDataUrl ? "" : value);
+    const [lastValue, setLastValue] = useState(value);
+    if (value !== lastValue) {
+        setLastValue(value);
+        setUrlDraft(isDataUrl ? "" : value);
+    }
+    const urlDirty = shouldCommitImageUrl(urlDraft, isDataUrl ? "" : value, Boolean(confirmRemoveEffect));
+    function commitUrl() {
+        if (urlDirty) onChange(urlDraft.trim());
+    }
 
     async function onFile(file: File | undefined) {
         setLocalError(null);
@@ -145,7 +164,7 @@ export function ImageUploadField({
                         onClick={() => inputRef.current?.click()}
                         className="min-h-11 rounded-chip bg-brand px-4 font-bold text-white transition-colors hover:bg-brand/85"
                     >
-                        رفع صورة من الجهاز
+                        {imageUploadButtonLabel(value, Boolean(confirmRemoveEffect))}
                     </button>
                     {value && confirmRemoveEffect ? (
                         <ConfirmDeleteButton
@@ -173,14 +192,39 @@ export function ImageUploadField({
                         onChange={(event) => void onFile(event.target.files?.[0])}
                     />
                 </div>
-                <input
-                    type="url"
-                    dir="ltr"
-                    placeholder="https://… أو اتركه فارغًا بعد الرفع"
-                    value={isDataUrl ? "" : value}
-                    onChange={(event) => onChange(event.target.value)}
-                    className={`${inputClasses} text-start`}
-                />
+                {confirmRemoveEffect ? (
+                    <p className="text-sm leading-7 text-ink-soft">{IMAGE_REPLACE_EFFECT}</p>
+                ) : null}
+                <div className="flex flex-wrap items-center gap-2">
+                    <input
+                        type="url"
+                        dir="ltr"
+                        placeholder="https://… أو اتركه فارغًا بعد الرفع"
+                        value={urlDraft}
+                        onChange={(event) => setUrlDraft(event.target.value)}
+                        onBlur={commitUrl}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter") {
+                                event.preventDefault();
+                                commitUrl();
+                            }
+                        }}
+                        className={`${inputClasses} min-w-56 flex-1 text-start`}
+                    />
+                    <button
+                        type="button"
+                        onClick={commitUrl}
+                        disabled={!urlDirty}
+                        className="min-h-11 rounded-chip border border-white/15 px-4 font-medium text-ink-muted transition-colors hover:text-ink disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        تطبيق الرابط
+                    </button>
+                </div>
+                {urlDirty ? (
+                    <p className="text-sm font-bold text-amber-300">
+                        الرابط لسه ما اتطبقش — دوس «تطبيق الرابط» أو اخرج من الحقل عشان يتحفظ.
+                    </p>
+                ) : null}
             </div>
         </Field>
     );

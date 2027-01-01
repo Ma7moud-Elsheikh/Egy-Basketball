@@ -34,6 +34,7 @@ import {
     SelectField,
     inputClasses,
     paginate,
+    pendingSelectionMessage,
 } from "./ui";
 
 // News screen: article CRUD with optional links to a competition, club
@@ -150,6 +151,7 @@ export function NewsScreen() {
                 <h2 className="font-display text-2xl">كل الأخبار</h2>
                 <div className="grid gap-3 sm:grid-cols-[1fr_16rem]">
                     <SearchInput
+                        busy={serverList && remote.loading}
                         label="بحث في الأخبار"
                         placeholder="ابحث بعنوان الخبر أو ملخصه..."
                         value={query}
@@ -323,12 +325,31 @@ function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClos
             sourceUrl: article?.sourceUrl ?? "",
         },
     });
-    const { control, handleSubmit, setValue, formState } = form;
+    const { control, handleSubmit, setValue, setError, clearErrors, formState } = form;
     const errors = formState.errors;
+    // Typed-but-unpicked link names block the save (Phase 2).
+    const [linkPending, setLinkPending] = useState({
+        competitionId: false,
+        clubId: false,
+        teamId: false,
+    });
 
     if (!dataset) return null;
 
     async function onSubmit(values: ArticleFormValues) {
+        const pendingField = (
+            [
+                ["competitionId", "البطولة"],
+                ["clubId", "النادي"],
+                ["teamId", "الفريق"],
+            ] as const
+        ).find(([field]) => linkPending[field]);
+        if (pendingField) {
+            setError(pendingField[0], {
+                message: pendingSelectionMessage(pendingField[1]),
+            });
+            return;
+        }
         const entity: NewsArticle = {
             id: article?.id ?? newAdminId("news"),
             slug: values.slug.trim(),
@@ -344,7 +365,13 @@ function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClos
             sourceName: textOrNull(values.sourceName),
             sourceUrl: textOrNull(values.sourceUrl),
         };
-        if (!(await upsert("news", entity, entity.title))) return;
+        if (
+            !(await upsert("news", entity, entity.title, (info) => {
+                    if (info.field === "slug")
+                        setError("slug", { message: info.message });
+                }))
+        )
+            return;
         toast(
             article
                 ? `اتحفظ تعديل خبر «${entity.title}» ${savedWhere(mode)}.`
@@ -367,7 +394,7 @@ function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClos
                                 onChange={(event) => {
                                     field.onChange(event.target.value);
                                     if (!slugTouched.current) {
-                                        setValue("slug", slugify(event.target.value, "news"));
+                                        setValue("slug", slugify(event.target.value));
                                     }
                                 }}
                                 className={inputClasses}
@@ -383,7 +410,7 @@ function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClos
                             <Field
                                 label="الرابط المختصر (slug)"
                                 error={errors.slug?.message}
-                                hint="حروف إنجليزية صغيرة وأرقام وشرطات فقط."
+                                hint="حروف إنجليزية صغيرة وأرقام وشرطات فقط. لو العنوان عربي بس، اكتب الرابط هنا بالإنجليزية."
                             >
                                 <input
                                     type="text"
@@ -468,6 +495,13 @@ function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClos
                                         value: competition.id,
                                         label: competition.name,
                                     }))}
+                                    onPendingChange={(pending) => {
+                                        setLinkPending((current) => ({
+                                            ...current,
+                                            competitionId: pending,
+                                        }));
+                                        if (!pending) clearErrors("competitionId");
+                                    }}
                                     onChange={(value) => field.onChange(value || null)}
                                 />
                             )}
@@ -486,6 +520,13 @@ function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClos
                                         value: club.id,
                                         label: club.name,
                                     }))}
+                                    onPendingChange={(pending) => {
+                                        setLinkPending((current) => ({
+                                            ...current,
+                                            clubId: pending,
+                                        }));
+                                        if (!pending) clearErrors("clubId");
+                                    }}
                                     onChange={(value) => field.onChange(value || null)}
                                 />
                             )}
@@ -504,6 +545,13 @@ function ArticleForm({ article, onClose }: { article: NewsArticle | null; onClos
                                         value: team.id,
                                         label: team.name,
                                     }))}
+                                    onPendingChange={(pending) => {
+                                        setLinkPending((current) => ({
+                                            ...current,
+                                            teamId: pending,
+                                        }));
+                                        if (!pending) clearErrors("teamId");
+                                    }}
                                     onChange={(value) => field.onChange(value || null)}
                                 />
                             )}
@@ -609,7 +657,7 @@ function CategoryForm({
             slug: category?.slug ?? "",
         },
     });
-    const { control, handleSubmit, setValue, formState } = form;
+    const { control, handleSubmit, setValue, setError, formState } = form;
     const errors = formState.errors;
 
     async function onSubmit(values: CategoryFormValues) {
@@ -618,7 +666,13 @@ function CategoryForm({
             slug: values.slug.trim(),
             name: values.name.trim(),
         };
-        if (!(await upsert("newsCategories", entity, entity.name))) return;
+        if (
+            !(await upsert("newsCategories", entity, entity.name, (info) => {
+                    if (info.field === "slug")
+                        setError("slug", { message: info.message });
+                }))
+        )
+            return;
         toast(
             category
                 ? `اتحفظ تعديل تصنيف «${entity.name}» ${savedWhere(mode)}.`
@@ -641,7 +695,7 @@ function CategoryForm({
                                 onChange={(event) => {
                                     field.onChange(event.target.value);
                                     if (!slugTouched.current) {
-                                        setValue("slug", slugify(event.target.value, "category"));
+                                        setValue("slug", slugify(event.target.value));
                                     }
                                 }}
                                 className={inputClasses}
@@ -656,7 +710,7 @@ function CategoryForm({
                         <Field
                             label="الرابط المختصر (slug)"
                             error={errors.slug?.message}
-                            hint="حروف إنجليزية صغيرة وأرقام وشرطات فقط."
+                            hint="حروف إنجليزية صغيرة وأرقام وشرطات فقط. لو الاسم عربي بس، اكتب الرابط هنا بالإنجليزية."
                         >
                             <input
                                 type="text"

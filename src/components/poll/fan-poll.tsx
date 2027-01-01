@@ -143,7 +143,12 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
                         : `${match.dateLabel}${match.timeLabel ? ` · ${match.timeLabel}` : ""}${now ? ` · ${countdownLabel(match.startsAt, now)}` : ""}`}
                 </p>
             </div>
-            <p className="mt-1 truncate text-sm text-ink-muted">{match.competitionName}</p>
+            <p
+                title={match.competitionName}
+                className="mt-1 line-clamp-2 break-words text-sm text-ink-muted"
+            >
+                {match.competitionName}
+            </p>
 
             <div className="mt-5 grid grid-cols-2 gap-3">
                 {sides.map(({ side, team, percent }) => {

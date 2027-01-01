@@ -21,7 +21,10 @@ function TeamBlock({ team }: { team: MatchView["homeTeam"] }) {
     return (
         <div className="flex min-w-0 flex-col items-center gap-2 text-center">
             <TeamLogo team={team} className="size-12 sm:size-14" />
-            <p className="line-clamp-2 w-full break-words text-sm font-medium sm:text-base">
+            <p
+                title={team.name}
+                className="line-clamp-2 w-full break-words text-sm font-medium sm:text-base"
+            >
                 {/* The short name saves space on small screens */}
                 <span className="sm:hidden">{team.shortName ?? team.name}</span>
                 <span className="hidden sm:inline">{team.name}</span>
@@ -72,9 +75,7 @@ function CenterBlock({ match, showDate }: { match: MatchView; showDate: boolean 
                 <div className="flex flex-col items-center gap-1">
                     <p className="font-score text-xl font-bold text-ink-muted sm:text-2xl">VS</p>
                     {showDate ? (
-                        <p className="text-sm text-ink-muted">
-                            {formatDayMonth(match.startsAt)}
-                        </p>
+                        <p className="text-sm text-ink-muted">{formatDayMonth(match.startsAt)}</p>
                     ) : (
                         <p className="text-sm text-ink-muted">الوقت يُعلن لاحقًا</p>
                     )}
@@ -113,7 +114,7 @@ export function MatchCard({
     return (
         <Card
             as="article"
-            className={`relative flex min-w-0 flex-col gap-4 p-4 transition-colors hover:bg-white/10 sm:p-5 ${
+            className={`relative flex h-full min-w-0 flex-col gap-4 p-4 transition-colors hover:bg-white/10 sm:p-5 ${
                 isLive ? "ring-1 ring-status-live/40" : ""
             } ${className}`}
         >
@@ -124,8 +125,17 @@ export function MatchCard({
             </Link>
 
             <div className="flex min-w-0 items-center justify-between gap-3">
-                <p className="min-w-0 break-words text-sm leading-6 text-ink-soft">{heading}</p>
-                <StatusBadge status={match.status} awaitingResult={match.awaitingResult} className="shrink-0" />
+                <p
+                    title={heading}
+                    className="min-w-0 line-clamp-2 break-words text-sm leading-6 text-ink-soft"
+                >
+                    {heading}
+                </p>
+                <StatusBadge
+                    status={match.status}
+                    awaitingResult={match.awaitingResult}
+                    className="shrink-0"
+                />
             </div>
 
             {/* minmax(0, 1fr) lets the team columns shrink, so long names never push the card wider than the screen */}
@@ -141,7 +151,10 @@ export function MatchCard({
 
             <div className="flex min-w-0 items-center gap-1.5 border-t border-white/10 pt-3 text-sm text-ink-soft">
                 <PinIcon className="size-4 shrink-0 text-brand" />
-                <span className="truncate">
+                <span
+                    title={match.venue?.name ?? match.venueName ?? undefined}
+                    className="line-clamp-2 break-words"
+                >
                     {match.venue?.name ?? match.venueName ?? "الملعب يُعلن لاحقًا"}
                 </span>
             </div>

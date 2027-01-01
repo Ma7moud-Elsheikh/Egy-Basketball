@@ -14,7 +14,6 @@ import { routes } from "@/lib/routes";
 import { CompetitionMatches } from "./competition-matches";
 import { CompetitionStandings } from "./competition-standings";
 import { CompetitionTeams } from "./competition-teams";
-import { hasTeams } from "./competition-utils";
 
 type CompetitionViewProps = {
     params: Promise<{ slug: string }>;
@@ -48,6 +47,14 @@ export async function CompetitionView({ params, searchParams }: CompetitionViewP
                             {label}
                         </span>
                     ))}
+                    {/* The season badge is always in the banner, even with a
+                        single season (phase 4: it only appeared as a switcher
+                        when several seasons existed). */}
+                    {season ? (
+                        <span className="rounded-chip bg-brand/15 px-3 py-1 text-sm font-bold text-brand">
+                            موسم <span dir="ltr">{season.label}</span>
+                        </span>
+                    ) : null}
                     <ShareLinkButton shareText={`${competition.name} — Egy Basketball`} />
                 </div>
             </PageBanner>
@@ -84,21 +91,17 @@ export async function CompetitionView({ params, searchParams }: CompetitionViewP
                     title="لا توجد مواسم بعد"
                     description="سيتم الإعلان عن موسم هذه البطولة قريباً."
                 />
-            ) : !hasTeams(details) ? (
-                <EmptyState
-                    className="mt-10"
-                    title="لم يتم الإعلان عن المراحل والفرق بعد"
-                    description="ستظهر هنا المجموعات والترتيب والمباريات فور الإعلان عنها."
-                />
             ) : (
+                /* No hasTeams gate (phase 4): standings, matches and teams
+                   each render with their own empty state, so a season with
+                   matches or notes but no teams yet is not blanked out. */
                 <div className="mt-10 flex flex-col gap-12">
                     <Suspense fallback={<SectionSkeleton />}>
-                        <CompetitionStandings
-                            competitionName={competition.name}
-                            stages={stages}
-                        />
+                        <CompetitionStandings competitionName={competition.name} stages={stages} />
                     </Suspense>
-                    <Suspense fallback={<SectionSkeleton cards={2} gridClassName="md:grid-cols-2" />}>
+                    <Suspense
+                        fallback={<SectionSkeleton cards={2} gridClassName="md:grid-cols-2" />}
+                    >
                         <CompetitionMatches competitionId={competition.id} seasonId={season.id} />
                     </Suspense>
                     <CompetitionTeams stages={stages} />

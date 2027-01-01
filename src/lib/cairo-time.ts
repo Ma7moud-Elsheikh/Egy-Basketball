@@ -84,6 +84,18 @@ export function cairoWallTimeToISO(value: string): string {
 
 /** Returns the Cairo calendar day of an instant as "YYYY-MM-DD". Handy for grouping by day. */
 export function getCairoDateKey(input: Date | string): string {
-    const { year, month, day } = getCairoDateParts(typeof input === "string" ? new Date(input) : input);
+    const { year, month, day } = getCairoDateParts(
+        typeof input === "string" ? new Date(input) : input,
+    );
     return `${year}-${pad2(month)}-${pad2(day)}`;
+}
+
+/** The calendar year of an instant as seen in Cairo (footer copyright). */
+export function getCairoYear(date: Date): number {
+    return getCairoDateParts(date).year;
+}
+
+/** "2026" in the start year, "2026–2027" once Cairo's year moves past it. */
+export function copyrightYearLabel(startYear: number, currentYear: number): string {
+    return currentYear > startYear ? `${startYear}–${currentYear}` : String(startYear);
 }

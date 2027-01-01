@@ -1,6 +1,8 @@
 import { normalizeSearchText } from "@/lib/text";
+import { getNow } from "@/lib/time";
 import type { NewsCategory, NewsFilters, NewsView, Page, PageParams } from "@/types";
 import { dedupeByKey } from "./dedupe";
+import { selectPublicNews } from "./news-list";
 import { paginate } from "./paginate";
 import { scoreQuery } from "./query";
 // News readers use the full store (core + news slices reassembled);
@@ -14,7 +16,11 @@ export async function getNews(
     page: PageParams = {},
 ): Promise<Page<NewsView>> {
     const { buildNewsView, loadNews } = await getStoreWithNews();
-    const scored = (await loadNews())
+    // Public lists only: newest first by an explicit sort here (never the
+    // adapter's order), and future-dated articles stay hidden until their
+    // publish time. This one reader backs the home page, /news, search,
+    // club news and related articles, so they can never disagree.
+    const scored = selectPublicNews(await loadNews(), await getNow())
         .filter(
             (article) =>
                 (!filters.categoryId || article.categoryId === filters.categoryId) &&

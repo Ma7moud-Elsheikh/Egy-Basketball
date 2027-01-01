@@ -1,18 +1,10 @@
 import { u14CairoFinalsStats } from "@/data/u14-cairo-finals-stats";
 
-// Player-statistics pages managed from the dashboard. Storage is still
-// this browser (localStorage), seeded with the published U14 Cairo
-// finals page — and that is a SCHEMA gap, not an oversight: these are
-// aggregate season pages (title/slug/competition/season/source, teams
-// by name, per-player played/shooting/efficiency totals), while the
-// current schema only has match_player_stats, which requires a real
-// match_id + team_id foreign key per row and has no played/shooting/
-// efficiency columns and no page/team grouping. Forcing aggregate
-// pages into it would invent matches and lose data, so it is not done.
-// docs/DATABASE_SETUP.md lists the exact tables needed
-// (stats_pages / stats_page_teams / stats_page_players). Until they
-// exist, dashboard edits show only in this browser (stated in the UI).
-// No player photos anywhere.
+// Player-statistics pages managed from the dashboard, stored in Neon
+// (stats_pages / stats_page_teams / stats_page_players, see
+// lib/server/content.ts) and published to every visitor; localStorage
+// is only the fallback when the database/tables are unavailable, and
+// the seed below is only the no-database demo. No player photos.
 
 export const STATS_PAGES_KEY = "egy-stats-pages";
 
@@ -91,7 +83,7 @@ export function readStatsPages(): StatsPage[] {
         // An explicitly saved empty list means "all deleted": honour
         // it instead of resurrecting the seed. Corrupt data also
         // resolves to empty, never back to published minors' names.
-        return Array.isArray(parsed) ? (parsed as StatsPage[]) : [];
+        return Array.isArray(parsed) ? normalizeStatsPages(parsed as StatsPage[]) : [];
     } catch {
         return [];
     }
@@ -103,6 +95,63 @@ export function saveStatsPages(pages: StatsPage[]) {
     } catch {
         // Quota: UI state still updates for this session.
     }
+}
+
+/**
+ * The bare id inside a stored row id. Team/player rows are keyed
+ * "<pageId>:<teamId>" / "<pageId>:<teamId>:<playerId>" in the
+ * database, but reads used to hand those composite ids back to the
+ * dashboard as if they were the team/player ids, so every save
+ * composed them again — ids grew each round-trip until they passed
+ * the 100-char validation limit and EVERY save was refused with a
+ * misleading message while the local preview kept showing the new
+ * values (the EF mismatch). Normalizing to the last segment on read
+ * repairs already-bloated data in place: the next save writes clean
+ * composite row ids and soft-deletes the bloated rows.
+ */
+export function normalizeStatsId(id: string): string {
+    const trimmed = id.trim();
+    const last = trimmed.split(":").pop() ?? "";
+    return last.trim() || trimmed;
+}
+
+/** Database row id for a team, composing only normalized parts. */
+export function statsTeamRowId(pageId: string, teamId: string): string {
+    return `${pageId}:${normalizeStatsId(teamId)}`;
+}
+
+/** Database row id for a player, composing only normalized parts. */
+export function statsPlayerRowId(pageId: string, teamId: string, playerId: string): string {
+    return `${pageId}:${normalizeStatsId(teamId)}:${normalizeStatsId(playerId)}`;
+}
+
+/**
+ * Team/player ids reduced to their bare form. Defensive about shape:
+ * anything malformed passes through untouched so validateStatsPages
+ * can refuse it with its usual message.
+ */
+export function normalizeStatsPages(pages: StatsPage[]): StatsPage[] {
+    if (!Array.isArray(pages)) return pages;
+    return pages.map((page) => {
+        if (!page || typeof page !== "object" || !Array.isArray(page.teams)) return page;
+        return {
+            ...page,
+            teams: page.teams.map((team) => {
+                if (!team || typeof team !== "object") return team;
+                return {
+                    ...team,
+                    id: typeof team.id === "string" ? normalizeStatsId(team.id) : team.id,
+                    players: Array.isArray(team.players)
+                        ? team.players.map((player) =>
+                              player && typeof player === "object" && typeof player.id === "string"
+                                  ? { ...player, id: normalizeStatsId(player.id) }
+                                  : player,
+                          )
+                        : team.players,
+                };
+            }),
+        };
+    });
 }
 
 export const efficiencyPerGame = (p: StatPlayer) => (p.played > 0 ? p.efficiency / p.played : 0);

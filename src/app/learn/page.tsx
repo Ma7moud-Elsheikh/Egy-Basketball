@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { artworkForSeed, EntityArtwork } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
 import { Card } from "@/components/ui/card";
+import { serviceBannerKey } from "@/lib/banner-slots";
 import { routes } from "@/lib/routes";
+import { getPublicBannerOverrides } from "@/lib/server/content";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -53,11 +56,14 @@ const topics = [
     },
 ] as const;
 
-export default function LearnPage() {
+async function LearnPageContent() {
+    // Dashboard banner override for the «تعلّم كرة السلة» service slot,
+    // the same image its home card shows; built-in artwork otherwise.
+    const bannerOverrides = await getPublicBannerOverrides();
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner
-                image={artworkForSeed("learn")}
+                image={bannerOverrides[serviceBannerKey("تعلّم كرة السلة")] ?? artworkForSeed("learn")}
                 title="تعلّم كرة السلة"
                 description="أساسيات ومهارات وقوانين وسلامة، للمبتدئين وللعائدين إلى الملعب بعد انقطاع."
             />
@@ -79,5 +85,13 @@ export default function LearnPage() {
                 ))}
             </div>
         </main>
+    );
+}
+
+export default function LearnPage() {
+    return (
+        <Suspense fallback={<main className="mx-auto max-w-7xl px-4 py-8" />}>
+            <LearnPageContent />
+        </Suspense>
     );
 }

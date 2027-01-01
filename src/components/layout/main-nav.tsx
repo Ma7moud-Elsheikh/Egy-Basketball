@@ -7,6 +7,16 @@ import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { activeNavHref, type NavItem } from "@/config/navigation";
 import { routes } from "@/lib/routes";
 import { useFocusTrap } from "@/lib/use-focus-trap";
+import {
+    isMoreMenuOpen,
+    moreMenuClose,
+    moreMenuClosed,
+    moreMenuHoverEnter,
+    moreMenuHoverLeave,
+    moreMenuToggleClick,
+    moreMenuTrapActive,
+    type MoreMenuState,
+} from "./more-menu-state";
 import { SearchField } from "./search-field";
 
 // Desktop links, the search box, and the mobile menu (button and panel).
@@ -40,19 +50,31 @@ export function MainNav({
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [isOpen]);
 
-    // "المزيد" dropdown: click toggles it everywhere (touch screens have no
-    // hover); hover opens it only on desktop with a fine pointer.
-    const [moreOpenPath, setMoreOpenPath] = useState<string | null>(null);
-    const moreOpen = moreOpenPath === pathname;
+    // "المزيد" dropdown (phase 4): hover-open and click-pinned are
+    // separate states (see more-menu-state.ts). The first click on a
+    // hover-open menu pins it, the second closes it; mouse-leave closes
+    // only an unpinned menu; touch/keyboard opens on the first click.
+    // Like the mobile menu, the state counts only for its own page.
+    const [more, setMore] = useState<{ path: string | null; state: MoreMenuState }>({
+        path: null,
+        state: moreMenuClosed,
+    });
+    const moreState = more.path === pathname ? more.state : moreMenuClosed;
+    const moreOpen = isMoreMenuOpen(moreState);
+    const setMoreState = (state: MoreMenuState) => setMore({ path: pathname, state });
+    const [moreFocusPath, setMoreFocusPath] = useState<string | null>(null);
+    const moreFocusInside = moreFocusPath === pathname;
     const moreRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         if (!moreOpen) return;
         const onPointerDown = (event: PointerEvent) => {
-            if (!moreRef.current?.contains(event.target as Node)) setMoreOpenPath(null);
+            if (!moreRef.current?.contains(event.target as Node)) {
+                setMore({ path: pathname, state: moreMenuClose() });
+            }
         };
         const onKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") setMoreOpenPath(null);
+            if (event.key === "Escape") setMore({ path: pathname, state: moreMenuClose() });
         };
         document.addEventListener("pointerdown", onPointerDown);
         document.addEventListener("keydown", onKeyDown);
@@ -60,7 +82,7 @@ export function MainNav({
             document.removeEventListener("pointerdown", onPointerDown);
             document.removeEventListener("keydown", onKeyDown);
         };
-    }, [moreOpen]);
+    }, [moreOpen, pathname]);
 
     // Focus traps (Stage 4 a11y): Tab cycles inside the open menu;
     // Escape closes and returns focus to the toggle button.
@@ -71,8 +93,10 @@ export function MainNav({
         setOpenPath(null);
         mobileToggleRef.current?.focus();
     });
-    useFocusTrap(moreRef, moreOpen, () => {
-        setMoreOpenPath(null);
+    // Trap focus only for click/keyboard-opened menus or when focus is
+    // already inside — a passing hover must not hijack Tab.
+    useFocusTrap(moreRef, moreMenuTrapActive(moreState, moreFocusInside), () => {
+        setMoreState(moreMenuClose());
         moreToggleRef.current?.focus();
     });
 
@@ -109,11 +133,15 @@ export function MainNav({
                     <div
                         ref={moreRef}
                         className="relative"
-                        onMouseEnter={() => {
-                            if (hoverCapable()) setMoreOpenPath(pathname);
-                        }}
-                        onMouseLeave={() => {
-                            if (hoverCapable()) setMoreOpenPath(null);
+                        onMouseEnter={() =>
+                            setMoreState(moreMenuHoverEnter(moreState, hoverCapable()))
+                        }
+                        onMouseLeave={() => setMoreState(moreMenuHoverLeave(moreState))}
+                        onFocus={() => setMoreFocusPath(pathname)}
+                        onBlur={(event) => {
+                            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                                setMoreFocusPath(null);
+                            }
                         }}
                     >
                         <button
@@ -121,7 +149,7 @@ export function MainNav({
                             type="button"
                             aria-haspopup="menu"
                             aria-expanded={moreOpen}
-                            onClick={() => setMoreOpenPath(moreOpen ? null : pathname)}
+                            onClick={() => setMoreState(moreMenuToggleClick(moreState))}
                             className={`relative flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm xl:px-2.5 font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
                                 moreActiveHref
                                     ? "text-ink after:opacity-100"
@@ -129,7 +157,12 @@ export function MainNav({
                             }`}
                         >
                             المزيد
-                            <span aria-hidden="true" className={`text-[10px] transition-transform ${moreOpen ? "rotate-180" : ""}`}>▾</span>
+                            <span
+                                aria-hidden="true"
+                                className={`text-[10px] transition-transform ${moreOpen ? "rotate-180" : ""}`}
+                            >
+                                ▾
+                            </span>
                         </button>
                         {moreOpen ? (
                             // The pt-2 padding bridges the visual gap between the
@@ -137,30 +170,30 @@ export function MainNav({
                             // moving the mouse down into the menu never leaves the
                             // hover area (a margin gap closed the menu mid-move).
                             <div className="absolute start-0 top-full z-50 pt-2">
-                            <div
-                                role="menu"
-                                className="min-w-52 rounded-card border border-white/10 bg-navy-900/95 p-2 shadow-xl"
-                            >
-                                {moreItems.map((item) => {
-                                    const active = item.href === moreActiveHref;
-                                    return (
-                                        <Link
-                                            key={item.href}
-                                            href={item.href}
-                                            role="menuitem"
-                                            aria-current={active ? "page" : undefined}
-                                            onClick={() => setMoreOpenPath(null)}
-                                            className={`flex min-h-11 items-center rounded-chip border-s-2 px-4 text-sm font-medium transition-colors ${
-                                                active
-                                                    ? "border-brand bg-white/5 text-ink"
-                                                    : "border-transparent text-ink-soft hover:bg-white/5 hover:text-ink"
-                                            }`}
-                                        >
-                                            {item.label}
-                                        </Link>
-                                    );
-                                })}
-                            </div>
+                                <div
+                                    role="menu"
+                                    className="min-w-52 rounded-card border border-white/10 bg-navy-900/95 p-2 shadow-xl"
+                                >
+                                    {moreItems.map((item) => {
+                                        const active = item.href === moreActiveHref;
+                                        return (
+                                            <Link
+                                                key={item.href}
+                                                href={item.href}
+                                                role="menuitem"
+                                                aria-current={active ? "page" : undefined}
+                                                onClick={() => setMoreState(moreMenuClose())}
+                                                className={`flex min-h-11 items-center rounded-chip border-s-2 px-4 text-sm font-medium transition-colors ${
+                                                    active
+                                                        ? "border-brand bg-white/5 text-ink"
+                                                        : "border-transparent text-ink-soft hover:bg-white/5 hover:text-ink"
+                                                }`}
+                                            >
+                                                {item.label}
+                                            </Link>
+                                        );
+                                    })}
+                                </div>
                             </div>
                         ) : null}
                     </div>

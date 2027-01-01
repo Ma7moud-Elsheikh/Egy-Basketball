@@ -135,7 +135,10 @@ export async function CoachProfileContent({ params }: { params: Promise<{ id: st
                                 >
                                     <TeamLogo team={assignment.team} className="size-10" />
                                     <span className="min-w-0 flex-1">
-                                        <span className="block truncate font-medium">
+                                        <span
+                                            title={assignment.team.name}
+                                            className="block line-clamp-2 break-words font-medium"
+                                        >
                                             {assignment.team.name}
                                         </span>
                                         <span className="block text-sm text-ink-muted">

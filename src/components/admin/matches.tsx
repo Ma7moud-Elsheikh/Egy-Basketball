@@ -30,7 +30,7 @@ import {
     groupsOfStage,
     matchLabel,
     matchesSearch,
-    newAdminId,
+    newMatchId,
     nowDateTimeLocal,
     seasonsOfCompetition,
     stagesOfSeason,
@@ -164,6 +164,7 @@ export function MatchesScreen() {
 
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_14rem_18rem]">
                 <SearchInput
+                    busy={serverList && remote.loading}
                     label="بحث في المباريات"
                     placeholder="ابحث باسم فريق أو بطولة..."
                     value={query}
@@ -367,22 +368,65 @@ function MatchForm({
     // Lite seed (Stage 4): participations + group matches are not in
     // the cold payload; fetch this group's slice when a group is chosen
     // so team options and the standings preview stay complete.
+    // Phase 2: the fetch has an explicit loading/loaded/error state
+    // tied to the groupId — the «المجموعة مفيهاش فرق» warning may only
+    // appear after a successful load, never while loading or after a
+    // swallowed failure. All pages are fetched (pageSize cap is 100).
+    const [groupLoad, setGroupLoad] = useState<{
+        groupId: string;
+        status: "loaded" | "error";
+    } | null>(null);
+    const [groupRetry, setGroupRetry] = useState(0);
+    const groupLoadStatus: "loading" | "loaded" | "error" | null = !groupId
+        ? null
+        : mode !== "database"
+          ? "loaded"
+          : groupLoad?.groupId === groupId
+            ? groupLoad.status
+            : "loading";
+
     useEffect(() => {
         if (mode !== "database" || !groupId) return;
         const controller = new AbortController();
-        const load = async (collection: string) => {
-            const response = await fetch(
-                `/api/admin/list?collection=${collection}&groupId=${encodeURIComponent(groupId)}&pageSize=100`,
-                { headers: { accept: "application/json" }, signal: controller.signal },
-            );
-            if (!response.ok) return;
-            const data = (await response.json()) as { items: { id: string }[] };
-            mergeItems(collection as "matches" | "participations", data.items);
+        const loadAllPages = async (collection: "matches" | "participations") => {
+            let fetched = 0;
+            for (let page = 1; page <= 50; page += 1) {
+                const response = await fetch(
+                    `/api/admin/list?collection=${collection}&groupId=${encodeURIComponent(groupId)}&pageSize=100&page=${page}`,
+                    {
+                        headers: { accept: "application/json" },
+                        signal: controller.signal,
+                    },
+                );
+                if (!response.ok) {
+                    throw new Error(`list ${collection} failed: ${response.status}`);
+                }
+                const data = (await response.json()) as {
+                    items: { id: string }[];
+                    total: number;
+                };
+                mergeItems(collection, data.items);
+                fetched += data.items.length;
+                if (fetched >= data.total || data.items.length === 0) break;
+            }
         };
-        void load("participations");
-        void load("matches");
+        void (async () => {
+            try {
+                await Promise.all([
+                    loadAllPages("participations"),
+                    loadAllPages("matches"),
+                ]);
+                if (!controller.signal.aborted) {
+                    setGroupLoad({ groupId, status: "loaded" });
+                }
+            } catch {
+                if (!controller.signal.aborted) {
+                    setGroupLoad({ groupId, status: "error" });
+                }
+            }
+        })();
         return () => controller.abort();
-    }, [mode, groupId, mergeItems]);
+    }, [mode, groupId, mergeItems, groupRetry]);
 
     if (!dataset || !indexes) return null;
 
@@ -399,9 +443,9 @@ function MatchForm({
 
     const showScore = SCORE_STATUSES.includes(status);
 
-    function buildEntity(values: MatchFormValues): Match {
+    function buildEntity(values: MatchFormValues, id: string): Match {
         return {
-            id: match?.id ?? newAdminId("match"),
+            id,
             groupId: values.groupId,
             round: values.round,
             homeTeamId: values.homeTeamId,
@@ -440,11 +484,27 @@ function MatchForm({
         }
         // period/competitionId/stageId are UI-only fields the schema strips
         // from the parsed values, so read the period back from the form.
-        const entity = buildEntity({
-            ...values,
-            period: form.getValues("period"),
-        });
-        if (!(await upsert("matches", entity, matchLabel(indexes, entity)))) return;
+        const entity = buildEntity(
+            {
+                ...values,
+                period: form.getValues("period"),
+            },
+            // New matches get a readable id (date + team slugs); an
+            // existing match keeps its id forever, edits never re-mint.
+            match?.id ??
+                newMatchId({
+                    startsAt: values.startsAt,
+                    homeSlug: indexes.teams.get(values.homeTeamId)?.slug ?? "",
+                    awaySlug: indexes.teams.get(values.awayTeamId)?.slug ?? "",
+                }),
+        );
+        if (
+            !(await upsert("matches", entity, matchLabel(indexes, entity), (info) => {
+                if (info.field === "homeTeamId" || info.field === "awayTeamId")
+                    setError(info.field, { message: info.message });
+            }))
+        )
+            return;
         toast(
             match
                 ? `اتحفظ تعديل مباراة «${matchLabel(indexes, entity)}» ${savedWhere(mode)}.`
@@ -572,7 +632,33 @@ function MatchForm({
                     />
                 </div>
 
-                {groupId && groupTeams.length === 0 ? (
+                {groupId && groupLoadStatus === "loading" ? (
+                    <p role="status" className="text-sm text-ink-soft">
+                        جارٍ تحميل فرق المجموعة...
+                    </p>
+                ) : groupId && groupLoadStatus === "error" ? (
+                    <div
+                        role="alert"
+                        className="flex flex-wrap items-center gap-3 rounded-card border border-status-live/40 bg-status-live/10 px-4 py-3 text-sm text-status-live"
+                    >
+                        <span>
+                            تعذّر تحميل فرق المجموعة من الخادم، فمش معروف لسه
+                            إذا كان فيها فرق مشاركة ولا لأ.
+                        </span>
+                        <button
+                            type="button"
+                            onClick={() => {
+                                setGroupLoad(null);
+                                setGroupRetry((tick) => tick + 1);
+                            }}
+                            className="inline-flex min-h-11 items-center rounded-chip border border-status-live/50 px-4 font-bold hover:bg-status-live hover:text-navy-900"
+                        >
+                            إعادة المحاولة
+                        </button>
+                    </div>
+                ) : groupId &&
+                  groupLoadStatus === "loaded" &&
+                  groupTeams.length === 0 ? (
                     <p
                         role="alert"
                         className="rounded-card border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-amber"
@@ -928,18 +1014,21 @@ function MatchForm({
                         groupId={groupId}
                         draft={
                             homeTeamId && awayTeamId && homeTeamId !== awayTeamId
-                                ? buildEntity({
-                                      ...initial,
-                                      competitionId,
-                                      seasonId,
-                                      stageId,
-                                      groupId,
-                                      homeTeamId,
-                                      awayTeamId,
-                                      status,
-                                      homeScore,
-                                      awayScore,
-                                  })
+                                ? buildEntity(
+                                      {
+                                          ...initial,
+                                          competitionId,
+                                          seasonId,
+                                          stageId,
+                                          groupId,
+                                          homeTeamId,
+                                          awayTeamId,
+                                          status,
+                                          homeScore,
+                                          awayScore,
+                                      },
+                                      match?.id ?? "draft-match",
+                                  )
                                 : null
                         }
                     />

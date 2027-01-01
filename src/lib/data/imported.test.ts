@@ -49,7 +49,9 @@ describe("imported dataset wiring", () => {
         expect(entries.teams).toHaveLength(2207);
         expect(new Set(entries.teams).size).toBe(2207);
         expect(entries.matches).toHaveLength(7146);
-        expect(entries.news).toHaveLength(191);
+        // 191 imported articles, but 12 are dated after this test's
+        // 15 December clock: future-dated news is not advertised yet.
+        expect(entries.news).toHaveLength(179);
         expect(entries.players).toEqual([]);
         expect(entries.venues).toHaveLength(108);
     });

@@ -34,7 +34,10 @@ export async function LiveNow() {
                         href={routes.match(match.id)}
                         className="glass rounded-card flex min-h-14 items-center gap-3 px-4 py-3 ring-1 ring-status-live/40 transition-colors hover:bg-white/10"
                     >
-                        <span className="min-w-0 flex-1 truncate font-medium">
+                        <span
+                            title={`${match.homeTeam.name} ضد ${match.awayTeam.name}`}
+                            className="min-w-0 flex-1 line-clamp-2 break-words font-medium"
+                        >
                             {match.homeTeam.name} ضد {match.awayTeam.name}
                         </span>
                         <span className="font-score text-xl font-bold">

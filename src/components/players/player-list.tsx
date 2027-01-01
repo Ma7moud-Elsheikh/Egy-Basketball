@@ -26,9 +26,17 @@ export function PlayerList({ players, showTeam = false }: PlayerListProps) {
                                 {player.jerseyNumber ?? "-"}
                             </span>
                             <span className="min-w-0 flex-1">
-                                <span className="block truncate font-medium">{player.fullName}</span>
+                                <span
+                                    title={player.fullName}
+                                    className="block line-clamp-2 break-words font-medium"
+                                >
+                                    {player.fullName}
+                                </span>
                                 {showTeam ? (
-                                    <span className="block truncate text-sm text-ink-muted">
+                                    <span
+                                        title={player.team.name}
+                                        className="block line-clamp-2 break-words text-sm text-ink-muted"
+                                    >
                                         {player.team.name} ·{" "}
                                         <span dir="ltr">{player.season.label}</span>
                                     </span>

@@ -12,7 +12,7 @@ import { formatNumber } from "@/lib/format";
 import type { Club, Team } from "@/types";
 import { savedWhere, useAdmin } from "./admin-provider";
 import { useAdminList } from "./use-admin-list";
-import { matchesSearch, newAdminId, slugify, textOrNull } from "./helpers";
+import { deriveSlug, matchesSearch, newAdminId, textOrNull } from "./helpers";
 import { ImageUploadField } from "./image-upload";
 import {
     DeleteAction,
@@ -24,6 +24,7 @@ import {
     RowActions,
     SearchInput,
     SearchableSelect,
+    pendingSelectionMessage,
     SelectField,
     inputClasses,
     paginate,
@@ -126,6 +127,7 @@ export function ClubsScreen() {
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-wrap items-center gap-3">
                         <SearchInput
+                            busy={serverList && remoteClubs.loading}
                             label="بحث في الأندية"
                             placeholder="ابحث باسم النادي أو المدينة..."
                             value={clubQuery}
@@ -208,6 +210,7 @@ export function ClubsScreen() {
                 <div className="flex flex-col gap-4">
                     <div className="grid gap-3 lg:grid-cols-[1fr_20rem_auto] lg:items-end">
                         <SearchInput
+                            busy={serverList && remoteTeams.loading}
                             label="بحث في الفرق"
                             placeholder="ابحث باسم الفريق أو النادي أو الفئة..."
                             value={teamQuery}
@@ -373,7 +376,7 @@ function ClubForm({ club, onClose }: { club: Club | null; onClose: () => void })
             logoUrl: club?.logoUrl ?? "",
         },
     });
-    const { control, handleSubmit, setValue, formState } = form;
+    const { control, handleSubmit, setValue, getValues, setError, formState } = form;
     const errors = formState.errors;
 
     if (!dataset) return null;
@@ -392,7 +395,13 @@ function ClubForm({ club, onClose }: { club: Club | null; onClose: () => void })
             description: textOrNull(values.description),
             logoUrl: textOrNull(values.logoUrl),
         };
-        if (!(await upsert("clubs", entity, entity.name))) return;
+        if (
+            !(await upsert("clubs", entity, entity.name, (info) => {
+                    if (info.field === "slug")
+                        setError("slug", { message: info.message });
+                }))
+        )
+            return;
         toast(
             club
                 ? `اتحفظ تعديل نادي «${entity.name}» ${savedWhere(mode)}.`
@@ -418,8 +427,17 @@ function ClubForm({ club, onClose }: { club: Club | null; onClose: () => void })
                         onChange={(event) => {
                             field.onChange(event.target.value);
                             if (name === "slug") slugTouched.current = true;
-                            if (name === "name" && !slugTouched.current) {
-                                setValue("slug", slugify(event.target.value, "club"));
+                            if (!slugTouched.current && name === "name") {
+                                setValue(
+                                    "slug",
+                                    deriveSlug(event.target.value, getValues("nameEn")),
+                                );
+                            }
+                            if (!slugTouched.current && name === "nameEn") {
+                                setValue(
+                                    "slug",
+                                    deriveSlug(getValues("name"), event.target.value),
+                                );
                             }
                         }}
                         className={`${inputClasses} ${options?.dir === "ltr" ? "text-start" : ""}`}
@@ -436,7 +454,7 @@ function ClubForm({ club, onClose }: { club: Club | null; onClose: () => void })
                     {textField("name", "اسم النادي")}
                     {textField("slug", "الرابط المختصر (slug)", {
                         dir: "ltr",
-                        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط.",
+                        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط. بيتولد من الاسم بالإنجليزية لو موجود؛ لو الاسم عربي بس، اكتبه هنا بالإنجليزية.",
                     })}
                     {textField("nameEn", "الاسم بالإنجليزية (اختياري)", {
                         dir: "ltr",
@@ -540,6 +558,9 @@ type TeamFormValues = {
 function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void }) {
     const { dataset, mode, upsert, toast } = useAdmin();
     const slugTouched = useRef(Boolean(team));
+    // Typed-but-unpicked club name: submitting would silently save the
+    // old/empty club, so the form refuses until it is resolved.
+    const [clubPending, setClubPending] = useState(false);
 
     const form = useForm<TeamFormValues>({
         resolver: zodResolver(teamFormSchema) as Resolver<TeamFormValues>,
@@ -554,12 +575,17 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
             logoUrl: team?.logoUrl ?? "",
         },
     });
-    const { control, handleSubmit, setValue, formState } = form;
+    const { control, handleSubmit, setValue, getValues, setError, clearErrors, formState } =
+        form;
     const errors = formState.errors;
 
     if (!dataset) return null;
 
     async function onSubmit(values: TeamFormValues) {
+        if (clubPending) {
+            setError("clubId", { message: pendingSelectionMessage("النادي") });
+            return;
+        }
         const entity: Team = {
             id: team?.id ?? newAdminId("team"),
             slug: values.slug.trim(),
@@ -571,7 +597,13 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
             squadLabel: textOrNull(values.squadLabel),
             logoUrl: textOrNull(values.logoUrl),
         };
-        if (!(await upsert("teams", entity, entity.name))) return;
+        if (
+            !(await upsert("teams", entity, entity.name, (info) => {
+                    if (info.field === "slug")
+                        setError("slug", { message: info.message });
+                }))
+        )
+            return;
         toast(
             team
                 ? `اتحفظ تعديل فريق «${entity.name}» ${savedWhere(mode)}.`
@@ -597,8 +629,17 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
                         onChange={(event) => {
                             field.onChange(event.target.value);
                             if (name === "slug") slugTouched.current = true;
-                            if (name === "name" && !slugTouched.current) {
-                                setValue("slug", slugify(event.target.value, "team"));
+                            if (!slugTouched.current && name === "name") {
+                                setValue(
+                                    "slug",
+                                    deriveSlug(event.target.value, getValues("nameEn")),
+                                );
+                            }
+                            if (!slugTouched.current && name === "nameEn") {
+                                setValue(
+                                    "slug",
+                                    deriveSlug(getValues("name"), event.target.value),
+                                );
                             }
                         }}
                         className={`${inputClasses} ${options?.dir === "ltr" ? "text-start" : ""}`}
@@ -615,7 +656,7 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
                     {textField("name", "اسم الفريق")}
                     {textField("slug", "الرابط المختصر (slug)", {
                         dir: "ltr",
-                        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط.",
+                        hint: "حروف إنجليزية صغيرة وأرقام وشرطات فقط. بيتولد من الاسم بالإنجليزية لو موجود؛ لو الاسم عربي بس، اكتبه هنا بالإنجليزية.",
                     })}
                     <Controller
                         control={control}
@@ -631,6 +672,10 @@ function TeamForm({ team, onClose }: { team: Team | null; onClose: () => void })
                                     value: club.id,
                                     label: club.name,
                                 }))}
+                                onPendingChange={(pending) => {
+                                    setClubPending(pending);
+                                    if (!pending) clearErrors("clubId");
+                                }}
                                 onChange={(value) => field.onChange(value || null)}
                             />
                         )}

@@ -5,11 +5,11 @@ import { routes } from "@/lib/routes";
 import { normalizeSearchText } from "@/lib/text";
 
 // Instant-search suggestions for the header box. Returns small grouped
-// results (clubs, teams, competitions, news) as plain links; the full
+// results (clubs, teams, competitions, news, stats pages) as plain links; the full
 // search page (/search) remains the complete, shareable result view.
 
 export type SearchSuggestion = {
-    kind: "club" | "team" | "competition" | "news";
+    kind: "club" | "team" | "competition" | "news" | "stats";
     label: string;
     hint: string;
     href: string;
@@ -71,6 +71,15 @@ export async function GET(request: Request) {
             label: article.title,
             hint: "خبر",
             href: routes.article(article.slug),
+        })),
+        // Stats pages match on title/competition/season/team/player;
+        // the hint names what matched (e.g. the player) so a player
+        // search explains why this page is suggested.
+        ...results.statsPages.map((page): SearchSuggestion => ({
+            kind: "stats",
+            label: page.title,
+            hint: `إحصائيات · ${page.matchedLabel}`,
+            href: routes.statsPage(page.slug),
         })),
     ];
 

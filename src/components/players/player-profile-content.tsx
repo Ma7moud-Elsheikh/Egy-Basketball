@@ -118,8 +118,8 @@ export async function PlayerProfileContent({ params }: { params: Promise<{ id: s
                         </span>
                         <p className="font-bold">الإحصائيات الفردية قريباً</p>
                         <p className="text-sm leading-7 text-ink-soft">
-                            ستظهر هنا إحصائيات اللاعب (المشاركات والنقاط) في تحديث قادم. أما أداء الفريق
-                            فتجده بالأسفل.
+                            ستظهر هنا إحصائيات اللاعب (المشاركات والنقاط) في تحديث قادم. أما أداء
+                            الفريق فتجده بالأسفل.
                         </p>
                     </Card>
                 </section>
@@ -156,14 +156,20 @@ export async function PlayerProfileContent({ params }: { params: Promise<{ id: s
                 <Card variant="solid" className="mt-4 overflow-hidden">
                     <ul>
                         {profile.entries.map((entry) => (
-                            <li key={entry.id} className="border-t border-white/10 first:border-t-0">
+                            <li
+                                key={entry.id}
+                                className="border-t border-white/10 first:border-t-0"
+                            >
                                 <Link
                                     href={routes.team(entry.team.slug)}
                                     className="flex min-h-16 items-center gap-4 px-5 py-3 transition-colors hover:bg-white/5"
                                 >
                                     <TeamLogo team={entry.team} className="size-10" />
                                     <span className="min-w-0 flex-1">
-                                        <span className="block truncate font-medium">
+                                        <span
+                                            title={entry.team.name}
+                                            className="block line-clamp-2 break-words font-medium"
+                                        >
                                             {entry.team.name}
                                         </span>
                                         <span className="block text-sm text-ink-muted">

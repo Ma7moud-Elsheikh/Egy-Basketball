@@ -2,39 +2,54 @@ import { Stagger } from "@/components/motion/stagger";
 import { TeamCard } from "@/components/teams/team-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
-import type { StageView, Team } from "@/types";
+import type { StageView } from "@/types";
+import { groupSeasonTeams } from "./competition-utils";
 
-// Teams of the season across ALL stages (2026-12-29: the section read
-// only the first stage and could render empty while teams existed in
-// another stage). Same team imported twice with a name variant
-// («الترام» / «الترام السكندري») shows once; records are not merged.
+// Participating teams of the season, grouped under their stage and group
+// with the total count (phase 4). De-duplication is by team id, never by
+// name, and every card carries its «المرحلة · المجموعة» context so
+// same-named teams are told apart instead of silently merged.
 export function CompetitionTeams({ stages }: { stages: readonly StageView[] }) {
-    const byName = new Map<string, Team>();
-    for (const stage of stages) {
-        for (const group of stage.groups) {
-            for (const team of group.teams) {
-                const key = team.name.replace(/\s+السكندري$/, "").trim();
-                if (!byName.has(key)) byName.set(key, team);
-            }
-        }
-    }
-    const teams = [...byName.values()].sort((a, b) =>
-        a.name.localeCompare(b.name, "ar", { numeric: true }),
-    );
+    const { total, sections } = groupSeasonTeams(stages);
 
     return (
         <section aria-labelledby="competition-teams-title">
-            <SectionHeading id="competition-teams-title" title="الفرق" />
-            {teams.length === 0 ? (
+            <SectionHeading
+                id="competition-teams-title"
+                title={total > 0 ? `الفرق المشاركة (${total})` : "الفرق المشاركة"}
+            />
+            {total === 0 ? (
                 <EmptyState className="mt-4" title="لم يُعلن عن الفرق بعد" />
             ) : (
-                <Stagger as="ul" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {teams.map((team) => (
-                        <li key={team.id}>
-                            <TeamCard team={team} />
-                        </li>
+                <div className="mt-4 flex flex-col gap-8">
+                    {sections.map(({ stage, groups }) => (
+                        <div key={stage.id}>
+                            <h3 className="mb-3 text-lg font-bold">{stage.name}</h3>
+                            <div className="flex flex-col gap-6">
+                                {groups.map(({ group, entries }) => (
+                                    <div key={group.id}>
+                                        <h4 className="mb-2 text-base font-bold text-ink-soft">
+                                            {group.name}
+                                        </h4>
+                                        <Stagger
+                                            as="ul"
+                                            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
+                                        >
+                                            {entries.map(({ team, contextLabel }) => (
+                                                <li key={team.id} className="h-full">
+                                                    <TeamCard
+                                                        team={{ ...team, contextLabel }}
+                                                        className="h-full"
+                                                    />
+                                                </li>
+                                            ))}
+                                        </Stagger>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
                     ))}
-                </Stagger>
+                </div>
             )}
         </section>
     );

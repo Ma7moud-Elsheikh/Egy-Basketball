@@ -28,7 +28,10 @@ function RosterCard({ roster }: { roster: TeamRoster }) {
                             <span className="font-score flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-lg font-bold">
                                 {player.jerseyNumber ?? "-"}
                             </span>
-                            <span className="min-w-0 flex-1 truncate font-medium">
+                            <span
+                                title={player.fullName}
+                                className="min-w-0 flex-1 line-clamp-2 break-words font-medium"
+                            >
                                 {player.fullName}
                             </span>
                             {player.position ? (

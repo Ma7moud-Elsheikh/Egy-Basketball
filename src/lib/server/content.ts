@@ -20,7 +20,13 @@ import {
     statsPageTeams,
     weeklyAttendance,
 } from "@/db/schema";
-import { seedStatsPages, type StatsPage } from "@/lib/stats-pages";
+import {
+    normalizeStatsPages,
+    seedStatsPages,
+    statsPlayerRowId,
+    statsTeamRowId,
+    type StatsPage,
+} from "@/lib/stats-pages";
 
 export const STATS_CACHE_TAG = "public-stats";
 export const BANNERS_CACHE_TAG = "public-banners";
@@ -121,8 +127,13 @@ export async function loadStatsPagesFromDb(): Promise<StatsPage[] | null> {
         ]);
         // Empty is a real answer (everything deleted / nothing
         // published yet), not a failure: return [] so no caller
-        // resurrects seed content over a deletion.
-        return pages.map((page) => ({
+        // resurrects seed content over a deletion. Team/player ids
+        // are normalized to their bare form: stored row ids are
+        // composite ("<page>:<team>:<player>") and handing them back
+        // raw made every save compose them again until validation
+        // refused all saves (see normalizeStatsId).
+        return normalizeStatsPages(
+            pages.map((page) => ({
             id: page.id,
             slug: page.slug,
             title: page.title,
@@ -152,7 +163,8 @@ export async function loadStatsPagesFromDb(): Promise<StatsPage[] | null> {
                             efficiency: player.efficiency,
                         })),
                 })),
-        }));
+            })),
+        );
     } catch (error) {
         logFailure("stats read", error);
         return null;
@@ -226,7 +238,7 @@ export async function saveStatsPagesToDb(pages: StatsPage[]): Promise<void> {
         );
         page.teams.forEach((team, teamIndex) => {
             const teamRow = {
-                id: `${page.id}:${team.id}`,
+                id: statsTeamRowId(page.id, team.id),
                 pageId: page.id,
                 name: team.name,
                 sortOrder: teamIndex,
@@ -246,7 +258,7 @@ export async function saveStatsPagesToDb(pages: StatsPage[]): Promise<void> {
             );
             team.players.forEach((player, playerIndex) => {
                 const playerRow = {
-                    id: `${page.id}:${team.id}:${player.id}`,
+                    id: statsPlayerRowId(page.id, team.id, player.id),
                     teamId: teamRow.id,
                     name: player.name,
                     jersey: player.jersey ?? "",

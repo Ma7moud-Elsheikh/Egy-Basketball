@@ -5,6 +5,7 @@ import { BannerOverride } from "@/components/ui/banner-override";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
+import { zoneBannerKey } from "@/lib/banner-slots";
 import { zoneBannerByGovernorateName } from "@/lib/cinematic-banners";
 import { getCompetitions, getUnknownRegionClubsCount, getZones } from "@/lib/data";
 import { generatedZoneImageBySlug } from "@/lib/data/generated-image-map";
@@ -64,7 +65,7 @@ export async function ZonesView() {
                         {zones.map((zone) => (
                             <Card key={zone.governorate.id} variant="solid" className="p-5">
                                 <BannerOverride
-                                    overrideKey={`zone:${zone.governorate.slug}`}
+                                    overrideKey={zoneBannerKey(zone.governorate.slug)}
                                     className="mb-4 h-36 w-full rounded-card"
                                 >
                                     <EntityArtwork
