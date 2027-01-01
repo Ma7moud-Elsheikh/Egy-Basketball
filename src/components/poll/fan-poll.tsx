@@ -18,6 +18,24 @@ export type FanPollMatch = {
     awayTeam: Team;
 };
 
+// The countdown depends on the current time, so it must not render on
+// the server: a minute boundary between server render and client
+// hydrate guarantees a hydration mismatch. The server snapshot is null
+// (no countdown segment) and the client snapshot is a 30-second bucket
+// of the clock, stable between ticks.
+function subscribeToClock(onChange: () => void): () => void {
+    const timer = window.setInterval(onChange, 30000);
+    return () => window.clearInterval(timer);
+}
+
+function clockBucket(): number {
+    return Math.floor(Date.now() / 30000);
+}
+
+function serverClockBucket(): null {
+    return null;
+}
+
 function countdownLabel(startsAt: string, now: Date): string {
     const diff = Date.parse(startsAt) - now.getTime();
     if (diff <= 0) return "بدأت المباراة — التصويت مقفول";
@@ -51,7 +69,8 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
         () => false,
     );
     const myVote = castVote ?? storedVote;
-    const [now, setNow] = useState(() => new Date());
+    const bucket = useSyncExternalStore(subscribeToClock, clockBucket, serverClockBucket);
+    const now = bucket === null ? null : new Date(bucket * 30000);
     const [counts, setCounts] = useState<{ home: number; away: number } | null>(null);
     const [voteError, setVoteError] = useState<string | null>(null);
 
@@ -75,12 +94,7 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
         };
     }, [match.id]);
 
-    useEffect(() => {
-        const timer = window.setInterval(() => setNow(new Date()), 30000);
-        return () => window.clearInterval(timer);
-    }, []);
-
-    const open = isPollOpen(match, now);
+    const open = now ? isPollOpen(match, now) : match.status === "scheduled";
     const percentages = pollPercentages(counts);
     const showPercentages = percentages !== null && (myVote !== null || !open);
 
@@ -126,7 +140,7 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
                 <p className="text-sm text-ink-muted">
                     {match.startsAtIsDateOnly
                         ? match.dateLabel
-                        : `${match.dateLabel}${match.timeLabel ? ` · ${match.timeLabel}` : ""} · ${countdownLabel(match.startsAt, now)}`}
+                        : `${match.dateLabel}${match.timeLabel ? ` · ${match.timeLabel}` : ""}${now ? ` · ${countdownLabel(match.startsAt, now)}` : ""}`}
                 </p>
             </div>
             <p className="mt-1 truncate text-sm text-ink-muted">{match.competitionName}</p>
