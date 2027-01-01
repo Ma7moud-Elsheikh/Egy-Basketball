@@ -2,18 +2,29 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DELETE, PUT } from "@/app/api/admin/entities/route";
 import { GET } from "@/app/api/admin/seed/route";
 import { ADMIN_SESSION_COOKIE, createAdminSessionToken } from "./auth";
+import { registerAdminSession, resetMemoryAuthStoresForTests } from "./session-store";
 
 // Route-level tests for Stage 2 without a database: the gate must fail
 // closed (401/503), local mode must be announced honestly, and writes
 // without DATABASE_URL must refuse instead of pretending to save.
 
 const SECRET = "test-secret-at-least-16-chars";
+const TEST_ADMIN_PASSWORD = "test-password-123";
+const TEST_JTI = "test-jti-admin-api";
 const ENV_KEYS = ["ADMIN_PASSWORD", "ADMIN_SESSION_SECRET", "DATABASE_URL"] as const;
 let savedEnv: Record<string, string | undefined> = {};
 
-beforeEach(() => {
+beforeEach(async () => {
+    resetMemoryAuthStoresForTests();
+    await registerAdminSession({
+        jti: TEST_JTI,
+        actor: "shared-admin",
+        role: "owner",
+        expiresAt: Date.now() + 60 * 60 * 1000,
+        absoluteExpiresAt: Date.now() + 24 * 60 * 60 * 1000,
+    });
     savedEnv = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
-    process.env.ADMIN_PASSWORD = "test-password-123";
+    process.env.ADMIN_PASSWORD = TEST_ADMIN_PASSWORD;
     process.env.ADMIN_SESSION_SECRET = SECRET;
     delete process.env.DATABASE_URL;
 });
@@ -27,7 +38,7 @@ afterEach(() => {
 
 function authedHeaders(extra: Record<string, string> = {}): HeadersInit {
     return {
-        cookie: `${ADMIN_SESSION_COOKIE}=${createAdminSessionToken(SECRET)}`,
+        cookie: `${ADMIN_SESSION_COOKIE}=${createAdminSessionToken(SECRET, Date.now(), undefined, false, { password: TEST_ADMIN_PASSWORD, jti: TEST_JTI })}`,
         ...extra,
     };
 }

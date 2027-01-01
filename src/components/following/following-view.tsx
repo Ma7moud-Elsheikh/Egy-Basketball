@@ -108,7 +108,7 @@ export function FollowingView() {
                                 type="button"
                                 aria-label={`إلغاء متابعة ${item.name}`}
                                 onClick={() => toggle(item)}
-                                className="flex size-8 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-white/10 hover:text-ink"
+                                className="flex size-11 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-white/10 hover:text-ink"
                             >
                                 ×
                             </button>

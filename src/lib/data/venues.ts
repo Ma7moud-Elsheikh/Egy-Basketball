@@ -8,6 +8,7 @@ import type {
     VenueFilters,
     VenueView,
 } from "@/types";
+import { isUpcomingMatch, UPCOMING_MATCH_STATUSES } from "./matches";
 import { paginate } from "./paginate";
 import { compareNames, includesQuery } from "./query";
 import { getStore } from "./store";
@@ -25,7 +26,13 @@ export async function getAllVenues(filters: VenueFilters = {}): Promise<VenueVie
         .filter((venue) => !filters.governorateId || venue.governorateId === filters.governorateId)
         .map(buildVenueView)
         .filter((venue) =>
-            includesQuery(filters.query, venue.name, venue.address, venue.area, venue.governorate.name),
+            includesQuery(
+                filters.query,
+                venue.name,
+                venue.address,
+                venue.area,
+                venue.governorate.name,
+            ),
         )
         .sort((a, b) => compareNames(a.name, b.name));
 }
@@ -52,13 +59,8 @@ export async function getVenueBySlug(slug: string): Promise<VenueView | null> {
 // Now both read this summary, so the counter always equals the tab total.
 // ---------------------------------------------------------------------------
 
-/** Statuses shown in the venue's «القادمة» tab (from today, Cairo day). */
-export const VENUE_UPCOMING_STATUSES: readonly MatchStatus[] = [
-    "scheduled",
-    "live",
-    "postponed",
-    "cancelled",
-];
+/** Statuses shown in the venue's «القادمة» tab — the canonical list. */
+export const VENUE_UPCOMING_STATUSES: readonly MatchStatus[] = UPCOMING_MATCH_STATUSES;
 
 /** Statuses shown in the venue's «النتائج» tab. */
 export const VENUE_RESULT_STATUSES: readonly MatchStatus[] = [
@@ -97,9 +99,9 @@ export type VenueMatchSummary = {
  * reference or unparseable date are skipped, exactly like getMatches.
  */
 export async function getVenueMatchSummary(venueId: ID): Promise<VenueMatchSummary> {
-    const { buildMatchView, groupContextById, loadMatches, teamById, venueById } =
-        await getStore();
-    const today = getCairoDateKey(await getNow());
+    const { buildMatchView, groupContextById, loadMatches, teamById, venueById } = await getStore();
+    const now = await getNow();
+    const today = getCairoDateKey(now);
     const venueMatches = (await loadMatches()).filter(
         (match) =>
             match.venueId === venueId &&
@@ -111,21 +113,13 @@ export async function getVenueMatchSummary(venueId: ID): Promise<VenueMatchSumma
     );
 
     // loadMatches is oldest-first: upcoming keeps that order, results reverse it.
-    const upcoming = venueMatches.filter(
-        (match) =>
-            VENUE_UPCOMING_STATUSES.includes(match.status) &&
-            getCairoDateKey(match.startsAt) >= today,
-    );
+    const upcoming = venueMatches.filter((match) => isUpcomingMatch(match, today, now));
     const results = venueMatches
         .filter((match) => VENUE_RESULT_STATUSES.includes(match.status))
         .reverse();
     const awaiting = venueMatches.filter(
         (match) =>
-            !VENUE_RESULT_STATUSES.includes(match.status) &&
-            !(
-                VENUE_UPCOMING_STATUSES.includes(match.status) &&
-                getCairoDateKey(match.startsAt) >= today
-            ),
+            !VENUE_RESULT_STATUSES.includes(match.status) && !isUpcomingMatch(match, today, now),
     );
 
     return {

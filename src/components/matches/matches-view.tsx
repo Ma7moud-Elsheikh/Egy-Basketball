@@ -4,7 +4,7 @@ import { Stagger } from "@/components/motion/stagger";
 import { Button } from "@/components/ui/button";
 import { PaginationNav } from "@/components/ui/pagination-nav";
 import { CardSkeleton, EmptyState, Skeleton } from "@/components/ui/states";
-import { getAllVenues, getCompetitions, getMatches } from "@/lib/data";
+import { getAllVenues, getCompetitions, getMatches, upcomingMatchFilters } from "@/lib/data";
 import { formatFullDate } from "@/lib/format";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { getCairoDateKey, getNow } from "@/lib/time";
@@ -22,10 +22,8 @@ function getTabFilters(tab: MatchesTab, today: string): MatchFilters {
         case "today":
             return { date: today };
         case "upcoming":
-            // Postponed and cancelled matches stay visible so fans know what happened to them.
-            // A scheduled match whose kick-off already passed is awaiting
-            // its result, not upcoming; it stays in «اليوم»/results flow.
-            return { from: today, status: ["scheduled", "postponed", "cancelled"], notStartedYet: true };
+            // Canonical «القادمة» definition shared by every section.
+            return upcomingMatchFilters(today);
         case "results":
             return { status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" };
     }
@@ -126,11 +124,13 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
     );
     const ageGroups = [
         { value: "senior", label: "كبار" },
-        ...[...new Map(
-            competitions
-                .filter((item) => item.ageGroup)
-                .map((item) => [item.ageGroup!.code, item.ageGroup!.label]),
-        ).entries()]
+        ...[
+            ...new Map(
+                competitions
+                    .filter((item) => item.ageGroup)
+                    .map((item) => [item.ageGroup!.code, item.ageGroup!.label]),
+            ).entries(),
+        ]
             .sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true }))
             .map(([value, label]) => ({ value, label })),
     ];
@@ -148,7 +148,11 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                     return (
                         <Link
                             key={item.id}
-                            href={buildMatchesHref({ tab: item.id, ...filterQuery, status: undefined })}
+                            href={buildMatchesHref({
+                                tab: item.id,
+                                ...filterQuery,
+                                status: undefined,
+                            })}
                             aria-current={active ? "page" : undefined}
                             className={`inline-flex min-h-11 items-center rounded-chip px-5 font-medium transition-colors ${
                                 active
@@ -174,8 +178,15 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
                 age={age}
                 status={status}
                 competitions={competitionFilterOptions(competitions)}
-                venues={[...new Map(allVenues.map((item) => [venueDisplayKey(item.name), item] as const)).values()]
-                    .map((item) => ({ value: item.id, label: item.name.replace(/\s*\([^)]*\)\s*/g, " ").trim() }))
+                venues={[
+                    ...new Map(
+                        allVenues.map((item) => [venueDisplayKey(item.name), item] as const),
+                    ).values(),
+                ]
+                    .map((item) => ({
+                        value: item.id,
+                        label: item.name.replace(/\s*\([^)]*\)\s*/g, " ").trim(),
+                    }))
                     .sort((a, b) => a.label.localeCompare(b.label, "ar"))}
                 ageGroups={ageGroups}
                 statuses={statusOptions}
@@ -226,9 +237,7 @@ export async function MatchesView({ searchParams }: MatchesViewProps) {
             <PaginationNav
                 page={pageNumber}
                 hasNext={page.nextCursor !== null}
-                hrefForPage={(target) =>
-                    buildMatchesHref({ tab, ...filterQuery, page: target })
-                }
+                hrefForPage={(target) => buildMatchesHref({ tab, ...filterQuery, page: target })}
                 label="صفحات المباريات"
             />
         </>

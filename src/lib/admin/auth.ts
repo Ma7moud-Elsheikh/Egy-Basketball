@@ -18,12 +18,19 @@ export const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 
 /**
  * "Remember this device": sliding inactivity window of 3 days. Every
- * dashboard visit re-issues the signed cookie (proxy), so daily use
- * never expires; 3 days without opening the dashboard asks again.
+ * dashboard visit re-issues the signed cookie (proxy) with the SAME
+ * jti, so the 3-day window counts from the last opening — but never
+ * past the absolute cap below, so a stolen token cannot renew itself
+ * forever and logout revoking the jti kills every copy at once.
  */
 export const ADMIN_REMEMBER_TTL_MS = 3 * 24 * 60 * 60 * 1000;
 
-const MIN_PASSWORD_LENGTH = 8;
+/** Absolute session cap from the original login, renewal included. */
+export const ADMIN_ABSOLUTE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** Minimum shared-password length (raised from 8, 2026-12-31). */
+export const MIN_ADMIN_PASSWORD_LENGTH = 12;
+const MIN_PASSWORD_LENGTH = MIN_ADMIN_PASSWORD_LENGTH;
 const MIN_SECRET_LENGTH = 16;
 
 export const ADMIN_LOCKED_MESSAGE =
@@ -33,7 +40,7 @@ export const ADMIN_UNAUTHORIZED_MESSAGE = "لازم تسجيل الدخول أو
 export const ADMIN_WRONG_PASSWORD_MESSAGE = "كلمة المرور غير صحيحة، حاول مرة أخرى.";
 
 export type AdminAuthConfig =
-    | { configured: true; password: string; secret: string }
+    | { configured: true; password: string; secret: string; actor: string; role: "owner" }
     | { configured: false; missing: string[] };
 
 type EnvLike = Record<string, string | undefined>;
@@ -50,7 +57,12 @@ export function getAdminAuthConfig(env: EnvLike = process.env): AdminAuthConfig 
     if (password.length < MIN_PASSWORD_LENGTH) missing.push("ADMIN_PASSWORD");
     if (secret.length < MIN_SECRET_LENGTH) missing.push("ADMIN_SESSION_SECRET");
     if (missing.length > 0) return { configured: false, missing };
-    return { configured: true, password, secret };
+    // Actor identity written to every audit row. One shared password
+    // still means one shared identity until per-user accounts (the
+    // admin_users table) are activated — ADMIN_ACTOR_LABEL lets the
+    // owner name that identity honestly instead of leaving it blank.
+    const actor = (env.ADMIN_ACTOR_LABEL ?? "").trim().slice(0, 80) || "shared-admin";
+    return { configured: true, password, secret, actor, role: "owner" };
 }
 
 function sha256(value: string): Buffer {
@@ -70,77 +82,163 @@ export function verifyAdminPassword(candidate: string, expected: string): boolea
 // Session token: base64url(JSON payload) + "." + base64url(HMAC-SHA256)
 // ---------------------------------------------------------------------------
 
-type SessionPayload = { v: 1; iat: number; exp: number; jti: string; remember?: boolean };
+export type AdminSessionPayload = {
+    v: 2;
+    /** Actor label recorded in the audit log for this session's writes. */
+    actor: string;
+    role: "owner" | "editor" | "viewer";
+    iat: number;
+    exp: number;
+    /** Absolute expiry: sliding renewal never passes this instant. */
+    abs: number;
+    jti: string;
+    remember?: boolean;
+    /**
+     * Password fingerprint: HMAC(secret, password). Changing
+     * ADMIN_PASSWORD changes the expected fingerprint, so every
+     * previously issued session stops verifying immediately — even
+     * copies the server never saw again. For per-user sessions pv is
+     * the fingerprint of the user's stored password HASH, checked
+     * against the database in authorizeAdminRequestFull, so a password
+     * reset or deactivation kills the session the same way.
+     */
+    pv: string;
+    /** admin_users.id for per-user sessions; absent for shared. */
+    uid?: string;
+    /** "user" = named account, absent/"shared" = shared password. */
+    auth?: "shared" | "user";
+};
+
+type SessionPayload = AdminSessionPayload;
 
 function sign(payloadPart: string, secret: string): string {
     return createHmac("sha256", secret).update(payloadPart, "utf8").digest("base64url");
 }
+
+export function adminPasswordFingerprint(password: string, secret: string): string {
+    return createHmac("sha256", secret)
+        .update(`egy-admin-password-version:${password}`, "utf8")
+        .digest("base64url")
+        .slice(0, 32);
+}
+
+export type CreateAdminSessionOptions = {
+    actor?: string;
+    role?: AdminSessionPayload["role"];
+    /** Current admin password; binds the token to it (see pv above). */
+    password?: string;
+    /** admin_users.id + auth kind for per-user sessions (Stage 4). */
+    uid?: string;
+    auth?: "shared" | "user";
+    /** Carry an existing pv verbatim (session renewal in the proxy). */
+    pv?: string;
+    /** Reuse on renewal so logout revokes every renewed copy at once. */
+    jti?: string;
+    /** Original login instant, preserved across renewals. */
+    issuedAt?: number;
+    absoluteExpiresAt?: number;
+};
 
 export function createAdminSessionToken(
     secret: string,
     now: number = Date.now(),
     ttlMs: number = ADMIN_SESSION_TTL_MS,
     remember = false,
+    options: CreateAdminSessionOptions = {},
 ): string {
+    const iat = options.issuedAt ?? now;
+    const abs = options.absoluteExpiresAt ?? iat + ADMIN_ABSOLUTE_TTL_MS;
     const payload: SessionPayload = {
-        v: 1,
-        iat: now,
-        exp: now + ttlMs,
+        v: 2,
+        actor: options.actor ?? "shared-admin",
+        role: options.role ?? "owner",
+        iat,
+        // Sliding expiry is clamped to the absolute cap.
+        exp: Math.min(now + ttlMs, abs),
+        abs,
         ...(remember ? { remember: true } : {}),
-        jti: randomBytes(16).toString("base64url"),
+        jti: options.jti ?? randomBytes(16).toString("base64url"),
+        pv:
+            options.pv ??
+            (options.password ? adminPasswordFingerprint(options.password, secret) : ""),
+        ...(options.uid ? { uid: options.uid } : {}),
+        ...(options.auth ? { auth: options.auth } : {}),
     };
     const payloadPart = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
     return `${payloadPart}.${sign(payloadPart, secret)}`;
+}
+
+function parseVerifiedPayload(
+    token: string | null | undefined,
+    secret: string,
+    now: number,
+    expectedPassword?: string,
+): AdminSessionPayload | null {
+    if (!token) return null;
+    const parts = token.split(".");
+    if (parts.length !== 2 || !parts[0] || !parts[1]) return null;
+    const [payloadPart, signature] = parts;
+
+    // Hash both signatures so timingSafeEqual always compares equal
+    // lengths, whatever the attacker sent.
+    const expected = sign(payloadPart, secret);
+    if (!timingSafeEqual(sha256(signature), sha256(expected))) return null;
+
+    let payload: unknown;
+    try {
+        payload = JSON.parse(Buffer.from(payloadPart, "base64url").toString("utf8"));
+    } catch {
+        return null;
+    }
+    if (typeof payload !== "object" || payload === null) return null;
+    const p = payload as Partial<SessionPayload>;
+    if (
+        p.v !== 2 ||
+        typeof p.iat !== "number" ||
+        typeof p.exp !== "number" ||
+        typeof p.abs !== "number" ||
+        typeof p.jti !== "string" ||
+        p.jti.length === 0 ||
+        typeof p.actor !== "string" ||
+        typeof p.pv !== "string"
+    ) {
+        return null;
+    }
+    // Expired, past the absolute cap, or "issued" implausibly far in
+    // the future (60s of clock skew is allowed).
+    if (!(p.exp > now && p.abs > now && p.exp <= p.abs && p.iat <= now + 60_000 && p.exp > p.iat)) {
+        return null;
+    }
+    // Per-user tokens bind pv to the user's password hash, which only
+    // the database check (authorizeAdminRequestFull) can verify; the
+    // shared-password fingerprint must not reject them here.
+    if (expectedPassword !== undefined && p.auth !== "user") {
+        const expectedPv = adminPasswordFingerprint(expectedPassword, secret);
+        if (!timingSafeEqual(sha256(p.pv), sha256(expectedPv))) return null;
+    }
+    if (p.auth === "user" && (typeof p.uid !== "string" || p.uid.length === 0)) {
+        return null;
+    }
+    return { ...(p as AdminSessionPayload), remember: p.remember === true };
 }
 
 export function verifyAdminSessionToken(
     token: string | null | undefined,
     secret: string,
     now: number = Date.now(),
+    expectedPassword?: string,
 ): boolean {
-    if (!token) return false;
-    const parts = token.split(".");
-    if (parts.length !== 2 || !parts[0] || !parts[1]) return false;
-    const [payloadPart, signature] = parts;
-
-    // Hash both signatures so timingSafeEqual always compares equal
-    // lengths, whatever the attacker sent.
-    const expected = sign(payloadPart, secret);
-    if (!timingSafeEqual(sha256(signature), sha256(expected))) return false;
-
-    let payload: unknown;
-    try {
-        payload = JSON.parse(Buffer.from(payloadPart, "base64url").toString("utf8"));
-    } catch {
-        return false;
-    }
-    if (typeof payload !== "object" || payload === null) return false;
-    const { v, iat, exp } = payload as Partial<SessionPayload>;
-    if (v !== 1 || typeof iat !== "number" || typeof exp !== "number") return false;
-    // Reject expired tokens and tokens "issued" implausibly far in the
-    // future (60s of clock skew is allowed).
-    return exp > now && iat <= now + 60_000 && exp > iat;
+    return parseVerifiedPayload(token, secret, now, expectedPassword) !== null;
 }
 
-/** Verified payload reader (signature + expiry), for sliding renewal. */
+/** Verified payload reader (signature + expiry + password binding). */
 export function readAdminSessionPayload(
     token: string | null,
     secret: string,
     now: number = Date.now(),
-): { iat: number; exp: number; remember: boolean } | null {
-    if (!verifyAdminSessionToken(token, secret, now) || !token) return null;
-    try {
-        const payload = JSON.parse(
-            Buffer.from(token.split(".")[0], "base64url").toString("utf8"),
-        ) as Partial<SessionPayload>;
-        return {
-            iat: payload.iat as number,
-            exp: payload.exp as number,
-            remember: payload.remember === true,
-        };
-    } catch {
-        return null;
-    }
+    expectedPassword?: string,
+): AdminSessionPayload | null {
+    return parseVerifiedPayload(token, secret, now, expectedPassword);
 }
 
 // ---------------------------------------------------------------------------
@@ -200,7 +298,17 @@ export function isProduction(env: EnvLike = process.env): boolean {
 // (defense in depth: the seed route re-checks even though proxy ran).
 // ---------------------------------------------------------------------------
 
-export type AdminAuthorization = { ok: true } | { ok: false; status: 401 | 503; error: string };
+export type AdminAuthorization =
+    | {
+          ok: true;
+          actor: string;
+          role: AdminSessionPayload["role"];
+          jti: string;
+          /** admin_users.id for per-user sessions, else null. */
+          uid: string | null;
+          authKind: "shared" | "user";
+      }
+    | { ok: false; status: 401 | 503 | 403; error: string };
 
 export function authorizeAdminRequest(
     cookieHeader: string | null,
@@ -212,10 +320,18 @@ export function authorizeAdminRequest(
         return { ok: false, status: 503, error: ADMIN_LOCKED_MESSAGE };
     }
     const token = readCookie(cookieHeader, ADMIN_SESSION_COOKIE);
-    if (!verifyAdminSessionToken(token, config.secret, now)) {
+    const payload = readAdminSessionPayload(token, config.secret, now, config.password);
+    if (!payload) {
         return { ok: false, status: 401, error: ADMIN_UNAUTHORIZED_MESSAGE };
     }
-    return { ok: true };
+    return {
+        ok: true,
+        actor: payload.actor,
+        role: payload.role,
+        jti: payload.jti,
+        uid: payload.uid ?? null,
+        authKind: payload.auth === "user" ? "user" : "shared",
+    };
 }
 
 // ---------------------------------------------------------------------------
@@ -254,11 +370,12 @@ export type LoginRateLimiter = {
  * `windowMs`, further attempts from the same key are refused until the
  * window ends. A successful login clears the key.
  *
- * LIMIT: state lives in this process's memory. On serverless (Vercel)
- * each instance has its own counter and cold starts reset it, so this
- * slows casual guessing but is NOT a hard guarantee — a shared store
- * (e.g. Upstash Redis) or platform firewall rules are the real fix if
- * the dashboard ever holds real write access. See docs/ADMIN_SECURITY.md.
+ * This in-memory version is now only the no-database fallback: when
+ * DATABASE_URL is configured the login route counts failures
+ * atomically in Postgres (rate_limit_counters, session-store.ts), so
+ * serverless instances share one counter. Without a database each
+ * instance still counts separately — documented in
+ * docs/ADMIN_SECURITY.md.
  */
 export function createLoginRateLimiter(options?: {
     maxFailures?: number;
@@ -274,7 +391,14 @@ export function createLoginRateLimiter(options?: {
         for (const [key, entry] of attempts) {
             if (now - entry.windowStart >= windowMs) attempts.delete(key);
         }
-        if (attempts.size >= 1000) attempts.clear();
+        // Never clear everything: that would hand every attacker a
+        // fresh budget. Evict the oldest windows instead.
+        if (attempts.size >= 1000) {
+            const oldest = [...attempts.entries()]
+                .sort((a, b) => a[1].windowStart - b[1].windowStart)
+                .slice(0, attempts.size - 999);
+            for (const [key] of oldest) attempts.delete(key);
+        }
     }
 
     return {

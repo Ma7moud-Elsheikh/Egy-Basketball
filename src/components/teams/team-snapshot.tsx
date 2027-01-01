@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MatchCard } from "@/components/matches/match-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StatGrid, type Stat } from "@/components/ui/stat-grid";
-import { getMatches, getStandings, getTeamParticipations } from "@/lib/data";
+import { getMatches, getStandings, getTeamParticipations, upcomingMatchFilters } from "@/lib/data";
 import { routes } from "@/lib/routes";
 import { getCairoDateKey, getNow } from "@/lib/time";
 import type { ID, MatchView, TeamParticipationView } from "@/types";
@@ -69,18 +69,26 @@ export async function TeamSnapshot({ teamId, id, title, seasonId }: TeamSnapshot
     const [standings, recentPage, upcomingPage] = await Promise.all([
         getStandings(participation.group.id),
         getMatches(
-            { teamId, seasonId: participation.season.id, status: ["finished", "forfeit", "awarded"], order: "desc" },
+            {
+                teamId,
+                seasonId: participation.season.id,
+                status: ["finished", "forfeit", "awarded"],
+                order: "desc",
+            },
             { limit: 5 },
         ),
-        getMatches(
-            { teamId, seasonId: participation.season.id, from: today, status: ["live", "scheduled"] },
-            { limit: 1 },
-        ),
+        // Canonical upcoming definition; the "next match" slot then
+        // picks the first actually-playable one (not postponed/cancelled).
+        getMatches(upcomingMatchFilters(today, { teamId, seasonId: participation.season.id }), {
+            limit: 6,
+        }),
     ]);
 
     const row = standings.find((item) => item.teamId === teamId);
     const recent = recentPage.items;
-    const [next] = upcomingPage.items;
+    const next = upcomingPage.items.find(
+        (match) => match.status === "live" || match.status === "scheduled",
+    );
 
     const stats: Stat[] = row
         ? [
@@ -142,7 +150,10 @@ export async function TeamSnapshot({ teamId, id, title, seasonId }: TeamSnapshot
                         {recent.length > 0 ? (
                             <div className="min-w-0">
                                 <h3 className="mb-3 font-bold">آخر النتائج</h3>
-                                <ul className="flex flex-wrap gap-2" aria-label="نتائج آخر المباريات">
+                                <ul
+                                    className="flex flex-wrap gap-2"
+                                    aria-label="نتائج آخر المباريات"
+                                >
                                     {recent.map((match) => {
                                         const outcome = getOutcome(match, teamId);
                                         if (!outcome) return null;
@@ -156,7 +167,9 @@ export async function TeamSnapshot({ teamId, id, title, seasonId }: TeamSnapshot
                                                         : "bg-status-live-surface text-status-live"
                                                 }`}
                                             >
-                                                <span aria-hidden="true">{outcome === "win" ? "ف" : "خ"}</span>
+                                                <span aria-hidden="true">
+                                                    {outcome === "win" ? "ف" : "خ"}
+                                                </span>
                                                 <span className="sr-only">
                                                     {outcome === "win" ? "فوز" : "خسارة"} ضد{" "}
                                                     {getOpponentName(match, teamId)}

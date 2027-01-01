@@ -8,9 +8,12 @@ import { artworkForSeed } from "@/components/ui/entity-artwork";
 import { PageBanner } from "@/components/ui/page-banner";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { EmptyState } from "@/components/ui/states";
+import { PaginationNav } from "@/components/ui/pagination-nav";
 import { getClubs, getGovernorates, getZones } from "@/lib/data";
 import { getCompetitionFactLabels } from "@/lib/labels";
+import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
+import { buildHref } from "@/lib/url";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -23,12 +26,24 @@ export const metadata: Metadata = buildMetadata({
 // section. Everything here is derived from data already imported — the
 // Alexandria zone competitions and the clubs recorded in the governorate.
 // No official, venue or contact is invented.
-async function AlexandriaContent() {
+const CLUBS_PER_PAGE = 24;
+
+async function AlexandriaContent({ searchParams }: { searchParams: Promise<SearchParams> }) {
+    const params = await searchParams;
+    // Real pagination (Stage 4): was a silent first-100 cap with no way
+    // to reach club 101+ in the governorate.
+    const clubsPageNumber = intParam(firstParam(params.clubsPage), 1, 1, 10_000);
     const [zones, governorates] = await Promise.all([getZones(), getGovernorates()]);
     const zone = zones.find((item) => item.governorate.name === "الإسكندرية");
     const governorate = governorates.find((item) => item.name === "الإسكندرية");
     const clubsPage = governorate
-        ? await getClubs({ governorateId: governorate.id }, { limit: 100 })
+        ? await getClubs(
+              { governorateId: governorate.id },
+              {
+                  limit: CLUBS_PER_PAGE,
+                  cursor: String((clubsPageNumber - 1) * CLUBS_PER_PAGE),
+              },
+          )
         : null;
     const clubs = clubsPage?.items ?? [];
     const clubsTotal = zone?.clubsCount ?? clubs.length;
@@ -81,13 +96,27 @@ async function AlexandriaContent() {
                             </li>
                         ))}
                     </ul>
+                    <PaginationNav
+                        page={clubsPageNumber}
+                        hasNext={clubsPage?.nextCursor !== null && clubsPage !== null}
+                        hrefForPage={(page) =>
+                            buildHref(routes.alexandria, {
+                                clubsPage: page > 1 ? page : undefined,
+                            })
+                        }
+                        label="صفحات أندية الإسكندرية"
+                    />
                 </section>
             ) : null}
         </div>
     );
 }
 
-export default function AlexandriaPage() {
+export default function AlexandriaPage({
+    searchParams,
+}: {
+    searchParams: Promise<SearchParams>;
+}) {
     return (
         <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
             <PageBanner
@@ -96,7 +125,7 @@ export default function AlexandriaPage() {
                 description="بطولات وأندية كرة السلة في الإسكندرية، من الناشئين إلى الرجال والسيدات."
             />
             <Suspense fallback={<SectionSkeleton cards={4} gridClassName="md:grid-cols-2" />}>
-                <AlexandriaContent />
+                <AlexandriaContent searchParams={searchParams} />
             </Suspense>
         </main>
     );

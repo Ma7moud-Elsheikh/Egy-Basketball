@@ -177,8 +177,10 @@ export type DataAvailability = {
     };
 };
 
-const byTimeThenId = <T extends { id: ID }>(time: (item: T) => string) =>
-    (a: T, b: T): number => Date.parse(time(a)) - Date.parse(time(b)) || a.id.localeCompare(b.id);
+const byTimeThenId =
+    <T extends { id: ID }>(time: (item: T) => string) =>
+    (a: T, b: T): number =>
+        Date.parse(time(a)) - Date.parse(time(b)) || a.id.localeCompare(b.id);
 
 const SCOPE_RANK = { international: 0, national: 1, regional: 2 } as const;
 
@@ -197,7 +199,7 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
         clubs,
         teams,
         participations,
-        coachAssignments,
+        coachAssignments: rawCoachAssignments,
         newsCategories,
     } = dataset;
 
@@ -206,7 +208,7 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
      * Players with `isPublic: false` never leave this module. (A
      * database dataset does not even contain them; see db-rows.ts.)
      */
-    const publicRoster: readonly RosterEntry[] = dataset.roster.filter(
+    const publicRosterAll: readonly RosterEntry[] = dataset.roster.filter(
         (entry) => entry.isPublic,
     );
 
@@ -225,6 +227,23 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
     // Not exported on purpose: a person can only be reached through a
     // public roster entry or a coach assignment, never directly.
     const personById = indexById(dataset.people);
+
+    // Orphan-safe (Stage 3): a roster/coach row whose person, team or
+    // season was soft-deleted is dropped here, so a person with no
+    // live associations resolves to "not found" instead of a 500 from
+    // the view builders' must() lookups.
+    const publicRoster: readonly RosterEntry[] = publicRosterAll.filter(
+        (entry) =>
+            personById.has(entry.personId) &&
+            teamById.has(entry.teamId) &&
+            seasonById.has(entry.seasonId),
+    );
+    const coachAssignments = rawCoachAssignments.filter(
+        (assignment) =>
+            personById.has(assignment.personId) &&
+            teamById.has(assignment.teamId) &&
+            seasonById.has(assignment.seasonId),
+    );
 
     const seasonsByCompetitionId = groupByKey(seasons, (season) => season.competitionId);
     const stagesBySeasonId = groupByKey(stages, (stage) => stage.seasonId);
@@ -248,12 +267,18 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
         return item;
     }
 
+    // Orphan-safe (Stage 3): a group whose stage/season/competition
+    // was soft-deleted is simply absent from the context map, and
+    // every match listing already skips matches without a context.
+    // Throwing here took the WHOLE site down (500) for one broken row.
     const groupContextById: ReadonlyMap<ID, GroupContext> = new Map(
-        groups.map((group) => {
-            const stage = must(stageById, group.stageId, "stage");
-            const season = must(seasonById, stage.seasonId, "season");
-            const competition = must(competitionById, season.competitionId, "competition");
-            return [group.id, { group, stage, season, competition }] as const;
+        groups.flatMap((group) => {
+            const stage = stageById.get(group.stageId);
+            const season = stage ? seasonById.get(stage.seasonId) : undefined;
+            const competition = season ? competitionById.get(season.competitionId) : undefined;
+            return stage && season && competition
+                ? [[group.id, { group, stage, season, competition }] as const]
+                : [];
         }),
     );
 
@@ -413,13 +438,13 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
         const sorted = [...contexts].sort(
             (a, b) =>
                 Number(b.season.isCurrent) - Number(a.season.isCurrent) ||
-                Number(a.competition.ageGroup !== null) -
-                    Number(b.competition.ageGroup !== null) ||
+                Number(a.competition.ageGroup !== null) - Number(b.competition.ageGroup !== null) ||
                 SCOPE_RANK[a.competition.scope] - SCOPE_RANK[b.competition.scope] ||
                 a.competition.name.localeCompare(b.competition.name, "ar", { numeric: true }),
         );
         const best = sorted[0].competition;
-        const otherCompetitions = new Set(contexts.map((context) => context.competition.id)).size - 1;
+        const otherCompetitions =
+            new Set(contexts.map((context) => context.competition.id)).size - 1;
         return otherCompetitions > 0
             ? `${best.name} (+${otherCompetitions} بطولة أخرى)`
             : best.name;
@@ -511,7 +536,7 @@ export function buildStore(dataset: Dataset, origin: "database" | "local") {
         clubs,
         teams,
         participations,
-        coachAssignments,
+        coachAssignments: rawCoachAssignments,
         newsCategories,
         publicRoster,
         governorateById,

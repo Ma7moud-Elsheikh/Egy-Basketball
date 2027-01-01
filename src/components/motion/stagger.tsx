@@ -1,8 +1,8 @@
 "use client";
 
-import { gsap, useGSAP } from "@/lib/gsap-client";
 import { motionConfig } from "@/lib/motion";
 import { useRef, type ElementType, type ReactNode } from "react";
+import { useReveal } from "./use-reveal";
 
 type StaggerProps = {
     children: ReactNode;
@@ -26,37 +26,7 @@ export function Stagger({
     maxItems = 12,
 }: StaggerProps) {
     const ref = useRef<HTMLElement>(null);
-
-    useGSAP(
-        () => {
-            const container = ref.current;
-            if (!container) return;
-
-            const items = Array.from(container.children).slice(0, maxItems);
-            if (items.length === 0) return;
-
-            const mm = gsap.matchMedia();
-
-            mm.add("(prefers-reduced-motion: no-preference)", () => {
-                gsap.from(items, {
-                    autoAlpha: 0,
-                    y,
-                    duration: motionConfig.duration.base,
-                    ease: motionConfig.ease.out,
-                    stagger: motionConfig.stagger,
-                    scrollTrigger: {
-                        trigger: container,
-                        start: motionConfig.scrollStart,
-                        once: true,
-                    },
-                });
-            });
-
-            return () => mm.revert();
-        },
-        { scope: ref },
-    );
-
+    useReveal(ref, { y, staggerChildren: maxItems });
     return (
         <Tag ref={ref} className={className}>
             {children}

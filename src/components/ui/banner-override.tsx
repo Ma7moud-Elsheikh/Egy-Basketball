@@ -13,9 +13,16 @@ export function readBannerOverrides(): Record<string, string> {
     try {
         const raw = window.localStorage.getItem(BANNER_OVERRIDES_KEY);
         const parsed: unknown = raw ? JSON.parse(raw) : {};
-        return typeof parsed === "object" && parsed !== null
-            ? (parsed as Record<string, string>)
-            : {};
+        if (typeof parsed !== "object" || parsed === null) return {};
+        // URLs only: legacy device-local data URLs are dropped, never
+        // displayed as if published and never sent to the database.
+        return Object.fromEntries(
+            Object.entries(parsed as Record<string, unknown>).filter(
+                (entry): entry is [string, string] =>
+                    typeof entry[1] === "string" &&
+                    /^(https:\/\/\S+|\/images\/[\w./-]+)$/.test(entry[1]),
+            ),
+        );
     } catch {
         return {};
     }

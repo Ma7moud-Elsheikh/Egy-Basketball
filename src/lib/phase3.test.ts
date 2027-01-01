@@ -8,13 +8,8 @@ import {
     getTeamStats,
     lastFive,
 } from "@/lib/data";
-import {
-    isFollowing,
-    parseFollows,
-    toggleFollow,
-    type FollowEntry,
-} from "@/lib/follows";
-import { demoSeedVotes, isPollOpen, parsePollVotes, pollPercentages } from "@/lib/poll";
+import { isFollowing, parseFollows, toggleFollow, type FollowEntry } from "@/lib/follows";
+import { isPollOpen, parsePollVotes, pollPercentages } from "@/lib/poll";
 
 // Same fixed clock as data.test.ts: November 2, 2026 at 12:00 in Cairo.
 vi.mock("@/lib/time", async () => {
@@ -91,10 +86,7 @@ describe("team stats and head-to-head", () => {
             teamBPoints: 133,
         });
         // Most recent meeting first.
-        expect(h2h.meetings.map((match) => match.id)).toEqual([
-            "match-intl-2",
-            "match-intl-1",
-        ]);
+        expect(h2h.meetings.map((match) => match.id)).toEqual(["match-intl-2", "match-intl-1"]);
     });
 
     it("reports no meetings honestly", async () => {
@@ -117,9 +109,7 @@ describe("match centre filters", () => {
         ]);
 
         const senior = await getMatches({ ageGroupCode: "senior" }, { limit: 50 });
-        expect(
-            senior.items.every((match) => match.competition.ageGroup === null),
-        ).toBe(true);
+        expect(senior.items.every((match) => match.competition.ageGroup === null)).toBe(true);
         expect(senior.items.length).toBeGreaterThan(0);
 
         const international = await getMatches({ scope: "international" }, { limit: 50 });
@@ -130,24 +120,27 @@ describe("match centre filters", () => {
     });
 });
 
-describe("fan poll (local demo)", () => {
+describe("fan poll (real votes only)", () => {
     const match = { status: "scheduled", startsAt: "2026-11-02T18:00:00+02:00" };
 
     it("closes exactly at match start and for non-scheduled matches", () => {
         expect(isPollOpen(match, new Date("2026-11-02T15:59:00Z"))).toBe(true);
         expect(isPollOpen(match, new Date("2026-11-02T16:00:00Z"))).toBe(false);
-        expect(
-            isPollOpen({ ...match, status: "live" }, new Date("2026-11-02T10:00:00Z")),
-        ).toBe(false);
+        expect(isPollOpen({ ...match, status: "live" }, new Date("2026-11-02T10:00:00Z"))).toBe(
+            false,
+        );
     });
 
-    it("percentages always sum to 100 and include my vote", () => {
-        const before = pollPercentages("match-05", null);
-        expect(before.home + before.away).toBe(100);
-        const after = pollPercentages("match-05", "home");
-        expect(after.home + after.away).toBe(100);
-        expect(after.total).toBe(before.total + 1);
-        expect(demoSeedVotes("match-05")).toEqual(demoSeedVotes("match-05"));
+    it("percentages come only from real counts and sum to 100", () => {
+        expect(pollPercentages({ home: 3, away: 1 })).toEqual({
+            home: 75,
+            away: 25,
+            total: 4,
+        });
+        // No counts (fetch failed) or no votes: no percentages at all,
+        // never an invented demo split.
+        expect(pollPercentages(null)).toBeNull();
+        expect(pollPercentages({ home: 0, away: 0 })).toBeNull();
     });
 
     it("parses stored votes defensively", () => {
@@ -167,9 +160,7 @@ describe("fan poll (local demo)", () => {
         const featured = await getFeaturedPollMatch(new Date("2026-11-02T10:00:00Z"));
         expect(featured).not.toBeNull();
         expect(featured?.status).toBe("scheduled");
-        expect(Date.parse(featured!.startsAt)).toBeGreaterThan(
-            Date.parse("2026-11-02T10:00:00Z"),
-        );
+        expect(Date.parse(featured!.startsAt)).toBeGreaterThan(Date.parse("2026-11-02T10:00:00Z"));
     });
 });
 

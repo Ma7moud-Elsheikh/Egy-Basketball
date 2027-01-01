@@ -20,12 +20,7 @@ import {
     resetOverlay,
     saveOverlay,
 } from "@/lib/admin/repository";
-import type {
-    ActivityEntry,
-    AdminCollection,
-    AdminDataset,
-    AdminOverlay,
-} from "@/lib/admin/types";
+import type { ActivityEntry, AdminCollection, AdminDataset, AdminOverlay } from "@/lib/admin/types";
 import { buildIndexes, type AdminIndexes } from "./helpers";
 
 // Admin data provider with two explicit modes, announced by
@@ -61,6 +56,27 @@ type AdminContextValue = {
     dataset: AdminDataset | null;
     indexes: AdminIndexes | null;
     activity: ActivityEntry[];
+    /** True when heavy collections (matches/participations/news) are
+     * not fully loaded and arrive page by page (Stage 4 lite seed). */
+    lite: boolean;
+    /** Server COUNT(*) per collection (lite seed); null in local mode. */
+    counts: Record<AdminCollection, number> | null;
+    matchStatusCounts: Record<string, number>;
+    newsCategoryCounts: Record<string, number>;
+    matchesByMonth: {
+        month: string;
+        total: number;
+        finished: number;
+        scheduled: number;
+        other: number;
+    }[];
+    /** Merge fetched page items into the dataset (edit forms, guards). */
+    mergeItems: (collection: AdminCollection, items: readonly { id: string }[]) => void;
+    /**
+     * Load heavy collections in full, on demand (tools, participations
+     * tab). No-op in local mode or once loaded.
+     */
+    ensureCollections: (collections: readonly AdminCollection[]) => Promise<void>;
     retry: () => void;
     /**
      * Insert or update one entity. Resolves true only when the save is
@@ -76,11 +92,7 @@ type AdminContextValue = {
     /** Referential-integrity check before offering a delete. */
     guard: (collection: AdminCollection, id: string) => DeleteGuardResult;
     /** Delete one entity (guard re-checked client- and server-side). */
-    remove: (
-        collection: AdminCollection,
-        id: string,
-        label: string,
-    ) => Promise<DeleteGuardResult>;
+    remove: (collection: AdminCollection, id: string, label: string) => Promise<DeleteGuardResult>;
     /**
      * Local mode: drop every local edit, back to the seed.
      * Database mode: NEVER touches the database — refetches it and
@@ -137,6 +149,11 @@ type SeedPayload = {
     dataset: AdminDataset;
     activity: ActivityEntry[];
     warning?: string;
+    lite?: boolean;
+    counts?: Record<AdminCollection, number>;
+    matchStatusCounts?: Record<string, number>;
+    newsCategoryCounts?: Record<string, number>;
+    matchesByMonth?: AdminContextValue["matchesByMonth"];
 };
 
 function isSeedPayload(value: unknown): value is SeedPayload {
@@ -153,9 +170,7 @@ function redirectToLogin(): void {
     // Full reload on purpose: drop all dashboard state and let the proxy
     // re-evaluate the session.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign(
-        `/admin/login?next=${encodeURIComponent(window.location.pathname)}`,
-    );
+    window.location.assign(`/admin/login?next=${encodeURIComponent(window.location.pathname)}`);
 }
 
 export function AdminProvider({ children }: { children: ReactNode }) {
@@ -166,6 +181,12 @@ export function AdminProvider({ children }: { children: ReactNode }) {
     const [overlay, setOverlay] = useState<AdminOverlay | null>(null);
     const [dbDataset, setDbDataset] = useState<AdminDataset | null>(null);
     const [dbActivity, setDbActivity] = useState<ActivityEntry[]>([]);
+    const [lite, setLite] = useState(false);
+    const [counts, setCounts] = useState<Record<AdminCollection, number> | null>(null);
+    const [matchStatusCounts, setMatchStatusCounts] = useState<Record<string, number>>({});
+    const [newsCategoryCounts, setNewsCategoryCounts] = useState<Record<string, number>>({});
+    const [matchesByMonth, setMatchesByMonth] = useState<AdminContextValue["matchesByMonth"]>([]);
+    const loadedHeavyRef = useRef<Set<AdminCollection>>(new Set());
     const [toasts, setToasts] = useState<Toast[]>([]);
     const toastId = useRef(0);
 
@@ -218,7 +239,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                         typeof payload === "object" &&
                         payload !== null &&
                         typeof (payload as { error?: unknown }).error === "string"
-                            ? ((payload as { error: string }).error)
+                            ? (payload as { error: string }).error
                             : null;
                     const failure = new Error(
                         serverError ?? `seed request failed: ${response.status}`,
@@ -242,6 +263,18 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                 if (payload.mode === "database") {
                     setDbDataset(payload.dataset);
                     setDbActivity(payload.activity);
+                    setLite(payload.lite === true);
+                    setCounts(payload.counts ?? null);
+                    setMatchStatusCounts(payload.matchStatusCounts ?? {});
+                    setNewsCategoryCounts(payload.newsCategoryCounts ?? {});
+                    setMatchesByMonth(payload.matchesByMonth ?? []);
+                    if (payload.lite !== true) {
+                        loadedHeavyRef.current = new Set([
+                            "matches",
+                            "participations",
+                            "news",
+                        ]);
+                    }
                     if (payload.warning) toast(payload.warning, "error");
                     // An old local overlay is NOT applied and NOT deleted:
                     // say so once, so nobody wonders where edits went.
@@ -284,8 +317,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                     !(caught instanceof Error) ||
                     (caught as Error & { retryable?: boolean }).retryable !== false;
                 const message =
-                    caught instanceof Error &&
-                    /[\u0600-\u06FF]/.test(caught.message)
+                    caught instanceof Error && /[\u0600-\u06FF]/.test(caught.message)
                         ? caught.message
                         : "تعذّر تحميل بيانات الداشبورد من الخادم. تأكد إن الموقع شغال وحاول مرة أخرى.";
                 if (hasLoadedRef.current) {
@@ -387,7 +419,21 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             label: string,
         ): Promise<boolean> => {
             if (mode === "database") {
-                const result = await mutate("PUT", { collection, entity, label });
+                // Optimistic lock: send the version this tab read
+                // (null when the entity is not in the loaded dataset,
+                // i.e. a create). A stale tab gets a clear 409 toast
+                // instead of overwriting the newer save.
+                const current = (
+                    dbDataset?.[collection] as { id: string; version?: unknown }[] | undefined
+                )?.find((item) => item.id === entity.id);
+                const expectedVersion =
+                    current && typeof current.version === "number" ? current.version : null;
+                const result = await mutate("PUT", {
+                    collection,
+                    entity,
+                    label,
+                    expectedVersion,
+                });
                 if (!result) return false;
                 // Apply exactly what the server saved (it may normalize
                 // fields, e.g. a participation id or match updatedAt).
@@ -405,6 +451,13 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                         : [...items, saved];
                     return { ...current, [collection]: next };
                 });
+                if (result.action === "create") {
+                    setCounts((current) =>
+                        current
+                            ? { ...current, [collection]: (current[collection] ?? 0) + 1 }
+                            : current,
+                    );
+                }
                 setDbActivity((current) =>
                     [
                         {
@@ -427,7 +480,7 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             persist(applyUpsert(overlay, collection, entity, label));
             return true;
         },
-        [mode, mutate, overlay, persist],
+        [mode, mutate, overlay, persist, dbDataset],
     );
 
     const guard = useCallback(
@@ -448,7 +501,17 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             const verdict = deleteGuard(dataset, collection, id);
             if (!verdict.ok) return verdict;
             if (mode === "database") {
-                const result = await mutate("DELETE", { collection, id, label });
+                const current = (dataset[collection] as { id: string; version?: unknown }[]).find(
+                    (item) => item.id === id,
+                );
+                const expectedVersion =
+                    current && typeof current.version === "number" ? current.version : null;
+                const result = await mutate("DELETE", {
+                    collection,
+                    id,
+                    label,
+                    expectedVersion,
+                });
                 if (!result) {
                     return {
                         ok: false,
@@ -463,6 +526,14 @@ export function AdminProvider({ children }: { children: ReactNode }) {
                         [collection]: items.filter((item) => item.id !== id),
                     };
                 });
+                setCounts((current) =>
+                    current
+                        ? {
+                              ...current,
+                              [collection]: Math.max(0, (current[collection] ?? 1) - 1),
+                          }
+                        : current,
+                );
                 setDbActivity((current) =>
                     [
                         {
@@ -483,6 +554,63 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             return { ok: true };
         },
         [mode, mutate, overlay, dataset, persist],
+    );
+
+    const mergeItems = useCallback(
+        (collection: AdminCollection, items: readonly { id: string }[]) => {
+            if (items.length === 0) return;
+            const mergeInto = (dataset: AdminDataset | null): AdminDataset | null => {
+                if (!dataset) return dataset;
+                const current = dataset[collection] as { id: string }[];
+                const byId = new Map(current.map((item) => [item.id, item]));
+                let changed = false;
+                for (const item of items) {
+                    if (byId.get(item.id) !== item) {
+                        byId.set(item.id, item);
+                        changed = true;
+                    }
+                }
+                if (!changed) return dataset;
+                return { ...dataset, [collection]: [...byId.values()] };
+            };
+            if (mode === "database") setDbDataset(mergeInto);
+            else setSeed(mergeInto);
+        },
+        [mode],
+    );
+
+    const ensureCollections = useCallback(
+        async (collections: readonly AdminCollection[]) => {
+            if (mode !== "database") return;
+            const missing = collections.filter(
+                (collection) => !loadedHeavyRef.current.has(collection),
+            );
+            if (missing.length === 0) return;
+            try {
+                const response = await fetch("/api/admin/seed?full=1", {
+                    headers: { accept: "application/json" },
+                });
+                if (!response.ok) throw new Error(`seed full failed: ${response.status}`);
+                const payload: unknown = await response.json();
+                if (!isSeedPayload(payload)) throw new Error("seed payload invalid");
+                setDbDataset((current) => {
+                    if (!current) return payload.dataset;
+                    const next = { ...current };
+                    for (const collection of missing) {
+                        (next as Record<AdminCollection, unknown>)[collection] =
+                            payload.dataset[collection];
+                    }
+                    return next;
+                });
+                for (const collection of missing) loadedHeavyRef.current.add(collection);
+            } catch {
+                toast(
+                    "تعذّر تحميل البيانات الكاملة لهذه الشاشة من قاعدة البيانات. حاول مرة أخرى.",
+                    "error",
+                );
+            }
+        },
+        [mode, toast],
     );
 
     const retry = useCallback(() => {
@@ -521,6 +649,13 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             dataset,
             indexes,
             activity: mode === "database" ? dbActivity : overlayActivity(overlay),
+            lite: mode === "database" && lite,
+            counts: mode === "database" ? counts : null,
+            matchStatusCounts,
+            newsCategoryCounts,
+            matchesByMonth,
+            mergeItems,
+            ensureCollections,
             retry,
             upsert,
             guard,
@@ -536,6 +671,13 @@ export function AdminProvider({ children }: { children: ReactNode }) {
             indexes,
             dbActivity,
             overlay,
+            lite,
+            counts,
+            matchStatusCounts,
+            newsCategoryCounts,
+            matchesByMonth,
+            mergeItems,
+            ensureCollections,
             retry,
             upsert,
             guard,

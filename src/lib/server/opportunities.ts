@@ -9,6 +9,7 @@ import { and, desc, eq, isNull } from "drizzle-orm";
 
 import { getDb, hasDatabaseUrl } from "@/db/index";
 import { opportunityPosts } from "@/db/schema";
+import { sanitizePublicText } from "@/lib/sanitize-public";
 
 export const OPPORTUNITIES_CACHE_TAG = "public-opportunities";
 
@@ -60,12 +61,16 @@ async function loadApprovedOpportunities(): Promise<PublicOpportunity[] | null> 
             .where(and(eq(opportunityPosts.status, "approved"), isNull(opportunityPosts.deletedAt)))
             .orderBy(desc(opportunityPosts.submittedAt))
             .limit(100);
+        // Free-text title/description are submitter-controlled: any
+        // phone/email/WhatsApp link typed into them is stripped from
+        // the public projection (the dashboard keeps the original
+        // for review and warns the reviewer).
         return rows.map((row) => ({
             id: row.id,
-            title: row.title,
+            title: sanitizePublicText(row.title),
             kind: row.kind,
             governorate: row.governorateLabel ?? "",
-            description: row.description,
+            description: sanitizePublicText(row.description),
             submittedAt: row.submittedAt,
         }));
     } catch (error) {

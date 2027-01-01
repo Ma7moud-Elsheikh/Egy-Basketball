@@ -46,3 +46,6 @@ design-source/
 
 # migration raw-page cache (never commit)
 /.migration-cache/
+
+# database backups (contain registration data — never commit)
+/backups/

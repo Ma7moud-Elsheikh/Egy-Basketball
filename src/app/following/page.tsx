@@ -9,6 +9,8 @@ export const metadata: Metadata = buildMetadata({
     title: "متابعاتي",
     description: "مباريات ونتائج الفرق والأندية اللي بتتابعها، محفوظة على جهازك من غير حساب.",
     path: routes.following,
+    // Per-visitor / form page: never indexed (Stage 4), matching its sitemap exclusion.
+    noIndex: true,
 });
 
 // Follows live in the visitor's localStorage, so the content is client-side.

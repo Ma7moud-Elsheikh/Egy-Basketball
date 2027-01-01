@@ -9,12 +9,12 @@
 // safe for freshness because every dashboard mutation invalidates
 // PUBLIC_DATASET_CACHE_TAG with { expire: 0 }, so dashboard edits
 // appear immediately; the daily revalidation is only a backstop for
-// changes made outside the dashboard. It is also what keeps Neon
-// transfer inside the free allowance: one load is ~3.5 MB of rows
-// (measured from the imported snapshot, narrow columns), so hourly
-// revalidation alone could burn ~84 MB/day per instance and the old
-// 60-second revalidation burned gigabytes. A failed load retries
-// after 15 minutes instead of 30 seconds (see
+// changes made outside the dashboard. A full load is ~3.5 MB of rows
+// (measured from the imported snapshot, narrow columns), so the
+// revalidation after a save is a delta refresh of just the changed
+// rows whenever this process holds a snapshot (see fetchDbRowsOnce);
+// only a cold process or the daily backstop pays the full pull. A
+// failed load retries after 15 minutes instead of 30 seconds (see
 // PUBLIC_DATASET_RETRY_CACHE_LIFE).
 //
 // Transfer shape: fetchDbRows selects only the columns db-rows.ts
@@ -30,7 +30,7 @@
 // INTERNAL: only files inside src/lib/data may import this module.
 
 import { cacheLife, cacheTag } from "next/cache";
-import { and, eq, inArray, isNull } from "drizzle-orm";
+import { and, eq, gt, inArray, isNull, sql } from "drizzle-orm";
 
 import { getDb, hasDatabaseUrl } from "@/db/index";
 import {
@@ -136,235 +136,304 @@ export function createInFlightDeduper<T>(load: () => Promise<T>): () => Promise<
     };
 }
 
-/**
- * Reads every public table (Neon HTTP: one request each), selecting
- * only the columns in DbRows and filtering soft-deleted rows in
- * SQL. Persons are fetched last, only the ones a public roster
- * entry or a coach assignment references — and not queried at all
- * when there are none, which is the seeded state today.
- */
-async function fetchDbRowsOnce(): Promise<DbRows> {
-    const db = getDb();
-    const [
-        governorateRows,
-        ageGroupRows,
-        clubRows,
-        teamRows,
-        venueRows,
-        competitionRows,
-        seasonRows,
-        stageRows,
-        groupRows,
-        participationRows,
-        matchRows,
-        rosterRows,
-        coachRows,
-        newsCategoryRows,
-        newsRows,
-    ] = await Promise.all([
-        db
-            .select({
-                id: governorates.id,
-                slug: governorates.slug,
-                name: governorates.name,
-            })
-            .from(governorates)
-            .where(isNull(governorates.deletedAt)),
-        db.select({ code: ageGroups.code, label: ageGroups.label }).from(ageGroups),
-        db
-            .select({
-                id: clubs.id,
-                slug: clubs.slug,
-                name: clubs.name,
-                nameIsRecorded: clubs.nameIsRecorded,
-                regionLabel: clubs.regionLabel,
-                declaredTeamCount: clubs.declaredTeamCount,
-                nameEn: clubs.nameEn,
-                governorateId: clubs.governorateId,
-                city: clubs.city,
-                description: clubs.description,
-                logoUrl: clubs.logoUrl,
-            })
-            .from(clubs)
-            .where(isNull(clubs.deletedAt)),
-        db
-            .select({
-                id: teams.id,
-                slug: teams.slug,
-                name: teams.name,
-                nameEn: teams.nameEn,
-                shortName: teams.shortName,
-                clubId: teams.clubId,
-                country: teams.country,
-                squadLabel: teams.squadLabel,
-                logoUrl: teams.logoUrl,
-            })
-            .from(teams)
-            .where(isNull(teams.deletedAt)),
-        db
-            .select({
-                id: venues.id,
-                slug: venues.slug,
-                name: venues.name,
-                address: venues.address,
-                area: venues.area,
-                governorateId: venues.governorateId,
-                latitude: venues.latitude,
-                longitude: venues.longitude,
-                mapUrl: venues.mapUrl,
-                imageUrl: venues.imageUrl,
-                description: venues.description,
-                capacity: venues.capacity,
-                courtType: venues.courtType,
-                surface: venues.surface,
-                facilities: venues.facilities,
-                openingHours: venues.openingHours,
-            })
-            .from(venues)
-            .where(isNull(venues.deletedAt)),
-        db
-            .select({
-                id: competitions.id,
-                slug: competitions.slug,
-                name: competitions.name,
-                nameEn: competitions.nameEn,
-                gender: competitions.gender,
-                scope: competitions.scope,
-                ageGroupCode: competitions.ageGroupCode,
-                governorateId: competitions.governorateId,
-                logoUrl: competitions.logoUrl,
-                description: competitions.description,
-            })
-            .from(competitions)
-            .where(isNull(competitions.deletedAt)),
-        db
-            .select({
-                id: seasons.id,
-                competitionId: seasons.competitionId,
-                label: seasons.label,
-                startDate: seasons.startDate,
-                endDate: seasons.endDate,
-                isCurrent: seasons.isCurrent,
-            })
-            .from(seasons)
-            .where(isNull(seasons.deletedAt)),
-        db
-            .select({
-                id: stages.id,
-                seasonId: stages.seasonId,
-                name: stages.name,
-                type: stages.type,
-                order: stages.order,
-                scoringRules: stages.scoringRules,
-                tieBreakers: stages.tieBreakers,
-                linkedStageId: stages.linkedStageId,
-            })
-            .from(stages)
-            .where(isNull(stages.deletedAt)),
-        db
-            .select({
-                id: groups.id,
-                stageId: groups.stageId,
-                name: groups.name,
-                order: groups.order,
-                zones: groups.zones,
-                isProvisional: groups.isProvisional,
-                notes: groups.notes,
-            })
-            .from(groups)
-            .where(isNull(groups.deletedAt)),
-        db
-            .select({
-                id: participations.id,
-                groupId: participations.groupId,
-                teamId: participations.teamId,
-            })
-            .from(participations)
-            .where(isNull(participations.deletedAt)),
-        db
-            .select({
-                id: matches.id,
-                groupId: matches.groupId,
-                round: matches.round,
-                homeTeamId: matches.homeTeamId,
-                awayTeamId: matches.awayTeamId,
-                venueId: matches.venueId,
-                venueName: matches.venueName,
-                startsAt: matches.startsAt,
-                startsAtIsDateOnly: matches.startsAtIsDateOnly,
-                status: matches.status,
-                statusNote: matches.statusNote,
-                homeScore: matches.homeScore,
-                awayScore: matches.awayScore,
-                quarterScores: matches.quarterScores,
-                period: matches.period,
-                postponedTo: matches.postponedTo,
-                forfeitedByTeamId: matches.forfeitedByTeamId,
-                // sourceName/sourceUrl ARE rendered publicly (match
-                // page source link), so they stay selected.
-                sourceName: matches.sourceName,
-                sourceUrl: matches.sourceUrl,
-            })
-            .from(matches)
-            .where(isNull(matches.deletedAt)),
-        db
-            .select({
-                id: rosterEntries.id,
-                seasonId: rosterEntries.seasonId,
-                teamId: rosterEntries.teamId,
-                personId: rosterEntries.personId,
-                jerseyNumber: rosterEntries.jerseyNumber,
-                position: rosterEntries.position,
-                isPublic: rosterEntries.isPublic,
-            })
-            .from(rosterEntries)
-            .where(
-                and(
-                    isNull(rosterEntries.deletedAt),
-                    // Privacy in SQL: non-public players (many are
-                    // minors) are never transferred at all.
-                    eq(rosterEntries.isPublic, true),
-                ),
-            ),
-        db
-            .select({
-                id: coachAssignments.id,
-                seasonId: coachAssignments.seasonId,
-                teamId: coachAssignments.teamId,
-                personId: coachAssignments.personId,
-                role: coachAssignments.role,
-            })
-            .from(coachAssignments)
-            .where(isNull(coachAssignments.deletedAt)),
-        db
-            .select({
-                id: newsCategories.id,
-                slug: newsCategories.slug,
-                name: newsCategories.name,
-            })
-            .from(newsCategories)
-            .where(isNull(newsCategories.deletedAt)),
-        db
-            .select({
-                id: newsArticles.id,
-                slug: newsArticles.slug,
-                title: newsArticles.title,
-                excerpt: newsArticles.excerpt,
-                body: newsArticles.body,
-                categoryId: newsArticles.categoryId,
-                competitionId: newsArticles.competitionId,
-                clubId: newsArticles.clubId,
-                teamId: newsArticles.teamId,
-                imageUrl: newsArticles.imageUrl,
-                publishedAt: newsArticles.publishedAt,
-                // Rendered publicly (article source link/byline).
-                sourceName: newsArticles.sourceName,
-                sourceUrl: newsArticles.sourceUrl,
-            })
-            .from(newsArticles)
-            .where(isNull(newsArticles.deletedAt)),
-    ]);
+// ---------------------------------------------------------------------------
+// Table specs + delta refresh
+//
+// A full pull is ~3.5 MB. It used to happen on EVERY dashboard save:
+// the save invalidates the cache tag, the next public visit re-pulled
+// all fifteen tables to reflect what is usually a one-row edit — 50
+// saves a day with visits between them ≈ 5.3 GB/month, over Neon's
+// whole free transfer allowance. Now the process keeps the last
+// pulled rows plus a watermark (the database clock at pull time); a
+// revalidation fetches only rows whose updated_at moved past the
+// watermark (soft-deletes and roster un-publishes included, via the
+// deleted_at/is_public the delta select carries) and merges them in.
+// A one-row edit then costs kilobytes, not megabytes, and visibility
+// stays immediate — no coalescing delay for the admin to wonder about.
+//
+// Safety nets, because a wrong delta would serve wrong data quietly:
+// - a 2-minute overlap behind the watermark re-fetches rows that
+//   committed while the previous pull was in flight (merge is
+//   idempotent upsert-by-id);
+// - one UNION count query verifies every merged table length against
+//   the database; any mismatch (hard delete, a write that forgot
+//   updated_at, a missed row) discards the delta and full-pulls;
+// - a full pull at least every 24h bounds divergence from content
+//   edits made by direct SQL without touching updated_at (dashboard
+//   writes and the seed script always stamp it);
+// - persons are still fetched referenced-only on every load (privacy:
+//   a soft-deleted/unreferenced person must disappear immediately,
+//   not at the next full pull), and ageGroups (tiny, no audit
+//   columns) are fetched whole.
+// Cold process = no snapshot = full pull, exactly as before; the
+// Next data cache still shields repeat visits across instances.
+// ---------------------------------------------------------------------------
 
+type Row = Record<string, unknown>;
+
+/** Tables merged by delta, keyed as in DbRows. */
+export const DELTA_TABLE_KEYS = [
+    "governorates",
+    "clubs",
+    "teams",
+    "venues",
+    "competitions",
+    "seasons",
+    "stages",
+    "groups",
+    "participations",
+    "matches",
+    "rosterEntries",
+    "coachAssignments",
+    "newsCategories",
+    "newsArticles",
+] as const;
+export type DeltaTableKey = (typeof DELTA_TABLE_KEYS)[number];
+
+/** Re-fetch window behind the watermark (in-flight commit guard). */
+export const DELTA_OVERLAP_MS = 120_000;
+/** Force a full pull at least this often, delta or not. */
+export const FULL_PULL_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Merge changed rows into the previous snapshot. A delta row with
+ * deletedAt set — or a roster row no longer public — removes the row;
+ * anything else upserts by id (the deletedAt marker itself is not
+ * part of the public row shape and is stripped). Pure: unit-tested.
+ */
+export function mergeDeltaRows(
+    previous: DbRows,
+    delta: Partial<Record<DeltaTableKey, readonly Row[]>>,
+    ageGroups: DbRows["ageGroups"],
+    persons: DbRows["persons"],
+): DbRows {
+    const merged = { ...previous, ageGroups, persons } as Record<string, unknown>;
+    for (const key of DELTA_TABLE_KEYS) {
+        const changed = delta[key];
+        if (!changed || changed.length === 0) continue;
+        const byId = new Map<string, Row>(
+            (previous[key] as Row[]).map((row) => [row.id as string, row]),
+        );
+        for (const row of changed) {
+            const id = row.id as string;
+            const removed =
+                row.deletedAt !== null && row.deletedAt !== undefined
+                    ? true
+                    : key === "rosterEntries" && row.isPublic !== true;
+            if (removed) {
+                byId.delete(id);
+            } else {
+                const publicRow = { ...row };
+                delete publicRow.deletedAt;
+                byId.set(id, publicRow);
+            }
+        }
+        merged[key] = [...byId.values()];
+    }
+    return merged as DbRows;
+}
+
+/** True when a delta refresh may replace a full pull. */
+export function shouldUseDelta(
+    snapshot: { fullPullAtMs: number } | null,
+    nowMs: number,
+): boolean {
+    return snapshot !== null && nowMs - snapshot.fullPullAtMs < FULL_PULL_MAX_AGE_MS;
+}
+
+type PublicSnapshot = { rows: DbRows; watermarkMs: number; fullPullAtMs: number };
+let publicSnapshot: PublicSnapshot | null = null;
+
+/** Test hook: forget the in-process snapshot (next load full-pulls). */
+export function resetPublicSnapshotForTests(): void {
+    publicSnapshot = null;
+}
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type TableSpec = {
+    key: DeltaTableKey;
+    /** Physical table name for the count-verification query. */
+    sqlName: string;
+    table: any;
+    columns: Record<string, any>;
+    /** Extra full-pull filter (roster privacy); delta rows carry the flag instead. */
+    fullWhere?: any;
+    /** Extra count filter matching the full pull's row set. */
+    countWhereSql?: string;
+};
+
+const TABLE_SPECS: TableSpec[] = [
+    {
+        key: "governorates",
+        sqlName: "governorates",
+        table: governorates,
+        columns: { id: governorates.id, slug: governorates.slug, name: governorates.name },
+    },
+    {
+        key: "clubs",
+        sqlName: "clubs",
+        table: clubs,
+        columns: {
+            id: clubs.id, slug: clubs.slug, name: clubs.name,
+            nameIsRecorded: clubs.nameIsRecorded, regionLabel: clubs.regionLabel,
+            declaredTeamCount: clubs.declaredTeamCount, nameEn: clubs.nameEn,
+            governorateId: clubs.governorateId, city: clubs.city,
+            description: clubs.description, logoUrl: clubs.logoUrl,
+        },
+    },
+    {
+        key: "teams",
+        sqlName: "teams",
+        table: teams,
+        columns: {
+            id: teams.id, slug: teams.slug, name: teams.name, nameEn: teams.nameEn,
+            shortName: teams.shortName, clubId: teams.clubId, country: teams.country,
+            squadLabel: teams.squadLabel, logoUrl: teams.logoUrl,
+        },
+    },
+    {
+        key: "venues",
+        sqlName: "venues",
+        table: venues,
+        columns: {
+            id: venues.id, slug: venues.slug, name: venues.name,
+            address: venues.address, area: venues.area,
+            governorateId: venues.governorateId, latitude: venues.latitude,
+            longitude: venues.longitude, mapUrl: venues.mapUrl,
+            imageUrl: venues.imageUrl, description: venues.description,
+            capacity: venues.capacity, courtType: venues.courtType,
+            surface: venues.surface, facilities: venues.facilities,
+            openingHours: venues.openingHours,
+        },
+    },
+    {
+        key: "competitions",
+        sqlName: "competitions",
+        table: competitions,
+        columns: {
+            id: competitions.id, slug: competitions.slug, name: competitions.name,
+            nameEn: competitions.nameEn, gender: competitions.gender,
+            scope: competitions.scope, ageGroupCode: competitions.ageGroupCode,
+            governorateId: competitions.governorateId, logoUrl: competitions.logoUrl,
+            description: competitions.description,
+        },
+    },
+    {
+        key: "seasons",
+        sqlName: "seasons",
+        table: seasons,
+        columns: {
+            id: seasons.id, competitionId: seasons.competitionId, label: seasons.label,
+            startDate: seasons.startDate, endDate: seasons.endDate,
+            isCurrent: seasons.isCurrent,
+        },
+    },
+    {
+        key: "stages",
+        sqlName: "stages",
+        table: stages,
+        columns: {
+            id: stages.id, seasonId: stages.seasonId, name: stages.name,
+            type: stages.type, order: stages.order,
+            scoringRules: stages.scoringRules, tieBreakers: stages.tieBreakers,
+            linkedStageId: stages.linkedStageId,
+        },
+    },
+    {
+        key: "groups",
+        sqlName: "groups",
+        table: groups,
+        columns: {
+            id: groups.id, stageId: groups.stageId, name: groups.name,
+            order: groups.order, zones: groups.zones,
+            isProvisional: groups.isProvisional, notes: groups.notes,
+        },
+    },
+    {
+        key: "participations",
+        sqlName: "participations",
+        table: participations,
+        columns: {
+            id: participations.id, groupId: participations.groupId,
+            teamId: participations.teamId,
+        },
+    },
+    {
+        key: "matches",
+        sqlName: "matches",
+        table: matches,
+        columns: {
+            id: matches.id, groupId: matches.groupId, round: matches.round,
+            homeTeamId: matches.homeTeamId, awayTeamId: matches.awayTeamId,
+            venueId: matches.venueId, venueName: matches.venueName,
+            startsAt: matches.startsAt, startsAtIsDateOnly: matches.startsAtIsDateOnly,
+            status: matches.status, statusNote: matches.statusNote,
+            homeScore: matches.homeScore, awayScore: matches.awayScore,
+            quarterScores: matches.quarterScores, period: matches.period,
+            postponedTo: matches.postponedTo, forfeitedByTeamId: matches.forfeitedByTeamId,
+            // sourceName/sourceUrl ARE rendered publicly (match page
+            // source link), so they stay selected.
+            sourceName: matches.sourceName, sourceUrl: matches.sourceUrl,
+        },
+    },
+    {
+        key: "rosterEntries",
+        sqlName: "roster_entries",
+        table: rosterEntries,
+        columns: {
+            id: rosterEntries.id, seasonId: rosterEntries.seasonId,
+            teamId: rosterEntries.teamId, personId: rosterEntries.personId,
+            jerseyNumber: rosterEntries.jerseyNumber, position: rosterEntries.position,
+            isPublic: rosterEntries.isPublic,
+        },
+        // Privacy in SQL: non-public players (many are minors) are
+        // never transferred on a full pull. Delta rows for a row that
+        // STOPPED being public carry only its id + flags (see
+        // fetchDeltaRows) so the merge can remove it.
+        fullWhere: eq(rosterEntries.isPublic, true),
+        countWhereSql: " AND is_public",
+    },
+    {
+        key: "coachAssignments",
+        sqlName: "coach_assignments",
+        table: coachAssignments,
+        columns: {
+            id: coachAssignments.id, seasonId: coachAssignments.seasonId,
+            teamId: coachAssignments.teamId, personId: coachAssignments.personId,
+            role: coachAssignments.role,
+        },
+    },
+    {
+        key: "newsCategories",
+        sqlName: "news_categories",
+        table: newsCategories,
+        columns: {
+            id: newsCategories.id, slug: newsCategories.slug, name: newsCategories.name,
+        },
+    },
+    {
+        key: "newsArticles",
+        sqlName: "news_articles",
+        table: newsArticles,
+        columns: {
+            id: newsArticles.id, slug: newsArticles.slug, title: newsArticles.title,
+            excerpt: newsArticles.excerpt, body: newsArticles.body,
+            categoryId: newsArticles.categoryId, competitionId: newsArticles.competitionId,
+            clubId: newsArticles.clubId, teamId: newsArticles.teamId,
+            imageUrl: newsArticles.imageUrl, publishedAt: newsArticles.publishedAt,
+            // Rendered publicly (article source link/byline).
+            sourceName: newsArticles.sourceName, sourceUrl: newsArticles.sourceUrl,
+        },
+    },
+];
+/* eslint-enable @typescript-eslint/no-explicit-any */
+
+/** Persons referenced by a public roster entry or coach assignment, only. */
+async function fetchReferencedPersons(
+    rosterRows: readonly { personId: string }[],
+    coachRows: readonly { personId: string }[],
+): Promise<DbRows["persons"]> {
+    const db = getDb();
     const referencedPersonIds = [
         ...new Set([
             ...rosterRows.map((row) => row.personId),
@@ -382,25 +451,141 @@ async function fetchDbRowsOnce(): Promise<DbRows> {
                 .where(and(isNull(persons.deletedAt), inArray(persons.id, chunk)))),
         );
     }
+    return personRows;
+}
 
-    return {
-        governorates: governorateRows,
-        ageGroups: ageGroupRows,
-        clubs: clubRows,
-        teams: teamRows,
-        venues: venueRows,
-        competitions: competitionRows,
-        seasons: seasonRows,
-        stages: stageRows,
-        groups: groupRows,
-        participations: participationRows,
-        matches: matchRows,
-        persons: personRows,
-        rosterEntries: rosterRows,
-        coachAssignments: coachRows,
-        newsCategories: newsCategoryRows,
-        newsArticles: newsRows,
-    };
+async function fetchAgeGroups(): Promise<DbRows["ageGroups"]> {
+    return getDb()
+        .select({ code: ageGroups.code, label: ageGroups.label })
+        .from(ageGroups);
+}
+
+/** The database clock: the watermark must be in DB time, not ours. */
+async function fetchDbNowMs(): Promise<number> {
+    const result = (await getDb().execute(
+        sql`SELECT now() AS now`,
+    )) as unknown as { rows: { now: string | Date }[] };
+    const value = result.rows[0]?.now;
+    const ms = value instanceof Date ? value.getTime() : Date.parse(String(value));
+    if (!Number.isFinite(ms)) throw new Error("database clock unreadable");
+    return ms;
+}
+
+/** One UNION query: live row count per delta table (+ age_groups). */
+async function fetchLiveCounts(): Promise<Map<string, number>> {
+    const parts = TABLE_SPECS.map(
+        (spec) =>
+            `SELECT '${spec.key}' AS k, count(*)::int AS c FROM ${spec.sqlName} WHERE deleted_at IS NULL${spec.countWhereSql ?? ""}`,
+    );
+    parts.push(`SELECT 'ageGroups' AS k, count(*)::int AS c FROM age_groups`);
+    const result = (await getDb().execute(
+        sql.raw(parts.join(" UNION ALL ")),
+    )) as unknown as { rows: { k: string; c: number }[] };
+    return new Map(result.rows.map((row) => [row.k, Number(row.c)]));
+}
+
+async function fetchFullRows(): Promise<DbRows> {
+    const db = getDb();
+    const [ageGroupRows, ...tableRows] = await Promise.all([
+        fetchAgeGroups(),
+        ...TABLE_SPECS.map((spec) =>
+            db
+                .select(spec.columns)
+                .from(spec.table)
+                .where(
+                    spec.fullWhere
+                        ? and(isNull(spec.table.deletedAt), spec.fullWhere)
+                        : isNull(spec.table.deletedAt),
+                ),
+        ),
+    ]);
+    const rows = { ageGroups: ageGroupRows } as Record<string, unknown>;
+    TABLE_SPECS.forEach((spec, index) => {
+        rows[spec.key] = tableRows[index];
+    });
+    rows.persons = await fetchReferencedPersons(
+        rows.rosterEntries as { personId: string }[],
+        rows.coachAssignments as { personId: string }[],
+    );
+    return rows as DbRows;
+}
+
+/**
+ * Changed rows since the watermark. Roster rows that stopped being
+ * public are reduced to id+flags before leaving this function: their
+ * contents (a minor's team/jersey) must not ride along just so the
+ * merge can drop them.
+ */
+async function fetchDeltaRows(
+    sinceMs: number,
+): Promise<Partial<Record<DeltaTableKey, Row[]>>> {
+    const db = getDb();
+    const since = new Date(sinceMs);
+    const tableRows = await Promise.all(
+        TABLE_SPECS.map((spec) =>
+            db
+                .select({ ...spec.columns, deletedAt: spec.table.deletedAt })
+                .from(spec.table)
+                .where(gt(spec.table.updatedAt, since)),
+        ),
+    );
+    const delta: Partial<Record<DeltaTableKey, Row[]>> = {};
+    TABLE_SPECS.forEach((spec, index) => {
+        const rows = tableRows[index] as Row[];
+        delta[spec.key] =
+            spec.key === "rosterEntries"
+                ? rows.map((row) =>
+                      row.isPublic === true && !row.deletedAt
+                          ? row
+                          : { id: row.id, isPublic: row.isPublic, deletedAt: row.deletedAt },
+                  )
+                : rows;
+    });
+    return delta;
+}
+
+/**
+ * Reads every public table (Neon HTTP: one request each), selecting
+ * only the columns in DbRows and filtering soft-deleted rows in SQL —
+ * or, when this process already holds a snapshot, only the rows that
+ * changed since it was taken (see the delta-refresh notes above).
+ */
+async function fetchDbRowsOnce(): Promise<DbRows> {
+    const dbNowMs = await fetchDbNowMs();
+    const snapshot = publicSnapshot;
+    if (snapshot && shouldUseDelta(snapshot, Date.now())) {
+        const [delta, ageGroupRows, counts] = await Promise.all([
+            fetchDeltaRows(snapshot.watermarkMs - DELTA_OVERLAP_MS),
+            fetchAgeGroups(),
+            fetchLiveCounts(),
+        ]);
+        const merged = mergeDeltaRows(
+            snapshot.rows,
+            delta,
+            ageGroupRows,
+            snapshot.rows.persons,
+        );
+        const countsMatch =
+            merged.ageGroups.length === counts.get("ageGroups") &&
+            DELTA_TABLE_KEYS.every((key) => merged[key].length === counts.get(key));
+        if (countsMatch) {
+            merged.persons = await fetchReferencedPersons(
+                merged.rosterEntries,
+                merged.coachAssignments,
+            );
+            publicSnapshot = {
+                rows: merged,
+                watermarkMs: dbNowMs,
+                fullPullAtMs: snapshot.fullPullAtMs,
+            };
+            return merged;
+        }
+        // Divergence (hard delete / missed updated_at): fall through
+        // to a full pull and rebuild the snapshot from truth.
+    }
+    const rows = await fetchFullRows();
+    publicSnapshot = { rows, watermarkMs: dbNowMs, fullPullAtMs: Date.now() };
+    return rows;
 }
 
 /** fetchDbRowsOnce, coalesced across concurrent callers (see above). */

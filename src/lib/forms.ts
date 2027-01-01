@@ -12,7 +12,8 @@
 // docs/DATABASE_SETUP.md). Definitions and validation here are shared
 // by the browser form and the server endpoint.
 
-export type FormFieldType = "text" | "tel" | "email" | "number" | "select" | "textarea" | "checkboxes";
+export type FormFieldType =
+    "text" | "tel" | "email" | "number" | "select" | "textarea" | "checkboxes";
 
 export type FormField = {
     id: string;
@@ -37,11 +38,33 @@ export type RegistrationFormDef = {
 };
 
 export const governorates27: readonly string[] = [
-    "القاهرة", "الجيزة", "الإسكندرية", "الدقهلية", "البحر الأحمر", "البحيرة",
-    "الفيوم", "الغربية", "الإسماعيلية", "المنوفية", "المنيا", "القليوبية",
-    "الوادي الجديد", "السويس", "أسوان", "أسيوط", "بني سويف", "بورسعيد",
-    "دمياط", "الشرقية", "جنوب سيناء", "كفر الشيخ", "مطروح", "الأقصر",
-    "قنا", "شمال سيناء", "سوهاج",
+    "القاهرة",
+    "الجيزة",
+    "الإسكندرية",
+    "الدقهلية",
+    "البحر الأحمر",
+    "البحيرة",
+    "الفيوم",
+    "الغربية",
+    "الإسماعيلية",
+    "المنوفية",
+    "المنيا",
+    "القليوبية",
+    "الوادي الجديد",
+    "السويس",
+    "أسوان",
+    "أسيوط",
+    "بني سويف",
+    "بورسعيد",
+    "دمياط",
+    "الشرقية",
+    "جنوب سيناء",
+    "كفر الشيخ",
+    "مطروح",
+    "الأقصر",
+    "قنا",
+    "شمال سيناء",
+    "سوهاج",
 ];
 
 const nameField: FormField = {
@@ -114,8 +137,14 @@ export const academyForm: RegistrationFormDef = {
             type: "select",
             required: true,
             options: [
-                "التجمع الخامس", "مدينة نصر", "المعادي", "٦ أكتوبر",
-                "الشيخ زايد", "مصر الجديدة", "الجيزة", "منطقة أخرى",
+                "التجمع الخامس",
+                "مدينة نصر",
+                "المعادي",
+                "٦ أكتوبر",
+                "الشيخ زايد",
+                "مصر الجديدة",
+                "الجيزة",
+                "منطقة أخرى",
             ],
         },
         notesField,
@@ -326,11 +355,18 @@ export const opportunityForm: RegistrationFormDef = {
 
 export type FormValues = Record<string, string>;
 
+/** Arabic-Indic/Persian digits -> ASCII, so «١٦» reads as age 16. */
+export function normalizeFormDigits(value: string): string {
+    return value
+        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+}
+
 export type FormErrors = Record<string, string>;
 
 /** Egyptian mobile: 01 + 9 digits, optionally with +20 / 0020 prefix. */
 export function isEgyptianMobile(value: string): boolean {
-    const digits = value.replace(/[\s-]/g, "");
+    const digits = normalizeFormDigits(value).replace(/[\s-]/g, "");
     return /^(01[0125]\d{8}|(\+20|0020)1[0125]\d{8})$/.test(digits);
 }
 
@@ -364,7 +400,7 @@ export function validateSubmission(
             errors[field.id] = "اكتب بريدًا إلكترونيًا صحيحًا.";
         }
         if (field.id === "age") {
-            const age = Number(value);
+            const age = Number(normalizeFormDigits(value));
             if (!Number.isInteger(age) || age < 4 || age > 90) {
                 errors[field.id] = "اكتب سنًا صحيحًا.";
             }
@@ -378,7 +414,7 @@ export function validateSubmission(
         errors.privacy = "لازم توافق على سياسة الخصوصية عشان نكمل.";
     }
 
-    const age = Number((values.age ?? "").trim());
+    const age = Number(normalizeFormDigits((values.age ?? "").trim()));
     if (def.asksAge && Number.isInteger(age) && age > 0 && age < 18 && !consents.guardian) {
         errors.guardian = "لمن هم دون 18 سنة: لازم موافقة ولي الأمر.";
     }

@@ -5,11 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { EmptyState } from "@/components/ui/states";
 import { FanPoll } from "@/components/poll/fan-poll";
-import {
-    generateShareCard,
-    shareCardFileName,
-    type ShareCardPayload,
-} from "@/components/share/share-card";
+// Type-only: the canvas generator loads lazily on generate (Stage 4).
+import type { ShareCardPayload } from "@/components/share/share-card";
 import { formatMatchTime, formatShortDate } from "@/lib/format";
 import { computeStandings } from "@/lib/standings";
 import { useAdmin } from "./admin-provider";
@@ -31,7 +28,13 @@ import { PageHeader, SearchableSelect, SelectField } from "./ui";
 type CardKind = "upcoming" | "result" | "leader";
 
 export function ToolsScreen() {
-    const { dataset, indexes, toast } = useAdmin();
+    const { dataset, indexes, toast, ensureCollections } = useAdmin();
+
+    // Lite seed (Stage 4): this screen needs matches + participations
+    // in full; load them on demand instead of on every dashboard open.
+    useEffect(() => {
+        void ensureCollections(["matches", "participations"]);
+    }, [ensureCollections]);
     const [selectedMatchId, setSelectedMatchId] = useState("");
     const [cardKind, setCardKind] = useState<CardKind>("upcoming");
     const [cardUrl, setCardUrl] = useState<string | null>(null);
@@ -146,6 +149,7 @@ export function ToolsScreen() {
         }
         setGenerating(true);
         try {
+            const { generateShareCard } = await import("@/components/share/share-card");
             const blob = await generateShareCard(payload);
             setCardUrl((previous) => {
                 if (previous) URL.revokeObjectURL(previous);
@@ -295,9 +299,7 @@ export function ToolsScreen() {
                                         href={cardUrl}
                                         download={
                                             payloadForName
-                                                ? shareCardFileName(
-                                                      payloadForName,
-                                                  )
+                                                ? `egy-basketball-${payloadForName.kind}.png`
                                                 : "egy-basketball-card.png"
                                         }
                                         className="inline-flex min-h-11 items-center justify-center rounded-chip bg-brand px-5 font-bold text-navy-900 transition-colors hover:bg-brand-hover"

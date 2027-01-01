@@ -18,7 +18,8 @@ type TabsProps = {
 };
 
 // Accessible tabs: roving tabindex, arrow-key navigation and proper ARIA roles.
-// All panels stay in the page (the inactive ones are hidden), so switching is instant.
+// Only the selected panel is in the DOM (Stage 4): keeping every tab's
+// full list mounted multiplied page weight on standings/match pages.
 export function Tabs({ tabs, label, defaultTabId, className = "" }: TabsProps) {
     const baseId = useId();
     const [selectedId, setSelectedId] = useState(defaultTabId ?? tabs[0]?.id);
@@ -86,18 +87,14 @@ export function Tabs({ tabs, label, defaultTabId, className = "" }: TabsProps) {
                 })}
             </div>
 
-            {tabs.map((tab) => (
-                <div
-                    key={tab.id}
-                    role="tabpanel"
-                    id={`${baseId}-panel-${tab.id}`}
-                    aria-labelledby={`${baseId}-tab-${tab.id}`}
-                    hidden={tab.id !== selected.id}
-                    className="mt-4"
-                >
-                    {tab.content}
-                </div>
-            ))}
+            <div
+                role="tabpanel"
+                id={`${baseId}-panel-${selected.id}`}
+                aria-labelledby={`${baseId}-tab-${selected.id}`}
+                className="mt-4"
+            >
+                {selected.content}
+            </div>
         </div>
     );
 }

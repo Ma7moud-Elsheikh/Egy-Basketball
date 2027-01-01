@@ -1,10 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-    BANNER_OVERRIDES_KEY,
-    readBannerOverrides,
-} from "@/components/ui/banner-override";
+import { BANNER_OVERRIDES_KEY, readBannerOverrides } from "@/components/ui/banner-override";
 import { zoneBannerByGovernorateName } from "@/lib/cinematic-banners";
 import { fetchAdminContent, saveAdminContent } from "./content-client";
 import { ImageUploadField } from "./image-upload";
@@ -87,19 +84,22 @@ export function AdminBanners() {
             />
             {dbMode === false ? (
                 <p className="rounded-card border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-7 text-ink">
-                    قاعدة البيانات أو جداول البانرات غير متاحة حاليًا، فالحفظ على هذا
-                    الجهاز فقط ومش هيظهر لباقي الزوار. شغّل npm run db:push ثم حدّث الصفحة.
+                    قاعدة البيانات أو جداول البانرات غير متاحة حاليًا، فالحفظ على هذا الجهاز فقط ومش
+                    هيظهر لباقي الزوار. شغّل npm run db:migrate ثم حدّث الصفحة.
                 </p>
             ) : null}
             {saveError ? (
-                <p role="alert" className="rounded-card border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm leading-7 text-ink">
+                <p
+                    role="alert"
+                    className="rounded-card border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm leading-7 text-ink"
+                >
                     {saveError}
                 </p>
             ) : null}
             <p className="rounded-card border border-white/10 bg-white/5 px-4 py-3 text-sm leading-7 text-ink-soft">
-                ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا،
-                ومسؤولية المحتوى على الرافع. كل خانة بتعرض معاينة البانر الحالي، وحذف
-                البانر المرفوع بيرجّع الافتراضي بعد تأكيد.
+                ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية
+                المحتوى على الرافع. كل خانة بتعرض معاينة البانر الحالي، وحذف البانر المرفوع بيرجّع
+                الافتراضي بعد تأكيد.
             </p>
             <section className="flex flex-col gap-4">
                 <h2 className="font-display text-xl">بانرات المناطق</h2>

@@ -66,7 +66,6 @@ export const siteConfig = {
     // and on the contact page.
     whatsappChannelUrl: "https://whatsapp.com/channel/0029VbEI2bnEAKWAJflsKr16" as string | null,
 
-
     // Social links supplied by Mahmoud on 2026-12-18.
     socialLinks: [
         { platform: "facebook", url: "https://www.facebook.com/EGYbasketballl" },
@@ -79,7 +78,7 @@ export const siteConfig = {
 
     // Dates shown on the legal pages. Update the matching one whenever that
     // page changes (privacy rewritten for truthfulness in batch 3).
-    legal: { lastUpdated: "ديسمبر 2026", privacyLastUpdated: "30 ديسمبر 2026" },
+    legal: { lastUpdated: "ديسمبر 2026", privacyLastUpdated: "31 ديسمبر 2026" },
 
     seo: {
         // Master switch for search engines. It is OFF unless NEXT_PUBLIC_ALLOW_INDEXING is "true".

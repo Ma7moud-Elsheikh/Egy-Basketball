@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/icons";
 import { activeNavHref, type NavItem } from "@/config/navigation";
 import { routes } from "@/lib/routes";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 import { SearchField } from "./search-field";
 
 // Desktop links, the search box, and the mobile menu (button and panel).
@@ -61,6 +62,20 @@ export function MainNav({
         };
     }, [moreOpen]);
 
+    // Focus traps (Stage 4 a11y): Tab cycles inside the open menu;
+    // Escape closes and returns focus to the toggle button.
+    const mobileMenuRef = useRef<HTMLDivElement>(null);
+    const mobileToggleRef = useRef<HTMLButtonElement>(null);
+    const moreToggleRef = useRef<HTMLButtonElement>(null);
+    useFocusTrap(mobileMenuRef, isOpen, () => {
+        setOpenPath(null);
+        mobileToggleRef.current?.focus();
+    });
+    useFocusTrap(moreRef, moreOpen, () => {
+        setMoreOpenPath(null);
+        moreToggleRef.current?.focus();
+    });
+
     const hoverCapable = () =>
         typeof window !== "undefined" &&
         window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches;
@@ -80,7 +95,7 @@ export function MainNav({
                             key={item.href}
                             href={item.href}
                             aria-current={active ? "page" : undefined}
-                            className={`relative rounded-chip px-2 py-2 text-sm xl:px-2.5 font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
+                            className={`relative inline-flex min-h-11 items-center rounded-chip px-2 text-sm xl:px-2.5 font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
                                 active
                                     ? "text-ink after:opacity-100"
                                     : "text-ink-soft after:opacity-0 hover:text-ink"
@@ -102,11 +117,12 @@ export function MainNav({
                         }}
                     >
                         <button
+                            ref={moreToggleRef}
                             type="button"
                             aria-haspopup="menu"
                             aria-expanded={moreOpen}
                             onClick={() => setMoreOpenPath(moreOpen ? null : pathname)}
-                            className={`relative flex items-center gap-1 rounded-chip px-2 py-2 text-sm xl:px-2.5 font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
+                            className={`relative flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm xl:px-2.5 font-medium whitespace-nowrap transition-colors after:absolute after:inset-x-2 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-brand after:transition-opacity after:content-[''] ${
                                 moreActiveHref
                                     ? "text-ink after:opacity-100"
                                     : "text-ink-soft after:opacity-0 hover:text-ink"
@@ -120,7 +136,7 @@ export function MainNav({
                             // button and the menu: it is part of this element, so
                             // moving the mouse down into the menu never leaves the
                             // hover area (a margin gap closed the menu mid-move).
-                            <div className="absolute inset-s-0 top-full z-50 pt-2">
+                            <div className="absolute start-0 top-full z-50 pt-2">
                             <div
                                 role="menu"
                                 className="min-w-52 rounded-card border border-white/10 bg-navy-900/95 p-2 shadow-xl"
@@ -168,6 +184,7 @@ export function MainNav({
                 </Link>
 
                 <button
+                    ref={mobileToggleRef}
                     type="button"
                     className="inline-flex size-11 items-center justify-center rounded-chip text-ink transition-colors hover:bg-white/10 lg:hidden"
                     aria-expanded={isOpen}
@@ -183,6 +200,7 @@ export function MainNav({
                 // A solid tint is used here instead of blur: a blurred element nested
                 // inside the blurred header would not blur the page behind it.
                 <div
+                    ref={mobileMenuRef}
                     id="mobile-menu"
                     className="absolute inset-x-0 top-full border-b border-white/10 bg-navy-900/95 lg:hidden"
                 >

@@ -70,17 +70,17 @@ const nullableId = id
     .optional()
     .transform((value) => value ?? null);
 
-// Logo/image fields: remote URL, site-relative /images path, or a device
-// upload data URL (same shapes the form schema allows). Size is capped by
-// the route's body limit as well.
+// Logo/image fields: remote https URL or site-relative /images path
+// ONLY. Data URLs are refused server-side: storing one would write the
+// image itself into Postgres and publish it to every visitor.
 const nullableImage = z
     .union([
         z
             .string()
-            .max(2_500_000, "الصورة المرفوعة كبيرة جدًا.")
+            .max(2000, "رابط الصورة طويل جدًا.")
             .regex(
-                /^(https?:\/\/\S+|\/images\/[\w./-]+|data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+)$/,
-                "رابط الصورة غير صالح.",
+                /^(https:\/\/\S+|\/images\/[\w./-]+)$/,
+                "رابط الصورة غير صالح: الصور تُحفظ كرابط https أو مسار /images فقط.",
             ),
         z.literal(""),
     ])

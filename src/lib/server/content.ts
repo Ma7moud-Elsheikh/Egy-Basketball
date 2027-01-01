@@ -1,8 +1,9 @@
 // Dashboard content in Neon: aggregate stats pages, banner overrides,
 // weekly attendance, and the fan poll. These used to be localStorage-only
-// (2026-12-30 fix). Every read tolerates the tables not existing yet
-// (before Mahmoud runs `npm run db:push`) by returning null, so callers
-// fall back honestly instead of crashing the site or dashboard.
+// (2026-12-30 fix). Reads tolerate the tables not existing yet (before
+// `npm run db:migrate`) by returning null. For stats pages the public
+// fallback is NEVER the seed once a database is configured: deleting a
+// page (minors' names) must stay deleted, including during DB outages.
 
 import { createHash, randomUUID } from "node:crypto";
 import { cacheLife, cacheTag } from "next/cache";
@@ -11,9 +12,9 @@ import { and, asc, eq, isNull, sql } from "drizzle-orm";
 import { getDb, hasDatabaseUrl } from "@/db/index";
 import {
     bannerOverrides,
+    contentRevisions,
     fanPolls,
     matches,
-    pollVotes,
     statsPagePlayers,
     statsPages,
     statsPageTeams,
@@ -118,7 +119,9 @@ export async function loadStatsPagesFromDb(): Promise<StatsPage[] | null> {
                 .where(isNull(statsPagePlayers.deletedAt))
                 .orderBy(asc(statsPagePlayers.sortOrder)),
         ]);
-        if (pages.length === 0) return null;
+        // Empty is a real answer (everything deleted / nothing
+        // published yet), not a failure: return [] so no caller
+        // resurrects seed content over a deletion.
         return pages.map((page) => ({
             id: page.id,
             slug: page.slug,
@@ -156,14 +159,23 @@ export async function loadStatsPagesFromDb(): Promise<StatsPage[] | null> {
     }
 }
 
-/** Public stats pages: DB when available, published seed otherwise. */
+/**
+ * Public stats pages. With a database configured the DB is the only
+ * source: an empty/deleted set stays empty and an outage shows empty
+ * (retry cache), never the seed — a deleted U14 page must not come
+ * back. The seed is only for the no-database local demo.
+ */
 export async function getPublicStatsPages(): Promise<StatsPage[]> {
     "use cache";
     cacheTag(STATS_CACHE_TAG);
+    if (!hasDatabaseUrl()) {
+        cacheLife({ ...PUBLIC_CONTENT_RETRY_CACHE_LIFE });
+        return seedStatsPages();
+    }
     const fromDb = await loadStatsPagesFromDb();
     if (fromDb === null) {
         cacheLife({ ...PUBLIC_CONTENT_RETRY_CACHE_LIFE });
-        return seedStatsPages();
+        return [];
     }
     cacheLife({ ...PUBLIC_CONTENT_CACHE_LIFE });
     return fromDb;
@@ -176,9 +188,17 @@ export async function saveStatsPagesToDb(pages: StatsPage[]): Promise<void> {
     const ops: unknown[] = [];
     // Soft-delete everything, then upsert the submitted set (resurrects).
     ops.push(
-        db.update(statsPages).set({ deletedAt: now, updatedAt: now }),
-        db.update(statsPageTeams).set({ deletedAt: now, updatedAt: now }),
-        db.update(statsPagePlayers).set({ deletedAt: now, updatedAt: now }),
+        db
+            .update(statsPages)
+            .set({ deletedAt: now, updatedAt: now, version: sql`${statsPages.version} + 1` }),
+        db
+            .update(statsPageTeams)
+            .set({ deletedAt: now, updatedAt: now, version: sql`${statsPageTeams.version} + 1` }),
+        db.update(statsPagePlayers).set({
+            deletedAt: now,
+            updatedAt: now,
+            version: sql`${statsPagePlayers.version} + 1`,
+        }),
     );
     for (const page of pages) {
         const pageRow = {
@@ -193,12 +213,16 @@ export async function saveStatsPagesToDb(pages: StatsPage[]): Promise<void> {
             createdAt: now,
             updatedAt: now,
             deletedAt: null,
+            version: 1,
         };
         ops.push(
             db
                 .insert(statsPages)
                 .values(pageRow)
-                .onConflictDoUpdate({ target: statsPages.id, set: pageRow }),
+                .onConflictDoUpdate({
+                    target: statsPages.id,
+                    set: { ...pageRow, version: sql`${statsPages.version} + 1` },
+                }),
         );
         page.teams.forEach((team, teamIndex) => {
             const teamRow = {
@@ -209,12 +233,16 @@ export async function saveStatsPagesToDb(pages: StatsPage[]): Promise<void> {
                 createdAt: now,
                 updatedAt: now,
                 deletedAt: null,
+                version: 1,
             };
             ops.push(
                 db
                     .insert(statsPageTeams)
                     .values(teamRow)
-                    .onConflictDoUpdate({ target: statsPageTeams.id, set: teamRow }),
+                    .onConflictDoUpdate({
+                        target: statsPageTeams.id,
+                        set: { ...teamRow, version: sql`${statsPageTeams.version} + 1` },
+                    }),
             );
             team.players.forEach((player, playerIndex) => {
                 const playerRow = {
@@ -235,12 +263,16 @@ export async function saveStatsPagesToDb(pages: StatsPage[]): Promise<void> {
                     createdAt: now,
                     updatedAt: now,
                     deletedAt: null,
+                    version: 1,
                 };
                 ops.push(
-                    db.insert(statsPagePlayers).values(playerRow).onConflictDoUpdate({
-                        target: statsPagePlayers.id,
-                        set: playerRow,
-                    }),
+                    db
+                        .insert(statsPagePlayers)
+                        .values(playerRow)
+                        .onConflictDoUpdate({
+                            target: statsPagePlayers.id,
+                            set: { ...playerRow, version: sql`${statsPagePlayers.version} + 1` },
+                        }),
                 );
             });
         });
@@ -284,15 +316,22 @@ export async function getPublicBannerOverrides(): Promise<Record<string, string>
 export async function saveBannerOverridesToDb(overrides: Record<string, string>): Promise<void> {
     const db = getDb();
     const now = new Date();
-    const ops: unknown[] = [db.update(bannerOverrides).set({ deletedAt: now, updatedAt: now })];
+    const ops: unknown[] = [
+        db
+            .update(bannerOverrides)
+            .set({ deletedAt: now, updatedAt: now, version: sql`${bannerOverrides.version} + 1` }),
+    ];
     for (const [key, imageUrl] of Object.entries(overrides)) {
         if (!imageUrl) continue;
-        const row = { key, imageUrl, createdAt: now, updatedAt: now, deletedAt: null };
+        const row = { key, imageUrl, createdAt: now, updatedAt: now, deletedAt: null, version: 1 };
         ops.push(
             db
                 .insert(bannerOverrides)
                 .values(row)
-                .onConflictDoUpdate({ target: bannerOverrides.key, set: row }),
+                .onConflictDoUpdate({
+                    target: bannerOverrides.key,
+                    set: { ...row, version: sql`${bannerOverrides.version} + 1` },
+                }),
         );
     }
     await db.batch(ops as never);
@@ -333,7 +372,11 @@ export async function loadAttendanceFromDb(): Promise<AttendanceEntry[] | null> 
 export async function saveAttendanceToDb(entries: AttendanceEntry[]): Promise<void> {
     const db = getDb();
     const now = new Date();
-    const ops: unknown[] = [db.update(weeklyAttendance).set({ deletedAt: now, updatedAt: now })];
+    const ops: unknown[] = [
+        db
+            .update(weeklyAttendance)
+            .set({ deletedAt: now, updatedAt: now, version: sql`${weeklyAttendance.version} + 1` }),
+    ];
     for (const entry of entries) {
         const row = {
             id: entry.id,
@@ -345,12 +388,16 @@ export async function saveAttendanceToDb(entries: AttendanceEntry[]): Promise<vo
             createdAt: now,
             updatedAt: now,
             deletedAt: null,
+            version: 1,
         };
         ops.push(
             db
                 .insert(weeklyAttendance)
                 .values(row)
-                .onConflictDoUpdate({ target: weeklyAttendance.id, set: row }),
+                .onConflictDoUpdate({
+                    target: weeklyAttendance.id,
+                    set: { ...row, version: sql`${weeklyAttendance.version} + 1` },
+                }),
         );
     }
     await db.batch(ops as never);
@@ -413,41 +460,122 @@ export async function castVote(
             return { ok: false, error: "التصويت مقفول — بيقفل لحظة بداية المباراة.", status: 422 };
         }
         const pollId = pollIdForMatch(matchId);
-        const now = new Date();
-        await db
-            .insert(fanPolls)
-            .values({
-                id: pollId,
-                matchId,
-                question: "مين هيكسب؟",
-                opensAt: now,
-                homeVotes: 0,
-                awayVotes: 0,
-                createdAt: now,
-                updatedAt: now,
-                deletedAt: null,
-            })
-            .onConflictDoNothing();
-        const inserted = await db
-            .insert(pollVotes)
-            .values({ id: randomUUID(), pollId, side, voterHash: hash })
-            .onConflictDoNothing()
-            .returning({ id: pollVotes.id });
-        const alreadyVoted = inserted.length === 0;
-        if (!alreadyVoted) {
-            await db
-                .update(fanPolls)
-                .set(
-                    side === "home"
-                        ? { homeVotes: sql`${fanPolls.homeVotes} + 1`, updatedAt: now }
-                        : { awayVotes: sql`${fanPolls.awayVotes} + 1`, updatedAt: now },
-                )
-                .where(eq(fanPolls.id, pollId));
-        }
-        const counts = await getPollCounts(matchId);
-        return { ok: true, counts: counts ?? { home: 0, away: 0, total: 0 }, alreadyVoted };
+        // Atomic vote (Stage 4): poll creation, the vote row and the
+        // counter increment are ONE statement. The old three-statement
+        // version could drift (vote stored, counter not incremented)
+        // if the process died between statements, and concurrent
+        // first-votes raced poll creation. ON CONFLICT DO NOTHING on
+        // the (poll_id, voter_hash) unique index makes a repeat vote
+        // a no-op whose counter update adds 0.
+        const result = (await db.execute(sql`
+            WITH poll AS (
+                INSERT INTO fan_polls (id, match_id, question, opens_at, home_votes, away_votes, created_at, updated_at, deleted_at)
+                VALUES (${pollId}, ${matchId}, 'مين هيكسب؟', now(), 0, 0, now(), now(), NULL)
+                ON CONFLICT DO NOTHING
+                RETURNING id
+            ),
+            vote AS (
+                INSERT INTO poll_votes (id, poll_id, side, voter_hash)
+                VALUES (${randomUUID()}, ${pollId}, ${side}, ${hash})
+                ON CONFLICT (poll_id, voter_hash) DO NOTHING
+                RETURNING id
+            ),
+            counted AS (
+                UPDATE fan_polls
+                SET home_votes = home_votes + CASE WHEN ${side} = 'home' AND EXISTS (SELECT 1 FROM vote) THEN 1 ELSE 0 END,
+                    away_votes = away_votes + CASE WHEN ${side} = 'away' AND EXISTS (SELECT 1 FROM vote) THEN 1 ELSE 0 END,
+                    updated_at = now()
+                WHERE id = ${pollId}
+                RETURNING home_votes, away_votes
+            )
+            SELECT
+                (SELECT count(*) FROM vote) AS inserted,
+                (SELECT home_votes FROM counted) AS home,
+                (SELECT away_votes FROM counted) AS away
+        `)) as unknown as {
+            rows: { inserted: number | string; home: number | null; away: number | null }[];
+        };
+        const row = result.rows[0];
+        const home = Number(row?.home ?? 0);
+        const away = Number(row?.away ?? 0);
+        return {
+            ok: true,
+            counts: { home, away, total: home + away },
+            alreadyVoted: Number(row?.inserted ?? 0) === 0,
+        };
     } catch (error) {
         logFailure("poll vote", error);
         return { ok: false, error: "تعذّر تسجيل الصوت. حاول مرة أخرى.", status: 502 };
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Whole-collection optimistic lock (Stage 3, 2026-12-31)
+// Stats/banners/attendance saves replace the whole set, so the lock is
+// a per-kind revision counter: the dashboard presents the revision it
+// read, and the conditional bump below is the atomic gate — only one
+// of two racing tabs can move revision N to N+1, the other is refused
+// with 409 instead of wiping the winner's edits. A missing table
+// (migration not run yet) reports null and the route keeps the old
+// unlocked behaviour only until `npm run db:migrate` runs; the
+// dashboard banner already tells the admin to run it.
+// ---------------------------------------------------------------------------
+
+export type ContentKind = "stats" | "banners" | "attendance";
+
+export async function loadContentRevisions(): Promise<Record<ContentKind, number> | null> {
+    if (!dbReady()) return null;
+    try {
+        const rows = await getDb()
+            .select({ kind: contentRevisions.kind, version: contentRevisions.version })
+            .from(contentRevisions);
+        const revisions: Record<ContentKind, number> = { stats: 1, banners: 1, attendance: 1 };
+        for (const row of rows) {
+            if (row.kind === "stats" || row.kind === "banners" || row.kind === "attendance") {
+                revisions[row.kind] = row.version;
+            }
+        }
+        return revisions;
+    } catch (error) {
+        logFailure("content revisions read", error);
+        return null;
+    }
+}
+
+export type ClaimRevisionResult =
+    { ok: true; revision: number } | { ok: false; reason: "stale" | "unavailable" };
+
+/**
+ * Atomically claims the next revision for `kind`. `expected` is the
+ * revision the caller read; the first save ever (no row yet) claims
+ * revision 2 from the implicit starting revision 1.
+ */
+export async function claimContentRevision(
+    kind: ContentKind,
+    expected: number,
+): Promise<ClaimRevisionResult> {
+    const db = getDb();
+    const now = new Date();
+    try {
+        if (expected <= 1) {
+            const inserted = await db
+                .insert(contentRevisions)
+                .values({ kind, version: 2, updatedAt: now })
+                .onConflictDoNothing()
+                .returning({ version: contentRevisions.version });
+            if (inserted.length > 0) return { ok: true, revision: 2 };
+            // Row exists: fall through to the conditional update, which
+            // only succeeds if it is still at revision 1.
+        }
+        const updated = await db
+            .update(contentRevisions)
+            .set({ version: expected + 1, updatedAt: now })
+            .where(and(eq(contentRevisions.kind, kind), eq(contentRevisions.version, expected)))
+            .returning({ version: contentRevisions.version });
+        if (updated.length === 0) return { ok: false, reason: "stale" };
+        return { ok: true, revision: expected + 1 };
+    } catch (error) {
+        logFailure("content revision claim", error);
+        return { ok: false, reason: "unavailable" };
     }
 }

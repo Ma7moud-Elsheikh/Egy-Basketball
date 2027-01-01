@@ -38,6 +38,12 @@ type BuildMetadataInput = {
     publishedTime?: string;
     /** Keeps the page out of search engine results. */
     noIndex?: boolean;
+    /**
+     * Page-specific share image (Stage 4: one OG image for the whole
+     * site made every shared link look identical). Only real entity
+     * images; falls back to the branded default.
+     */
+    image?: string | null;
 };
 
 // One place that builds the metadata of a page: title, description, canonical link,
@@ -48,7 +54,12 @@ export function buildMetadata({
     path,
     publishedTime,
     noIndex = false,
+    image,
 }: BuildMetadataInput): Metadata {
+    const shareImage =
+        image && (image.startsWith("/") || image.startsWith("https://"))
+            ? { url: image, alt: title }
+            : OG_IMAGE;
     const summary = description ? truncate(description, 160) : undefined;
     const fullTitle = `${title} | ${siteConfig.name}`;
 
@@ -58,7 +69,7 @@ export function buildMetadata({
         url: path,
         siteName: siteConfig.name,
         locale: siteConfig.ogLocale,
-        images: [OG_IMAGE],
+        images: [shareImage],
     };
 
     return {
@@ -72,7 +83,7 @@ export function buildMetadata({
             card: "summary_large_image",
             title: fullTitle,
             description: summary,
-            images: [OG_IMAGE_PATH],
+            images: [shareImage.url],
         },
         robots: resolveRobots(noIndex),
     };

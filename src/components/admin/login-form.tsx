@@ -8,7 +8,17 @@ import { inputClasses } from "./ui";
 // the httpOnly session cookie. On success a full navigation loads the
 // dashboard fresh (proxy + data provider see the new cookie).
 
-export function AdminLoginForm({ next }: { next: string }) {
+export function AdminLoginForm({
+    next,
+    usersEnabled = false,
+    sharedDisabled = false,
+}: {
+    next: string;
+    /** Named accounts enabled on the server (Stage 4). */
+    usersEnabled?: boolean;
+    sharedDisabled?: boolean;
+}) {
+    const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [remember, setRemember] = useState(false);
@@ -24,7 +34,12 @@ export function AdminLoginForm({ next }: { next: string }) {
             const response = await fetch("/api/admin/login", {
                 method: "POST",
                 headers: { "content-type": "application/json" },
-                body: JSON.stringify({ password, next, remember }),
+                body: JSON.stringify({
+                    password,
+                    ...(usersEnabled && email.trim() ? { email: email.trim() } : {}),
+                    next,
+                    remember,
+                }),
             });
             const payload: unknown = await response.json().catch(() => null);
             const record =
@@ -50,6 +65,29 @@ export function AdminLoginForm({ next }: { next: string }) {
 
     return (
         <form onSubmit={onSubmit} className="flex flex-col gap-4" noValidate={false}>
+            {usersEnabled ? (
+                <div className="flex flex-col gap-2">
+                    <label htmlFor="admin-email" className="font-bold text-ink">
+                        البريد الإلكتروني{sharedDisabled ? "" : " (للحسابات المسماة)"}
+                    </label>
+                    <input
+                        id="admin-email"
+                        name="email"
+                        type="email"
+                        dir="ltr"
+                        autoComplete="username"
+                        required={sharedDisabled}
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
+                        className={`${inputClasses} text-start`}
+                        placeholder={
+                            sharedDisabled
+                                ? "name@example.com"
+                                : "سيبه فاضي للدخول بكلمة السر المشتركة"
+                        }
+                    />
+                </div>
+            ) : null}
             <div className="flex flex-col gap-2">
                 <label htmlFor="admin-password" className="font-bold text-ink">
                     كلمة مرور الإدارة

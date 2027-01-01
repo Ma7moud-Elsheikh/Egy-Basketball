@@ -1,4 +1,10 @@
+import { getClientIp } from "@/lib/admin/auth";
 import { castVote, getPollCounts, voterHash } from "@/lib/server/content";
+import {
+    pollCountsRateLimiter,
+    pollVoteRateLimiter,
+    rateLimitedResponse,
+} from "@/lib/server/rate-limit";
 
 // Fan poll «مين هيكسب؟» — real collective votes in Neon.
 //   GET  /api/poll?matchId=...        -> { configured, counts }
@@ -19,6 +25,10 @@ export async function GET(request: Request) {
     if (!matchId || matchId.length > 200) {
         return Response.json({ error: "معرّف مباراة غير صالح." }, { status: 400, headers: NO_STORE });
     }
+    // Per-IP ceiling before the Neon read; the 10s CDN cache in front
+    // absorbs normal traffic, this only stops scripted origin hits.
+    const limit = pollCountsRateLimiter.consume(getClientIp(request.headers));
+    if (!limit.allowed) return rateLimitedResponse(limit.retryAfterMs);
     const counts = await getPollCounts(matchId);
     return Response.json(
         { configured: counts !== null, counts },
@@ -42,10 +52,12 @@ export async function POST(request: Request) {
     ) {
         return Response.json({ error: "طلب تصويت غير صالح." }, { status: 400, headers: NO_STORE });
     }
-    const ip =
-        request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-        request.headers.get("x-real-ip") ??
-        "unknown";
+    const ip = getClientIp(request.headers);
+    // Count every vote attempt (valid or not) before any Neon work:
+    // castVote runs several queries, so an unlimited POST loop is a
+    // quota-burning vector even though repeat votes never count twice.
+    const limit = pollVoteRateLimiter.consume(ip);
+    if (!limit.allowed) return rateLimitedResponse(limit.retryAfterMs);
     const hash = voterHash(ip, request.headers.get("user-agent") ?? "");
     const result = await castVote(matchId, side, hash);
     if (!result.ok) {

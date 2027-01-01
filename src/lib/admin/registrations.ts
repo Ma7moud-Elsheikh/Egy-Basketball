@@ -16,9 +16,12 @@
 // before review. `publicDisplayName` is the only name form allowed out.
 
 export type AcademyStatus = "new" | "contacted" | "rejected";
+
+/** Optimistic-lock version from the database row (absent in local demo). */
+export type Versioned = { version?: number };
 export type Gender = "male" | "female";
 
-export type AcademyRequest = {
+export type AcademyRequest = Versioned & {
     id: string;
     name: string;
     age: number;
@@ -40,7 +43,7 @@ export type AcademyRequest = {
     fromPublicForm?: boolean;
 };
 
-export type OpportunityPost = {
+export type OpportunityPost = Versioned & {
     id: string;
     title: string;
     kind: string;
@@ -53,13 +56,15 @@ export type OpportunityPost = {
     submittedAt: string;
 };
 
-export type PlayRegistration = {
+export type PlayRegistration = Versioned & {
     id: string;
     date: string;
     place: string;
     name: string;
     phone: string;
     ageCategory: string;
+    /** Structured age in years; the publish guard reads this first. */
+    ageYears?: number | null;
     level: string;
     note: string;
     noteHidden: boolean;
@@ -104,7 +109,7 @@ export type WeeklyAttendance = {
 
 export type GeneralStatus = "new" | "pending" | "contacted" | "approved" | "rejected";
 
-export type GeneralRegistration = {
+export type GeneralRegistration = Versioned & {
     id: string;
     date: string;
     name: string;
@@ -127,7 +132,7 @@ export type RegistrationsState = {
 };
 
 export const REGISTRATIONS_STORAGE_KEY = "egy-basketball-admin-registrations-v1";
-/** Same key the public registration forms save to on this device. */
+/** Legacy key public forms once saved submissions to; purged on load. */
 export const PUBLIC_SUBMISSIONS_KEY = "egy-basketball-registrations";
 
 // ---------------------------------------------------------------------------
@@ -137,28 +142,168 @@ export const PUBLIC_SUBMISSIONS_KEY = "egy-basketball-registrations";
 export function demoRegistrationsState(): RegistrationsState {
     return {
         academy: [
-            { id: "demo-ac-1", name: "لاعب تجريبي أول", age: 14, area: "مدينة نصر", group: "ناشئين", phone: "01000000001", status: "new", schedule: "الجمعة 6 مساءً", kind: "تدريب خاص", level: "مبتدئ", language: "عربي", email: "demo1@example.com", gender: "male", requestedAt: "2026-12-20", notes: "بيانات تجريبية للعرض", guardianConsent: true },
-            { id: "demo-ac-2", name: "لاعبة تجريبية ثانية", age: 19, area: "المعادي", group: "سيدات", phone: "01000000002", status: "contacted", schedule: "السبت 4 عصرًا", kind: "مجموعة صغيرة", level: "متوسط", language: "عربي", email: "demo2@example.com", gender: "female", requestedAt: "2026-12-19", notes: "" },
-            { id: "demo-ac-3", name: "لاعب تجريبي أول", age: 14, area: "مدينة نصر", group: "ناشئين", phone: "01000000003", status: "new", schedule: "الجمعة 6 مساءً", kind: "تدريب خاص", level: "مبتدئ", language: "عربي", email: "demo3@example.com", gender: "male", requestedAt: "2026-12-21", notes: "طلب مكرر تجريبي", guardianConsent: false },
-            { id: "demo-ac-4", name: "لاعب تجريبي رابع", age: 27, area: "طنطا", group: "رجال", phone: "01000000004", status: "new", schedule: "الخميس 8 مساءً", kind: "مجموعة صغيرة", level: "متقدم", language: "إنجليزي", email: "demo4@example.com", gender: "male", requestedAt: "2026-12-18", notes: "" },
+            {
+                id: "demo-ac-1",
+                name: "لاعب تجريبي أول",
+                age: 14,
+                area: "مدينة نصر",
+                group: "ناشئين",
+                phone: "01000000001",
+                status: "new",
+                schedule: "الجمعة 6 مساءً",
+                kind: "تدريب خاص",
+                level: "مبتدئ",
+                language: "عربي",
+                email: "demo1@example.com",
+                gender: "male",
+                requestedAt: "2026-12-20",
+                notes: "بيانات تجريبية للعرض",
+                guardianConsent: true,
+            },
+            {
+                id: "demo-ac-2",
+                name: "لاعبة تجريبية ثانية",
+                age: 19,
+                area: "المعادي",
+                group: "سيدات",
+                phone: "01000000002",
+                status: "contacted",
+                schedule: "السبت 4 عصرًا",
+                kind: "مجموعة صغيرة",
+                level: "متوسط",
+                language: "عربي",
+                email: "demo2@example.com",
+                gender: "female",
+                requestedAt: "2026-12-19",
+                notes: "",
+            },
+            {
+                id: "demo-ac-3",
+                name: "لاعب تجريبي أول",
+                age: 14,
+                area: "مدينة نصر",
+                group: "ناشئين",
+                phone: "01000000003",
+                status: "new",
+                schedule: "الجمعة 6 مساءً",
+                kind: "تدريب خاص",
+                level: "مبتدئ",
+                language: "عربي",
+                email: "demo3@example.com",
+                gender: "male",
+                requestedAt: "2026-12-21",
+                notes: "طلب مكرر تجريبي",
+                guardianConsent: false,
+            },
+            {
+                id: "demo-ac-4",
+                name: "لاعب تجريبي رابع",
+                age: 27,
+                area: "طنطا",
+                group: "رجال",
+                phone: "01000000004",
+                status: "new",
+                schedule: "الخميس 8 مساءً",
+                kind: "مجموعة صغيرة",
+                level: "متقدم",
+                language: "إنجليزي",
+                email: "demo4@example.com",
+                gender: "male",
+                requestedAt: "2026-12-18",
+                notes: "",
+            },
         ],
         opportunities: [
-            { id: "demo-op-1", title: "اختبار ناشئين تجريبي", kind: "اختبار أداء", governorate: "القاهرة", contactName: "جهة تجريبية", phone: "01000000005", email: "demo5@example.com", description: "فرصة تجريبية للعرض فقط", status: "pending", submittedAt: "2026-12-20" },
+            {
+                id: "demo-op-1",
+                title: "اختبار ناشئين تجريبي",
+                kind: "اختبار أداء",
+                governorate: "القاهرة",
+                contactName: "جهة تجريبية",
+                phone: "01000000005",
+                email: "demo5@example.com",
+                description: "فرصة تجريبية للعرض فقط",
+                status: "pending",
+                submittedAt: "2026-12-20",
+            },
         ],
         play: [
-            { id: "demo-pl-1", date: "2026-12-20", place: "مركز شباب تجريبي", name: "لاعب تجريبي خامس", phone: "01000000006", ageCategory: "تحت 16", level: "متوسط", note: "ملاحظة تجريبية", noteHidden: false, published: true, hasPhoto: false, heightCm: 178, weightKg: 70, places: ["مدينة نصر"], missingFields: [], guardianConsent: true },
-            { id: "demo-pl-2", date: "2026-11-02", place: "مركز شباب تجريبي", name: "لاعب تجريبي سادس", phone: "01000000007", ageCategory: "رجال", level: "مبتدئ", note: "", noteHidden: false, published: false, hasPhoto: false, places: [], missingFields: ["الطول", "الوزن", "الأماكن"] },
+            {
+                id: "demo-pl-1",
+                date: "2026-12-20",
+                place: "مركز شباب تجريبي",
+                name: "لاعب تجريبي خامس",
+                phone: "01000000006",
+                ageCategory: "تحت 16",
+                level: "متوسط",
+                note: "ملاحظة تجريبية",
+                noteHidden: false,
+                published: true,
+                hasPhoto: false,
+                heightCm: 178,
+                weightKg: 70,
+                places: ["مدينة نصر"],
+                missingFields: [],
+                guardianConsent: true,
+            },
+            {
+                id: "demo-pl-2",
+                date: "2026-11-02",
+                place: "مركز شباب تجريبي",
+                name: "لاعب تجريبي سادس",
+                phone: "01000000007",
+                ageCategory: "رجال",
+                level: "مبتدئ",
+                note: "",
+                noteHidden: false,
+                published: false,
+                hasPhoto: false,
+                places: [],
+                missingFields: ["الطول", "الوزن", "الأماكن"],
+            },
         ],
         pendingEdits: [
-            { id: "demo-pe-1", playerId: "demo-pl-1", playerName: "لاعب تجريبي خامس", field: "المستوى", oldValue: "متوسط", newValue: "متقدم", submittedAt: "2026-12-21" },
+            {
+                id: "demo-pe-1",
+                playerId: "demo-pl-1",
+                playerName: "لاعب تجريبي خامس",
+                field: "المستوى",
+                oldValue: "متوسط",
+                newValue: "متقدم",
+                submittedAt: "2026-12-21",
+            },
         ],
         editLog: [],
         attendance: [
-            { id: "demo-at-1", place: "مركز شباب تجريبي أ", day: "الجمعة", date: "2026-12-25", coming: 0, notComing: 0 },
-            { id: "demo-at-2", place: "مركز شباب تجريبي ب", day: "الخميس", date: "2026-12-24", coming: 0, notComing: 0 },
+            {
+                id: "demo-at-1",
+                place: "مركز شباب تجريبي أ",
+                day: "الجمعة",
+                date: "2026-12-25",
+                coming: 0,
+                notComing: 0,
+            },
+            {
+                id: "demo-at-2",
+                place: "مركز شباب تجريبي ب",
+                day: "الخميس",
+                date: "2026-12-24",
+                coming: 0,
+                notComing: 0,
+            },
         ],
         general: [
-            { id: "demo-ge-1", date: "2026-12-20", name: "مسجل تجريبي", kind: "مدرب", governorate: "الغربية", contact: "01000000008", email: "demo8@example.com", bio: "نبذة تجريبية للعرض", status: "pending" },
+            {
+                id: "demo-ge-1",
+                date: "2026-12-20",
+                name: "مسجل تجريبي",
+                kind: "مدرب",
+                governorate: "الغربية",
+                contact: "01000000008",
+                email: "demo8@example.com",
+                bio: "نبذة تجريبية للعرض",
+                status: "pending",
+            },
         ],
     };
 }
@@ -195,20 +340,49 @@ export function minorNeedsConsent(r: { age?: number; guardianConsent?: boolean }
 }
 
 /**
- * May a play registration be marked published? A record that is known
- * to be a minor (exact age under 18, or an under-age category such as
- * «تحت 16») needs recorded guardian consent first — no exceptions.
- * Adults and records with no age signal are not blocked by this rule;
- * review before publishing still applies to everyone.
+ * May a play registration be marked published? Stage 3 (2026-12-31):
+ * the decision reads the STRUCTURED age (ageYears) first. Only legacy
+ * rows without it fall back to parsing the free-text category — with
+ * Arabic-Indic digits normalized and every common spelling covered
+ * («تحت ١٦», «U16», «16-18», «ناشئين», «براعم»…). A category that
+ * cannot be proven adult FAILS CLOSED: without recorded guardian
+ * consent it is not publishable until an admin records the exact age
+ * or the consent. The old narrow regex let «١٦ سنة» and «ناشئين»
+ * straight through as adults.
  */
-export function canPublishPlay(r: { ageCategory?: string; guardianConsent?: boolean }): boolean {
+const ADULT_CATEGORY = /(رجال|سيدات|كبار|عمومي|فوق\s*18|18\s*\+|\+18|senior|adult|men|women)/i;
+const MINOR_CATEGORY = /(ناشئ|براعم|أشبال|اشبال|صغار|شباب تحت|تحت\s*السن|قاصر|junior|youth|kids)/i;
+
+export function playAgeState(r: {
+    ageYears?: number | null;
+    ageCategory?: string;
+}): "minor" | "adult" | "unknown" {
+    if (typeof r.ageYears === "number" && Number.isFinite(r.ageYears) && r.ageYears > 0) {
+        return r.ageYears < 18 ? "minor" : "adult";
+    }
+    const category = (r.ageCategory ?? "")
+        .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0))
+        .trim();
+    if (!category) return "unknown";
+    const under = category.match(/تحت\s*(\d{1,2})/) ?? category.match(/\bu\s*-?\s*(\d{1,2})\b/i);
+    if (under) return Number(under[1]) <= 18 ? "minor" : "adult";
+    const range = category.match(/(\d{1,2})\s*[-–/]\s*(\d{1,2})/);
+    if (range) return Number(range[1]) < 18 ? "minor" : "adult";
+    const exact = category.match(/^(\d{1,3})\s*(سنة|سنوات|عام|years?)?$/);
+    if (exact) return Number(exact[1]) < 18 ? "minor" : "adult";
+    if (MINOR_CATEGORY.test(category)) return "minor";
+    if (ADULT_CATEGORY.test(category)) return "adult";
+    return "unknown";
+}
+
+export function canPublishPlay(r: {
+    ageYears?: number | null;
+    ageCategory?: string;
+    guardianConsent?: boolean;
+}): boolean {
     if (r.guardianConsent === true) return true;
-    const category = (r.ageCategory ?? "").trim();
-    const under = category.match(/تحت\s*(\d{1,2})/);
-    if (under && Number(under[1]) <= 18) return false;
-    const exact = category.match(/^(\d{1,3})\s*سنة/);
-    if (exact && Number(exact[1]) < 18) return false;
-    return true;
+    return playAgeState(r) === "adult";
 }
 
 function normalize(text: string): string {
@@ -234,11 +408,17 @@ export function filterAcademy(requests: AcademyRequest[], f: AcademyFilters): Ac
 /** Ids of requests whose normalized name appears more than once. */
 export function duplicateNameIds(requests: AcademyRequest[]): Set<string> {
     const counts = new Map<string, number>();
-    for (const r of requests) counts.set(normalize(r.name), (counts.get(normalize(r.name)) ?? 0) + 1);
-    return new Set(requests.filter((r) => (counts.get(normalize(r.name)) ?? 0) > 1).map((r) => r.id));
+    for (const r of requests)
+        counts.set(normalize(r.name), (counts.get(normalize(r.name)) ?? 0) + 1);
+    return new Set(
+        requests.filter((r) => (counts.get(normalize(r.name)) ?? 0) > 1).map((r) => r.id),
+    );
 }
 
-export function countBy<T>(items: T[], key: (item: T) => string): { label: string; count: number }[] {
+export function countBy<T>(
+    items: T[],
+    key: (item: T) => string,
+): { label: string; count: number }[] {
     const map = new Map<string, number>();
     for (const item of items) map.set(key(item), (map.get(key(item)) ?? 0) + 1);
     return [...map.entries()]
@@ -299,14 +479,50 @@ export function displayEmail(record: { id: string; email: string }): string {
 }
 
 function csvCell(value: string | number | undefined): string {
-    const text = String(value ?? "");
-    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    let text = String(value ?? "");
+    // Formula injection: a cell starting with = + - @ (or tab/CR, or
+    // whitespace before them) executes as a formula when the export is
+    // opened in a spreadsheet. Prefixing a single quote forces text.
+    // Registration names/notes are submitter-controlled, so this is a
+    // real path, not a theoretical one.
+    if (typeof value === "string" && /^[\s\t\r]*[=+\-@|%]/.test(text)) {
+        text = `'${text}`;
+    }
+    return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
 export function academyToCsv(requests: AcademyRequest[]): string {
-    const header = ["الاسم", "السن", "المنطقة", "المجموعة", "الموبايل", "الحالة", "الجدول", "النوع", "المستوى", "اللغة", "الإيميل", "تاريخ الطلب", "ملاحظات"];
+    const header = [
+        "الاسم",
+        "السن",
+        "المنطقة",
+        "المجموعة",
+        "الموبايل",
+        "الحالة",
+        "الجدول",
+        "النوع",
+        "المستوى",
+        "اللغة",
+        "الإيميل",
+        "تاريخ الطلب",
+        "ملاحظات",
+    ];
     const rows = requests.map((r) =>
-        [r.name, r.age, r.area, r.group, displayPhone(r), r.status, r.schedule, r.kind, r.level, r.language, displayEmail(r), r.requestedAt, r.notes]
+        [
+            r.name,
+            r.age,
+            r.area,
+            r.group,
+            displayPhone(r),
+            r.status,
+            r.schedule,
+            r.kind,
+            r.level,
+            r.language,
+            displayEmail(r),
+            r.requestedAt,
+            r.notes,
+        ]
             .map(csvCell)
             .join(","),
     );
@@ -314,9 +530,27 @@ export function academyToCsv(requests: AcademyRequest[]): string {
 }
 
 export function playToCsv(play: PlayRegistration[]): string {
-    const header = ["التاريخ", "المكان", "الاسم", "الموبايل", "الفئة العمرية", "المستوى", "منشور", "ملاحظة"];
+    const header = [
+        "التاريخ",
+        "المكان",
+        "الاسم",
+        "الموبايل",
+        "الفئة العمرية",
+        "المستوى",
+        "منشور",
+        "ملاحظة",
+    ];
     const rows = play.map((p) =>
-        [p.date, p.place, p.name, displayPhone(p), p.ageCategory, p.level, p.published ? "نعم" : "لا", p.noteHidden ? "" : p.note]
+        [
+            p.date,
+            p.place,
+            p.name,
+            displayPhone(p),
+            p.ageCategory,
+            p.level,
+            p.published ? "نعم" : "لا",
+            p.noteHidden ? "" : p.note,
+        ]
             .map(csvCell)
             .join(","),
     );
@@ -382,12 +616,10 @@ export function loadRegistrationsState(): RegistrationsState {
     try {
         const raw = store.getItem(REGISTRATIONS_STORAGE_KEY);
         const state = raw ? (JSON.parse(raw) as RegistrationsState) : demoRegistrationsState();
-        // Merge academy requests submitted through the public form on this
-        // device that the dashboard has not seen yet.
-        const publicRaw = store.getItem(PUBLIC_SUBMISSIONS_KEY);
-        const fromPublic = academyFromPublicSubmissions(publicRaw ? JSON.parse(publicRaw) : []);
-        const known = new Set(state.academy.map((r) => r.id));
-        state.academy = [...fromPublic.filter((r) => !known.has(r.id)), ...state.academy];
+        // Registration data is never kept in browser storage anymore:
+        // purge any legacy device-local submissions instead of merging
+        // minors' names/phones into the dashboard from localStorage.
+        store.removeItem(PUBLIC_SUBMISSIONS_KEY);
         return state;
     } catch {
         return demoRegistrationsState();

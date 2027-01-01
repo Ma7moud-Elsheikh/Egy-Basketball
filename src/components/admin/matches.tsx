@@ -1,18 +1,29 @@
 "use client";
 
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useMemo, useState } from "react";
+import {
+    Controller,
+    useForm,
+    useWatch,
+    type Resolver,
+} from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { matchFormSchema } from "@/lib/admin/schemas";
-import { formatMatchTime, formatNumber, formatShortDate } from "@/lib/format";
+import { formatNumber, formatShortDate, formatMatchTime } from "@/lib/format";
 import { matchStatusLabels } from "@/lib/labels";
 import { computeStandings } from "@/lib/standings";
-import { MATCH_STATUSES, type Match, type MatchStatus, type StandingView } from "@/types";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useMemo, useState } from "react";
-import { Controller, useForm, useWatch, type Resolver } from "react-hook-form";
+import {
+    MATCH_STATUSES,
+    type Match,
+    type MatchStatus,
+    type StandingView,
+} from "@/types";
 import { savedWhere, useAdmin } from "./admin-provider";
+import { useAdminList } from "./use-admin-list";
 import {
     fromDateTimeLocal,
     groupContextLabel,
@@ -86,7 +97,8 @@ function numberOrNull(value: string): number | null {
 }
 
 export function MatchesScreen() {
-    const { dataset, indexes } = useAdmin();
+    const { dataset, indexes, mode } = useAdmin();
+    const serverList = mode === "database";
     const [query, setQuery] = useState("");
     const [statusFilter, setStatusFilter] = useState("");
     const [competitionFilter, setCompetitionFilter] = useState("");
@@ -111,20 +123,43 @@ export function MatchesScreen() {
             .sort((a, b) => b.startsAt.localeCompare(a.startsAt));
     }, [dataset, indexes, query, statusFilter, competitionFilter]);
 
+    // Database mode: search/filter/sort/pagination in Postgres
+    // (Stage 4); local mode keeps the client filter above.
+    const remote = useAdminList<Match>(
+        "matches",
+        {
+            q: query,
+            page,
+            pageSize: PER_PAGE,
+            sort: "startsAt",
+            dir: "desc",
+            filters: {
+                ...(statusFilter ? { status: statusFilter } : {}),
+                ...(competitionFilter ? { competitionId: competitionFilter } : {}),
+            },
+        },
+        serverList,
+    );
+
     if (!dataset || !indexes) return null;
 
-    const pageData = paginate(filtered, page, PER_PAGE);
-    const competitionOptions: SelectOption[] = dataset.competitions.map((competition) => ({
-        value: competition.id,
-        label: competition.name,
-    }));
+    const pageData = serverList
+        ? { items: remote.items, page, pageCount: remote.pageCount, total: remote.total }
+        : paginate(filtered, page, PER_PAGE);
+    const competitionOptions: SelectOption[] = dataset.competitions.map(
+        (competition) => ({ value: competition.id, label: competition.name }),
+    );
 
     return (
         <div className="flex flex-col gap-6">
             <PageHeader
                 title="المباريات"
                 description="ابحث وفلتر وعدّل نتائج ومواعيد المباريات. أي تعديل بيظهر أثره على جدول المجموعة قبل الحفظ."
-                action={<Button onClick={() => setEditing("new")}>إضافة مباراة</Button>}
+                action={
+                    <Button onClick={() => setEditing("new")}>
+                        إضافة مباراة
+                    </Button>
+                }
             />
 
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[1fr_14rem_18rem]">
@@ -162,11 +197,21 @@ export function MatchesScreen() {
                 />
             </div>
 
-            {pageData.items.length === 0 ? (
+            {serverList && remote.error ? (
+                <EmptyState title="تعذّر جلب المباريات" description={remote.error} />
+            ) : serverList && remote.loading && pageData.items.length === 0 ? (
+                <p className="py-10 text-center text-ink-soft" role="status">
+                    جارٍ تحميل المباريات...
+                </p>
+            ) : pageData.items.length === 0 ? (
                 <EmptyState
                     title="مفيش مباريات مطابقة"
                     description="جرّب تغيير كلمة البحث أو الفلاتر، أو أضف مباراة جديدة."
-                    action={<Button onClick={() => setEditing("new")}>إضافة مباراة</Button>}
+                    action={
+                        <Button onClick={() => setEditing("new")}>
+                            إضافة مباراة
+                        </Button>
+                    }
                 />
             ) : (
                 <>
@@ -179,24 +224,16 @@ export function MatchesScreen() {
                                 >
                                     <span className="flex shrink-0 -space-x-2" dir="ltr">
                                         <TeamLogo
-                                            team={
-                                                indexes.teams.get(match.homeTeamId) ?? {
-                                                    name: teamName(indexes, match.homeTeamId),
-                                                }
-                                            }
+                                            team={indexes.teams.get(match.homeTeamId) ?? { name: teamName(indexes, match.homeTeamId) }}
                                             className="size-10 ring-2 ring-navy-900"
                                         />
                                         <TeamLogo
-                                            team={
-                                                indexes.teams.get(match.awayTeamId) ?? {
-                                                    name: teamName(indexes, match.awayTeamId),
-                                                }
-                                            }
+                                            team={indexes.teams.get(match.awayTeamId) ?? { name: teamName(indexes, match.awayTeamId) }}
                                             className="size-10 ring-2 ring-navy-900"
                                         />
                                     </span>
                                     <div className="min-w-0 flex-1 basis-64">
-                                        <p className="wrap-break-word font-bold">
+                                        <p className="break-words font-bold">
                                             {teamName(indexes, match.homeTeamId)}{" "}
                                             <span className="font-score tabular-nums text-brand">
                                                 {match.homeScore !== null &&
@@ -206,9 +243,11 @@ export function MatchesScreen() {
                                             </span>{" "}
                                             {teamName(indexes, match.awayTeamId)}
                                         </p>
-                                        <p className="mt-0.5 wrap-break-word text-sm text-ink-soft">
+                                        <p className="mt-0.5 break-words text-sm text-ink-soft">
                                             {groupContextLabel(indexes, match.groupId)}
-                                            {match.round !== null ? ` — الجولة ${match.round}` : ""}
+                                            {match.round !== null
+                                                ? ` — الجولة ${match.round}`
+                                                : ""}
                                         </p>
                                         <p className="text-sm text-ink-soft">
                                             {formatShortDate(match.startsAt)}
@@ -249,8 +288,14 @@ export function MatchesScreen() {
     );
 }
 
-function MatchForm({ match, onClose }: { match: Match | null; onClose: () => void }) {
-    const { dataset, indexes, mode, upsert, toast } = useAdmin();
+function MatchForm({
+    match,
+    onClose,
+}: {
+    match: Match | null;
+    onClose: () => void;
+}) {
+    const { dataset, indexes, mode, upsert, toast, mergeItems } = useAdmin();
 
     const initial = useMemo<MatchFormValues>(() => {
         if (!dataset || !indexes || !match) {
@@ -319,9 +364,31 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
     const homeScore = useWatch({ control, name: "homeScore" });
     const awayScore = useWatch({ control, name: "awayScore" });
 
+    // Lite seed (Stage 4): participations + group matches are not in
+    // the cold payload; fetch this group's slice when a group is chosen
+    // so team options and the standings preview stay complete.
+    useEffect(() => {
+        if (mode !== "database" || !groupId) return;
+        const controller = new AbortController();
+        const load = async (collection: string) => {
+            const response = await fetch(
+                `/api/admin/list?collection=${collection}&groupId=${encodeURIComponent(groupId)}&pageSize=100`,
+                { headers: { accept: "application/json" }, signal: controller.signal },
+            );
+            if (!response.ok) return;
+            const data = (await response.json()) as { items: { id: string }[] };
+            mergeItems(collection as "matches" | "participations", data.items);
+        };
+        void load("participations");
+        void load("matches");
+        return () => controller.abort();
+    }, [mode, groupId, mergeItems]);
+
     if (!dataset || !indexes) return null;
 
-    const seasons = competitionId ? seasonsOfCompetition(dataset, competitionId) : [];
+    const seasons = competitionId
+        ? seasonsOfCompetition(dataset, competitionId)
+        : [];
     const stages = seasonId ? stagesOfSeason(dataset, seasonId) : [];
     const groups = stageId ? groupsOfStage(dataset, stageId) : [];
     const groupTeams = groupId ? teamsOfGroup(dataset, indexes, groupId) : [];
@@ -345,12 +412,18 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
             startsAtIsDateOnly: values.startsAtIsDateOnly,
             status: values.status,
             statusNote: textOrNull(values.statusNote),
-            homeScore: SCORE_STATUSES.includes(values.status) ? values.homeScore : null,
-            awayScore: SCORE_STATUSES.includes(values.status) ? values.awayScore : null,
+            homeScore: SCORE_STATUSES.includes(values.status)
+                ? values.homeScore
+                : null,
+            awayScore: SCORE_STATUSES.includes(values.status)
+                ? values.awayScore
+                : null,
             quarterScores: match?.quarterScores ?? null,
             period: values.status === "live" ? values.period : null,
-            postponedTo: values.status === "postponed" ? values.postponedTo : null,
-            forfeitedByTeamId: values.status === "forfeit" ? values.forfeitedByTeamId : null,
+            postponedTo:
+                values.status === "postponed" ? values.postponedTo : null,
+            forfeitedByTeamId:
+                values.status === "forfeit" ? values.forfeitedByTeamId : null,
             sourceName: textOrNull(values.sourceName),
             sourceUrl: textOrNull(values.sourceUrl),
             updatedAt: new Date().toISOString(),
@@ -381,8 +454,16 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
     }
 
     return (
-        <Modal title={match ? "تعديل مباراة" : "إضافة مباراة"} onClose={onClose} wide>
-            <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5" noValidate>
+        <Modal
+            title={match ? "تعديل مباراة" : "إضافة مباراة"}
+            onClose={onClose}
+            wide
+        >
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className="flex flex-col gap-5"
+                noValidate
+            >
                 <div className="grid gap-4 sm:grid-cols-2">
                     <Controller
                         control={control}
@@ -393,16 +474,22 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                 value={field.value}
                                 placeholder="اختر البطولة"
                                 error={errors.competitionId?.message}
-                                options={dataset.competitions.map((competition) => ({
-                                    value: competition.id,
-                                    label: competition.name,
-                                }))}
+                                options={dataset.competitions.map(
+                                    (competition) => ({
+                                        value: competition.id,
+                                        label: competition.name,
+                                    }),
+                                )}
                                 onChange={(value) => {
                                     field.onChange(value);
-                                    const nextSeasons = seasonsOfCompetition(dataset, value);
+                                    const nextSeasons = seasonsOfCompetition(
+                                        dataset,
+                                        value,
+                                    );
                                     const season =
-                                        nextSeasons.find((item) => item.isCurrent) ??
-                                        nextSeasons[0];
+                                        nextSeasons.find(
+                                            (item) => item.isCurrent,
+                                        ) ?? nextSeasons[0];
                                     setValue("seasonId", season?.id ?? "");
                                     setValue("stageId", "");
                                     setValue("groupId", "");
@@ -490,8 +577,8 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                         role="alert"
                         className="rounded-card border border-amber/40 bg-amber/10 px-4 py-3 text-sm text-amber"
                     >
-                        المجموعة دي مفيهاش فرق مشاركة لسه. أضف مشاركات الفرق من شاشة البطولات الأول،
-                        وبعدين ارجع أضف المباراة.
+                        المجموعة دي مفيهاش فرق مشاركة لسه. أضف مشاركات الفرق من
+                        شاشة البطولات الأول، وبعدين ارجع أضف المباراة.
                     </p>
                 ) : null}
 
@@ -541,7 +628,11 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                     type="datetime-local"
                                     value={toDateTimeLocal(field.value)}
                                     onChange={(event) =>
-                                        field.onChange(fromDateTimeLocal(event.target.value))
+                                        field.onChange(
+                                            fromDateTimeLocal(
+                                                event.target.value,
+                                            ),
+                                        )
                                     }
                                     className={inputClasses}
                                 />
@@ -552,14 +643,19 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                         control={control}
                         name="round"
                         render={({ field }) => (
-                            <Field label="رقم الجولة (اختياري)" error={errors.round?.message}>
+                            <Field
+                                label="رقم الجولة (اختياري)"
+                                error={errors.round?.message}
+                            >
                                 <input
                                     type="number"
                                     inputMode="numeric"
                                     min={1}
                                     value={field.value ?? ""}
                                     onChange={(event) =>
-                                        field.onChange(numberOrNull(event.target.value))
+                                        field.onChange(
+                                            numberOrNull(event.target.value),
+                                        )
                                     }
                                     className={inputClasses}
                                 />
@@ -576,7 +672,9 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                             <input
                                 type="checkbox"
                                 checked={field.value}
-                                onChange={(event) => field.onChange(event.target.checked)}
+                                onChange={(event) =>
+                                    field.onChange(event.target.checked)
+                                }
                                 className="size-5 accent-[#f26a1b]"
                             />
                             المعروف هو يوم المباراة فقط، والتوقيت لسه مش محدد
@@ -607,7 +705,8 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                         setValue("awayScore", null);
                                     }
                                     if (next !== "live") setValue("period", null);
-                                    if (next !== "postponed") setValue("postponedTo", null);
+                                    if (next !== "postponed")
+                                        setValue("postponedTo", null);
                                     if (next !== "forfeit" && next !== "awarded")
                                         setValue("forfeitedByTeamId", null);
                                 }}
@@ -649,7 +748,11 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                         min={0}
                                         value={field.value ?? ""}
                                         onChange={(event) =>
-                                            field.onChange(numberOrNull(event.target.value))
+                                            field.onChange(
+                                                numberOrNull(
+                                                    event.target.value,
+                                                ),
+                                            )
                                         }
                                         className={`${inputClasses} font-score text-xl tabular-nums`}
                                     />
@@ -670,7 +773,11 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                         min={0}
                                         value={field.value ?? ""}
                                         onChange={(event) =>
-                                            field.onChange(numberOrNull(event.target.value))
+                                            field.onChange(
+                                                numberOrNull(
+                                                    event.target.value,
+                                                ),
+                                            )
                                         }
                                         className={`${inputClasses} font-score text-xl tabular-nums`}
                                     />
@@ -696,7 +803,9 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                     min={1}
                                     value={field.value ?? ""}
                                     onChange={(event) =>
-                                        field.onChange(numberOrNull(event.target.value))
+                                        field.onChange(
+                                            numberOrNull(event.target.value),
+                                        )
                                     }
                                     className={inputClasses}
                                 />
@@ -721,7 +830,9 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                     onChange={(event) =>
                                         field.onChange(
                                             event.target.value
-                                                ? fromDateTimeLocal(event.target.value)
+                                                ? fromDateTimeLocal(
+                                                      event.target.value,
+                                                  )
                                                 : null,
                                         )
                                     }
@@ -744,9 +855,12 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                                 error={errors.forfeitedByTeamId?.message}
                                 options={teamOptions.filter(
                                     (option) =>
-                                        option.value === homeTeamId || option.value === awayTeamId,
+                                        option.value === homeTeamId ||
+                                        option.value === awayTeamId,
                                 )}
-                                onChange={(value) => field.onChange(value || null)}
+                                onChange={(value) =>
+                                    field.onChange(value || null)
+                                }
                                 className="sm:max-w-xs"
                             />
                         )}
@@ -793,7 +907,10 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
                         control={control}
                         name="sourceUrl"
                         render={({ field }) => (
-                            <Field label="رابط المصدر (اختياري)" error={errors.sourceUrl?.message}>
+                            <Field
+                                label="رابط المصدر (اختياري)"
+                                error={errors.sourceUrl?.message}
+                            >
                                 <input
                                     type="url"
                                     dir="ltr"
@@ -842,7 +959,13 @@ function MatchForm({ match, onClose }: { match: Match | null; onClose: () => voi
 }
 
 /** Before/after group table while a result is being edited. */
-function StandingsPreview({ groupId, draft }: { groupId: string; draft: Match | null }) {
+function StandingsPreview({
+    groupId,
+    draft,
+}: {
+    groupId: string;
+    draft: Match | null;
+}) {
     const { dataset, indexes } = useAdmin();
 
     const preview = useMemo(() => {
@@ -854,7 +977,9 @@ function StandingsPreview({ groupId, draft }: { groupId: string; draft: Match | 
             (participation) => participation.groupId === groupId,
         );
         const teams = teamsOfGroup(dataset, indexes, groupId);
-        const groupMatches = dataset.matches.filter((item) => item.groupId === groupId);
+        const groupMatches = dataset.matches.filter(
+            (item) => item.groupId === groupId,
+        );
         try {
             const before = computeStandings({
                 group,
@@ -864,7 +989,10 @@ function StandingsPreview({ groupId, draft }: { groupId: string; draft: Match | 
                 teams,
             });
             const afterMatches = draft
-                ? [...groupMatches.filter((item) => item.id !== draft.id), draft]
+                ? [
+                      ...groupMatches.filter((item) => item.id !== draft.id),
+                      draft,
+                  ]
                 : groupMatches;
             const after = computeStandings({
                 group,
@@ -881,15 +1009,21 @@ function StandingsPreview({ groupId, draft }: { groupId: string; draft: Match | 
 
     if (!preview || preview.before.length === 0) return null;
 
-    const beforeRank = new Map(preview.before.map((row) => [row.teamId, row.rank]));
-    const changed = preview.after.some((row) => beforeRank.get(row.teamId) !== row.rank);
+    const beforeRank = new Map(
+        preview.before.map((row) => [row.teamId, row.rank]),
+    );
+    const changed = preview.after.some(
+        (row) => beforeRank.get(row.teamId) !== row.rank,
+    );
 
     return (
         <section
             aria-label="معاينة جدول المجموعة"
             className="rounded-card border border-white/10 bg-navy-900/50 p-4"
         >
-            <h3 className="font-bold">معاينة جدول المجموعة قبل الحفظ وبعده</h3>
+            <h3 className="font-bold">
+                معاينة جدول المجموعة قبل الحفظ وبعده
+            </h3>
             <p className="mt-1 text-sm text-ink-soft">
                 {draft
                     ? changed
@@ -899,7 +1033,11 @@ function StandingsPreview({ groupId, draft }: { groupId: string; draft: Match | 
             </p>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
                 <MiniStandings title="قبل الحفظ" rows={preview.before} />
-                <MiniStandings title="بعد الحفظ" rows={preview.after} beforeRank={beforeRank} />
+                <MiniStandings
+                    title="بعد الحفظ"
+                    rows={preview.after}
+                    beforeRank={beforeRank}
+                />
             </div>
         </section>
     );
@@ -960,14 +1098,16 @@ function MiniStandings({
                                             </span>
                                         ) : null}
                                     </td>
-                                    <td className="min-w-0 wrap-break-word px-2 py-2 font-medium">
+                                    <td className="min-w-0 break-words px-2 py-2 font-medium">
                                         {row.team.name}
                                     </td>
                                     <td className="px-2 py-2 text-center font-score tabular-nums">
                                         {formatNumber(row.played)}
                                     </td>
                                     <td className="px-2 py-2 text-center font-score tabular-nums">
-                                        {row.scoreDiff > 0 ? `+${row.scoreDiff}` : row.scoreDiff}
+                                        {row.scoreDiff > 0
+                                            ? `+${row.scoreDiff}`
+                                            : row.scoreDiff}
                                     </td>
                                     <td className="px-2 py-2 text-center font-score font-bold tabular-nums text-brand">
                                         {formatNumber(row.leaguePoints)}

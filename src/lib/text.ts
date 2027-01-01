@@ -19,3 +19,10 @@ export function normalizeSearchText(input: string): string {
         .replace(/\s+/g, " ")
         .trim();
 }
+
+/** Arabic-Indic (٠١٢٣) and Persian (۰۱۲۳) digits -> ASCII digits. */
+export function normalizeDigits(input: string): string {
+    return input
+        .replace(/[\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+        .replace(/[\u06F0-\u06F9]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0));
+}

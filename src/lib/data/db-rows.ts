@@ -56,14 +56,14 @@ import {
 
 /**
  * A public row: the table's select shape minus the audit columns
- * (createdAt/updatedAt/deletedAt) and any extra column the public
+ * (createdAt/updatedAt/deletedAt/version) and any extra column the public
  * site never reads. fetchDbRows selects exactly these columns, so
  * audit timestamps — three values on every one of ~16k rows — are
  * never transferred from Neon. `deletedAt` filtering happens in SQL.
  */
 type PublicRow<T, Extra extends keyof T = never> = Omit<
     T,
-    "createdAt" | "updatedAt" | "deletedAt" | Extra
+    "createdAt" | "updatedAt" | "deletedAt" | "version" | Extra
 >;
 
 /** Every table the public site reads, as narrow Drizzle select rows. */

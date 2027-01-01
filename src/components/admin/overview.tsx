@@ -76,32 +76,46 @@ function activityText(entry: ActivityEntry): { title: string; when: string | nul
 }
 
 export function OverviewScreen() {
-    const { dataset, activity, mode, reset, toast } = useAdmin();
+    const { dataset, activity, mode, reset, toast, counts, matchStatusCounts, matchesByMonth } =
+        useAdmin();
     const [confirmingReset, setConfirmingReset] = useState(false);
 
     if (!dataset) return null;
 
-    const statusCounts = countMatchStatuses(dataset.matches);
+    // Lite seed (Stage 4): counts/status come from server COUNT(*)s;
+    // local mode derives them from the full dataset as before.
+    const statusCounts =
+        typeof matchStatusCounts.total === "number"
+            ? {
+                  live: matchStatusCounts.live ?? 0,
+                  upcoming: matchStatusCounts.upcoming ?? 0,
+                  finished: matchStatusCounts.finished ?? 0,
+                  awaitingResult: matchStatusCounts.awaitingResult ?? 0,
+                  total: matchStatusCounts.total,
+              }
+            : countMatchStatuses(dataset.matches);
+    const total = (collection: keyof typeof dataset) =>
+        counts?.[collection] ?? dataset[collection].length;
 
     const stats: { label: string; value: number; href?: string }[] = [
-        { label: "المباريات", value: dataset.matches.length, href: "/admin/matches" },
+        { label: "المباريات", value: total("matches"), href: "/admin/matches" },
         {
             label: "البطولات",
-            value: dataset.competitions.length,
+            value: total("competitions"),
             href: "/admin/competitions",
         },
-        { label: "المواسم", value: dataset.seasons.length, href: "/admin/competitions" },
-        { label: "المراحل", value: dataset.stages.length, href: "/admin/competitions" },
-        { label: "المجموعات", value: dataset.groups.length, href: "/admin/competitions" },
+        { label: "المواسم", value: total("seasons"), href: "/admin/competitions" },
+        { label: "المراحل", value: total("stages"), href: "/admin/competitions" },
+        { label: "المجموعات", value: total("groups"), href: "/admin/competitions" },
         {
             label: "المشاركات",
-            value: dataset.participations.length,
+            value: total("participations"),
             href: "/admin/competitions",
         },
-        { label: "الأندية", value: dataset.clubs.length, href: "/admin/clubs" },
-        { label: "الفرق", value: dataset.teams.length, href: "/admin/clubs" },
-        { label: "الأخبار", value: dataset.news.length, href: "/admin/news" },
-        { label: "المحافظات", value: dataset.governorates.length },
+        { label: "الأندية", value: total("clubs"), href: "/admin/clubs" },
+        { label: "الفرق", value: total("teams"), href: "/admin/clubs" },
+        { label: "الأخبار", value: total("news"), href: "/admin/news" },
+        { label: "المحافظات", value: total("governorates") },
     ];
 
     // Activity is stored newest first (see ActivityEntry in the core types).
@@ -197,7 +211,7 @@ export function OverviewScreen() {
                 </p>
             </section>
 
-            <DashboardCharts dataset={dataset} />
+            <DashboardCharts dataset={dataset} matchesByMonth={matchesByMonth} />
 
             <section aria-label={isDatabase ? "آخر النشاط في قاعدة البيانات" : "آخر النشاط المحلي"}>
                 <h2 className="font-display text-2xl">
@@ -231,7 +245,7 @@ export function OverviewScreen() {
                                         key={index}
                                         className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
                                     >
-                                        <span className="min-w-0 wrap-break-word">
+                                        <span className="min-w-0 break-words">
                                             {title}
                                         </span>
                                         {when ? (

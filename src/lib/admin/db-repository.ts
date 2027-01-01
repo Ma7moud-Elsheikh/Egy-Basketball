@@ -13,11 +13,18 @@
 // entity write and its audit row land together or not at all.
 //
 // Deletes are SOFT (deleted_at): rows stay for audit/FK integrity
-// (venues, rosters, stats reference dashboard entities), reads filter
-// them out, and re-saving the same id resurrects the row.
+// (venues, rosters, stats reference dashboard entities) and reads
+// filter them out. Stage 3 (2026-12-31): re-saving a soft-deleted id
+// from a stale tab is REFUSED (409), never a silent resurrection;
+// writes carry an optimistic-lock version so last-writer-wins tab
+// races lose loudly instead of losing data; parent references must
+// exist and be live; the delete guard counts EVERY referencing table
+// (roster, coaches, match stats, featured/polls, venues,
+// registrations, media), not just the eleven dashboard collections.
 
 import { randomUUID } from "node:crypto";
-import { and, asc, count, desc, eq, isNull, or } from "drizzle-orm";
+import { and, asc, count, desc, eq, isNull, or, sql } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 
 import { getDb, hasDatabaseUrl, type Db } from "@/db";
 import * as schema from "@/db/schema";
@@ -35,6 +42,11 @@ import type {
     TeamParticipation,
 } from "@/types";
 import { ADMIN_COLLECTIONS, parseAdminEntity, type AdminEntity } from "./entity-schemas";
+import {
+    applyAdminListQuery,
+    normalizeListSearch,
+    type AdminListQuery,
+} from "./list-query";
 import type { ActivityEntry, AdminCollection, AdminDataset } from "./types";
 
 export { hasDatabaseUrl };
@@ -53,8 +65,25 @@ export class AdminDbError extends Error {
 type Row = Record<string, unknown>;
 
 export type AdminWriteOp =
-    | { kind: "upsert"; collection: AdminCollection; row: Row }
-    | { kind: "softDelete"; collection: AdminCollection; id: string; at: Date }
+    | {
+          kind: "upsert";
+          collection: AdminCollection;
+          row: Row;
+          /**
+           * Optimistic lock: null = create-only (insert, never
+           * overwrite an existing row); a number = update only while
+           * the stored version still equals it and the row is live.
+           * Undefined = legacy internal caller, unconditional upsert.
+           */
+          expectedVersion?: number | null;
+      }
+    | {
+          kind: "softDelete";
+          collection: AdminCollection;
+          id: string;
+          at: Date;
+          expectedVersion?: number | null;
+      }
     | { kind: "upsertAgeGroup"; code: string; label: string }
     | {
           kind: "audit";
@@ -64,6 +93,9 @@ export type AdminWriteOp =
               collection: AdminCollection;
               entityId: string;
               label: string;
+              actorLabel: string;
+              /** admin_users.id when a named account acted (Stage 4). */
+              actorId?: string | null;
           };
       };
 
@@ -87,7 +119,35 @@ export interface DeleteReferenceCounts {
     teams: number;
     matches: number;
     news: number;
+    /** Venues in the governorate (venues are not a dashboard collection). */
+    venues: number;
+    /** Roster entries (players) referencing the season/team. */
+    roster: number;
+    /** Coach assignments referencing the season/team. */
+    coaches: number;
+    /** Per-match player stats referencing the team/match. */
+    matchStats: number;
+    /** Featured-match picks referencing the match. */
+    featured: number;
+    /** Fan polls referencing the match. */
+    polls: number;
+    /** Registration rows referencing the governorate. */
+    registrations: number;
+    /** Media-registry rows referencing the entity id. */
+    media: number;
 }
+
+/** Tables a dashboard entity can point at (venues included). */
+export type ReferenceTable = AdminCollection | "venues";
+
+export interface ParentReference {
+    table: ReferenceTable;
+    id: string;
+    /** Arabic field label for the refusal message. */
+    label: string;
+}
+
+export type ReferenceState = "live" | "deleted" | "missing";
 
 export interface AdminDbPort {
     /** Non-deleted rows of one collection, in display order. */
@@ -104,6 +164,8 @@ export interface AdminDbPort {
     ): Promise<DeleteReferenceCounts>;
     /** One row by id, INCLUDING soft-deleted (resurrection checks). */
     findRow(collection: AdminCollection, id: string): Promise<Row | null>;
+    /** Live/deleted/missing state per parent reference, same order. */
+    checkReferences(refs: readonly ParentReference[]): Promise<ReferenceState[]>;
     /** Participation by its unique pair, including soft-deleted. */
     findParticipation(groupId: string, teamId: string): Promise<Row | null>;
     listAgeGroups(): Promise<{ code: string; label: string }[]>;
@@ -111,7 +173,33 @@ export interface AdminDbPort {
     listAudit(limit: number): Promise<Row[]>;
     /** Applies every op atomically (one Neon batch). */
     writeBatch(ops: AdminWriteOp[]): Promise<void>;
+    /**
+     * One server-paginated page of a heavy list (Stage 4): search,
+     * filters, sort and LIMIT/OFFSET run in Postgres, so a page costs
+     * kilobytes of Neon transfer instead of the whole table. Optional
+     * so test fakes keep working; the service falls back to listRows.
+     */
+    listRowsPage?(query: AdminListQuery): Promise<{ rows: Row[]; total: number }>;
+    /**
+     * COUNT(*) per collection + match status counts + news-per-category
+     * counts for the lite seed / overview, without pulling rows.
+     */
+    dashboardCounts?(): Promise<DashboardCounts>;
 }
+
+export type DashboardCounts = {
+    counts: Record<AdminCollection, number>;
+    /** Overview buckets: live/upcoming/finished/awaitingResult/total. */
+    matchStatusCounts: Record<string, number>;
+    newsCategoryCounts: Record<string, number>;
+    matchesByMonth: {
+        month: string;
+        total: number;
+        finished: number;
+        scheduled: number;
+        other: number;
+    }[];
+};
 
 // ---------------------------------------------------------------------------
 // Entity <-> row mapping (pure; round-trip tested for every collection)
@@ -297,6 +385,20 @@ export function rowToEntity(
     row: Row,
     ageGroupsByCode: ReadonlyMap<string, string> = new Map(),
 ): AdminEntity {
+    const entity = rowToEntityFields(collection, row, ageGroupsByCode);
+    // The optimistic-lock version rides along when the row carries it
+    // (dashboard reads select it; pure mapping tests may not). The
+    // provider sends it back as expectedVersion on the next save.
+    return typeof row.version === "number"
+        ? ({ ...entity, version: row.version } as unknown as AdminEntity)
+        : entity;
+}
+
+function rowToEntityFields(
+    collection: AdminCollection,
+    row: Row,
+    ageGroupsByCode: ReadonlyMap<string, string>,
+): AdminEntity {
     switch (collection) {
         case "governorates":
             return {
@@ -477,7 +579,7 @@ function mapWriteError(error: unknown): AdminDbError {
     if (code === "42P01") {
         return new AdminDbError(
             502,
-            "فيه جداول ناقصة في قاعدة البيانات. شغّل npm run db:push ثم حاول مرة أخرى.",
+            "فيه جداول ناقصة في قاعدة البيانات. شغّل npm run db:migrate ثم حاول مرة أخرى.",
         );
     }
     const text = error instanceof Error ? `${error.name} ${error.message}` : "";
@@ -590,6 +692,7 @@ export async function loadAdminFromDb(
             collection: (row.collection as AdminCollection | null) ?? null,
             entityId: (row.entityId as string | null) ?? null,
             label: (row.label as string) ?? "",
+            actor: (row.actorLabel as string | null) ?? null,
         }));
     return { dataset, activity };
 }
@@ -605,7 +708,8 @@ export async function loadAdminFromDb(
 // Trade-offs, deliberately:
 // - Freshness is bounded by the TTL for changes made OUTSIDE this
 //   process (another instance, direct SQL, the seed script). Writes
-//   through /api/admin/entities invalidate immediately, and the
+//   through /api/admin/entities patch the cached copy in place
+//   (applyAdminWriteToSeedCache), and the
 //   dashboard's "إعادة جلب البيانات" button forces a real pull
 //   (?force=1), so the admin is never stuck looking at stale data
 //   without a way out.
@@ -629,7 +733,11 @@ export async function loadAdminFromDb(
 //   saving, never correctness (TTL + invalidation still bound it).
 // ---------------------------------------------------------------------------
 
-export const ADMIN_SEED_CACHE_TTL_MS = 5 * 60 * 1000;
+// 10 minutes: with patch-on-write below, this TTL only bounds how
+// stale the cache can be about changes made OUTSIDE this process
+// (another instance, direct SQL, the seed script); the dashboard's
+// force-refresh button (?force=1) always pulls for real.
+export const ADMIN_SEED_CACHE_TTL_MS = 10 * 60 * 1000;
 
 type AdminSeedData = Awaited<ReturnType<typeof loadAdminFromDb>>;
 
@@ -637,10 +745,96 @@ let seedCache: { value: AdminSeedData; expiresAt: number } | null = null;
 let seedInFlight: { generation: number; promise: Promise<AdminSeedData> } | null = null;
 let seedGeneration = 0;
 
-/** Drop the cached seed; called after every successful dashboard write. */
+/** Drop the cached seed (tests, and after a failed forced pull). */
 export function invalidateAdminSeedCache(): void {
     seedGeneration += 1;
     seedCache = null;
+    liteCache = null;
+}
+
+/** Display order of one collection, mirroring listRows' ORDER BY. */
+function sortSeedCollection(collection: AdminCollection, items: AdminEntity[]): AdminEntity[] {
+    const byId = (a: AdminEntity, b: AdminEntity) => a.id.localeCompare(b.id);
+    switch (collection) {
+        case "matches":
+            return items.sort(
+                (a, b) =>
+                    Date.parse((a as Match).startsAt) - Date.parse((b as Match).startsAt) ||
+                    byId(a, b),
+            );
+        case "news":
+            return items.sort(
+                (a, b) =>
+                    Date.parse((b as NewsArticle).publishedAt) -
+                        Date.parse((a as NewsArticle).publishedAt) || byId(a, b),
+            );
+        case "stages":
+        case "groups":
+            return items.sort((a, b) => (a as Stage).order - (b as Stage).order || byId(a, b));
+        default:
+            // createdAt order: updates keep their slot, creates append
+            // (the caller preserves/appends before calling this).
+            return items;
+    }
+}
+
+/**
+ * Patch the cached seed after a successful dashboard write instead of
+ * invalidating it. The old behaviour — invalidate on every save —
+ * meant the next dashboard open/reload re-pulled all eleven tables
+ * (~6 MB of Neon transfer) after EVERY edit; a 50-save editing day
+ * with reloads between saves could burn hundreds of MB for data this
+ * process already knows. The write response carries the exact entity
+ * the database stored, so applying it to the cached copy is exact,
+ * not an approximation. The generation bump stops a pull that started
+ * before the write from overwriting the patched copy with pre-write
+ * rows. No cache (cold process) is a no-op: the next open pulls once.
+ * The activity feed gets the same entry the audit row recorded.
+ */
+export function applyAdminWriteToSeedCache(write: {
+    collection: AdminCollection;
+    action: "create" | "update" | "delete";
+    /** The stored entity; null for a delete. */
+    entity: AdminEntity | null;
+    entityId: string;
+    label: string;
+    actor: string;
+    at?: Date;
+}): void {
+    seedGeneration += 1;
+    // The lite seed holds counts; a write changes them, and re-pulling
+    // the lite reference set (~0.9 MB) is cheap next to the full seed.
+    liteCache = null;
+    if (!seedCache) return;
+    const { dataset, activity } = seedCache.value;
+    const items = [...(dataset[write.collection] as AdminEntity[])];
+    const index = items.findIndex((item) => item.id === write.entityId);
+    if (write.entity === null) {
+        if (index >= 0) items.splice(index, 1);
+    } else if (index >= 0) {
+        items[index] = write.entity;
+    } else {
+        items.push(write.entity);
+    }
+    const entry: ActivityEntry = {
+        id: randomUUID(),
+        at: (write.at ?? new Date()).toISOString(),
+        action: write.action,
+        collection: write.collection,
+        entityId: write.entityId,
+        label: sanitizeLabel(write.label, write.entityId),
+        actor: write.actor.slice(0, 80),
+    };
+    seedCache = {
+        expiresAt: seedCache.expiresAt,
+        value: {
+            dataset: {
+                ...dataset,
+                [write.collection]: sortSeedCollection(write.collection, items),
+            },
+            activity: [entry, ...activity].slice(0, 50),
+        },
+    };
 }
 
 export interface LoadAdminCachedOptions {
@@ -670,8 +864,7 @@ export async function loadAdminFromDbCached(
 
     const generation = seedGeneration;
     const sleep =
-        options.sleep ??
-        ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+        options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
     const promise = (async (): Promise<AdminSeedData> => {
         let lastError: unknown;
         for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -710,32 +903,330 @@ export async function loadAdminFromDbCached(
     }
 }
 
+
+// ---------------------------------------------------------------------------
+// Lite seed + server-paginated lists (Stage 4, growth ×10)
+//
+// The cold dashboard open used to pull all eleven tables (~5.5 MB of
+// Neon transfer; matches alone 3.8 MB). The lite seed pulls only the
+// reference collections the chrome/forms need (governorates,
+// competitions, seasons, stages, groups, clubs, teams, news
+// categories ≈ 0.9 MB) plus COUNT(*)s; matches / participations / news
+// arrive page by page through listAdminPage. The full seed remains
+// available (?full=1) for the screens that genuinely need everything
+// (tools, test cleanup, participations tab) — on demand, not on open.
+// ---------------------------------------------------------------------------
+
+export const ADMIN_HEAVY_COLLECTIONS: readonly AdminCollection[] = [
+    "matches",
+    "participations",
+    "news",
+];
+
+export type AdminLiteData = {
+    dataset: AdminDataset;
+    activity: ActivityEntry[];
+    counts: Record<AdminCollection, number>;
+    matchStatusCounts: Record<string, number>;
+    newsCategoryCounts: Record<string, number>;
+    matchesByMonth: DashboardCounts["matchesByMonth"];
+};
+
+let liteCache: { value: AdminLiteData; expiresAt: number } | null = null;
+let liteInFlight: { generation: number; promise: Promise<AdminLiteData> } | null = null;
+
+async function loadAdminLiteFromDb(port: AdminDbPort): Promise<AdminLiteData> {
+    const reference = ADMIN_COLLECTIONS.filter(
+        (collection) => !ADMIN_HEAVY_COLLECTIONS.includes(collection),
+    );
+    const [ageGroups, auditRows, dashboardCounts, ...collections] = await Promise.all([
+        port.listAgeGroups(),
+        port.listAudit(50).catch(() => []),
+        port.dashboardCounts
+            ? port.dashboardCounts()
+            : Promise.resolve<DashboardCounts | null>(null),
+        ...reference.map((collection) => port.listRows(collection)),
+    ]);
+    const ageGroupsByCode = new Map(ageGroups.map((g) => [g.code, g.label]));
+    const dataset = {} as AdminDataset;
+    for (const collection of ADMIN_COLLECTIONS) {
+        (dataset as Record<AdminCollection, AdminEntity[]>)[collection] = [];
+    }
+    reference.forEach((collection, index) => {
+        (dataset as Record<AdminCollection, AdminEntity[]>)[collection] = collections[
+            index
+        ].map((row) => rowToEntity(collection, row, ageGroupsByCode));
+    });
+    const counts = {} as Record<AdminCollection, number>;
+    for (const collection of ADMIN_COLLECTIONS) {
+        counts[collection] =
+            dashboardCounts?.counts[collection] ?? dataset[collection].length;
+    }
+    return {
+        dataset,
+        activity: auditRows
+            .filter((row) => AUDIT_ACTIONS.has(row.action as string))
+            .map((row): ActivityEntry => ({
+                id: row.id as string,
+                at: toIso(row.at),
+                action: row.action as ActivityEntry["action"],
+                collection: (row.collection as AdminCollection | null) ?? null,
+                entityId: (row.entityId as string | null) ?? null,
+                label: (row.label as string) ?? "",
+                actor: (row.actorLabel as string | null) ?? null,
+            })),
+        counts,
+        matchStatusCounts: dashboardCounts?.matchStatusCounts ?? {},
+        newsCategoryCounts: dashboardCounts?.newsCategoryCounts ?? {},
+        matchesByMonth: dashboardCounts?.matchesByMonth ?? [],
+    };
+}
+
+export async function loadAdminLiteFromDbCached(
+    port: AdminDbPort,
+    options: LoadAdminCachedOptions = {},
+): Promise<AdminLiteData> {
+    const now = options.now ?? Date.now();
+    if (!options.force && liteCache && liteCache.expiresAt > now) return liteCache.value;
+    if (liteInFlight && liteInFlight.generation === seedGeneration) {
+        return liteInFlight.promise;
+    }
+    const generation = seedGeneration;
+    const sleep =
+        options.sleep ?? ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+    const promise = (async (): Promise<AdminLiteData> => {
+        let lastError: unknown;
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+            try {
+                const value = await loadAdminLiteFromDb(port);
+                if (generation === seedGeneration) {
+                    liteCache = {
+                        value,
+                        expiresAt:
+                            (options.now ?? Date.now()) +
+                            (options.ttlMs ?? ADMIN_SEED_CACHE_TTL_MS),
+                    };
+                }
+                return value;
+            } catch (error) {
+                lastError = error;
+                if (!isTransientDbError(error) || attempt === 2) break;
+                await sleep(1000 * (attempt + 1));
+            }
+        }
+        if (options.force) liteCache = null;
+        throw lastError;
+    })();
+    liteInFlight = { generation, promise };
+    try {
+        return await promise;
+    } finally {
+        if (liteInFlight?.promise === promise) liteInFlight = null;
+    }
+}
+
+/** Search haystack per entity for the in-memory list fallback. */
+function listSearchText(collection: AdminCollection, entity: AdminEntity): string {
+    const record = entity as Record<string, unknown>;
+    const fields =
+        collection === "news"
+            ? ["title", "excerpt", "slug"]
+            : collection === "matches"
+              ? ["id", "venueName", "status", "statusNote"]
+              : collection === "participations"
+                ? ["id", "groupId", "teamId"]
+                : ["name", "nameEn", "slug", "city", "squadLabel"];
+    return fields.map((field) => String(record[field] ?? "")).join(" ");
+}
+
+/**
+ * One page of a heavy dashboard list. With a real adapter the search /
+ * filter / sort / pagination run in Postgres; the fallback (test
+ * fakes) applies the identical contract in memory over listRows.
+ */
+export async function listAdminPage(
+    port: AdminDbPort,
+    query: AdminListQuery,
+): Promise<{ items: AdminEntity[]; total: number; page: number; pageSize: number }> {
+    const ageGroups = await port.listAgeGroups().catch(() => []);
+    const ageGroupsByCode = new Map(ageGroups.map((g) => [g.code, g.label]));
+    if (port.listRowsPage) {
+        const { rows, total } = await port.listRowsPage(query);
+        return {
+            items: rows.map((row) => rowToEntity(query.collection, row, ageGroupsByCode)),
+            total,
+            page: query.page,
+            pageSize: query.pageSize,
+        };
+    }
+    const rows = await port.listRows(query.collection);
+    const entities = rows.map((row) => rowToEntity(query.collection, row, ageGroupsByCode));
+    const { items, total } = applyAdminListQuery(
+        entities as unknown as Record<string, unknown>[],
+        query,
+        (item) => listSearchText(query.collection, item as unknown as AdminEntity),
+    );
+    return {
+        items: items as unknown as AdminEntity[],
+        total,
+        page: query.page,
+        pageSize: query.pageSize,
+    };
+}
+
+export { normalizeListSearch };
+
+/** Parent references of one entity, for the live-parent check. */
+export function parentReferences(
+    collection: AdminCollection,
+    entity: AdminEntity,
+): ParentReference[] {
+    const refs: ParentReference[] = [];
+    const add = (table: ReferenceTable, id: string | null | undefined, label: string) => {
+        if (id) refs.push({ table, id, label });
+    };
+    switch (collection) {
+        case "competitions":
+            add("governorates", (entity as Competition).governorateId, "المحافظة");
+            break;
+        case "seasons":
+            add("competitions", (entity as Season).competitionId, "البطولة");
+            break;
+        case "stages": {
+            const e = entity as Stage;
+            add("seasons", e.seasonId, "الموسم");
+            add("stages", e.linkedStageId, "المرحلة المرتبطة");
+            break;
+        }
+        case "groups":
+            add("stages", (entity as Group).stageId, "المرحلة");
+            break;
+        case "participations": {
+            const e = entity as TeamParticipation;
+            add("groups", e.groupId, "المجموعة");
+            add("teams", e.teamId, "الفريق");
+            break;
+        }
+        case "clubs":
+            add("governorates", (entity as Club).governorateId, "المحافظة");
+            break;
+        case "teams":
+            add("clubs", (entity as Team).clubId, "النادي");
+            break;
+        case "matches": {
+            const e = entity as Match;
+            add("groups", e.groupId, "المجموعة");
+            add("teams", e.homeTeamId, "الفريق المضيف");
+            add("teams", e.awayTeamId, "الفريق الضيف");
+            add("venues", e.venueId, "الملعب");
+            add("teams", e.forfeitedByTeamId, "الفريق المنسحب");
+            break;
+        }
+        case "news": {
+            const e = entity as NewsArticle;
+            add("newsCategories", e.categoryId, "تصنيف الخبر");
+            add("competitions", e.competitionId, "البطولة");
+            add("clubs", e.clubId, "النادي");
+            add("teams", e.teamId, "الفريق");
+            break;
+        }
+        case "governorates":
+        case "newsCategories":
+            break;
+    }
+    return refs;
+}
+
+export interface WriteOptions {
+    /**
+     * The version the caller read (null = caller believes this is a
+     * create). With enforceVersion (the HTTP route), a mismatch with
+     * the stored row is a 409: a stale tab never overwrites a newer
+     * save and never resurrects a soft-deleted row.
+     */
+    expectedVersion?: number | null;
+    enforceVersion?: boolean;
+    /** admin_users.id of the acting account, for the audit log. */
+    actorId?: string | null;
+}
+
+const STALE_WRITE_MESSAGE =
+    "العنصر ده اتعدّل أو اتحذف من تبويب أو جهاز تاني بعد ما فتحته، فالحفظ اترفض عشان ما يضيعش التعديل الأحدث. حدّث الصفحة وراجع البيانات الحالية ثم حاول تاني.";
+
+function rowVersion(row: Row | null): number {
+    return row && typeof row.version === "number" ? row.version : 1;
+}
+
 export async function upsertAdminEntity(
     port: AdminDbPort,
     collection: AdminCollection,
     rawEntity: unknown,
     rawLabel: unknown,
     now: Date = new Date(),
+    actor = "shared-admin",
+    options: WriteOptions = {},
 ): Promise<{ action: "create" | "update"; entity: AdminEntity }> {
     const parsed = parseAdminEntity(collection, rawEntity);
     if (!parsed.ok) throw new AdminDbError(400, parsed.error);
     let entity = parsed.entity;
 
     let existing = await port.findRow(collection, entity.id);
+    let resurrectingParticipation = false;
     if (!existing && collection === "participations") {
         // The (group, team) pair is unique: re-adding a previously
         // removed participation resurrects its row instead of colliding
-        // with the unique index under a fresh id.
+        // with the unique index under a fresh id. This is a deliberate
+        // re-add from the current screen (fresh id), unlike a stale tab
+        // saving the deleted row's own id, which is refused below.
         const participation = entity as TeamParticipation;
         const byPair = await port.findParticipation(participation.groupId, participation.teamId);
         if (byPair) {
             existing = byPair;
+            resurrectingParticipation = Boolean(byPair.deletedAt);
             entity = { ...participation, id: byPair.id as string };
         }
     }
-    const action: "create" | "update" = existing && !existing.deletedAt ? "update" : "create";
 
-    const row = entityToRow(collection, entity, now);
+    if (existing?.deletedAt && !resurrectingParticipation) {
+        throw new AdminDbError(
+            409,
+            "العنصر ده محذوف أصلًا من قاعدة البيانات، فالحفظ اترفض ومش هيتحيى بصمت. حدّث الصفحة؛ ولو الحذف كان بالغلط، الاسترجاع بيتم بقرار صريح من الإدارة مش من تبويب قديم.",
+        );
+    }
+    const action: "create" | "update" = existing && !existing.deletedAt ? "update" : "create";
+    if (options.enforceVersion) {
+        const expected = options.expectedVersion ?? null;
+        if (action === "update" && expected !== rowVersion(existing)) {
+            throw new AdminDbError(409, STALE_WRITE_MESSAGE);
+        }
+        if (action === "create" && !resurrectingParticipation && expected !== null) {
+            throw new AdminDbError(409, STALE_WRITE_MESSAGE);
+        }
+    }
+
+    // Parents must exist and be live: writing under a soft-deleted
+    // club/season/group would orphan the row on the public site.
+    const refs = parentReferences(collection, entity);
+    if (refs.length > 0) {
+        const states = await port.checkReferences(refs);
+        for (let i = 0; i < refs.length; i += 1) {
+            if (states[i] === "deleted") {
+                throw new AdminDbError(
+                    422,
+                    `«${refs[i].label}» المرتبط محذوف من قاعدة البيانات، فمش ممكن الحفظ تحته. اختر عنصرًا موجودًا أو حدّث الصفحة.`,
+                );
+            }
+            if (states[i] === "missing") {
+                throw new AdminDbError(
+                    422,
+                    `«${refs[i].label}» المرتبط غير موجود في قاعدة البيانات، فمش ممكن الحفظ. حدّث الصفحة واختر من القائمة الحالية.`,
+                );
+            }
+        }
+    }
+
+    const nextVersion = existing ? rowVersion(existing) + 1 : 1;
+    const row = { ...entityToRow(collection, entity, now), version: nextVersion };
     const ops: AdminWriteOp[] = [];
     if (collection === "competitions") {
         const ageGroup = (entity as Competition).ageGroup;
@@ -747,7 +1238,16 @@ export async function upsertAdminEntity(
             });
         }
     }
-    ops.push({ kind: "upsert", collection, row });
+    ops.push({
+        kind: "upsert",
+        collection,
+        row,
+        expectedVersion: options.enforceVersion
+            ? action === "update" || resurrectingParticipation
+                ? rowVersion(existing)
+                : null
+            : undefined,
+    });
     ops.push({
         kind: "audit",
         entry: {
@@ -756,6 +1256,8 @@ export async function upsertAdminEntity(
             collection,
             entityId: entity.id,
             label: sanitizeLabel(rawLabel, entity.id),
+            actorLabel: actor.slice(0, 80),
+            actorId: options.actorId ?? null,
         },
     });
 
@@ -763,6 +1265,27 @@ export async function upsertAdminEntity(
         await writeWithRetry(port, ops);
     } catch (error) {
         throw mapWriteError(error);
+    }
+
+    if (options.enforceVersion) {
+        // The conditional write is the real lock; this re-read detects
+        // the loser of a same-instant race (its update matched no row
+        // because the winner already bumped the version).
+        const after = await port.findRow(collection, entity.id);
+        const afterUpdated =
+            after?.updatedAt instanceof Date
+                ? after.updatedAt.getTime()
+                : typeof after?.updatedAt === "string"
+                  ? Date.parse(after.updatedAt)
+                  : null;
+        if (
+            !after ||
+            after.deletedAt ||
+            rowVersion(after) !== nextVersion ||
+            (action === "create" && afterUpdated !== null && afterUpdated !== now.getTime())
+        ) {
+            throw new AdminDbError(409, STALE_WRITE_MESSAGE);
+        }
     }
 
     const ageGroupsByCode = new Map<string, string>();
@@ -784,12 +1307,18 @@ export function deleteGuardFromCounts(
     counts: DeleteReferenceCounts,
 ): { ok: boolean; reason?: string } {
     const blocked = (reason: string) => ({ ok: false, reason });
+    if (counts.media > 0)
+        return blocked(`لا يمكن الحذف: مرتبط بـ ${counts.media} ملف في سجل الوسائط.`);
     switch (collection) {
         case "governorates":
             if (counts.competitions > 0)
                 return blocked(`لا يمكن حذف المحافظة: مرتبطة بـ ${counts.competitions} بطولة.`);
             if (counts.clubs > 0)
                 return blocked(`لا يمكن حذف المحافظة: مرتبطة بـ ${counts.clubs} نادٍ.`);
+            if (counts.venues > 0)
+                return blocked(`لا يمكن حذف المحافظة: بها ${counts.venues} ملعب.`);
+            if (counts.registrations > 0)
+                return blocked(`لا يمكن حذف المحافظة: مرتبطة بـ ${counts.registrations} تسجيل.`);
             return { ok: true };
         case "competitions":
             if (counts.seasons > 0)
@@ -804,6 +1333,10 @@ export function deleteGuardFromCounts(
                 return blocked(
                     `لا يمكن حذف الموسم: له ${counts.stages} مرحلة. احذف المراحل أولًا.`,
                 );
+            if (counts.roster > 0)
+                return blocked(`لا يمكن حذف الموسم: به ${counts.roster} قيد لاعب في القوائم.`);
+            if (counts.coaches > 0)
+                return blocked(`لا يمكن حذف الموسم: به ${counts.coaches} تعيين مدرب.`);
             return { ok: true };
         case "stages":
             if (counts.groups > 0)
@@ -833,23 +1366,32 @@ export function deleteGuardFromCounts(
             return { ok: true };
         case "clubs":
             if (counts.teams > 0)
-                return blocked(
-                    `لا يمكن حذف النادي: له ${counts.teams} فريق. احذف الفرق أولًا.`,
-                );
-            if (counts.news > 0)
-                return blocked(`لا يمكن حذف النادي: مرتبط بـ ${counts.news} خبر.`);
+                return blocked(`لا يمكن حذف النادي: له ${counts.teams} فريق. احذف الفرق أولًا.`);
+            if (counts.news > 0) return blocked(`لا يمكن حذف النادي: مرتبط بـ ${counts.news} خبر.`);
             return { ok: true };
         case "teams":
             if (counts.matches > 0)
-                return blocked(
-                    `لا يمكن حذف الفريق: له ${counts.matches} مباراة. احذفها أولًا.`,
-                );
+                return blocked(`لا يمكن حذف الفريق: له ${counts.matches} مباراة. احذفها أولًا.`);
             if (counts.participations > 0)
                 return blocked(
                     `لا يمكن حذف الفريق: مشارك في ${counts.participations} مجموعة. أزل المشاركات أولًا.`,
                 );
-            if (counts.news > 0)
-                return blocked(`لا يمكن حذف الفريق: مرتبط بـ ${counts.news} خبر.`);
+            if (counts.news > 0) return blocked(`لا يمكن حذف الفريق: مرتبط بـ ${counts.news} خبر.`);
+            if (counts.roster > 0)
+                return blocked(`لا يمكن حذف الفريق: به ${counts.roster} قيد لاعب في القوائم.`);
+            if (counts.coaches > 0)
+                return blocked(`لا يمكن حذف الفريق: به ${counts.coaches} تعيين مدرب.`);
+            if (counts.matchStats > 0)
+                return blocked(`لا يمكن حذف الفريق: له ${counts.matchStats} سجل إحصائيات مباريات.`);
+            return { ok: true };
+        case "matches":
+            if (counts.matchStats > 0)
+                return blocked(
+                    `لا يمكن حذف المباراة: لها ${counts.matchStats} سجل إحصائيات لاعبين.`,
+                );
+            if (counts.featured > 0) return blocked("لا يمكن حذف المباراة: مختارة كمباراة مميزة.");
+            if (counts.polls > 0)
+                return blocked("لا يمكن حذف المباراة: لها استطلاع جمهور بأصوات مسجلة.");
             return { ok: true };
         case "newsCategories":
             if (counts.news > 0)
@@ -857,7 +1399,6 @@ export function deleteGuardFromCounts(
                     `لا يمكن حذف التصنيف: به ${counts.news} خبر. انقل الأخبار لتصنيف آخر أولًا.`,
                 );
             return { ok: true };
-        case "matches":
         case "news":
             return { ok: true };
     }
@@ -869,6 +1410,8 @@ export async function deleteAdminEntity(
     id: string,
     rawLabel: unknown,
     now: Date = new Date(),
+    actor = "shared-admin",
+    options: WriteOptions = {},
 ): Promise<void> {
     // Server-side referential guard over the CURRENT database state,
     // re-checked here so a stale tab or a hand-made request cannot
@@ -879,26 +1422,34 @@ export async function deleteAdminEntity(
     if (!existing || existing.deletedAt) {
         throw new AdminDbError(404, "العنصر غير موجود أصلًا في قاعدة البيانات.");
     }
-    if (collection !== "matches" && collection !== "news") {
-        const participation =
-            collection === "participations"
-                ? {
-                      groupId: existing.groupId as string,
-                      teamId: existing.teamId as string,
-                  }
-                : undefined;
-        const counts = await port.countDeleteReferences(collection, id, participation);
-        const verdict = deleteGuardFromCounts(collection, counts);
-        if (!verdict.ok) {
-            throw new AdminDbError(
-                409,
-                verdict.reason ?? "لا يمكن حذف العنصر لأنه مرتبط ببيانات أخرى.",
-            );
-        }
+    const existingVersion = rowVersion(existing);
+    if (options.enforceVersion && (options.expectedVersion ?? null) !== existingVersion) {
+        throw new AdminDbError(409, STALE_WRITE_MESSAGE);
+    }
+    const participation =
+        collection === "participations"
+            ? {
+                  groupId: existing.groupId as string,
+                  teamId: existing.teamId as string,
+              }
+            : undefined;
+    const counts = await port.countDeleteReferences(collection, id, participation);
+    const verdict = deleteGuardFromCounts(collection, counts);
+    if (!verdict.ok) {
+        throw new AdminDbError(
+            409,
+            verdict.reason ?? "لا يمكن حذف العنصر لأنه مرتبط ببيانات أخرى.",
+        );
     }
     try {
         await writeWithRetry(port, [
-            { kind: "softDelete", collection, id, at: now },
+            {
+                kind: "softDelete",
+                collection,
+                id,
+                at: now,
+                expectedVersion: options.enforceVersion ? existingVersion : undefined,
+            },
             {
                 kind: "audit",
                 entry: {
@@ -907,11 +1458,19 @@ export async function deleteAdminEntity(
                     collection,
                     entityId: id,
                     label: sanitizeLabel(rawLabel, id),
+                    actorLabel: actor.slice(0, 80),
+                    actorId: options.actorId ?? null,
                 },
             },
         ]);
     } catch (error) {
         throw mapWriteError(error);
+    }
+    if (options.enforceVersion) {
+        const after = await port.findRow(collection, id);
+        if (!after?.deletedAt || rowVersion(after) !== existingVersion + 1) {
+            throw new AdminDbError(409, STALE_WRITE_MESSAGE);
+        }
     }
 }
 
@@ -933,12 +1492,127 @@ const TABLES: Record<AdminCollection, unknown> = {
     news: schema.newsArticles,
 };
 
+/**
+ * Columns the dashboard actually reads, per collection: exactly the
+ * fields rowToEntity consumes (plus deletedAt for findRow's
+ * resurrection check). The old select() pulled every column of every
+ * row — createdAt/updatedAt/deletedAt timestamps on ~16k rows and
+ * clubs.sourcePath import provenance included — inflating the ~6 MB
+ * seed pull with data the UI never shows. Keep in sync with
+ * entityToRow/rowToEntity above: a field added there must be added
+ * here or the dashboard silently reads it as missing.
+ */
+const ADMIN_ROW_COLUMNS: Record<AdminCollection, readonly string[]> = {
+    governorates: ["id", "slug", "name", "version"],
+    competitions: [
+        "id",
+        "slug",
+        "name",
+        "nameEn",
+        "gender",
+        "scope",
+        "ageGroupCode",
+        "governorateId",
+        "logoUrl",
+        "description",
+        "version",
+    ],
+    seasons: ["id", "competitionId", "label", "startDate", "endDate", "isCurrent", "version"],
+    stages: [
+        "id",
+        "seasonId",
+        "name",
+        "type",
+        "order",
+        "scoringRules",
+        "tieBreakers",
+        "linkedStageId",
+        "version",
+    ],
+    groups: ["id", "stageId", "name", "order", "zones", "isProvisional", "notes", "version"],
+    participations: ["id", "groupId", "teamId", "version"],
+    clubs: [
+        "id",
+        "slug",
+        "name",
+        "nameIsRecorded",
+        "regionLabel",
+        "declaredTeamCount",
+        "nameEn",
+        "governorateId",
+        "city",
+        "description",
+        "logoUrl",
+        "version",
+    ],
+    teams: [
+        "id",
+        "slug",
+        "name",
+        "nameEn",
+        "shortName",
+        "clubId",
+        "country",
+        "squadLabel",
+        "logoUrl",
+        "version",
+    ],
+    matches: [
+        "id",
+        "groupId",
+        "round",
+        "homeTeamId",
+        "awayTeamId",
+        "venueId",
+        "venueName",
+        "startsAt",
+        "startsAtIsDateOnly",
+        "status",
+        "statusNote",
+        "homeScore",
+        "awayScore",
+        "quarterScores",
+        "period",
+        "postponedTo",
+        "forfeitedByTeamId",
+        "sourceName",
+        "sourceUrl",
+        // Match.updatedAt is part of the domain entity (shown in admin).
+        "updatedAt",
+        "version",
+    ],
+    newsCategories: ["id", "slug", "name", "version"],
+    news: [
+        "id",
+        "slug",
+        "title",
+        "excerpt",
+        "body",
+        "categoryId",
+        "competitionId",
+        "clubId",
+        "teamId",
+        "imageUrl",
+        "publishedAt",
+        "sourceName",
+        "sourceUrl",
+        "version",
+    ],
+};
+
 export function createDrizzleAdminPort(db: Db): AdminDbPort {
     // The eleven tables share id/createdAt/updatedAt/deletedAt but differ
     // otherwise; the port boundary is Row-shaped on purpose, so the
     // adapter casts once here instead of threading eleven generics.
     /* eslint-disable @typescript-eslint/no-explicit-any */
     const table = (collection: AdminCollection): any => TABLES[collection];
+    const columns = (collection: AdminCollection, extra: readonly string[] = []): any =>
+        Object.fromEntries(
+            [...ADMIN_ROW_COLUMNS[collection], ...extra].map((name) => [
+                name,
+                table(collection)[name],
+            ]),
+        );
 
     return {
         async listRows(collection) {
@@ -952,19 +1626,23 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                         ? [desc(t.publishedAt), asc(t.id)]
                         : [asc(t.createdAt), asc(t.id)];
             return db
-                .select()
+                .select(columns(collection))
                 .from(t)
                 .where(isNull(t.deletedAt))
                 .orderBy(...ordering);
         },
         async findRow(collection, id) {
             const t = table(collection);
-            const rows = await db.select().from(t).where(eq(t.id, id)).limit(1);
+            const rows = await db
+                .select(columns(collection, ["deletedAt", "updatedAt"]))
+                .from(t)
+                .where(eq(t.id, id))
+                .limit(1);
             return rows[0] ?? null;
         },
         async findParticipation(groupId, teamId) {
             const rows = await db
-                .select()
+                .select(columns("participations", ["deletedAt", "updatedAt"]))
                 .from(schema.participations)
                 .where(
                     and(
@@ -974,6 +1652,20 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                 )
                 .limit(1);
             return rows[0] ?? null;
+        },
+        async checkReferences(refs) {
+            return Promise.all(
+                refs.map(async (ref): Promise<ReferenceState> => {
+                    const t = ref.table === "venues" ? schema.venues : table(ref.table);
+                    const rows = await db
+                        .select({ deletedAt: t.deletedAt })
+                        .from(t)
+                        .where(eq(t.id, ref.id))
+                        .limit(1);
+                    if (rows.length === 0) return "missing";
+                    return rows[0].deletedAt ? "deleted" : "live";
+                }),
+            );
         },
         async countDeleteReferences(collection, id, participation) {
             // COUNT(*) over live rows only, mirroring what the old
@@ -989,6 +1681,14 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                 teams: 0,
                 matches: 0,
                 news: 0,
+                venues: 0,
+                roster: 0,
+                coaches: 0,
+                matchStats: 0,
+                featured: 0,
+                polls: 0,
+                registrations: 0,
+                media: 0,
             };
             const countWhere = async (t: any, condition: any): Promise<number> => {
                 const rows = await db
@@ -1007,14 +1707,43 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                 teams,
                 matches,
                 newsArticles,
+                venues,
+                rosterEntries,
+                coachAssignments,
+                matchPlayerStats,
+                featuredMatches,
+                fanPolls,
+                opportunityPosts,
+                generalRegistrations,
+                mediaAssets,
             } = schema;
+            // Media registry references entities by loose id; it can
+            // block any collection's delete.
+            counts.media = await countWhere(mediaAssets, eq(mediaAssets.entityId, id));
             switch (collection) {
-                case "governorates":
-                    [counts.competitions, counts.clubs] = await Promise.all([
+                case "governorates": {
+                    const [
+                        competitionCount,
+                        clubCount,
+                        venueCount,
+                        opportunityCount,
+                        generalCount,
+                    ] = await Promise.all([
                         countWhere(competitions, eq(competitions.governorateId, id)),
                         countWhere(clubs, eq(clubs.governorateId, id)),
+                        countWhere(venues, eq(venues.governorateId, id)),
+                        countWhere(opportunityPosts, eq(opportunityPosts.governorateId, id)),
+                        countWhere(
+                            generalRegistrations,
+                            eq(generalRegistrations.governorateId, id),
+                        ),
                     ]);
+                    counts.competitions = competitionCount;
+                    counts.clubs = clubCount;
+                    counts.venues = venueCount;
+                    counts.registrations = opportunityCount + generalCount;
                     break;
+                }
                 case "competitions":
                     [counts.seasons, counts.news] = await Promise.all([
                         countWhere(seasons, eq(seasons.competitionId, id)),
@@ -1022,7 +1751,11 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                     ]);
                     break;
                 case "seasons":
-                    counts.stages = await countWhere(stages, eq(stages.seasonId, id));
+                    [counts.stages, counts.roster, counts.coaches] = await Promise.all([
+                        countWhere(stages, eq(stages.seasonId, id)),
+                        countWhere(rosterEntries, eq(rosterEntries.seasonId, id)),
+                        countWhere(coachAssignments, eq(coachAssignments.seasonId, id)),
+                    ]);
                     break;
                 case "stages":
                     [counts.groups, counts.linkedStages] = await Promise.all([
@@ -1057,32 +1790,234 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                     ]);
                     break;
                 case "teams":
-                    [counts.matches, counts.participations, counts.news] = await Promise.all([
+                    [
+                        counts.matches,
+                        counts.participations,
+                        counts.news,
+                        counts.roster,
+                        counts.coaches,
+                        counts.matchStats,
+                    ] = await Promise.all([
                         countWhere(
                             matches,
-                            or(eq(matches.homeTeamId, id), eq(matches.awayTeamId, id)),
+                            or(
+                                eq(matches.homeTeamId, id),
+                                eq(matches.awayTeamId, id),
+                                eq(matches.forfeitedByTeamId, id),
+                            ),
                         ),
                         countWhere(participations, eq(participations.teamId, id)),
                         countWhere(newsArticles, eq(newsArticles.teamId, id)),
+                        countWhere(rosterEntries, eq(rosterEntries.teamId, id)),
+                        countWhere(coachAssignments, eq(coachAssignments.teamId, id)),
+                        countWhere(matchPlayerStats, eq(matchPlayerStats.teamId, id)),
                     ]);
                     break;
                 case "newsCategories":
-                    counts.news = await countWhere(
-                        newsArticles,
-                        eq(newsArticles.categoryId, id),
-                    );
+                    counts.news = await countWhere(newsArticles, eq(newsArticles.categoryId, id));
                     break;
                 case "matches":
+                    [counts.matchStats, counts.featured, counts.polls] = await Promise.all([
+                        countWhere(matchPlayerStats, eq(matchPlayerStats.matchId, id)),
+                        countWhere(featuredMatches, eq(featuredMatches.matchId, id)),
+                        countWhere(fanPolls, eq(fanPolls.matchId, id)),
+                    ]);
+                    break;
                 case "news":
                     break;
             }
             return counts;
         },
+        async listRowsPage(query) {
+            // Server-paginated heavy lists (Stage 4). Search runs on
+            // Arabic-normalized text (translate إأآةى -> اااهي, matching
+            // normalizeListSearch) so «الاهلي» finds «الأهلي» like the
+            // old client filter did. Matches additionally join team and
+            // competition names — the haystack the UI always searched.
+            const t = table(query.collection);
+            const needle = normalizeListSearch(query.q);
+            const pattern = `%${needle.replace(/[%_\\]/g, "\\$&")}%`;
+            const normalized = (column: any) =>
+                sql`translate(lower(coalesce(${column}::text, '')), 'إأآةى', 'اااهي') like ${pattern} escape '\\'`;
+            const conditions: any[] = [isNull(t.deletedAt)];
+            for (const [field, value] of Object.entries(query.filters)) {
+                if (field === "competitionId") continue; // virtual, joined below
+                conditions.push(eq(t[field], value));
+            }
+            const orderColumn = t[query.sort];
+            const ordering = [
+                query.dir === "asc" ? asc(orderColumn) : desc(orderColumn),
+                asc(t.id),
+            ];
+            const limit = query.pageSize;
+            const offset = (query.page - 1) * query.pageSize;
+
+            if (query.collection === "matches") {
+                const home = alias(schema.teams, "home_team");
+                const away = alias(schema.teams, "away_team");
+                const joined = (base: any) =>
+                    base
+                        .from(schema.matches)
+                        .leftJoin(home, eq(home.id, schema.matches.homeTeamId))
+                        .leftJoin(away, eq(away.id, schema.matches.awayTeamId))
+                        .leftJoin(schema.groups, eq(schema.groups.id, schema.matches.groupId))
+                        .leftJoin(schema.stages, eq(schema.stages.id, schema.groups.stageId))
+                        .leftJoin(schema.seasons, eq(schema.seasons.id, schema.stages.seasonId))
+                        .leftJoin(
+                            schema.competitions,
+                            eq(schema.competitions.id, schema.seasons.competitionId),
+                        );
+                if (query.filters.competitionId) {
+                    conditions.push(eq(schema.competitions.id, query.filters.competitionId));
+                }
+                if (needle) {
+                    conditions.push(
+                        or(
+                            normalized(home.name),
+                            normalized(away.name),
+                            normalized(schema.competitions.name),
+                            normalized(schema.groups.name),
+                            normalized(schema.matches.venueName),
+                        ),
+                    );
+                }
+                const where = and(...conditions);
+                const [rows, totals] = await Promise.all([
+                    joined(db.select(columns("matches"))).where(where).orderBy(...ordering).limit(limit).offset(offset),
+                    joined(db.select({ value: count() })).where(where),
+                ]);
+                return { rows, total: Number(totals[0]?.value ?? 0) };
+            }
+
+            if (needle) {
+                const searchColumns: Record<string, string[]> = {
+                    teams: ["name", "nameEn", "squadLabel", "slug"],
+                    clubs: ["name", "nameEn", "city", "slug", "regionLabel"],
+                    news: ["title", "excerpt", "slug"],
+                    participations: ["id", "groupId", "teamId"],
+                };
+                const cols = (searchColumns[query.collection] ?? ["id"]).map((name) =>
+                    normalized(t[name]),
+                );
+                // Teams also match their club's name (old client haystack).
+                if (query.collection === "teams") {
+                    const where = and(...conditions, or(...cols, normalized(schema.clubs.name)));
+                    const [rows, totals] = await Promise.all([
+                        db
+                            .select(columns("teams"))
+                            .from(schema.teams)
+                            .leftJoin(schema.clubs, eq(schema.clubs.id, schema.teams.clubId))
+                            .where(where)
+                            .orderBy(...ordering)
+                            .limit(limit)
+                            .offset(offset),
+                        db
+                            .select({ value: count() })
+                            .from(schema.teams)
+                            .leftJoin(schema.clubs, eq(schema.clubs.id, schema.teams.clubId))
+                            .where(where),
+                    ]);
+                    return { rows, total: Number(totals[0]?.value ?? 0) };
+                }
+                conditions.push(or(...cols));
+            }
+            const where = and(...conditions);
+            const [rows, totals] = await Promise.all([
+                db.select(columns(query.collection)).from(t).where(where).orderBy(...ordering).limit(limit).offset(offset),
+                db.select({ value: count() }).from(t).where(where),
+            ]);
+            return { rows, total: Number(totals[0]?.value ?? 0) };
+        },
+        async dashboardCounts() {
+            const countLive = async (collection: AdminCollection): Promise<number> => {
+                const t = table(collection);
+                const rows = await db
+                    .select({ value: count() })
+                    .from(t)
+                    .where(isNull(t.deletedAt));
+                return Number(rows[0]?.value ?? 0);
+            };
+            const m = schema.matches;
+            const [countsList, bucketRows, categoryRows, monthRows] = await Promise.all([
+                Promise.all(ADMIN_COLLECTIONS.map((collection) => countLive(collection))),
+                // Overview buckets exactly as countMatchStatuses defines
+                // them, computed in SQL so the lite seed stays lite.
+                db
+                    .select({
+                        live: sql<number>`count(*) filter (where ${m.status} = 'live')`,
+                        finished: sql<number>`count(*) filter (where ${m.status} in ('finished','forfeit','awarded','appeal_pending'))`,
+                        upcoming: sql<number>`count(*) filter (where ${m.status} = 'scheduled' and ${m.startsAt} >= now())`,
+                        total: count(),
+                    })
+                    .from(m)
+                    .where(isNull(m.deletedAt)),
+                db
+                    .select({ categoryId: schema.newsArticles.categoryId, value: count() })
+                    .from(schema.newsArticles)
+                    .where(isNull(schema.newsArticles.deletedAt))
+                    .groupBy(schema.newsArticles.categoryId),
+                db
+                    .select({
+                        month: sql<string>`to_char(${m.startsAt} at time zone 'UTC', 'YYYY-MM')`,
+                        total: count(),
+                        finished: sql<number>`count(*) filter (where ${m.status} = 'finished')`,
+                        scheduled: sql<number>`count(*) filter (where ${m.status} = 'scheduled')`,
+                    })
+                    .from(m)
+                    .where(isNull(m.deletedAt))
+                    .groupBy(sql`1`)
+                    .orderBy(sql`1`),
+            ]);
+            const counts = {} as Record<AdminCollection, number>;
+            ADMIN_COLLECTIONS.forEach((collection, index) => {
+                counts[collection] = countsList[index];
+            });
+            const bucket = bucketRows[0] ?? { live: 0, finished: 0, upcoming: 0, total: 0 };
+            const live = Number(bucket.live);
+            const finished = Number(bucket.finished);
+            const upcoming = Number(bucket.upcoming);
+            const total = Number(bucket.total);
+            return {
+                counts,
+                matchStatusCounts: {
+                    live,
+                    finished,
+                    upcoming,
+                    awaitingResult: Math.max(0, total - live - finished - upcoming),
+                    total,
+                },
+                newsCategoryCounts: Object.fromEntries(
+                    categoryRows.map((row: any) => [row.categoryId, Number(row.value)]),
+                ),
+                matchesByMonth: monthRows.map((row: any) => ({
+                    month: row.month,
+                    total: Number(row.total),
+                    finished: Number(row.finished),
+                    scheduled: Number(row.scheduled),
+                    other: Number(row.total) - Number(row.finished) - Number(row.scheduled),
+                })),
+            };
+        },
         async listAgeGroups() {
-            return db.select().from(schema.ageGroups);
+            return db
+                .select({ code: schema.ageGroups.code, label: schema.ageGroups.label })
+                .from(schema.ageGroups);
         },
         async listAudit(limit) {
-            return db.select().from(schema.auditLog).orderBy(desc(schema.auditLog.at)).limit(limit);
+            const a = schema.auditLog;
+            return db
+                .select({
+                    id: a.id,
+                    at: a.at,
+                    action: a.action,
+                    collection: a.collection,
+                    entityId: a.entityId,
+                    label: a.label,
+                    actorLabel: a.actorLabel,
+                })
+                .from(a)
+                .orderBy(desc(a.at))
+                .limit(limit);
         },
         async writeBatch(ops) {
             const queries = ops.map((op): any => {
@@ -1093,6 +2028,26 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                         // Identity and original creation time never change.
                         delete set.id;
                         delete set.createdAt;
+                        if (op.expectedVersion === null) {
+                            // Create-only: never overwrite an existing
+                            // (or soft-deleted) row with the same id.
+                            return db.insert(t).values(op.row).onConflictDoNothing();
+                        }
+                        if (typeof op.expectedVersion === "number") {
+                            // The optimistic lock itself: the update
+                            // applies only while the stored version is
+                            // still the one the caller read. A delete
+                            // or another save bumps it first and this
+                            // becomes a no-op the service reports 409.
+                            return db
+                                .insert(t)
+                                .values(op.row)
+                                .onConflictDoUpdate({
+                                    target: t.id,
+                                    set,
+                                    setWhere: sql`${t.version} = ${op.expectedVersion}`,
+                                });
+                        }
                         return db
                             .insert(t)
                             .values(op.row)
@@ -1100,10 +2055,24 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                     }
                     case "softDelete": {
                         const t = table(op.collection);
+                        const condition =
+                            typeof op.expectedVersion === "number"
+                                ? and(
+                                      eq(t.id, op.id),
+                                      eq(t.version, op.expectedVersion),
+                                      isNull(t.deletedAt),
+                                  )
+                                : eq(t.id, op.id);
                         return db
                             .update(t)
-                            .set({ deletedAt: op.at, updatedAt: op.at })
-                            .where(eq(t.id, op.id));
+                            .set({
+                                deletedAt: op.at,
+                                updatedAt: op.at,
+                                ...(typeof op.expectedVersion === "number"
+                                    ? { version: op.expectedVersion + 1 }
+                                    : {}),
+                            })
+                            .where(condition);
                     }
                     case "upsertAgeGroup":
                         return db

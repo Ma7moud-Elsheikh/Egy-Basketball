@@ -22,6 +22,7 @@ import {
 import {
     academyForm,
     directoryForm,
+    normalizeFormDigits,
     opportunityForm,
     returnToBasketForm,
     validateSubmission,
@@ -147,7 +148,7 @@ export function buildRegistrationInsert(
     today: string,
 ): RegistrationInsert {
     const v = (key: string) => (values[key] ?? "").trim();
-    const age = Number(v("age")) || 0;
+    const age = Number(normalizeFormDigits(v("age"))) || 0;
     const isMinor = age > 0 && age < 18;
 
     switch (form) {
@@ -187,6 +188,9 @@ export function buildRegistrationInsert(
                     // Exact age, so the dashboard minor/consent rules and
                     // canPublishPlay can read it back without guessing.
                     ageCategory: `${age} سنة`,
+                    // Structured age: the publish guard reads this
+                    // number, never the free-text category.
+                    ageYears: age > 0 ? age : null,
                     level: v("level") || null,
                     note:
                         lines([
@@ -307,6 +311,7 @@ export const academyRowColumns = {
     notes: academyRequests.notes,
     guardianConsent: academyRequests.guardianConsent,
     fromPublicForm: academyRequests.fromPublicForm,
+    version: academyRequests.version,
 } as const;
 
 export const opportunityRowColumns = {
@@ -320,6 +325,7 @@ export const opportunityRowColumns = {
     description: opportunityPosts.description,
     status: opportunityPosts.status,
     submittedAt: opportunityPosts.submittedAt,
+    version: opportunityPosts.version,
 } as const;
 
 export const playRowColumns = {
@@ -329,6 +335,7 @@ export const playRowColumns = {
     name: playRegistrations.name,
     phone: playRegistrations.phone,
     ageCategory: playRegistrations.ageCategory,
+    ageYears: playRegistrations.ageYears,
     level: playRegistrations.level,
     note: playRegistrations.note,
     noteHidden: playRegistrations.noteHidden,
@@ -339,6 +346,7 @@ export const playRowColumns = {
     places: playRegistrations.places,
     missingFields: playRegistrations.missingFields,
     guardianConsent: playRegistrations.guardianConsent,
+    version: playRegistrations.version,
 } as const;
 
 export const generalRowColumns = {
@@ -351,6 +359,7 @@ export const generalRowColumns = {
     email: generalRegistrations.email,
     bio: generalRegistrations.bio,
     status: generalRegistrations.status,
+    version: generalRegistrations.version,
 } as const;
 
 type AcademyRow = Pick<typeof academyRequests.$inferSelect, keyof typeof academyRowColumns>;
@@ -359,10 +368,7 @@ type OpportunityRow = Pick<
     keyof typeof opportunityRowColumns
 >;
 type PlayRow = Pick<typeof playRegistrations.$inferSelect, keyof typeof playRowColumns>;
-type GeneralRow = Pick<
-    typeof generalRegistrations.$inferSelect,
-    keyof typeof generalRowColumns
->;
+type GeneralRow = Pick<typeof generalRegistrations.$inferSelect, keyof typeof generalRowColumns>;
 
 export function mapAcademyRow(row: AcademyRow): AcademyRequest {
     return {
@@ -385,6 +391,7 @@ export function mapAcademyRow(row: AcademyRow): AcademyRequest {
         notes: row.notes ?? "",
         guardianConsent: row.guardianConsent,
         fromPublicForm: row.fromPublicForm,
+        version: row.version,
     };
 }
 
@@ -400,6 +407,7 @@ export function mapOpportunityRow(row: OpportunityRow): OpportunityPost {
         description: row.description,
         status: row.status === "approved" || row.status === "rejected" ? row.status : "pending",
         submittedAt: row.submittedAt,
+        version: row.version,
     };
 }
 
@@ -411,6 +419,7 @@ export function mapPlayRow(row: PlayRow): PlayRegistration {
         name: row.name,
         phone: row.phone,
         ageCategory: row.ageCategory,
+        ageYears: row.ageYears,
         level: row.level ?? "",
         note: row.note ?? "",
         noteHidden: row.noteHidden,
@@ -421,6 +430,7 @@ export function mapPlayRow(row: PlayRow): PlayRegistration {
         places: row.places ?? [],
         missingFields: row.missingFields ?? [],
         guardianConsent: row.guardianConsent,
+        version: row.version,
     };
 }
 
@@ -435,6 +445,7 @@ export function mapGeneralRow(row: GeneralRow): GeneralRegistration {
         email: row.email ?? "",
         bio: row.bio ?? "",
         status: row.status,
+        version: row.version,
     };
 }
 
@@ -456,7 +467,12 @@ export type RegistrationPatch =
     | { collection: "opportunities"; set: { status: "pending" | "approved" | "rejected" } }
     | {
           collection: "play";
-          set: { level?: string; noteHidden?: boolean; published?: boolean };
+          set: {
+              level?: string;
+              noteHidden?: boolean;
+              published?: boolean;
+              ageYears?: number | null;
+          };
       }
     | {
           collection: "general";
@@ -474,9 +490,25 @@ const STATUS_ALLOWLIST: Record<string, readonly string[]> = {
  * fields the dashboard manages, only the enum values the UI offers.
  * Contact fields, names, consent flags etc. can never be patched here.
  */
+/** Optimistic-lock token: required on every dashboard mutation. */
+export function parseExpectedVersion(
+    raw: Record<string, unknown>,
+): { ok: true; version: number } | { ok: false; error: string } {
+    const value = raw.expectedVersion;
+    if (typeof value === "number" && Number.isInteger(value) && value >= 1) {
+        return { ok: true, version: value };
+    }
+    return {
+        ok: false,
+        error: "طلب التعديل ناقص رقم نسخة التسجيل، فاترفض حمايةً من الكتابة فوق تعديل أحدث. حدّث الصفحة وحاول تاني.",
+    };
+}
+
 export function parseRegistrationPatch(
     body: unknown,
-): { ok: true; id: string; patch: RegistrationPatch } | { ok: false; error: string } {
+):
+    | { ok: true; id: string; patch: RegistrationPatch; expectedVersion: number }
+    | { ok: false; error: string } {
     if (typeof body !== "object" || body === null) {
         return { ok: false, error: "طلب غير صالح." };
     }
@@ -495,11 +527,18 @@ export function parseRegistrationPatch(
     if (typeof raw.patch !== "object" || raw.patch === null) {
         return { ok: false, error: "بيانات التعديل ناقصة." };
     }
+    const expected = parseExpectedVersion(raw);
+    if (!expected.ok) return expected;
     const patch = raw.patch as Record<string, unknown>;
     const keys = Object.keys(patch);
 
     if (collection === "play") {
-        const set: { level?: string; noteHidden?: boolean; published?: boolean } = {};
+        const set: {
+            level?: string;
+            noteHidden?: boolean;
+            published?: boolean;
+            ageYears?: number | null;
+        } = {};
         for (const key of keys) {
             if (key === "level" && typeof patch.level === "string" && patch.level.length <= 100) {
                 set.level = patch.level;
@@ -507,12 +546,23 @@ export function parseRegistrationPatch(
                 set.noteHidden = patch.noteHidden;
             } else if (key === "published" && typeof patch.published === "boolean") {
                 set.published = patch.published;
+            } else if (
+                key === "ageYears" &&
+                (patch.ageYears === null ||
+                    (typeof patch.ageYears === "number" &&
+                        Number.isInteger(patch.ageYears) &&
+                        patch.ageYears >= 4 &&
+                        patch.ageYears <= 90))
+            ) {
+                // Structured-age correction by the reviewer; this is
+                // what unblocks a legacy minor record legitimately.
+                set.ageYears = patch.ageYears as number | null;
             } else {
                 return { ok: false, error: "تعديل غير مسموح على تسجيل اللعب." };
             }
         }
         if (keys.length === 0) return { ok: false, error: "مفيش تعديل مطلوب." };
-        return { ok: true, id, patch: { collection, set } };
+        return { ok: true, id, patch: { collection, set }, expectedVersion: expected.version };
     }
 
     const allowed = STATUS_ALLOWLIST[collection];
@@ -528,12 +578,20 @@ export function parseRegistrationPatch(
         ok: true,
         id,
         patch: { collection, set: { status: patch.status } } as RegistrationPatch,
+        expectedVersion: expected.version,
     };
 }
 
-export function parseRegistrationDelete(
-    body: unknown,
-): { ok: true; collection: RegistrationCollection; id: string } | { ok: false; error: string } {
+export function parseRegistrationDelete(body: unknown):
+    | {
+          ok: true;
+          collection: RegistrationCollection;
+          id: string;
+          expectedVersion: number;
+          /** Hard erasure (deletion request), not the soft delete. */
+          purge: boolean;
+      }
+    | { ok: false; error: string } {
     if (typeof body !== "object" || body === null) {
         return { ok: false, error: "طلب غير صالح." };
     }
@@ -547,5 +605,47 @@ export function parseRegistrationDelete(
     if (typeof raw.id !== "string" || raw.id === "" || raw.id.length > 200) {
         return { ok: false, error: "معرّف التسجيل غير صالح." };
     }
-    return { ok: true, collection: raw.collection as RegistrationCollection, id: raw.id };
+    const expected = parseExpectedVersion(raw);
+    if (!expected.ok) return expected;
+    return {
+        ok: true,
+        collection: raw.collection as RegistrationCollection,
+        id: raw.id,
+        expectedVersion: expected.version,
+        purge: raw.purge === true,
+    };
+}
+
+// ---------------------------------------------------------------------------
+// Real pagination (Stage 3): the old silent 500-row cap hid everything
+// past it. Page size is bounded; totals are always returned so the
+// dashboard can show exactly how much exists and load more.
+// ---------------------------------------------------------------------------
+
+export const REGISTRATIONS_DEFAULT_PAGE_SIZE = 50;
+export const REGISTRATIONS_MAX_PAGE_SIZE = 100;
+
+export interface RegistrationsPageParams {
+    page: number;
+    pageSize: number;
+    collection: RegistrationCollection | null;
+}
+
+export function parseRegistrationsPageParams(
+    searchParams: URLSearchParams,
+): RegistrationsPageParams {
+    const pageRaw = Number(searchParams.get("page"));
+    const sizeRaw = Number(searchParams.get("pageSize"));
+    const collectionRaw = searchParams.get("collection");
+    return {
+        page: Number.isInteger(pageRaw) && pageRaw >= 1 ? pageRaw : 1,
+        pageSize:
+            Number.isInteger(sizeRaw) && sizeRaw >= 1
+                ? Math.min(sizeRaw, REGISTRATIONS_MAX_PAGE_SIZE)
+                : REGISTRATIONS_DEFAULT_PAGE_SIZE,
+        collection:
+            collectionRaw && (REGISTRATION_COLLECTIONS as readonly string[]).includes(collectionRaw)
+                ? (collectionRaw as RegistrationCollection)
+                : null,
+    };
 }

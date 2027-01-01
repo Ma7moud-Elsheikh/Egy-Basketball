@@ -6,6 +6,7 @@ import logoImage from "@/assets/brand/logo.png";
 import { AdminLoginForm } from "@/components/admin/login-form";
 import { LoadingState } from "@/components/ui/states";
 import { getAdminAuthConfig, safeAdminNextPath } from "@/lib/admin/auth";
+import { adminUsersEnabled, sharedPasswordDisabled } from "@/lib/admin/users";
 
 // Admin login. The config check and the `next` search param are request
 // data, so they render behind Suspense (cacheComponents) — the locked /
@@ -51,9 +52,15 @@ async function LoginCard({
                 {config.configured ? (
                     <>
                         <p className="mb-4 text-center text-ink-soft">
-                            الداشبورد محمي بكلمة مرور. أدخلها للمتابعة.
+                            {adminUsersEnabled()
+                                ? "سجّل دخول بحسابك، أو بكلمة السر المشتركة لو لسه مفعّلة."
+                                : "الداشبورد محمي بكلمة مرور. أدخلها للمتابعة."}
                         </p>
-                        <AdminLoginForm next={next} />
+                        <AdminLoginForm
+                            next={next}
+                            usersEnabled={adminUsersEnabled()}
+                            sharedDisabled={sharedPasswordDisabled()}
+                        />
                     </>
                 ) : (
                     <div

@@ -5,7 +5,7 @@ import { formatFullDate, formatMatchTime } from "@/lib/format";
 /**
  * Fan poll on the featured upcoming match (soonest senior
  * national/international game with a real start time). Hidden when no
- * match is scheduled ahead. Local demo until the Phase 4 backend.
+ * match is scheduled ahead. Real server votes; no percentages when counts are unavailable.
  */
 export async function PollSection() {
     const match = await getFeaturedPollMatch();
@@ -21,9 +21,7 @@ export async function PollSection() {
                     startsAtIsDateOnly: match.startsAtIsDateOnly,
                     competitionName: match.competition.name,
                     dateLabel: formatFullDate(match.startsAt),
-                    timeLabel: match.startsAtIsDateOnly
-                        ? null
-                        : formatMatchTime(match.startsAt),
+                    timeLabel: match.startsAtIsDateOnly ? null : formatMatchTime(match.startsAt),
                     homeTeam: match.homeTeam,
                     awayTeam: match.awayTeam,
                 }}

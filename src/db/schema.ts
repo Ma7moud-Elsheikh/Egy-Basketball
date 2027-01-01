@@ -73,18 +73,18 @@ export const registrationStatusEnum = pgEnum("registration_status", [
     "approved",
     "rejected",
 ]);
-export const auditActionEnum = pgEnum("audit_action", [
-    "create",
-    "update",
-    "delete",
-    "reset",
-]);
+export const auditActionEnum = pgEnum("audit_action", ["create", "update", "delete", "reset"]);
 
 // Audit + soft-delete columns for every dashboard-editable entity.
 const audit = {
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    // Optimistic-lock counter (Stage 3 data integrity, 2026-12-31):
+    // every dashboard write increments it and must present the version
+    // it read, so a stale tab cannot silently overwrite a newer save
+    // (last-writer-wins) or resurrect a soft-deleted row.
+    version: integer("version").notNull().default(1),
 };
 
 // ---------------------------------------------------------------------------
@@ -120,10 +120,7 @@ export const clubs = pgTable(
         sourcePath: text("source_path"),
         ...audit,
     },
-    (t) => [
-        index("clubs_governorate_idx").on(t.governorateId),
-        index("clubs_name_idx").on(t.name),
-    ],
+    (t) => [index("clubs_governorate_idx").on(t.governorateId), index("clubs_name_idx").on(t.name)],
 );
 
 export const teams = pgTable(
@@ -255,9 +252,7 @@ export const stages = pgTable(
         scoringRules: jsonb("scoring_rules").$type<ScoringRules>().notNull(),
         tieBreakers: jsonb("tie_breakers").$type<string[]>().notNull(),
         // Linked league (دوري المرتبط), symmetric self-reference.
-        linkedStageId: text("linked_stage_id").references(
-            (): AnyPgColumn => stages.id,
-        ),
+        linkedStageId: text("linked_stage_id").references((): AnyPgColumn => stages.id),
         ...audit,
     },
     (t) => [index("stages_season_idx").on(t.seasonId)],
@@ -330,9 +325,7 @@ export const matches = pgTable(
         venueId: text("venue_id").references(() => venues.id),
         venueName: text("venue_name"),
         startsAt: timestamp("starts_at", { withTimezone: true }).notNull(),
-        startsAtIsDateOnly: boolean("starts_at_is_date_only")
-            .notNull()
-            .default(false),
+        startsAtIsDateOnly: boolean("starts_at_is_date_only").notNull().default(false),
         status: matchStatusEnum("status").notNull().default("scheduled"),
         statusNote: text("status_note"),
         homeScore: integer("home_score"),
@@ -340,9 +333,7 @@ export const matches = pgTable(
         quarterScores: jsonb("quarter_scores").$type<QuarterScore[]>(),
         period: integer("period"),
         postponedTo: timestamp("postponed_to", { withTimezone: true }),
-        forfeitedByTeamId: text("forfeited_by_team_id").references(
-            () => teams.id,
-        ),
+        forfeitedByTeamId: text("forfeited_by_team_id").references(() => teams.id),
         sourceName: text("source_name"),
         sourceUrl: text("source_url"),
         ...audit,
@@ -390,11 +381,7 @@ export const rosterEntries = pgTable(
         ...audit,
     },
     (t) => [
-        uniqueIndex("roster_season_team_person_uq").on(
-            t.seasonId,
-            t.teamId,
-            t.personId,
-        ),
+        uniqueIndex("roster_season_team_person_uq").on(t.seasonId, t.teamId, t.personId),
         index("roster_team_idx").on(t.teamId),
         index("roster_person_idx").on(t.personId),
     ],
@@ -504,9 +491,7 @@ export const newsArticles = pgTable(
         categoryId: text("category_id")
             .notNull()
             .references(() => newsCategories.id),
-        competitionId: text("competition_id").references(
-            () => competitions.id,
-        ),
+        competitionId: text("competition_id").references(() => competitions.id),
         clubId: text("club_id").references(() => clubs.id),
         teamId: text("team_id").references(() => teams.id),
         imageUrl: text("image_url"),
@@ -586,6 +571,12 @@ export const playRegistrations = pgTable(
         name: text("name").notNull(),
         phone: text("phone").notNull(),
         ageCategory: text("age_category").notNull(),
+        // Structured age in years (Stage 3): the minor/guardian check
+        // reads this number, not the free-text category, so Arabic
+        // spellings («١٦ سنة», «ناشئين») cannot slip a minor past the
+        // publish guard. Null only for legacy rows with no known age;
+        // those fail closed (consent required) until corrected.
+        ageYears: integer("age_years"),
         level: text("level"),
         note: text("note"),
         noteHidden: boolean("note_hidden").notNull().default(false),
@@ -596,10 +587,7 @@ export const playRegistrations = pgTable(
         heightCm: integer("height_cm"),
         weightKg: integer("weight_kg"),
         places: jsonb("places").$type<string[]>().notNull().default([]),
-        missingFields: jsonb("missing_fields")
-            .$type<string[]>()
-            .notNull()
-            .default([]),
+        missingFields: jsonb("missing_fields").$type<string[]>().notNull().default([]),
         status: registrationStatusEnum("status").notNull().default("pending"),
         reviewedBy: text("reviewed_by"),
         reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
@@ -644,6 +632,10 @@ export const auditLog = pgTable(
         id: text("id").primaryKey(),
         at: timestamp("at", { withTimezone: true }).notNull().defaultNow(),
         actorId: text("actor_id").references(() => adminUsers.id),
+        // Human-readable actor for the shared-password gate (until real
+        // per-user accounts land): every dashboard write records WHO the
+        // session belonged to, never just what changed.
+        actorLabel: text("actor_label"),
         action: auditActionEnum("action").notNull(),
         collection: text("collection"),
         entityId: text("entity_id"),
@@ -668,11 +660,10 @@ export const mediaAssets = pgTable(
     (t) => [index("media_entity_idx").on(t.entityType, t.entityId)],
 );
 
-
 // ---------------------------------------------------------------------------
 // Dashboard content that used to be localStorage-only (2026-12-30):
 // aggregate stats pages, banner overrides, poll votes, weekly attendance.
-// Applied with `npm run db:push` (never db:seed — seed would overwrite
+// Applied with `npm run db:migrate` (never db:seed — seed would overwrite
 // dashboard edits). Reads must tolerate these tables being absent until
 // the push runs, falling back honestly instead of crashing.
 // ---------------------------------------------------------------------------
@@ -770,6 +761,48 @@ export const weeklyAttendance = pgTable(
     (t) => [index("weekly_attendance_place_idx").on(t.place)],
 );
 
+// ---------------------------------------------------------------------------
+// Admin session revocation + shared login rate limit (Stage 1 hardening,
+// 2026-12-31). Sessions are still HMAC-signed cookies, but every issued
+// jti is registered here (hashed) so logout / password change actually
+// revoke, and login failures are counted atomically in Postgres instead
+// of per-process memory that serverless instances each reset.
+// ---------------------------------------------------------------------------
+
+export const adminSessions = pgTable(
+    "admin_sessions",
+    {
+        /** SHA-256 hex of the token jti — the raw jti is never stored. */
+        jtiHash: text("jti_hash").primaryKey(),
+        actorLabel: text("actor_label").notNull(),
+        role: adminRoleEnum("role").notNull().default("owner"),
+        createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+        /** Sliding expiry (remember-device renews up to the absolute cap). */
+        expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+        /** Hard cap: renewal never extends past this instant. */
+        absoluteExpiresAt: timestamp("absolute_expires_at", { withTimezone: true }).notNull(),
+        revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    },
+    (t) => [index("admin_sessions_expires_idx").on(t.absoluteExpiresAt)],
+);
+
+/**
+ * One row per (scope, hashed client key). Incremented with a single
+ * atomic upsert so concurrent serverless instances share one counter.
+ * The key is a salted hash of the IP — raw IPs are not stored.
+ */
+export const rateLimitCounters = pgTable(
+    "rate_limit_counters",
+    {
+        scope: text("scope").notNull(),
+        keyHash: text("key_hash").notNull(),
+        count: integer("count").notNull().default(0),
+        windowStart: timestamp("window_start", { withTimezone: true }).notNull().defaultNow(),
+        updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    },
+    (t) => [primaryKey({ columns: [t.scope, t.keyHash] })],
+);
+
 // Re-exported so seed/verification code can iterate tables in FK order.
 export const seedTables = {
     governorates,
@@ -788,3 +821,16 @@ export const seedTables = {
 } as const;
 
 export { primaryKey };
+
+/**
+ * One revision counter per whole-collection dashboard content kind
+ * (stats / banners / attendance). Those saves replace the whole set,
+ * so the optimistic lock is on the collection revision: a stale tab
+ * presenting an old revision is refused instead of wiping the newer
+ * tab's edits (Stage 3 data integrity, 2026-12-31).
+ */
+export const contentRevisions = pgTable("content_revisions", {
+    kind: text("kind").primaryKey(),
+    version: integer("version").notNull().default(1),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});

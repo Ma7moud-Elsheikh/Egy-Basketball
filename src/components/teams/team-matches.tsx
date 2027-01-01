@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { EmptyState } from "@/components/ui/states";
 import { Tabs, type TabItem } from "@/components/ui/tabs";
-import { getMatches } from "@/lib/data";
+import { getMatches, upcomingMatchFilters } from "@/lib/data";
 import { getCairoDateKey, getNow } from "@/lib/time";
 import type { ID, MatchView } from "@/types";
 
@@ -44,16 +44,11 @@ export async function TeamMatches({ teamId }: { teamId: ID }) {
     const today = getCairoDateKey(await getNow());
 
     const [upcoming, results] = await Promise.all([
+        getMatches(upcomingMatchFilters(today, { teamId }), { limit: LIMIT }),
         getMatches(
-            {
-                teamId,
-                from: today,
-                // A live match is today, so it appears first. Postponed and cancelled ones stay visible too.
-                status: ["scheduled", "live", "postponed", "cancelled"],
-            },
+            { teamId, status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" },
             { limit: LIMIT },
         ),
-        getMatches({ teamId, status: ["finished", "forfeit", "awarded", "appeal_pending"], order: "desc" }, { limit: LIMIT }),
     ]);
 
     const tabs: TabItem[] = [

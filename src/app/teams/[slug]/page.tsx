@@ -24,6 +24,7 @@ export async function generateMetadata({
         title: team.name,
         description: `${team.name}${club}: المباريات والنتائج والترتيب وقائمة الفريق.`,
         path: routes.team(team.slug),
+        image: team.logoUrl,
     });
 }
 

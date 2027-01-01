@@ -3,13 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Card } from "@/components/ui/card";
 import { TeamLogo } from "@/components/ui/team-logo";
-import {
-    castPollVote,
-    isPollOpen,
-    pollPercentages,
-    readPollVote,
-    type PollSide,
-} from "@/lib/poll";
+import { castPollVote, isPollOpen, pollPercentages, readPollVote, type PollSide } from "@/lib/poll";
 import type { Team } from "@/types";
 
 export type FanPollMatch = {
@@ -39,10 +33,10 @@ function countdownLabel(startsAt: string, now: Date): string {
 /**
  * Fan poll «مين هيكسب؟» on the featured upcoming match.
  *
- * LOCAL DEMO: there is no backend yet (Phase 4), so the vote is stored on
- * this device only — one vote, unchangeable, closing at match start, like
- * the client's own poll. Percentages are a labelled demo seed plus this
- * device's vote, never presented as real collective votes.
+ * Votes go to the server (/api/poll) and percentages come only from
+ * the real counts it returns. If the counts cannot be fetched, no
+ * percentages are shown at all — never an invented split. This
+ * device's vote is remembered locally to lock the buttons.
  */
 export function FanPoll({ match }: { match: FanPollMatch }) {
     const [castVote, setCastVote] = useState<PollSide | null>(null);
@@ -87,19 +81,8 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
     }, []);
 
     const open = isPollOpen(match, now);
-    const demo = pollPercentages(match.id, myVote);
-    const total = counts ? counts.home + counts.away : 0;
-    const percentages =
-        counts && total > 0
-            ? {
-                  home: Math.round((counts.home / total) * 100),
-                  away: 100 - Math.round((counts.home / total) * 100),
-                  total,
-              }
-            : counts
-              ? { home: 50, away: 50, total: 0 }
-              : demo;
-    const showPercentages = myVote !== null || !open;
+    const percentages = pollPercentages(counts);
+    const showPercentages = percentages !== null && (myVote !== null || !open);
 
     const vote = (side: PollSide) => {
         if (!open || myVote) return;
@@ -131,9 +114,9 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
             .catch(() => setVoteError("تعذّر الاتصال بالخادم، فالصوت لم يُسجل."));
     };
 
-    const sides: { side: PollSide; team: Team; percent: number }[] = [
-        { side: "home", team: match.homeTeam, percent: percentages.home },
-        { side: "away", team: match.awayTeam, percent: percentages.away },
+    const sides: { side: PollSide; team: Team; percent: number | null }[] = [
+        { side: "home", team: match.homeTeam, percent: percentages?.home ?? null },
+        { side: "away", team: match.awayTeam, percent: percentages?.away ?? null },
     ];
 
     return (
@@ -166,7 +149,7 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
                         >
                             <TeamLogo team={team} className="size-12" />
                             <span className="line-clamp-2 font-bold">{team.name}</span>
-                            {showPercentages ? (
+                            {showPercentages && percent !== null ? (
                                 <span className="font-score text-2xl font-bold text-brand">
                                     {percent}%
                                 </span>
@@ -179,7 +162,7 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
                 })}
             </div>
 
-            {showPercentages ? (
+            {showPercentages && percentages ? (
                 <div
                     aria-hidden="true"
                     className="mt-4 flex h-2 overflow-hidden rounded-full bg-white/10"
@@ -196,13 +179,17 @@ export function FanPoll({ match }: { match: FanPollMatch }) {
                       ? "صوتك اتسجل ومش هيتغير."
                       : "صوت واحد لكل زائر، ومش هيتغير بعد ما تصوت."}{" "}
                 <span className="text-ink-soft">
-                    {counts
+                    {percentages
                         ? `النسب من أصوات الجمهور الحقيقية (${percentages.total} صوت).`
-                        : "النسب بتتحدث مع أصوات الجمهور."}
+                        : counts
+                          ? "لسه مفيش أصوات — كن أول صوت."
+                          : "نسب التصويت غير متاحة حاليًا."}
                 </span>
             </p>
             {voteError ? (
-                <p role="alert" className="mt-2 text-sm font-bold text-status-live">{voteError}</p>
+                <p role="alert" className="mt-2 text-sm font-bold text-status-live">
+                    {voteError}
+                </p>
             ) : null}
         </Card>
     );

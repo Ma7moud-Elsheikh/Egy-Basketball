@@ -108,3 +108,66 @@ export function allSitemapPaths(
         ]),
     ];
 }
+
+// ---------------------------------------------------------------------------
+// Split sitemap (Stage 4): one file with thousands of URLs becomes
+// sections served as /sitemap/<id>.xml behind the /sitemap.xml index
+// (generateSitemaps in src/app/sitemap.ts). Matches — the collection
+// that grows without bound — are chunked; news/matches carry real
+// lastModified dates instead of none.
+// ---------------------------------------------------------------------------
+
+export const SITEMAP_MATCH_CHUNK = 5000;
+
+export type SitemapDatedPath = { path: string; lastModified?: string };
+
+export type SitemapSectionEntries = SitemapEntryIds & {
+    matchUpdatedAt?: Record<string, string>;
+    newsPublishedAt?: Record<string, string>;
+};
+
+/**
+ * Ordered sitemap sections. Section ids are positional and stable:
+ * 0 static + published stats pages, 1 competitions/clubs/teams,
+ * 2 venues/coaches/players/news, 3+ match chunks of SITEMAP_MATCH_CHUNK.
+ */
+export function sitemapSections(
+    entries: SitemapSectionEntries,
+    availability: SitemapAvailability,
+    indexPlayerPages: boolean,
+    statsSlugs: readonly string[] = [],
+): SitemapDatedPath[][] {
+    const dated = (paths: string[]): SitemapDatedPath[] => paths.map((path) => ({ path }));
+    const sections: SitemapDatedPath[][] = [
+        dated([
+            ...new Set([
+                ...staticSitemapPaths(availability, indexPlayerPages),
+                ...statsSlugs.map((slug) => routes.statsPage(slug)),
+            ]),
+        ]),
+        dated([
+            ...entries.competitions.map((slug) => routes.competition(slug)),
+            ...entries.clubs.map((slug) => routes.club(slug)),
+            ...entries.teams.map((slug) => routes.team(slug)),
+        ]),
+        [
+            ...dated(entries.venues.map((slug) => routes.venue(slug))),
+            ...dated(entries.coaches.map((id) => routes.coach(id))),
+            ...(indexPlayerPages ? dated(entries.players.map((id) => routes.player(id))) : []),
+            ...entries.news.map((slug) => ({
+                path: routes.article(slug),
+                lastModified: entries.newsPublishedAt?.[slug],
+            })),
+        ],
+    ];
+    for (let start = 0; start < entries.matches.length; start += SITEMAP_MATCH_CHUNK) {
+        sections.push(
+            entries.matches.slice(start, start + SITEMAP_MATCH_CHUNK).map((id) => ({
+                path: routes.match(id),
+                lastModified: entries.matchUpdatedAt?.[id],
+            })),
+        );
+    }
+    if (entries.matches.length === 0) sections.push([]);
+    return sections;
+}

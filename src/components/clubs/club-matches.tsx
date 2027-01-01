@@ -1,6 +1,6 @@
 import { MatchCard } from "@/components/matches/match-card";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { getMatches } from "@/lib/data";
+import { getMatches, upcomingMatchFilters } from "@/lib/data";
 import { getCairoDateKey, getNow } from "@/lib/time";
 import type { ID, MatchView } from "@/types";
 
@@ -38,15 +38,7 @@ export async function ClubMatches({ teamIds }: { teamIds: readonly ID[] }) {
     const today = getCairoDateKey(await getNow());
 
     const [upcoming, results] = await Promise.all([
-        getMatches(
-            {
-                teamIds,
-                from: today,
-                // A live match is today, so it appears first (same as the team page).
-                status: ["scheduled", "live"],
-            },
-            { limit: LIMIT },
-        ),
+        getMatches(upcomingMatchFilters(today, { teamIds }), { limit: LIMIT }),
         getMatches(
             { teamIds, status: ["finished", "forfeit", "awarded"], order: "desc" },
             { limit: LIMIT },
@@ -62,11 +54,7 @@ export async function ClubMatches({ teamIds }: { teamIds: readonly ID[] }) {
                 title="المباريات القادمة"
                 matches={upcoming.items}
             />
-            <MatchesSection
-                id="club-results-title"
-                title="أحدث النتائج"
-                matches={results.items}
-            />
+            <MatchesSection id="club-results-title" title="أحدث النتائج" matches={results.items} />
         </>
     );
 }

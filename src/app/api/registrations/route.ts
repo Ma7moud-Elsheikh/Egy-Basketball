@@ -7,7 +7,9 @@ import {
     opportunityPosts,
     playRegistrations,
 } from "@/db/schema";
-import { createLoginRateLimiter, getClientIp, isSameOriginRequest } from "@/lib/admin/auth";
+import { getClientIp, isSameOriginRequest } from "@/lib/admin/auth";
+import { consumeRateLimit } from "@/lib/admin/session-store";
+import { logSafeError } from "@/lib/server/safe-log";
 import {
     buildRegistrationInsert,
     cairoToday,
@@ -24,19 +26,19 @@ import {
 // registration tables and are never echoed back or published.
 //
 // When DATABASE_URL is not configured this answers 503 with
-// code "database_not_configured" and the form falls back — explicitly,
-// in the visitor-facing copy — to saving on the visitor's device only.
-// It never pretends a submission was received when it was not stored.
+// code "database_not_configured" and the form tells the visitor
+// plainly that nothing was saved or received (no device-local copy of
+// registration data is kept). It never pretends a submission was
+// received when it was not stored.
 
 const MAX_BODY_BYTES = 16 * 1024;
 
-// Submission counter per IP (fixed window). In-memory, so on serverless
-// each instance counts separately — slows abuse, not a hard guarantee
-// (same documented limit as the admin login limiter).
-const submissionLimiter = createLoginRateLimiter({
-    maxFailures: 20,
-    windowMs: 60 * 60 * 1000,
-});
+// Submission counter per IP (fixed window), counted atomically in
+// Postgres when a database is configured (shared across serverless
+// instances); in-memory only in the no-database mode.
+const SUBMISSION_SCOPE = "public-registrations";
+const SUBMISSION_MAX = 20;
+const SUBMISSION_WINDOW_MS = 60 * 60 * 1000;
 
 function json(body: unknown, status: number, extraHeaders?: HeadersInit) {
     return Response.json(body, {
@@ -55,14 +57,26 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request.headers);
-    const limit = submissionLimiter.check(ip);
+    // Count every attempt atomically, valid or not, so invalid spam is
+    // limited too and concurrent instances share one counter.
+    const limit = await consumeRateLimit(SUBMISSION_SCOPE, ip, {
+        maxAttempts: SUBMISSION_MAX,
+        windowMs: SUBMISSION_WINDOW_MS,
+    });
+    if (limit === "unavailable") {
+        return json(
+            {
+                error: "تعذّر حفظ الطلب حاليًا. حاول مرة أخرى بعد شوية.",
+                code: "database_unavailable",
+            },
+            503,
+        );
+    }
     if (!limit.allowed) {
         return json({ error: "محاولات إرسال كتيرة. استنى شوية وحاول مرة أخرى." }, 429, {
             "Retry-After": String(Math.ceil(limit.retryAfterMs / 1000)),
         });
     }
-    // Count every attempt, valid or not, so invalid spam is limited too.
-    submissionLimiter.recordFailure(ip);
 
     let text: string;
     try {
@@ -121,11 +135,9 @@ export async function POST(request: Request) {
                 break;
         }
     } catch (error) {
-        // Never log the submitted data itself — only that the write failed.
-        console.error(
-            "Registration insert failed:",
-            error instanceof Error ? error.message : "unknown error",
-        );
+        // Name/code only: the raw message embeds the insert parameters
+        // (name / phone of the registrant, often a minor).
+        logSafeError("Registration insert failed", error);
         return json(
             {
                 error: "تعذّر حفظ الطلب في قاعدة البيانات حاليًا.",

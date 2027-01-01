@@ -1,5 +1,5 @@
 import { getCairoDateKey, getNow } from "@/lib/time";
-import type { MatchFilters, MatchView, Page, PageParams } from "@/types";
+import type { Match, MatchFilters, MatchStatus, MatchView, Page, PageParams } from "@/types";
 import { paginate } from "./paginate";
 import { scoreQuery } from "./query";
 import { getStore } from "./store";
@@ -13,9 +13,11 @@ export async function getMatches(
     filters: MatchFilters = {},
     page: PageParams = {},
 ): Promise<Page<MatchView>> {
-    const { buildMatchView, groupContextById, loadMatches, teamById, venueById } =
-        await getStore();
+    const { buildMatchView, groupContextById, loadMatches, teamById, venueById } = await getStore();
     const all = await loadMatches();
+    // The site's clock (mockable in tests), not the device clock:
+    // "not started yet" must agree with every other date decision.
+    const nowMs = (await getNow()).getTime();
 
     const filtered = all.filter((match) => {
         // One record with a broken reference or an unparseable date must
@@ -36,7 +38,7 @@ export async function getMatches(
             filters.notStartedYet &&
             match.status === "scheduled" &&
             !match.startsAtIsDateOnly &&
-            Date.parse(match.startsAt) < Date.now()
+            Date.parse(match.startsAt) < nowMs
         ) {
             return false;
         }
@@ -132,10 +134,53 @@ export async function getLiveMatches(): Promise<MatchView[]> {
     return (await getMatches({ status: ["live"] }, { limit: 100 })).items;
 }
 
-/** Scheduled matches from today onward, soonest first. */
+/**
+ * THE definition of «المباريات القادمة» everywhere (Stage 3,
+ * 2026-12-31): from today (Cairo day) onward, live included,
+ * postponed/cancelled kept visible so fans know what happened, and a
+ * scheduled match whose kick-off already passed is awaiting its
+ * result — not upcoming. The matches tab, team/club/competition/
+ * venue sections and getUpcomingMatches all use this one definition;
+ * before, each section had its own status list and they disagreed.
+ */
+export const UPCOMING_MATCH_STATUSES: readonly MatchStatus[] = [
+    "scheduled",
+    "live",
+    "postponed",
+    "cancelled",
+];
+
+export function upcomingMatchFilters(today: string, extra: MatchFilters = {}): MatchFilters {
+    return {
+        ...extra,
+        from: today,
+        status: [...UPCOMING_MATCH_STATUSES],
+        notStartedYet: true,
+    };
+}
+
+/** Same predicate for already-loaded match rows (venue summary). */
+export function isUpcomingMatch(
+    match: Pick<Match, "status" | "startsAt" | "startsAtIsDateOnly">,
+    today: string,
+    now: Date = new Date(),
+): boolean {
+    if (!UPCOMING_MATCH_STATUSES.includes(match.status)) return false;
+    if (getCairoDateKey(match.startsAt) < today) return false;
+    if (
+        match.status === "scheduled" &&
+        !match.startsAtIsDateOnly &&
+        Date.parse(match.startsAt) < now.getTime()
+    ) {
+        return false;
+    }
+    return true;
+}
+
+/** Upcoming matches (canonical definition above), soonest first. */
 export async function getUpcomingMatches(limit = 10): Promise<MatchView[]> {
     const today = getCairoDateKey(await getNow());
-    return (await getMatches({ status: ["scheduled"], from: today }, { limit })).items;
+    return (await getMatches(upcomingMatchFilters(today), { limit })).items;
 }
 
 /** Decided matches (finished, forfeit or awarded), most recent first. Appeal-pending results are not final yet. */

@@ -1,0 +1,39 @@
+name: CI
+
+# Stage 4: every push/PR runs the full local gate (typecheck + lint +
+# tests + data validation) and a production build, so a dependency
+# update or a refactor that breaks the build is caught here, not on
+# Vercel. No secrets are needed: the build runs without DATABASE_URL
+# (local snapshot) exactly like a fresh clone.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck + lint + tests + data validation
+        run: npm run check
+      - name: Production build
+        run: npm run build
+        env:
+          # Build must never depend on real credentials.
+          DATABASE_URL: ""
+          ADMIN_PASSWORD: ""
+          ADMIN_SESSION_SECRET: ""

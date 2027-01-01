@@ -1,12 +1,14 @@
 import { revalidateTag } from "next/cache";
 
-import { authorizeAdminRequest, isSameOriginRequest } from "@/lib/admin/auth";
+import { isSameOriginRequest } from "@/lib/admin/auth";
+import { authorizeAdminRequestFull } from "@/lib/admin/session-store";
+import { logSafeError } from "@/lib/server/safe-log";
 import { PUBLIC_DATASET_CACHE_TAG } from "@/lib/data/db-source";
 import {
     AdminDbError,
+    applyAdminWriteToSeedCache,
     deleteAdminEntity,
     getAdminDbPort,
-    invalidateAdminSeedCache,
     upsertAdminEntity,
     type AdminDbPort,
 } from "@/lib/admin/db-repository";
@@ -14,8 +16,13 @@ import { isAdminCollection } from "@/lib/admin/entity-schemas";
 
 // Dashboard writes to Neon Postgres (Stage 2).
 //
-//   PUT    /api/admin/entities { collection, entity, label }
-//   DELETE /api/admin/entities { collection, id, label }
+//   PUT    /api/admin/entities { collection, entity, label, expectedVersion }
+//   DELETE /api/admin/entities { collection, id, label, expectedVersion }
+//
+// expectedVersion is the optimistic-lock token the dashboard read
+// (null for a create). It is REQUIRED: a request without it is a
+// stale/foreign client and is refused rather than allowed to
+// overwrite or resurrect rows silently (Stage 3, 2026-12-31).
 //
 // Protected like the seed route: proxy session check + authorizeAdminRequest
 // re-check here, plus the same-origin check used by login/logout (CSRF
@@ -25,7 +32,7 @@ import { isAdminCollection } from "@/lib/admin/entity-schemas";
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 
-/** Device-upload images travel as data URLs; cap the body well above them. */
+/** Generous cap for entity payloads; image fields are URLs, never data URLs. */
 const MAX_BODY_BYTES = 4_000_000;
 
 function jsonError(error: string, status: number) {
@@ -33,14 +40,14 @@ function jsonError(error: string, status: number) {
 }
 
 type Gate =
-    | { ok: true; port: AdminDbPort; body: Record<string, unknown> }
+    | { ok: true; port: AdminDbPort; body: Record<string, unknown>; actor: string; uid: string | null }
     | { ok: false; response: Response };
 
 async function gate(request: Request): Promise<Gate> {
     if (!isSameOriginRequest(request.headers)) {
         return { ok: false, response: jsonError("طلب غير مسموح من مصدر مختلف.", 403) };
     }
-    const verdict = authorizeAdminRequest(request.headers.get("cookie"));
+    const verdict = await authorizeAdminRequestFull(request.headers.get("cookie"));
     if (!verdict.ok) {
         return { ok: false, response: jsonError(verdict.error, verdict.status) };
     }
@@ -67,7 +74,24 @@ async function gate(request: Request): Promise<Gate> {
     if (typeof body !== "object" || body === null) {
         return { ok: false, response: jsonError("طلب غير صالح.", 400) };
     }
-    return { ok: true, port, body: body as Record<string, unknown> };
+    return { ok: true, port, body: body as Record<string, unknown>, actor: verdict.actor, uid: verdict.uid };
+}
+
+function parseExpectedVersion(
+    body: Record<string, unknown>,
+): { ok: true; value: number | null } | { ok: false; response: Response } {
+    const value = body.expectedVersion;
+    if (value === null) return { ok: true, value: null };
+    if (typeof value === "number" && Number.isInteger(value) && value >= 1) {
+        return { ok: true, value };
+    }
+    return {
+        ok: false,
+        response: jsonError(
+            "طلب الحفظ ناقص رقم نسخة العنصر، فاترفض حمايةً من الكتابة فوق تعديل أحدث. حدّث الصفحة وحاول تاني.",
+            400,
+        ),
+    };
 }
 
 function failure(error: unknown): Response {
@@ -75,7 +99,7 @@ function failure(error: unknown): Response {
         return jsonError(error.message, error.status);
     }
     // Never echo the raw error: it can carry connection details.
-    console.error("admin entities write failed");
+    logSafeError("admin entities write failed", error);
     return jsonError(
         "تعذّر تنفيذ العملية في قاعدة البيانات. لم يُحفظ أي تعديل — حاول مرة أخرى.",
         502,
@@ -89,10 +113,28 @@ export async function PUT(request: Request) {
     if (!isAdminCollection(collection)) {
         return jsonError("مجموعة بيانات غير معروفة.", 400);
     }
+    const expected = parseExpectedVersion(gated.body);
+    if (!expected.ok) return expected.response;
     try {
-        const result = await upsertAdminEntity(gated.port, collection, entity, label);
-        // The seed cache must never serve pre-write data as live.
-        invalidateAdminSeedCache();
+        const result = await upsertAdminEntity(
+            gated.port,
+            collection,
+            entity,
+            label,
+            new Date(),
+            gated.actor,
+            { expectedVersion: expected.value, enforceVersion: true, actorId: gated.uid },
+        );
+        // Patch the seed cache with the stored entity: the next
+        // dashboard open serves it without re-pulling ~6 MB from Neon.
+        applyAdminWriteToSeedCache({
+            collection,
+            action: result.action,
+            entity: result.entity,
+            entityId: result.entity.id,
+            label: typeof label === "string" ? label : result.entity.id,
+            actor: gated.actor,
+        });
         // { expire: 0 }: the next public request must see the edit (or the
         // deletion) immediately — "max" served stale for up to a year
         // while revalidating, which hid new entities and kept deleted
@@ -117,10 +159,25 @@ export async function DELETE(request: Request) {
     if (typeof id !== "string" || id.trim() === "" || id.length > 200) {
         return jsonError("معرّف العنصر غير صالح.", 400);
     }
+    const expected = parseExpectedVersion(gated.body);
+    if (!expected.ok) return expected.response;
+    if (expected.value === null) {
+        return jsonError("طلب الحذف ناقص رقم نسخة العنصر. حدّث الصفحة وحاول تاني.", 400);
+    }
     try {
-        await deleteAdminEntity(gated.port, collection, id, label);
-        // The seed cache must never serve pre-write data as live.
-        invalidateAdminSeedCache();
+        await deleteAdminEntity(gated.port, collection, id, label, new Date(), gated.actor, {
+            expectedVersion: expected.value,
+            enforceVersion: true,
+            actorId: gated.uid,
+        });
+        applyAdminWriteToSeedCache({
+            collection,
+            action: "delete",
+            entity: null,
+            entityId: id,
+            label: typeof label === "string" ? label : id,
+            actor: gated.actor,
+        });
         // { expire: 0 }: the next public request must see the edit (or the
         // deletion) immediately — "max" served stale for up to a year
         // while revalidating, which hid new entities and kept deleted

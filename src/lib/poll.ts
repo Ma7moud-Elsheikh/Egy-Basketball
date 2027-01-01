@@ -1,12 +1,10 @@
-// Fan poll «مين هيكسب؟» — LOCAL DEMO ONLY (Phase 3).
+// Fan poll «مين هيكسب؟» — real votes only (Stage 3, 2026-12-31).
 //
-// There is no backend yet (that is Phase 4, the client dashboard), so this
-// poll cannot collect a real collective vote. It stores exactly one vote
-// per device in localStorage, the vote cannot be changed, and voting closes
-// the moment the match starts — the same rules as the client's own poll.
-// Percentages shown after voting are computed from a clearly-labelled demo
-// seed plus this device's vote; the UI must say it is a local demo and must
-// never present the numbers as real fan votes.
+// Votes are cast and counted by the server (/api/poll, poll_votes
+// table); this module only remembers THIS device's vote so the UI can
+// show «صوتك» and lock the buttons. There is no demo seed anymore:
+// when the real counts cannot be fetched, the UI shows no percentages
+// at all instead of invented ones presented as fan votes.
 
 export type PollSide = "home" | "away";
 
@@ -18,48 +16,28 @@ export type PollVote = {
 
 export const POLL_STORAGE_KEY = "egy-basketball:poll-votes:v1";
 
+export type PollPercentages = { home: number; away: number; total: number };
+
 /**
- * Demo seed counts, derived deterministically from the match id so every
- * device shows the same starting percentages. These are NOT real votes.
+ * Percentages from REAL server counts. Null when there are no counts
+ * to show (fetch failed / no votes yet) — the UI must render no
+ * percentages then, never a fabricated split.
  */
-export function demoSeedVotes(matchId: string): { home: number; away: number } {
-    let hash = 0;
-    for (let i = 0; i < matchId.length; i += 1) {
-        hash = (hash * 31 + matchId.charCodeAt(i)) >>> 0;
-    }
-    const home = 40 + (hash % 160);
-    const away = 40 + ((hash >> 8) % 160);
-    return { home, away };
-}
-
-export type PollPercentages = {
-    home: number;
-    away: number;
-    /** Demo seed + this device's vote. Labelled as demo in the UI. */
-    total: number;
-};
-
-/** Percentages including this device's vote (when cast). Always sums to 100. */
 export function pollPercentages(
-    matchId: string,
-    myVote: PollSide | null,
-): PollPercentages {
-    const seed = demoSeedVotes(matchId);
-    const home = seed.home + (myVote === "home" ? 1 : 0);
-    const away = seed.away + (myVote === "away" ? 1 : 0);
-    const total = home + away;
-    const homePercent = Math.round((home / total) * 100);
-    return { home: homePercent, away: 100 - homePercent, total };
+    counts: { home: number; away: number } | null,
+): PollPercentages | null {
+    if (!counts) return null;
+    const total = counts.home + counts.away;
+    if (total <= 0) return null;
+    const home = Math.round((counts.home / total) * 100);
+    return { home, away: 100 - home, total };
 }
 
 /**
  * Voting is open only while the match is scheduled and has not started.
  * At the exact start time it is already closed.
  */
-export function isPollOpen(
-    match: { status: string; startsAt: string },
-    now: Date,
-): boolean {
+export function isPollOpen(match: { status: string; startsAt: string }, now: Date): boolean {
     return match.status === "scheduled" && now.getTime() < Date.parse(match.startsAt);
 }
 

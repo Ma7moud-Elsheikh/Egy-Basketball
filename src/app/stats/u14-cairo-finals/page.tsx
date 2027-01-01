@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { StatsPageView } from "@/components/stats/stats-page-view";
 import { routes } from "@/lib/routes";
 import { getPublicStatsPages } from "@/lib/server/content";
-import { seedStatsPages } from "@/lib/stats-pages";
+import { notFound } from "next/navigation";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -15,9 +15,10 @@ export const metadata: Metadata = buildMetadata({
 
 async function U14Content() {
     const pages = await getPublicStatsPages();
-    const page =
-        pages.find((candidate) => candidate.slug === "u14-cairo-finals") ??
-        seedStatsPages()[0];
+    const page = pages.find((candidate) => candidate.slug === "u14-cairo-finals");
+    // Deleted/unpublished means gone: no seed resurrection of minors'
+    // names after the dashboard deletes this page.
+    if (!page) notFound();
     return <StatsPageView page={page} />;
 }
 

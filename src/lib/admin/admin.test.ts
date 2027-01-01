@@ -420,12 +420,18 @@ describe("getAdminSeed", () => {
 });
 
 describe("device image upload values", () => {
-    it("accepts a downscaled data-url logo and rejects junk", () => {
+    it("rejects data-url logos (images are URLs only) and junk", () => {
         const base = { name: "نادي", slug: "club-x" };
         expect(
             clubFormSchema.safeParse({ ...base, logoUrl: "data:image/webp;base64,UklGRg==" })
                 .success,
+        ).toBe(false);
+        expect(
+            clubFormSchema.safeParse({ ...base, logoUrl: "data:text/html;base64,PHNjcmlwdD4=" })
+                .success,
+        ).toBe(false);
+        expect(
+            clubFormSchema.safeParse({ ...base, logoUrl: "https://example.com/logo.webp" }).success,
         ).toBe(true);
-        expect(clubFormSchema.safeParse({ ...base, logoUrl: "data:text/html;base64,PHNjcmlwdD4=" }).success).toBe(false);
     });
 });

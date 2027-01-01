@@ -1,12 +1,16 @@
-// One-time seed: imported local data -> Neon Postgres (Stage 1, 2026-12-28).
+// Seed: imported local data -> Neon Postgres (Stage 1, 2026-12-28).
 //
 //   Dry run (no DB, counts + FK check only):  npm run db:seed:dry
-//   Real seed (after DATABASE_URL is in .env.local):  npm run db:setup
+//   Real seed:  npm run db:seed -- --confirm-reseed
 //
-// Idempotent: every row upserts on its existing stable ID, in FK-safe
-// order, so re-running never duplicates. DATABASE_URL comes from the
-// environment only and is never printed. No registration / minors' data
-// is seeded — only the public imported dataset.
+// RESEEDING OVERWRITES dashboard edits on seeded entities, so a real
+// run requires the explicit --confirm-reseed flag, writes a pre-seed
+// backup of the seeded tables first (backups/, gitignored), and
+// applies every upsert in ONE atomic batch. Null source values never
+// null out existing dashboard values (COALESCE), columns the seed
+// does not map are preserved, and soft-deleted rows stay deleted.
+// DATABASE_URL comes from the environment only and is never printed.
+// No registration / minors' data is seeded — only the public dataset.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -14,6 +18,7 @@ import { join } from "node:path";
 import { sql } from "drizzle-orm";
 
 import { getDb } from "../src/db/index";
+import { backupToFile } from "./lib/db-backup-lib";
 import {
     ageGroups,
     clubs,
@@ -32,6 +37,7 @@ import {
 
 const DATA_DIR = join(process.cwd(), "src/data/imported");
 const dryRun = process.argv.includes("--dry-run");
+const confirmed = process.argv.includes("--confirm-reseed");
 
 function load<T>(file: string): T[] {
     return JSON.parse(readFileSync(join(DATA_DIR, file), "utf8")) as T[];
@@ -117,9 +123,7 @@ function checkRefs() {
     ];
     let orphans = 0;
     for (const [table, rows, field, set] of checks) {
-        const bad = rows.filter(
-            (r) => r[field] != null && !set.has(r[field] as string),
-        ).length;
+        const bad = rows.filter((r) => r[field] != null && !set.has(r[field] as string)).length;
         if (bad > 0) console.log(`  FK FAIL ${table}.${field}: ${bad} orphans`);
         orphans += bad;
     }
@@ -133,42 +137,56 @@ function printExpected() {
     }
 }
 
-const str = (v: unknown): string | null =>
-    typeof v === "string" && v !== "" ? v : null;
-const num = (v: unknown): number | null =>
-    typeof v === "number" ? v : null;
+const str = (v: unknown): string | null => (typeof v === "string" && v !== "" ? v : null);
+const num = (v: unknown): number | null => (typeof v === "number" ? v : null);
 const dateOrNull = (v: unknown): string | null => str(v)?.slice(0, 10) ?? null;
 const tsOrNull = (v: unknown): Date | null => {
     const s = str(v);
     return s ? new Date(s) : null;
 };
 
-async function upsertAll(
+// Statements are collected and applied in one atomic batch at the end:
+// a failed reseed changes nothing instead of half-overwriting edits.
+const pendingStatements: unknown[] = [];
+
+function upsertAll(
     db: ReturnType<typeof getDb>,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     table: any,
     rows: Row[],
     label: string,
+    tableName: string,
 ) {
-    const BATCH = 400;
+    const BATCH = 200;
     for (let i = 0; i < rows.length; i += BATCH) {
         const batch = rows.slice(i, i + BATCH);
         if (batch.length === 0) continue;
         const set: Record<string, unknown> = {};
         for (const key of Object.keys(batch[0])) {
             if (key !== "id" && key !== "code") {
-                set[key] = sql.raw(`excluded.${snake(key)}`);
+                // COALESCE: a null in the source never erases a value
+                // the dashboard set; unmapped columns are untouched.
+                set[key] = sql.raw(
+                    `coalesce(excluded.${snake(key)}, "${tableName}".${snake(key)})`,
+                );
             }
         }
-        await db
-            .insert(table)
-            .values(batch)
-            .onConflictDoUpdate({
-                target: table.id ?? table.code,
-                set,
-            });
+        // Stamp updated_at on conflict-update: the public site's
+        // delta refresh keys off it, so a reseed that rewrites rows
+        // without moving updated_at would be invisible until the
+        // next daily full pull. (age_groups has no audit columns.)
+        if (table.updatedAt) set.updatedAt = sql`now()`;
+        pendingStatements.push(
+            db
+                .insert(table)
+                .values(batch)
+                .onConflictDoUpdate({
+                    target: table.id ?? table.code,
+                    set,
+                }),
+        );
     }
-    console.log(`  seeded ${label}: ${rows.length}`);
+    console.log(`  queued ${label}: ${rows.length}`);
 }
 
 function snake(camel: string): string {
@@ -179,9 +197,7 @@ async function main() {
     printExpected();
     const orphans = checkRefs();
     console.log(
-        orphans === 0
-            ? "FK check: PASS (0 orphans)"
-            : `FK check: FAIL (${orphans} orphans)`,
+        orphans === 0 ? "FK check: PASS (0 orphans)" : `FK check: FAIL (${orphans} orphans)`,
     );
     if (orphans > 0) process.exit(1);
 
@@ -189,13 +205,36 @@ async function main() {
         console.log("Dry run: no database connection made. PASS");
         return;
     }
+    if (!confirmed) {
+        console.error(
+            "Refusing to reseed without --confirm-reseed: reseeding overwrites dashboard edits on seeded entities. " +
+                "Run `npm run db:seed -- --confirm-reseed` only when that is intended (a pre-seed backup is written first).",
+        );
+        process.exit(1);
+    }
 
     const db = getDb();
-    console.log("Seeding (FK-safe order, upsert on stable IDs)...");
+    console.log("Writing pre-seed backup of the seeded tables...");
+    await backupToFile("pre-seed", [
+        "governorates",
+        "age_groups",
+        "clubs",
+        "teams",
+        "venues",
+        "competitions",
+        "seasons",
+        "stages",
+        "groups",
+        "participations",
+        "matches",
+        "news_categories",
+        "news_articles",
+    ]);
+    console.log("Seeding (FK-safe order, upsert on stable IDs, one atomic batch)...");
 
-    await upsertAll(db, governorates, source.governorates, "governorates");
-    await upsertAll(db, ageGroups, ageGroupRows as Row[], "age_groups");
-    await upsertAll(
+    upsertAll(db, governorates, source.governorates, "governorates", "governorates");
+    upsertAll(db, ageGroups, ageGroupRows as Row[], "age_groups", "age_groups");
+    upsertAll(
         db,
         clubs,
         source.clubs.map((c) => ({
@@ -211,8 +250,9 @@ async function main() {
             sourcePath: str(c.sourcePath),
         })),
         "clubs",
+        "clubs",
     );
-    await upsertAll(
+    upsertAll(
         db,
         teams,
         source.teams.map((t) => ({
@@ -227,8 +267,9 @@ async function main() {
             logoUrl: str(t.logoUrl),
         })),
         "teams",
+        "teams",
     );
-    await upsertAll(
+    upsertAll(
         db,
         venues,
         source.venues.map((v) => ({
@@ -244,8 +285,9 @@ async function main() {
             description: str(v.description),
         })),
         "venues",
+        "venues",
     );
-    await upsertAll(
+    upsertAll(
         db,
         competitions,
         source.competitions.map((c) => ({
@@ -255,15 +297,15 @@ async function main() {
             nameEn: str(c.nameEn),
             gender: c.gender,
             scope: c.scope,
-            ageGroupCode:
-                (c.ageGroup as { code: string } | null)?.code ?? null,
+            ageGroupCode: (c.ageGroup as { code: string } | null)?.code ?? null,
             governorateId: str(c.governorateId),
             logoUrl: str(c.logoUrl),
             description: str(c.description),
         })),
         "competitions",
+        "competitions",
     );
-    await upsertAll(
+    upsertAll(
         db,
         seasons,
         source.seasons.map((s) => ({
@@ -275,9 +317,10 @@ async function main() {
             isCurrent: s.isCurrent === true,
         })),
         "seasons",
+        "seasons",
     );
     // Stages first without the self-reference, then link them.
-    await upsertAll(
+    upsertAll(
         db,
         stages,
         source.stages.map((s) => ({
@@ -291,16 +334,19 @@ async function main() {
             linkedStageId: null,
         })),
         "stages",
+        "stages",
     );
     for (const s of source.stages) {
         if (s.linkedStageId) {
-            await db
-                .update(stages)
-                .set({ linkedStageId: s.linkedStageId as string })
-                .where(sql`${stages.id} = ${s.id as string}`);
+            pendingStatements.push(
+                db
+                    .update(stages)
+                    .set({ linkedStageId: s.linkedStageId as string })
+                    .where(sql`${stages.id} = ${s.id as string}`),
+            );
         }
     }
-    await upsertAll(
+    upsertAll(
         db,
         groups,
         source.groups.map((g) => ({
@@ -313,9 +359,10 @@ async function main() {
             notes: g.notes ?? [],
         })),
         "groups",
+        "groups",
     );
-    await upsertAll(db, participations, source.participations, "participations");
-    await upsertAll(
+    upsertAll(db, participations, source.participations, "participations", "participations");
+    upsertAll(
         db,
         matches,
         source.matches.map((m) => ({
@@ -340,9 +387,10 @@ async function main() {
             sourceUrl: str(m.sourceUrl),
         })),
         "matches",
+        "matches",
     );
-    await upsertAll(db, newsCategories, source.newsCategories, "news_categories");
-    await upsertAll(
+    upsertAll(db, newsCategories, source.newsCategories, "news_categories", "news_categories");
+    upsertAll(
         db,
         newsArticles,
         source.news.map((n) => ({
@@ -361,7 +409,11 @@ async function main() {
             sourceUrl: str(n.sourceUrl),
         })),
         "news_articles",
+        "news_articles",
     );
+
+    await db.batch(pendingStatements as never);
+    console.log(`Applied ${pendingStatements.length} statement(s) atomically.`);
 
     // Verification: row counts in DB vs source counts.
     console.log("Verification (database vs source):");
@@ -373,9 +425,7 @@ async function main() {
         const actual = rows.rows[0].c;
         const ok = actual >= count;
         if (!ok) failed++;
-        console.log(
-            `  ${ok ? "PASS" : "FAIL"} ${table}: db=${actual} source=${count}`,
-        );
+        console.log(`  ${ok ? "PASS" : "FAIL"} ${table}: db=${actual} source=${count}`);
     }
     if (failed > 0) {
         console.log(`Verification FAILED for ${failed} table(s).`);
@@ -385,6 +435,7 @@ async function main() {
 }
 
 main().catch((err) => {
-    console.error("Seed failed:", err instanceof Error ? err.message : err);
+    // Name only: messages can embed row values.
+    console.error("Seed failed:", err instanceof Error ? err.name : "UnknownError");
     process.exit(1);
 });

@@ -140,11 +140,17 @@ describe("matches", () => {
         expect(ids(await getLiveMatches())).toEqual(["match-04"]);
     });
 
-    it("lists only scheduled matches as upcoming (no postponed or cancelled ones)", async () => {
+    it("lists upcoming with the canonical definition (live + postponed + cancelled visible)", async () => {
+        // Stage 3 unification: every «القادمة» section shares this
+        // definition, so live (04), postponed (09) and cancelled (10)
+        // appear alongside the scheduled ones, soonest first.
         expect(ids(await getUpcomingMatches(20))).toEqual([
+            "match-04",
             "match-11",
             "match-05",
+            "match-09",
             "match-06",
+            "match-10",
             "match-12",
         ]);
     });
@@ -221,26 +227,36 @@ describe("phase 1 data model", () => {
         expect(rows[0].zone).toBe("playoff");
         expect(rows[rows.length - 1].zone).toBe("relegation");
         const deciding = await getStandings("group-deciding");
-        expect(deciding[0]).toMatchObject({ teamId: "team-senior-1", leaguePoints: 2, zone: "champion" });
+        expect(deciding[0]).toMatchObject({
+            teamId: "team-senior-1",
+            leaguePoints: 2,
+            zone: "champion",
+        });
     });
 
     it("aggregates linked senior + U16 points per club", async () => {
         const rows = await getLinkedStandings("stage-linked-senior");
         expect(rows.map((row) => row.clubId)).toEqual(["club-3", "club-1", "club-2", "club-4"]);
         expect(rows.map((row) => row.leaguePoints)).toEqual([5, 5, 5, 2]);
-        expect(rows[0].teamIds).toEqual(
-            expect.arrayContaining(["team-senior-3", "team-u16-3"]),
-        );
+        expect(rows[0].teamIds).toEqual(expect.arrayContaining(["team-senior-3", "team-u16-3"]));
         expect(await getLinkedStandings("stage-main-1")).toEqual([]);
     });
 
     it("supports national and international senior competitions without governorate or age group", async () => {
         const national = await getCompetitions({ scope: "national" });
         expect(national).toHaveLength(1);
-        expect(national[0]).toMatchObject({ ageGroup: null, governorateId: null, governorate: null });
+        expect(national[0]).toMatchObject({
+            ageGroup: null,
+            governorateId: null,
+            governorate: null,
+        });
 
         const international = await getCompetitions({ scope: "international" });
-        expect(international[0]).toMatchObject({ ageGroup: null, governorate: null, nameEn: "Test International Cup" });
+        expect(international[0]).toMatchObject({
+            ageGroup: null,
+            governorate: null,
+            nameEn: "Test International Cup",
+        });
 
         const regional = await getCompetitions({ scope: "regional" });
         expect(regional.every((item) => item.governorate !== null)).toBe(true);
@@ -296,7 +312,11 @@ describe("phase 1 data model", () => {
         expect(isFanPollOpen(poll, match, new Date("2026-11-02T15:59:00Z"))).toBe(true);
         expect(isFanPollOpen(poll, match, new Date("2026-11-02T16:00:00Z"))).toBe(false);
         expect(
-            isFanPollOpen(poll, { ...match, status: "live" as const }, new Date("2026-11-02T15:00:00Z")),
+            isFanPollOpen(
+                poll,
+                { ...match, status: "live" as const },
+                new Date("2026-11-02T15:00:00Z"),
+            ),
         ).toBe(false);
     });
 });

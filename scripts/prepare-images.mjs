@@ -15,7 +15,9 @@ const EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
 
 // `transparent: true` means the original is expected to have a real transparent background.
 const jobs = [
-    { name: "logo", output: "src/assets/brand/logo.png", format: "png", width: 800, transparent: true },
+    // 480px: the OG image draws the logo 420px wide, the header ~60px.
+    // (Was 800px/389 KB served on every page; stage 2 limits work.)
+    { name: "logo", output: "src/assets/brand/logo.png", format: "png", width: 480, transparent: true },
     {
         name: "icon-transparent",
         output: "src/app/icon.png",
@@ -33,20 +35,20 @@ const jobs = [
         height: 180,
         fit: "cover",
     },
-    { name: "hero", output: "src/assets/images/hero.webp", format: "webp", width: 2400, quality: 80 },
-    { name: "banner", output: "src/assets/images/banner.webp", format: "webp", width: 2400, quality: 80 },
+    { name: "hero", output: "src/assets/images/hero.webp", format: "webp", width: 1920, quality: 80 },
+    { name: "banner", output: "src/assets/images/banner.webp", format: "webp", width: 1920, quality: 80 },
     {
         name: "banner-court",
         output: "src/assets/images/banner-court.webp",
         format: "webp",
-        width: 2400,
+        width: 1920,
         quality: 80,
     },
     {
         name: "banner-arena",
         output: "src/assets/images/banner-arena.webp",
         format: "webp",
-        width: 2400,
+        width: 1920,
         quality: 80,
     },
 ];
@@ -99,7 +101,7 @@ for (const job of jobs) {
     image =
         job.format === "webp"
             ? image.webp({ quality: job.quality ?? 80 })
-            : image.png({ compressionLevel: 9 });
+            : image.png({ palette: true, quality: 90, compressionLevel: 9 });
 
     await image.toFile(output);
 

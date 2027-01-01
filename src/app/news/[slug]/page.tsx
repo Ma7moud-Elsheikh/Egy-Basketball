@@ -30,6 +30,7 @@ export async function generateMetadata({
         description: article.excerpt,
         path: routes.article(article.slug),
         publishedTime: article.publishedAt,
+        image: article.imageUrl,
     });
 }
 

@@ -1,25 +1,34 @@
 import { revalidateTag } from "next/cache";
 
 import { hasDatabaseUrl } from "@/db/index";
-import { authorizeAdminRequest, isSameOriginRequest } from "@/lib/admin/auth";
+import { isSameOriginRequest } from "@/lib/admin/auth";
+import { authorizeAdminRequestFull, writeAuditEntry } from "@/lib/admin/session-store";
+import { logSafeError } from "@/lib/server/safe-log";
 import {
     BANNERS_CACHE_TAG,
     STATS_CACHE_TAG,
+    claimContentRevision,
     loadAttendanceFromDb,
     loadBannerOverridesFromDb,
+    loadContentRevisions,
     loadStatsPagesFromDb,
     saveAttendanceToDb,
     saveBannerOverridesToDb,
     saveStatsPagesToDb,
-    type AttendanceEntry,
+    type ContentKind,
 } from "@/lib/server/content";
-import { validateStatsPage, type StatsPage } from "@/lib/stats-pages";
+import { validateAttendance, validateBanners } from "@/lib/server/content-validation";
+import { validateStatsPages, type StatsPage } from "@/lib/stats-pages";
 
 // Dashboard content that used to be localStorage-only: stats pages,
 // banner overrides, weekly attendance.
-//   GET  -> { configured, statsPages, banners, attendance } (nulls when
-//           the tables do not exist yet — run `npm run db:push`)
-//   PUT  { kind: "stats" | "banners" | "attendance", data } -> replace all
+//   GET  -> { configured, statsPages, banners, attendance, revisions }
+//           (nulls when the tables do not exist yet — run
+//           `npm run db:migrate`)
+//   PUT  { kind, data, expectedRevision } -> replace all, but only
+//           while the collection revision is still the one the caller
+//           read (optimistic lock against stale-tab overwrites).
+//           Every kind is fully validated server-side (Stage 3).
 
 const NO_STORE = { "Cache-Control": "no-store" } as const;
 const MAX_BODY_BYTES = 4_000_000;
@@ -28,32 +37,39 @@ function json(body: unknown, status = 200) {
     return Response.json(body, { status, headers: NO_STORE });
 }
 
-function gate(request: Request): Response | null {
+async function gate(request: Request): Promise<{ response: Response } | { actor: string; uid: string | null }> {
     if (!isSameOriginRequest(request.headers)) {
-        return json({ error: "طلب غير مسموح من مصدر مختلف." }, 403);
+        return { response: json({ error: "طلب غير مسموح من مصدر مختلف." }, 403) };
     }
-    const verdict = authorizeAdminRequest(request.headers.get("cookie"));
-    if (!verdict.ok) return json({ error: verdict.error }, verdict.status);
-    return null;
+    const verdict = await authorizeAdminRequestFull(request.headers.get("cookie"));
+    if (!verdict.ok) return { response: json({ error: verdict.error }, verdict.status) };
+    return { actor: verdict.actor, uid: verdict.uid };
 }
 
 export async function GET(request: Request) {
-    const blocked = gate(request);
-    if (blocked) return blocked;
+    const gated = await gate(request);
+    if ("response" in gated) return gated.response;
     if (!hasDatabaseUrl()) {
-        return json({ configured: false, statsPages: null, banners: null, attendance: null });
+        return json({
+            configured: false,
+            statsPages: null,
+            banners: null,
+            attendance: null,
+            revisions: null,
+        });
     }
-    const [statsPages, banners, attendance] = await Promise.all([
+    const [statsPages, banners, attendance, revisions] = await Promise.all([
         loadStatsPagesFromDb(),
         loadBannerOverridesFromDb(),
         loadAttendanceFromDb(),
+        loadContentRevisions(),
     ]);
-    return json({ configured: true, statsPages, banners, attendance });
+    return json({ configured: true, statsPages, banners, attendance, revisions });
 }
 
 export async function PUT(request: Request) {
-    const blocked = gate(request);
-    if (blocked) return blocked;
+    const gated = await gate(request);
+    if ("response" in gated) return gated.response;
     if (!hasDatabaseUrl()) {
         return json(
             { error: "قاعدة البيانات غير مهيأة على الخادم، فالحفظ محلي على الجهاز فقط." },
@@ -71,49 +87,90 @@ export async function PUT(request: Request) {
     if (typeof body !== "object" || body === null) {
         return json({ error: "طلب غير صالح." }, 400);
     }
-    const { kind, data } = body as { kind?: unknown; data?: unknown };
+    const { kind, data, expectedRevision } = body as {
+        kind?: unknown;
+        data?: unknown;
+        expectedRevision?: unknown;
+    };
+    if (kind !== "stats" && kind !== "banners" && kind !== "attendance") {
+        return json({ error: "نوع محتوى غير معروف." }, 400);
+    }
+    // Validate BEFORE claiming the revision, so a refused payload
+    // never burns a revision number.
+    let save: () => Promise<void>;
+    let auditCollection: string;
+    let auditLabel: string;
+    if (kind === "stats") {
+        const problem = validateStatsPages(data);
+        if (problem) return json({ error: problem }, 400);
+        const pages = data as StatsPage[];
+        save = () => saveStatsPagesToDb(pages);
+        auditCollection = "statsPages";
+        auditLabel = `حفظ صفحات الإحصائيات (${pages.length})`;
+    } else if (kind === "banners") {
+        const validated = validateBanners(data);
+        if (!validated.ok) return json({ error: validated.error }, 400);
+        save = () => saveBannerOverridesToDb(validated.value);
+        auditCollection = "bannerOverrides";
+        auditLabel = "حفظ بانرات المناطق والخدمات";
+    } else {
+        const validated = validateAttendance(data);
+        if (!validated.ok) return json({ error: validated.error }, 400);
+        save = () => saveAttendanceToDb(validated.value);
+        auditCollection = "weeklyAttendance";
+        auditLabel = "حفظ حضور الأسبوع";
+    }
     try {
-        if (kind === "stats") {
-            if (!Array.isArray(data)) return json({ error: "بيانات إحصائيات غير صالحة." }, 400);
-            const pages = data as StatsPage[];
-            for (const page of pages) {
-                const problem = validateStatsPage(page);
-                if (problem) return json({ error: problem }, 400);
+        // Optimistic lock. When the revisions table exists the caller
+        // MUST present the revision it read; null revisions mean the
+        // migration has not run yet, and only then is the old
+        // unlocked save allowed (the UI banner says to migrate).
+        const revisions = await loadContentRevisions();
+        let revision: number | null = null;
+        if (revisions !== null) {
+            if (
+                typeof expectedRevision !== "number" ||
+                !Number.isInteger(expectedRevision) ||
+                expectedRevision < 1
+            ) {
+                return json(
+                    {
+                        error: "طلب الحفظ ناقص رقم نسخة المحتوى، فاترفض حمايةً من الكتابة فوق تعديل أحدث. حدّث الصفحة وحاول تاني.",
+                    },
+                    400,
+                );
             }
-            const slugs = new Set(pages.map((page) => page.slug));
-            if (slugs.size !== pages.length) {
-                return json({ error: "فيه رابط مختصر مكرر بين صفحات الإحصائيات." }, 400);
+            const claim = await claimContentRevision(kind as ContentKind, expectedRevision);
+            if (!claim.ok) {
+                return json(
+                    {
+                        error:
+                            claim.reason === "stale"
+                                ? "المحتوى ده اتعدّل من تبويب أو جهاز تاني بعد ما فتحته، فالحفظ اترفض عشان ما يضيعش التعديل الأحدث. حدّث الصفحة وراجع البيانات الحالية ثم حاول تاني."
+                                : "تعذّر التحقق من نسخة المحتوى في قاعدة البيانات، فلم يُحفظ أي تعديل. حاول مرة أخرى.",
+                    },
+                    claim.reason === "stale" ? 409 : 502,
+                );
             }
-            await saveStatsPagesToDb(pages);
-            revalidateTag(STATS_CACHE_TAG, { expire: 0 });
-        } else if (kind === "banners") {
-            if (typeof data !== "object" || data === null || Array.isArray(data)) {
-                return json({ error: "بيانات بانرات غير صالحة." }, 400);
-            }
-            const overrides = data as Record<string, string>;
-            for (const [key, value] of Object.entries(overrides)) {
-                if (!/^(zone|service):.+/.test(key) || typeof value !== "string") {
-                    return json({ error: "مفتاح بانر غير صالح." }, 400);
-                }
-            }
-            await saveBannerOverridesToDb(overrides);
-            revalidateTag(BANNERS_CACHE_TAG, { expire: 0 });
-        } else if (kind === "attendance") {
-            if (!Array.isArray(data)) return json({ error: "بيانات حضور غير صالحة." }, 400);
-            await saveAttendanceToDb(data as AttendanceEntry[]);
-        } else {
-            return json({ error: "نوع محتوى غير معروف." }, 400);
+            revision = claim.revision;
         }
-        return json({ ok: true });
+        await save();
+        await writeAuditEntry({
+            actor: gated.actor,
+            actorId: gated.uid,
+            action: "update",
+            collection: auditCollection,
+            entityId: null,
+            label: auditLabel,
+        });
+        if (kind === "stats") revalidateTag(STATS_CACHE_TAG, { expire: 0 });
+        if (kind === "banners") revalidateTag(BANNERS_CACHE_TAG, { expire: 0 });
+        return json({ ok: true, revision });
     } catch (error) {
-        console.error(
-            "admin content save failed",
-            error instanceof Error ? error.name : "UnknownError",
-        );
+        logSafeError("admin content save failed", error);
         return json(
             {
-                error:
-                    "تعذّر الحفظ في قاعدة البيانات. لو دي أول مرة، غالبًا الجداول الجديدة لسه ما اتعملتش — شغّل npm run db:push وبعدين حاول تاني. لم يُحفظ أي تعديل.",
+                error: "تعذّر الحفظ في قاعدة البيانات. لو دي أول مرة، غالبًا الجداول الجديدة لسه ما اتعملتش — شغّل npm run db:migrate وبعدين حاول تاني. لم يُحفظ أي تعديل.",
             },
             502,
         );

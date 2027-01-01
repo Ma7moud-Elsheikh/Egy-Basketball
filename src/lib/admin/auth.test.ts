@@ -31,6 +31,8 @@ describe("getAdminAuthConfig (fail closed)", () => {
             configured: true,
             password: TEST_PASSWORD,
             secret: TEST_SECRET,
+            actor: "shared-admin",
+            role: "owner",
         });
     });
 
@@ -137,10 +139,13 @@ describe("authorizeAdminRequest", () => {
     });
 
     it("accepts a valid session cookie among other cookies", () => {
-        const token = createAdminSessionToken(TEST_SECRET, NOW);
+        const token = createAdminSessionToken(TEST_SECRET, NOW, undefined, false, {
+            password: TEST_PASSWORD,
+            actor: "shared-admin",
+        });
         expect(
             authorizeAdminRequest(`other=1; ${ADMIN_SESSION_COOKIE}=${token}; x=y`, TEST_ENV, NOW),
-        ).toEqual({ ok: true });
+        ).toMatchObject({ ok: true, actor: "shared-admin", role: "owner" });
     });
 
     it("returns 401 for an expired session", () => {
@@ -283,7 +288,9 @@ describe("remember this device (sliding 3-day inactivity)", () => {
     });
     it("expires after 3 days without renewal, plain session is not remembered", () => {
         const token = createAdminSessionToken(TEST_SECRET, NOW, ADMIN_REMEMBER_TTL_MS, true);
-        expect(readAdminSessionPayload(token, TEST_SECRET, NOW + ADMIN_REMEMBER_TTL_MS + 1)).toBeNull();
+        expect(
+            readAdminSessionPayload(token, TEST_SECRET, NOW + ADMIN_REMEMBER_TTL_MS + 1),
+        ).toBeNull();
         const plain = createAdminSessionToken(TEST_SECRET, NOW);
         expect(readAdminSessionPayload(plain, TEST_SECRET, NOW)?.remember).toBe(false);
     });

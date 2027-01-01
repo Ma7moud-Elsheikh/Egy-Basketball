@@ -72,8 +72,16 @@ function BarChart({
     );
 }
 
-function MatchesByMonthChart({ dataset }: { dataset: AdminDataset }) {
-    const points = matchesByMonth(dataset);
+function MatchesByMonthChart({
+    dataset,
+    serverPoints,
+}: {
+    dataset: AdminDataset;
+    /** Server-aggregated months (lite seed); empty = derive locally. */
+    serverPoints?: ReturnType<typeof matchesByMonth>;
+}) {
+    const points =
+        serverPoints && serverPoints.length > 0 ? serverPoints : matchesByMonth(dataset);
     const max = Math.max(0, ...points.map((p) => p.total));
     return (
         <Card variant="solid" className="p-4">
@@ -133,7 +141,13 @@ function MatchesByMonthChart({ dataset }: { dataset: AdminDataset }) {
     );
 }
 
-export function DashboardCharts({ dataset }: { dataset: AdminDataset }) {
+export function DashboardCharts({
+    dataset,
+    matchesByMonth: serverMatchesByMonth,
+}: {
+    dataset: AdminDataset;
+    matchesByMonth?: ReturnType<typeof matchesByMonth>;
+}) {
     const [academy, setAcademy] = useState<AcademyRequest[] | null>(null);
 
     useEffect(() => {
@@ -160,7 +174,7 @@ export function DashboardCharts({ dataset }: { dataset: AdminDataset }) {
             </p>
 
             <div className="mt-4 grid gap-4 xl:grid-cols-2">
-                <MatchesByMonthChart dataset={dataset} />
+                <MatchesByMonthChart dataset={dataset} serverPoints={serverMatchesByMonth} />
                 <BarChart
                     title="البطولات حسب المنطقة"
                     points={competitionsByRegion(dataset)}

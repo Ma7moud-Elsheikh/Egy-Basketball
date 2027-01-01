@@ -1,7 +1,7 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type VenueMapProps = {
     latitude: number;
@@ -12,10 +12,18 @@ type VenueMapProps = {
     className?: string;
 };
 
-// OpenStreetMap tiles. They are free for light use; before launch, review the tile usage
-// policy and consider a tile provider that fits the expected traffic.
-const TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+// Map tiles (Stage 4, docs/MAPS_TILES.md): OpenStreetMap's public tile
+// server is for light use under its usage policy — it is NOT a free
+// CDN for heavy traffic. The provider is switchable without code:
+// NEXT_PUBLIC_TILE_URL + NEXT_PUBLIC_TILE_ATTRIBUTION in the hosting
+// env (CSP img-src follows automatically in next.config.ts). Until a
+// provider decision is made, requests are kept minimal: the map only
+// initializes when scrolled into view, zoom is capped, tiles update
+// when idle, and a tile failure shows a fallback instead of a blank box.
+const TILE_URL =
+    process.env.NEXT_PUBLIC_TILE_URL ?? "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const ATTRIBUTION =
+    process.env.NEXT_PUBLIC_TILE_ATTRIBUTION ??
     '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 // Turns the light map tiles into a dark map that fits the site theme.
@@ -37,21 +45,52 @@ export function VenueMap({
     className = "h-72 sm:h-96",
 }: VenueMapProps) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const [tilesFailed, setTilesFailed] = useState(false);
 
     useEffect(() => {
         const container = containerRef.current;
         if (!container) return;
+        const element: HTMLDivElement = container;
 
-        let cancelled = false;
+        // Lazy: no Leaflet, no tile requests until the map is near the
+        // viewport (most venue-page visitors never scroll to it).
+        let started = false;
+        const start = () => {
+            if (started) return;
+            started = true;
+            void init();
+        };
+        const observer =
+            typeof IntersectionObserver !== "undefined"
+                ? new IntersectionObserver(
+                      (entries, obs) => {
+                          if (entries.some((entry) => entry.isIntersecting)) {
+                              obs.disconnect();
+                              start();
+                          }
+                      },
+                      { rootMargin: "200px" },
+                  )
+                : null;
+        if (observer) observer.observe(container);
+        else start();
+
         let cleanup: (() => void) | undefined;
+        let cancelled = false;
+        async function init() {
 
-        void import("leaflet").then((L) => {
+        const L = await import("leaflet").catch(() => null);
+        {
+            if (!L) {
+                if (!cancelled) setTilesFailed(true);
+                return;
+            }
             // The component may have unmounted (or re-run) while the library was loading
             if (cancelled) return;
 
             const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            const map = L.map(container, {
+            const map = L.map(element, {
                 center: [latitude, longitude],
                 zoom: 15,
                 // The page must stay scrollable: no zoom on wheel scroll, no one-finger drag on phones
@@ -63,7 +102,16 @@ export function VenueMap({
                 markerZoomAnimation: !reduceMotion,
             });
 
-            L.tileLayer(TILE_URL, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
+            const tiles = L.tileLayer(TILE_URL, {
+                maxZoom: 18,
+                attribution: ATTRIBUTION,
+                updateWhenIdle: true,
+                keepBuffer: 1,
+            });
+            tiles.on("tileerror", () => {
+                if (!cancelled) setTilesFailed(true);
+            });
+            tiles.addTo(map);
             L.control.attribution({ prefix: false }).addTo(map);
 
             L.marker([latitude, longitude], {
@@ -82,10 +130,12 @@ export function VenueMap({
             if (tilePane) tilePane.style.filter = DARK_TILE_FILTER;
 
             cleanup = () => map.remove();
-        });
+        }
+        }
 
         return () => {
             cancelled = true;
+            observer?.disconnect();
             cleanup?.();
         };
     }, [latitude, longitude, name]);
@@ -105,6 +155,19 @@ export function VenueMap({
                 style={{ backgroundColor: "#1b2842" }}
                 className="size-full"
             />
+            {tilesFailed ? (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-navy-800/90 p-4 text-center">
+                    <p className="font-bold">تعذّر تحميل خريطة {name}</p>
+                    <a
+                        href={`https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=15/${latitude}/${longitude}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center rounded-chip bg-brand px-4 font-bold text-navy-900"
+                    >
+                        افتح الموقع على الخريطة
+                    </a>
+                </div>
+            ) : null}
         </div>
     );
 }

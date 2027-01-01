@@ -2,7 +2,9 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { CloseIcon, ShareIcon } from "@/components/ui/icons";
-import { generateShareCard, shareCardFileName, type ShareCardPayload } from "./share-card";
+// Type-only import: the 785-line canvas generator loads lazily on the
+// first click (Stage 4) instead of riding in every page's initial bundle.
+import type { ShareCardPayload } from "./share-card";
 
 export type { ShareCardPayload };
 
@@ -56,9 +58,10 @@ export function ShareButton({ payload, shareText, shareUrl, className = "" }: Sh
         setStatus("loading");
         setShareFailed(false);
         try {
+            const { generateShareCard } = await import("./share-card");
             const blob = await generateShareCard(JSON.parse(payloadKey) as ShareCardPayload);
             if (generation !== generationRef.current) return; // superseded
-            const file = new File([blob], shareCardFileName(payload), { type: "image/png" });
+            const file = new File([blob], `egy-basketball-${payload.kind}.png`, { type: "image/png" });
             generatedForRef.current = payloadKey;
             setImageFile(file);
             setImageUrl(URL.createObjectURL(blob));
@@ -214,7 +217,7 @@ export function ShareButton({ payload, shareText, shareUrl, className = "" }: Sh
                     {status === "ready" && imageUrl ? (
                         <a
                             href={imageUrl}
-                            download={shareCardFileName(payload)}
+                            download={`egy-basketball-${payload.kind}.png`}
                             className={canShareFile ? secondaryClasses : primaryClasses}
                         >
                             تنزيل PNG

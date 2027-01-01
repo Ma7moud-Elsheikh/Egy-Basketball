@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { EmptyState, Skeleton } from "@/components/ui/states";
-import { getCoaches, getDataAvailability, getTeams } from "@/lib/data";
+import { getCoaches, getDataAvailability, getTeamFilterOptions } from "@/lib/data";
 import { firstParam, intParam, type SearchParams } from "@/lib/params";
 import { routes } from "@/lib/routes";
 import { buildHref } from "@/lib/url";
@@ -29,9 +29,10 @@ export async function CoachesView({ searchParams }: { searchParams: Promise<Sear
     const team = firstParam(params.team);
     const limit = intParam(firstParam(params.limit), PAGE_SIZE, 1, MAX_LIMIT);
 
-    const [page, teamsPage] = await Promise.all([
+    const [page, teamOptions] = await Promise.all([
         getCoaches({ query, teamId: team }, { limit }),
-        getTeams({}, { limit: 100 }),
+        // Complete list of teams with coaches (was first 100 only).
+        getTeamFilterOptions("coaches"),
     ]);
 
     const hasFilters = Boolean(query || team);
@@ -44,7 +45,7 @@ export async function CoachesView({ searchParams }: { searchParams: Promise<Sear
                 key={`${query ?? ""}|${team ?? ""}`}
                 query={query}
                 team={team}
-                teams={teamsPage.items.map((item) => ({ value: item.id, label: item.name }))}
+                teams={teamOptions}
             />
 
             {page.items.length === 0 ? (

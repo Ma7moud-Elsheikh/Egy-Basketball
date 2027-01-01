@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense, useState, type ReactNode } from "react";
+import { Suspense, useRef, useState, type ReactNode } from "react";
 import logoImage from "@/assets/brand/logo.png";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +21,7 @@ import {
 import { ErrorState, LoadingState } from "@/components/ui/states";
 import { activeNavHref } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
+import { useFocusTrap } from "@/lib/use-focus-trap";
 import { useAdmin } from "./admin-provider";
 
 // Dashboard chrome: RTL sidebar on desktop, top bar + menu on mobile.
@@ -159,6 +160,14 @@ function LogoutButton({ className = "" }: { className?: string }) {
 export function AdminShell({ children }: { children: ReactNode }) {
     const { status, error, retry } = useAdmin();
     const [menuOpen, setMenuOpen] = useState(false);
+    const menuRef = useRef<HTMLDivElement>(null);
+    const menuToggleRef = useRef<HTMLButtonElement>(null);
+    // Focus trap (Stage 4 a11y): Tab cycles in the open mobile menu,
+    // Escape closes and returns focus to the toggle.
+    useFocusTrap(menuRef, menuOpen, () => {
+        setMenuOpen(false);
+        menuToggleRef.current?.focus();
+    });
 
     return (
         <div className="mx-auto flex w-full max-w-[110rem] items-stretch">
@@ -186,6 +195,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                     <div className="flex items-center justify-between gap-3 px-4 py-3">
                         <Brand />
                         <button
+                            ref={menuToggleRef}
                             type="button"
                             onClick={() => setMenuOpen((open) => !open)}
                             aria-expanded={menuOpen}
@@ -200,7 +210,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
                         </button>
                     </div>
                     {menuOpen ? (
-                        <div className="border-t border-white/10 px-4 py-4">
+                        <div ref={menuRef} className="border-t border-white/10 px-4 py-4">
                             <ModeBadge />
                             <div className="mt-4">
                                 <Suspense fallback={null}>

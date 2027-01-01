@@ -13,6 +13,10 @@ export type SitemapEntries = {
     players: string[];
     matches: string[];
     news: string[];
+    /** match id -> updatedAt ISO, for sitemap lastModified. */
+    matchUpdatedAt: Record<string, string>;
+    /** news slug -> publishedAt ISO, for sitemap lastModified. */
+    newsPublishedAt: Record<string, string>;
 };
 
 const unique = (values: readonly string[]): string[] => [...new Set(values)];
@@ -50,5 +54,9 @@ export async function getSitemapEntries(): Promise<SitemapEntries> {
         players: unique(publicRoster.map((entry) => entry.personId)),
         matches: matches.map((item) => item.id),
         news: news.map((item) => item.slug).filter(notTest),
+        matchUpdatedAt: Object.fromEntries(matches.map((item) => [item.id, item.updatedAt])),
+        newsPublishedAt: Object.fromEntries(
+            news.filter((item) => notTest(item.slug)).map((item) => [item.slug, item.publishedAt]),
+        ),
     };
 }

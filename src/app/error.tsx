@@ -12,7 +12,8 @@ export default function ErrorPage({
     reset: () => void;
 }) {
     useEffect(() => {
-        console.error(error);
+        // Name + digest only: messages can carry submitted data.
+        console.error("page error", error.name, error.digest ?? "");
     }, [error]);
 
     return (

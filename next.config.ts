@@ -15,11 +15,27 @@ import { legacyRedirects } from "./src/lib/legacy-redirects";
 
 const isDev = process.env.NODE_ENV === "development";
 
+// Map tile provider is switchable by env (Stage 4, docs/MAPS_TILES.md):
+// NEXT_PUBLIC_TILE_URL=https://tiles.example.com/{z}/{x}/{y}.png
+// The CSP img-src must allow that origin or tiles silently break.
+const tileOrigin = (() => {
+  try {
+    return new URL(
+      (process.env.NEXT_PUBLIC_TILE_URL ?? "https://tile.openstreetmap.org/{z}/{x}/{y}.png")
+        .replace("{z}", "0")
+        .replace("{x}", "0")
+        .replace("{y}", "0"),
+    ).origin;
+  } catch {
+    return "https://tile.openstreetmap.org";
+  }
+})();
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://tile.openstreetmap.org https://*.public.blob.vercel-storage.com",
+  `img-src 'self' data: blob: ${tileOrigin} https://*.public.blob.vercel-storage.com`,
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
   "media-src 'self' data: blob:",
@@ -64,10 +80,16 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   images: {
-    // Optimization OFF (Mahmoud, 2026-12-29): images are served as-is so
-    // Vercel does not consume the free Image Optimization quota
-    // (75% of 5,000 transformations used). Re-enable only on a paid plan
-    // or after shrinking the public/images set.
+    // Optimization OFF (Mahmoud, 2026-12-29; re-checked stage 2,
+    // 2026-12-31): images are served as-is so Vercel does not consume
+    // the free Image Optimization quota (75% of 5,000 transformations
+    // was already used). Re-enabling is still NOT safe on the free
+    // plan: 1,762 public images × several widths each would blow past
+    // 5,000 transformations on first crawl. Instead the originals
+    // themselves were compressed in place (scripts/compress-images.mjs:
+    // 71.5 MB -> 43.0 MB total, brand logo 389 KB -> 36 KB, largest
+    // single image now ~147 KB), so as-is serving is cheap. Re-enable
+    // only on a paid plan.
     unoptimized: true,
   },
   turbopack: {
@@ -85,6 +107,31 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      {
+        // Public images have stable (unhashed) names, so no immutable:
+        // a day of browser/CDN cache with a week of stale-while-
+        // revalidate cuts repeat-visit bandwidth hard, while a
+        // replaced image still propagates within a day.
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+      {
+        // Tesseract engine files (14 MB) only change when the package
+        // is upgraded; long cache keeps repeat OCR opens free. They
+        // load on demand from the stats screen only, never publicly.
+        source: "/tesseract/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=2592000",
+          },
+        ],
+      },
       { source: "/admin", headers: adminHeaders },
       { source: "/admin/:path*", headers: adminHeaders },
       { source: "/api/admin", headers: adminHeaders },

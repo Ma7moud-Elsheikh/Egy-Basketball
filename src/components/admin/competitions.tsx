@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/states";
 import { Tabs } from "@/components/ui/tabs";
@@ -11,8 +12,13 @@ import {
     getGenderLabel,
     stageTypeLabels,
 } from "@/lib/labels";
-import type { Competition, Group, Season, Stage, TeamParticipation } from "@/types";
-import { useMemo, useState, type ReactNode } from "react";
+import type {
+    Competition,
+    Group,
+    Season,
+    Stage,
+    TeamParticipation,
+} from "@/types";
 import { useAdmin } from "./admin-provider";
 import { CascadeFields, emptyCascade, type CascadeValue } from "./cascade-fields";
 import {
@@ -22,7 +28,12 @@ import {
     SeasonForm,
     StageForm,
 } from "./competition-forms";
-import { competitionName, groupContextLabel, matchesSearch, teamName } from "./helpers";
+import {
+    competitionName,
+    groupContextLabel,
+    matchesSearch,
+    teamName,
+} from "./helpers";
 import {
     DeleteAction,
     ListCard,
@@ -134,25 +145,42 @@ function SearchableList<T extends { id: string }>({
     );
 }
 
-function RowText({ title, subtitle }: { title: string; subtitle?: string }) {
+function RowText({
+    title,
+    subtitle,
+}: {
+    title: string;
+    subtitle?: string;
+}) {
     return (
         <div className="min-w-0 flex-1 basis-64">
-            <p className="wrap-break-word font-bold">{title}</p>
+            <p className="break-words font-bold">{title}</p>
             {subtitle ? (
-                <p className="mt-0.5 wrap-break-word text-sm text-ink-soft">{subtitle}</p>
+                <p className="mt-0.5 break-words text-sm text-ink-soft">
+                    {subtitle}
+                </p>
             ) : null}
         </div>
     );
 }
 
 export function CompetitionsScreen() {
-    const { dataset, indexes } = useAdmin();
-    const [competitionForm, setCompetitionForm] = useState<Competition | "new" | null>(null);
+    const { dataset, indexes, ensureCollections, counts } = useAdmin();
+
+    // Lite seed (Stage 4): participations load in full only when this
+    // screen opens (group team counts + participation management).
+    useEffect(() => {
+        void ensureCollections(["participations"]);
+    }, [ensureCollections]);
+    const [competitionForm, setCompetitionForm] = useState<
+        Competition | "new" | null
+    >(null);
     const [seasonForm, setSeasonForm] = useState<Season | "new" | null>(null);
     const [stageForm, setStageForm] = useState<Stage | "new" | null>(null);
     const [groupForm, setGroupForm] = useState<Group | "new" | null>(null);
     const [participationFormOpen, setParticipationFormOpen] = useState(false);
-    const [participationCascade, setParticipationCascade] = useState<CascadeValue>(emptyCascade);
+    const [participationCascade, setParticipationCascade] =
+        useState<CascadeValue>(emptyCascade);
 
     const seasonsSorted = useMemo(() => {
         if (!dataset || !indexes) return [];
@@ -169,8 +197,12 @@ export function CompetitionsScreen() {
         return [...dataset.stages].sort((a, b) => {
             const seasonA = indexes.seasonOfStage.get(a.id);
             const seasonB = indexes.seasonOfStage.get(b.id);
-            const nameA = seasonA ? competitionName(indexes, seasonA.competitionId) : "";
-            const nameB = seasonB ? competitionName(indexes, seasonB.competitionId) : "";
+            const nameA = seasonA
+                ? competitionName(indexes, seasonA.competitionId)
+                : "";
+            const nameB = seasonB
+                ? competitionName(indexes, seasonB.competitionId)
+                : "";
             return nameA.localeCompare(nameB, "ar") || a.order - b.order;
         });
     }, [dataset, indexes]);
@@ -178,17 +210,22 @@ export function CompetitionsScreen() {
     const groupsSorted = useMemo(() => {
         if (!dataset || !indexes) return [];
         return [...dataset.groups].sort((a, b) =>
-            groupContextLabel(indexes, a.id).localeCompare(groupContextLabel(indexes, b.id), "ar"),
+            groupContextLabel(indexes, a.id).localeCompare(
+                groupContextLabel(indexes, b.id),
+                "ar",
+            ),
         );
     }, [dataset, indexes]);
 
     if (!dataset || !indexes) return null;
 
-    const groupParticipations: TeamParticipation[] = participationCascade.groupId
-        ? dataset.participations.filter(
-              (participation) => participation.groupId === participationCascade.groupId,
-          )
-        : [];
+    const groupParticipations: TeamParticipation[] =
+        participationCascade.groupId
+            ? dataset.participations.filter(
+                  (participation) =>
+                      participation.groupId === participationCascade.groupId,
+              )
+            : [];
 
     const tabs = [
         {
@@ -219,13 +256,22 @@ export function CompetitionsScreen() {
                                     title={competition.name}
                                     subtitle={[
                                         getAgeGroupLabel(competition.ageGroup),
-                                        getGenderLabel(competition.gender, competition.ageGroup),
+                                        getGenderLabel(
+                                            competition.gender,
+                                            competition.ageGroup,
+                                        ),
                                         governorate?.name ??
-                                            competitionScopeLabels[competition.scope],
+                                            competitionScopeLabels[
+                                                competition.scope
+                                            ],
                                         `/${competition.slug}`,
                                     ].join(" — ")}
                                 />
-                                <RowActions onEdit={() => setCompetitionForm(competition)}>
+                                <RowActions
+                                    onEdit={() =>
+                                        setCompetitionForm(competition)
+                                    }
+                                >
                                     <DeleteAction
                                         collection="competitions"
                                         id={competition.id}
@@ -260,8 +306,12 @@ export function CompetitionsScreen() {
                                 title={`${competitionName(indexes, season.competitionId)} — ${season.label}`}
                                 subtitle={[
                                     season.isCurrent ? "الموسم الحالي" : null,
-                                    season.startDate ? `من ${season.startDate}` : null,
-                                    season.endDate ? `إلى ${season.endDate}` : null,
+                                    season.startDate
+                                        ? `من ${season.startDate}`
+                                        : null,
+                                    season.endDate
+                                        ? `إلى ${season.endDate}`
+                                        : null,
                                 ]
                                     .filter(Boolean)
                                     .join(" — ")}
@@ -345,7 +395,8 @@ export function CompetitionsScreen() {
                     emptyTitle="مفيش مجموعات مطابقة"
                     emptyDescription="جرّب كلمة بحث تانية أو أضف مجموعة جديدة لمرحلة."
                     renderRow={(group) => {
-                        const teamCount = indexes.teamIdsOfGroup.get(group.id)?.length ?? 0;
+                        const teamCount =
+                            indexes.teamIdsOfGroup.get(group.id)?.length ?? 0;
                         return (
                             <>
                                 <RowText
@@ -368,7 +419,7 @@ export function CompetitionsScreen() {
         },
         {
             id: "participations",
-            label: `المشاركات (${formatNumber(dataset.participations.length)})`,
+            label: `المشاركات (${formatNumber(counts?.participations ?? dataset.participations.length)})`,
             content: (
                 <div className="flex flex-col gap-4">
                     <CascadeFields
@@ -392,21 +443,26 @@ export function CompetitionsScreen() {
                             renderRow={(participation) => (
                                 <>
                                     <TeamLogo
-                                        team={
-                                            indexes.teams.get(participation.teamId) ?? {
-                                                name: teamName(indexes, participation.teamId),
-                                            }
-                                        }
+                                        team={indexes.teams.get(participation.teamId) ?? { name: teamName(indexes, participation.teamId) }}
                                         className="size-11"
                                     />
                                     <RowText
-                                        title={teamName(indexes, participation.teamId)}
-                                        subtitle={groupContextLabel(indexes, participation.groupId)}
+                                        title={teamName(
+                                            indexes,
+                                            participation.teamId,
+                                        )}
+                                        subtitle={groupContextLabel(
+                                            indexes,
+                                            participation.groupId,
+                                        )}
                                     />
                                     <DeleteAction
                                         collection="participations"
                                         id={participation.id}
-                                        label={teamName(indexes, participation.teamId)}
+                                        label={teamName(
+                                            indexes,
+                                            participation.teamId,
+                                        )}
                                         effect="الفريق هيتشال من جدول المجموعة دي في العرض المحلي. لو ليه مباريات في المجموعة، الحذف هيتمنع لحد ما تحذف مبارياته الأول."
                                     />
                                 </>
@@ -428,7 +484,9 @@ export function CompetitionsScreen() {
 
             {competitionForm !== null ? (
                 <CompetitionForm
-                    competition={competitionForm === "new" ? null : competitionForm}
+                    competition={
+                        competitionForm === "new" ? null : competitionForm
+                    }
                     onClose={() => setCompetitionForm(null)}
                 />
             ) : null}

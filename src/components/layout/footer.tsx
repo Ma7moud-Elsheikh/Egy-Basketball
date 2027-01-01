@@ -26,7 +26,7 @@ const socialLabels = {
 } as const;
 
 const linkClasses =
-    "inline-flex min-h-9 items-center text-sm text-ink-soft transition-all hover:-translate-x-0.5 hover:text-brand";
+    "inline-flex min-h-11 items-center text-sm text-ink-soft transition-all hover:-translate-x-0.5 hover:text-brand";
 
 // Official brand colours: Gmail red for email, phone green for calls.
 function EmailIcon({ className }: { className?: string }) {
@@ -109,7 +109,7 @@ export async function Footer() {
                                             rel="noopener noreferrer"
                                             aria-label={socialLabels[link.platform]}
                                             title={socialLabels[link.platform]}
-                                            className="flex size-10 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:-translate-y-0.5 hover:border-brand/60 hover:bg-brand/15"
+                                            className="flex size-11 items-center justify-center rounded-full border border-white/10 bg-white/5 transition-all hover:-translate-y-0.5 hover:border-brand/60 hover:bg-brand/15"
                                         >
                                             <Icon className="size-5" />
                                         </a>

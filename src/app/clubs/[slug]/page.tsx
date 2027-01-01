@@ -26,6 +26,7 @@ export async function generateMetadata({
             club.description ??
             `${club.name}${location ? ` (${location})` : ""}: فرق النادي ومبارياته القادمة وأحدث نتائجه وأخباره.`,
         path: routes.club(club.slug),
+        image: club.logoUrl,
     });
 }
 

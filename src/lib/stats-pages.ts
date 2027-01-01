@@ -53,8 +53,7 @@ export function seedStatsPages(): StatsPage[] {
             title: "إحصائيات نهائيات منطقة القاهرة — ناشئين تحت 14 (26/27)",
             competition: "نهائيات منطقة القاهرة — ناشئين تحت 14",
             season: "2026/2027",
-            source:
-                "كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت 14 26/27. الأرقام كما وردت في الكشف الرسمي.",
+            source: "كشف لجنة الإحصاء بالاتحاد المصري لكرة السلة — نهائيات منطقة القاهرة تحت 14 26/27. الأرقام كما وردت في الكشف الرسمي.",
             updatedAt: "22 ديسمبر 2026",
             teams: u14CairoFinalsStats.map((team, ti) => ({
                 id: `team-${ti}`,
@@ -89,11 +88,12 @@ export function readStatsPages(): StatsPage[] {
         const raw = window.localStorage.getItem(STATS_PAGES_KEY);
         if (!raw) return seedStatsPages();
         const parsed: unknown = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length
-            ? (parsed as StatsPage[])
-            : seedStatsPages();
+        // An explicitly saved empty list means "all deleted": honour
+        // it instead of resurrecting the seed. Corrupt data also
+        // resolves to empty, never back to published minors' names.
+        return Array.isArray(parsed) ? (parsed as StatsPage[]) : [];
     } catch {
-        return seedStatsPages();
+        return [];
     }
 }
 
@@ -105,8 +105,7 @@ export function saveStatsPages(pages: StatsPage[]) {
     }
 }
 
-export const efficiencyPerGame = (p: StatPlayer) =>
-    p.played > 0 ? p.efficiency / p.played : 0;
+export const efficiencyPerGame = (p: StatPlayer) => (p.played > 0 ? p.efficiency / p.played : 0);
 
 export function shootingPct(shooting: string): string {
     const [made, attempts] = shooting.split("/").map(Number);
@@ -116,8 +115,7 @@ export function shootingPct(shooting: string): string {
 
 /** Ranked (>=5 games) first by efficiency/game, then the rest. */
 export function rankedPlayers(team: StatTeam) {
-    const byEff = (a: StatPlayer, b: StatPlayer) =>
-        efficiencyPerGame(b) - efficiencyPerGame(a);
+    const byEff = (a: StatPlayer, b: StatPlayer) => efficiencyPerGame(b) - efficiencyPerGame(a);
     const ranked = team.players.filter((p) => p.played >= 5).sort(byEff);
     const unranked = team.players.filter((p) => p.played < 5).sort(byEff);
     return [
@@ -126,19 +124,113 @@ export function rankedPlayers(team: StatTeam) {
     ];
 }
 
+// Full structural validation (Stage 3, 2026-12-31). The old check
+// trusted the shape: a hand-made request could store negative or
+// absurd numbers, megabyte strings, duplicate ids/slugs, or made >
+// attempts shooting, and the public page would render it as-is. This
+// runs in the dashboard form AND again on the server for every save.
+export const MAX_STATS_PAGES = 50;
+export const MAX_STATS_TEAMS_PER_PAGE = 100;
+export const MAX_STATS_PLAYERS_PER_TEAM = 200;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function textWithin(value: unknown, max: number): value is string {
+    return typeof value === "string" && value.length <= max;
+}
+
+function countWithin(value: unknown, max: number): value is number {
+    return typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= max;
+}
+
 export function validateStatsPage(page: StatsPage): string | null {
-    if (!page.title.trim()) return "عنوان صفحة الإحصائيات مطلوب.";
-    if (!/^[a-z0-9-]+$/.test(page.slug))
+    if (!isRecord(page)) return "بيانات صفحة الإحصائيات غير صالحة.";
+    if (!textWithin(page.id, 100) || !page.id.trim()) return "معرّف صفحة الإحصائيات مطلوب.";
+    if (!textWithin(page.title, 300) || !page.title.trim())
+        return "عنوان صفحة الإحصائيات مطلوب (300 حرف كحد أقصى).";
+    if (!textWithin(page.slug, 100) || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page.slug))
         return "الرابط المختصر بحروف إنجليزية صغيرة وأرقام وشرطات فقط.";
+    for (const [label, value, max] of [
+        ["البطولة", page.competition, 300],
+        ["الموسم", page.season, 100],
+        ["المصدر", page.source, 1000],
+        ["تاريخ التحديث", page.updatedAt, 100],
+    ] as const) {
+        if (!textWithin(value ?? "", max)) return `«${label}» طويل جدًا أو غير صالح.`;
+    }
+    if (!Array.isArray(page.teams) || page.teams.length > MAX_STATS_TEAMS_PER_PAGE)
+        return `فرق صفحة الإحصائيات أكثر من الحد المسموح (${MAX_STATS_TEAMS_PER_PAGE}).`;
+    const teamIds = new Set<string>();
     for (const team of page.teams) {
-        if (!team.name.trim()) return "اسم كل فريق مطلوب.";
+        if (!isRecord(team)) return "بيانات فريق في الإحصائيات غير صالحة.";
+        if (!textWithin(team.id, 100) || !team.id.trim()) return "معرّف كل فريق مطلوب.";
+        if (teamIds.has(team.id)) return "فيه فريق مكرر بنفس المعرّف في صفحة الإحصائيات.";
+        teamIds.add(team.id);
+        if (!textWithin(team.name, 200) || !team.name.trim()) return "اسم كل فريق مطلوب.";
+        if (!Array.isArray(team.players) || team.players.length > MAX_STATS_PLAYERS_PER_TEAM)
+            return `لاعبو فريق ${team.name} أكثر من الحد المسموح (${MAX_STATS_PLAYERS_PER_TEAM}).`;
+        const playerIds = new Set<string>();
         for (const p of team.players) {
-            if (!p.name.trim()) return `اسم اللاعب مطلوب في فريق ${team.name}.`;
-            if (p.played < 0 || p.points < 0)
-                return `أرقام ${p.name} لا يمكن أن تكون سالبة.`;
-            if (p.shooting && !/^\d+\/\d+$/.test(p.shooting.trim()))
+            if (!isRecord(p)) return `بيانات لاعب في فريق ${team.name} غير صالحة.`;
+            if (!textWithin(p.id, 100) || !p.id.trim())
+                return `معرّف كل لاعب مطلوب في فريق ${team.name}.`;
+            if (playerIds.has(p.id)) return `فيه لاعب مكرر بنفس المعرّف في فريق ${team.name}.`;
+            playerIds.add(p.id);
+            if (!textWithin(p.name, 200) || !p.name.trim())
+                return `اسم اللاعب مطلوب في فريق ${team.name}.`;
+            if (!textWithin(p.jersey ?? "", 20)) return `رقم قميص ${p.name} غير صالح.`;
+            for (const [label, value, max] of [
+                ["المباريات", p.played, 1000],
+                ["النقاط", p.points, 100_000],
+                ["المتابعات", p.rebounds, 100_000],
+                ["التمريرات الحاسمة", p.assists, 100_000],
+                ["السرقات", p.steals, 100_000],
+                ["الصدات", p.blocks, 100_000],
+            ] as const) {
+                if (!countWithin(value, max))
+                    return `${label} عند ${p.name} لازم تكون عددًا صحيحًا بين 0 و${max}.`;
+            }
+            if (
+                typeof p.efficiency !== "number" ||
+                !Number.isFinite(p.efficiency) ||
+                p.efficiency < -10_000 ||
+                p.efficiency > 100_000
+            )
+                return `كفاءة ${p.name} غير منطقية.`;
+            if (
+                !textWithin(p.minutes ?? "", 20) ||
+                (p.minutes && !/^\d{1,4}(:[0-5]\d)?$/.test(p.minutes.trim()))
+            )
+                return `دقائق ${p.name} بصيغة دقائق:ثوانٍ مثل 24:30.`;
+            if (!textWithin(p.shooting ?? "", 20))
                 return `تسجيل ${p.name} بصيغة ناجح/محاولات مثل 32/80.`;
+            if (p.shooting) {
+                const match = /^(\d+)\/(\d+)$/.exec(p.shooting.trim());
+                if (!match) return `تسجيل ${p.name} بصيغة ناجح/محاولات مثل 32/80.`;
+                if (Number(match[1]) > Number(match[2]))
+                    return `تسجيل ${p.name}: الناجح لا يمكن أن يزيد عن المحاولات.`;
+            }
         }
+    }
+    return null;
+}
+
+/** Whole-set validation for a dashboard save (count + unique slugs/ids). */
+export function validateStatsPages(pages: unknown): string | null {
+    if (!Array.isArray(pages)) return "بيانات إحصائيات غير صالحة.";
+    if (pages.length > MAX_STATS_PAGES)
+        return `صفحات الإحصائيات أكثر من الحد المسموح (${MAX_STATS_PAGES}).`;
+    const slugs = new Set<string>();
+    const ids = new Set<string>();
+    for (const page of pages as StatsPage[]) {
+        const problem = validateStatsPage(page);
+        if (problem) return problem;
+        if (slugs.has(page.slug)) return "فيه رابط مختصر مكرر بين صفحات الإحصائيات.";
+        if (ids.has(page.id)) return "فيه صفحة إحصائيات مكررة بنفس المعرّف.";
+        slugs.add(page.slug);
+        ids.add(page.id);
     }
     return null;
 }

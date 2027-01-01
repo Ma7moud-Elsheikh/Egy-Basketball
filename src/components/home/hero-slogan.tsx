@@ -4,7 +4,14 @@ import { Kaushan_Script } from "next/font/google";
 import { useEffect, useRef } from "react";
 
 // Handwritten brush font, used only for this slogan.
-const script = Kaushan_Script({ subsets: ["latin"], weight: "400", display: "swap" });
+// preload: false — a decorative slogan font must not compete with the
+// body/display fonts for the critical path (Stage 4 font review).
+const script = Kaushan_Script({
+    subsets: ["latin"],
+    weight: "400",
+    display: "swap",
+    preload: false,
+});
 
 type HeroSloganProps = {
     className?: string;

@@ -52,6 +52,8 @@ export type ActivityEntry = {
     entityId: string | null;
     /** Human-readable Arabic label, e.g. the entity name at action time. */
     label: string;
+    /** Who performed the write (session actor), null for old rows. */
+    actor?: string | null;
 };
 
 /**

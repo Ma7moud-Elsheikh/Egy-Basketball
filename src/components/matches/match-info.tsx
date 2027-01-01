@@ -3,6 +3,7 @@ import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatFullDate, formatMatchTime } from "@/lib/format";
 import { routes } from "@/lib/routes";
+import { getSafeExternalUrl } from "@/lib/url";
 import type { MatchView } from "@/types";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
@@ -16,6 +17,9 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 // "Summary" tab: the basic facts of the match.
 export function MatchInfo({ match }: { match: MatchView }) {
+    // Source URLs come from imported/dashboard data: only http(s)
+    // links render, never javascript:/data: hrefs (Stage 3).
+    const sourceUrl = getSafeExternalUrl(match.sourceUrl);
     return (
         <Card variant="solid">
             <dl>
@@ -35,9 +39,7 @@ export function MatchInfo({ match }: { match: MatchView }) {
                 {match.round !== null ? <Row label="الجولة">{match.round}</Row> : null}
                 <Row label="التاريخ">{formatFullDate(match.startsAt)}</Row>
                 <Row label="الوقت">
-                    {match.startsAtIsDateOnly
-                        ? "يُعلن لاحقًا"
-                        : formatMatchTime(match.startsAt)}
+                    {match.startsAtIsDateOnly ? "يُعلن لاحقًا" : formatMatchTime(match.startsAt)}
                 </Row>
                 <Row label="الملعب">
                     {match.venue ? (
@@ -51,10 +53,10 @@ export function MatchInfo({ match }: { match: MatchView }) {
                         (match.venueName ?? "يُعلن لاحقًا")
                     )}
                 </Row>
-                {match.sourceUrl ? (
+                {sourceUrl ? (
                     <Row label="المصدر">
                         <a
-                            href={match.sourceUrl}
+                            href={sourceUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline-offset-4 hover:text-brand hover:underline"

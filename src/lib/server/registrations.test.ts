@@ -236,6 +236,7 @@ describe("row mapping + publish guard", () => {
             guardianConsent: false,
             fromPublicForm: true,
             requestedAt: "2026-12-28",
+            version: 3,
         });
         expect(academy).toMatchObject({ status: "new", gender: "", email: "" });
 
@@ -246,6 +247,7 @@ describe("row mapping + publish guard", () => {
             name: "اسم",
             phone: "01012345678",
             ageCategory: "16 سنة",
+            ageYears: 16,
             level: null,
             note: null,
             noteHidden: false,
@@ -256,6 +258,7 @@ describe("row mapping + publish guard", () => {
             weightKg: null,
             places: ["الغربية"],
             missingFields: [],
+            version: 2,
         });
         expect(play).toMatchObject({ level: "", heightCm: undefined, guardianConsent: true });
     });
@@ -276,13 +279,23 @@ describe("dashboard patch/delete validation", () => {
                 collection: "academy",
                 id: "a1",
                 patch: { status: "contacted" },
+                expectedVersion: 1,
             }).ok,
         ).toBe(true);
+        // No version token = stale/foreign client, refused.
+        expect(
+            parseRegistrationPatch({
+                collection: "academy",
+                id: "a1",
+                patch: { status: "contacted" },
+            }).ok,
+        ).toBe(false);
         expect(
             parseRegistrationPatch({
                 collection: "academy",
                 id: "a1",
                 patch: { status: "approved" },
+                expectedVersion: 1,
             }).ok,
         ).toBe(false);
         expect(
@@ -290,6 +303,7 @@ describe("dashboard patch/delete validation", () => {
                 collection: "academy",
                 id: "a1",
                 patch: { phone: "01000000000" },
+                expectedVersion: 1,
             }).ok,
         ).toBe(false);
         expect(
@@ -297,6 +311,7 @@ describe("dashboard patch/delete validation", () => {
                 collection: "play",
                 id: "p1",
                 patch: { published: true, guardianConsent: true },
+                expectedVersion: 1,
             }).ok,
         ).toBe(false);
         expect(
@@ -304,14 +319,22 @@ describe("dashboard patch/delete validation", () => {
                 collection: "play",
                 id: "p1",
                 patch: { published: true },
+                expectedVersion: 1,
             }).ok,
         ).toBe(true);
     });
 
     it("validates delete bodies", () => {
-        expect(parseRegistrationDelete({ collection: "play", id: "p1" }).ok).toBe(true);
-        expect(parseRegistrationDelete({ collection: "clubs", id: "c1" }).ok).toBe(false);
-        expect(parseRegistrationDelete({ collection: "play", id: "" }).ok).toBe(false);
+        expect(
+            parseRegistrationDelete({ collection: "play", id: "p1", expectedVersion: 2 }).ok,
+        ).toBe(true);
+        expect(parseRegistrationDelete({ collection: "play", id: "p1" }).ok).toBe(false);
+        expect(
+            parseRegistrationDelete({ collection: "clubs", id: "c1", expectedVersion: 1 }).ok,
+        ).toBe(false);
+        expect(parseRegistrationDelete({ collection: "play", id: "", expectedVersion: 1 }).ok).toBe(
+            false,
+        );
     });
 });
 

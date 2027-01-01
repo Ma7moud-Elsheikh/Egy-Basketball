@@ -333,6 +333,28 @@ export async function getCoachProfile(personId: ID): Promise<CoachProfile | null
     return { personId, fullName: assignments[0].fullName, assignments };
 }
 
+/**
+ * Every team that actually has public players (or coaches), for the
+ * filter dropdowns — Stage 4 fix: the views used getTeams({limit:100}),
+ * silently offering only the first 100 of ~1,783 teams. Options are
+ * restricted to teams with data, so the list stays relevant and far
+ * smaller than the full team table, and it is complete by construction.
+ */
+export async function getTeamFilterOptions(
+    kind: "players" | "coaches",
+): Promise<{ value: ID; label: string }[]> {
+    const store = await getStore();
+    const teamIds = new Set(
+        (kind === "players" ? store.publicRoster : store.coachAssignments).map(
+            (entry) => entry.teamId,
+        ),
+    );
+    return store.teams
+        .filter((team) => teamIds.has(team.id))
+        .map((team) => ({ value: team.id, label: team.name }))
+        .sort((a, b) => compareNames(a.label, b.label));
+}
+
 // ---------------------------------------------------------------------------
 // Clubs
 // ---------------------------------------------------------------------------
@@ -400,4 +422,34 @@ export async function getClubTeams(clubId: ID): Promise<TeamView[]> {
         .filter((team) => team.clubId === clubId)
         .map(buildTeamView)
         .sort((a, b) => compareNames(a.name, b.name));
+}
+
+/**
+ * Team ids for a set of followed team/club slugs («متابعاتي» page), in
+ * ONE pass over the in-memory dataset. The following API used to page
+ * through getTeams({ limit: 500 }) — but paginate() caps pages at 100,
+ * so resolving up to 50 slugs walked the whole 1,783-team list in up
+ * to 18 calls, each rebuilding and sorting every team view. Slugs are
+ * unique per collection in the adapted dataset, so a Set lookup per
+ * record is exact; unknown slugs simply contribute nothing.
+ */
+export async function resolveFollowedTeamIds(
+    teamSlugs: readonly string[],
+    clubSlugs: readonly string[],
+): Promise<ID[]> {
+    if (teamSlugs.length === 0 && clubSlugs.length === 0) return [];
+    const { clubs, teams } = await getStore();
+    const wantedTeams = new Set(teamSlugs);
+    const wantedClubs = new Set(clubSlugs);
+    const followedClubIds = new Set<ID>();
+    for (const club of clubs) {
+        if (wantedClubs.has(club.slug)) followedClubIds.add(club.id);
+    }
+    const ids: ID[] = [];
+    for (const team of teams) {
+        if (wantedTeams.has(team.slug) || (team.clubId !== null && followedClubIds.has(team.clubId))) {
+            ids.push(team.id);
+        }
+    }
+    return ids;
 }

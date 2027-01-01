@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import type { AdminCollection, AdminDataset } from "./types";
 import {
+    ADMIN_SEED_CACHE_TTL_MS,
     AdminDbError,
+    applyAdminWriteToSeedCache,
     deleteAdminEntity,
     entityToRow,
     invalidateAdminSeedCache,
@@ -219,6 +221,14 @@ function fakePort(seed: AdminDataset = dataset) {
                 teams: 0,
                 matches: 0,
                 news: 0,
+                venues: 0,
+                roster: 0,
+                coaches: 0,
+                matchStats: 0,
+                featured: 0,
+                polls: 0,
+                registrations: 0,
+                media: 0,
             };
             switch (collection) {
                 case "governorates":
@@ -275,6 +285,13 @@ function fakePort(seed: AdminDataset = dataset) {
         async findRow(collection, id) {
             return (tables.get(collection) ?? []).find((row) => row.id === id) ?? null;
         },
+        async checkReferences(refs) {
+            return refs.map((ref) => {
+                const row = (tables.get(ref.table) ?? []).find((item) => item.id === ref.id);
+                if (!row) return "missing" as const;
+                return row.deletedAt ? ("deleted" as const) : ("live" as const);
+            });
+        },
         async findParticipation(groupId, teamId) {
             return (
                 (tables.get("participations") ?? []).find(
@@ -299,12 +316,36 @@ function fakePort(seed: AdminDataset = dataset) {
                 if (op.kind === "upsert") {
                     const rows = tables.get(op.collection) ?? [];
                     const index = rows.findIndex((row) => row.id === op.row.id);
-                    if (index >= 0) rows[index] = { ...rows[index], ...op.row };
-                    else rows.push(op.row);
+                    if (index >= 0) {
+                        const current = rows[index];
+                        const currentVersion =
+                            typeof current.version === "number" ? current.version : 1;
+                        if (op.expectedVersion === null) {
+                            // create-only: existing row untouched
+                        } else if (
+                            typeof op.expectedVersion === "number" &&
+                            currentVersion !== op.expectedVersion
+                        ) {
+                            // optimistic lock: stale update is a no-op
+                        } else {
+                            rows[index] = { ...current, ...op.row };
+                        }
+                    } else rows.push(op.row);
                     tables.set(op.collection, rows);
                 } else if (op.kind === "softDelete") {
                     const row = (tables.get(op.collection) ?? []).find((item) => item.id === op.id);
-                    if (row) row.deletedAt = op.at;
+                    if (row) {
+                        const currentVersion = typeof row.version === "number" ? row.version : 1;
+                        if (
+                            typeof op.expectedVersion !== "number" ||
+                            (currentVersion === op.expectedVersion && !row.deletedAt)
+                        ) {
+                            row.deletedAt = op.at;
+                            if (typeof op.expectedVersion === "number") {
+                                row.version = op.expectedVersion + 1;
+                            }
+                        }
+                    }
                 } else if (op.kind === "audit") {
                     audit.unshift({ ...op.entry, at: NOW });
                 }
@@ -563,7 +604,8 @@ describe("deleteAdminEntity", () => {
         const fakeNews = fakePort();
         await deleteAdminEntity(fakeNews.port, "news", "news-1", "خبر", NOW);
         expect(fakeNews.stats.listRowsCalls).toBe(0);
-        expect(fakeNews.stats.countCalls).toBe(0);
+        // Stage 3: even news counts references now (media registry).
+        expect(fakeNews.stats.countCalls).toBe(1);
     });
 
     it("soft-deleted references do not block deletion", async () => {
@@ -726,13 +768,13 @@ describe("loadAdminFromDbCached (seed cache + dedupe + retry policy)", () => {
 
         // After the TTL the next open pulls again.
         await loadAdminFromDbCached(fake.port, {
-            now: T0 + 60_000 + 5 * 60 * 1000 + 1,
+            now: T0 + 60_000 + ADMIN_SEED_CACHE_TTL_MS + 1,
             sleep: noSleep,
         });
         expect(fake.stats.loadAttempts).toBe(3);
     });
 
-    it("invalidation (a dashboard write) forces the next open to pull", async () => {
+    it("invalidation forces the next open to pull", async () => {
         const fake = fakePort();
         await loadAdminFromDbCached(fake.port, { now: T0, sleep: noSleep });
         invalidateAdminSeedCache();
@@ -810,5 +852,194 @@ describe("loadAdminFromDbCached (seed cache + dedupe + retry policy)", () => {
         ).rejects.toThrow(/quota/);
         await loadAdminFromDbCached(fake.port, { now: T0 + 2000, sleep: noSleep });
         expect(fake.stats.loadAttempts).toBe(3);
+    });
+
+    it("patch-on-write: a save updates the cached seed without a re-pull", async () => {
+        const fake = fakePort();
+        const first = await loadAdminFromDbCached(fake.port, { now: T0, sleep: noSleep });
+        const club = first.dataset.clubs[0];
+        applyAdminWriteToSeedCache({
+            collection: "clubs",
+            action: "update",
+            entity: { ...club, name: "الزمالك المعدّل" },
+            entityId: club.id,
+            label: "الزمالك المعدّل",
+            actor: "shared-admin",
+            at: new Date(T0),
+        });
+        const second = await loadAdminFromDbCached(fake.port, { now: T0 + 1000, sleep: noSleep });
+        expect(fake.stats.loadAttempts).toBe(1); // no ~6 MB re-pull
+        expect(second.dataset.clubs[0].name).toBe("الزمالك المعدّل");
+        expect(second.activity[0]).toMatchObject({ action: "update", collection: "clubs" });
+        // The pre-write copy handed out earlier is not mutated.
+        expect(first.dataset.clubs[0].name).toBe(club.name);
+    });
+
+    it("patch-on-write: create appends in display order, delete removes", async () => {
+        const fake = fakePort();
+        await loadAdminFromDbCached(fake.port, { now: T0, sleep: noSleep });
+        const match = dataset.matches[0];
+        applyAdminWriteToSeedCache({
+            collection: "matches",
+            action: "create",
+            entity: { ...match, id: "match-early", startsAt: "2020-01-01T00:00:00.000Z" },
+            entityId: "match-early",
+            label: "مباراة مبكرة",
+            actor: "shared-admin",
+            at: new Date(T0),
+        });
+        applyAdminWriteToSeedCache({
+            collection: "clubs",
+            action: "delete",
+            entity: null,
+            entityId: "club-1",
+            label: "الزمالك",
+            actor: "shared-admin",
+            at: new Date(T0),
+        });
+        const after = await loadAdminFromDbCached(fake.port, { now: T0 + 1000, sleep: noSleep });
+        expect(fake.stats.loadAttempts).toBe(1);
+        expect(after.dataset.matches[0].id).toBe("match-early"); // startsAt order
+        expect(after.dataset.clubs).toHaveLength(0);
+        expect(after.activity.map((entry) => entry.action)).toEqual(["delete", "create"]);
+    });
+
+    it("patch-on-write with no cache is a no-op; next open pulls once", async () => {
+        const fake = fakePort();
+        applyAdminWriteToSeedCache({
+            collection: "clubs",
+            action: "delete",
+            entity: null,
+            entityId: "club-1",
+            label: "الزمالك",
+            actor: "shared-admin",
+        });
+        const loaded = await loadAdminFromDbCached(fake.port, { now: T0, sleep: noSleep });
+        expect(fake.stats.loadAttempts).toBe(1);
+        expect(loaded.dataset.clubs).toHaveLength(1); // truth from the pull
+    });
+});
+
+describe("Stage 3: optimistic lock, deleted parents, complete delete guard", () => {
+    it("refuses a stale-tab update and a create over an existing id", async () => {
+        const fake = fakePort();
+        fake.tables.get("clubs")![0].version = 5;
+        await expect(
+            upsertAdminEntity(fake.port, "clubs", dataset.clubs[0], "x", NOW, "admin", {
+                expectedVersion: 3,
+                enforceVersion: true,
+            }),
+        ).rejects.toMatchObject({ status: 409 });
+        await expect(
+            upsertAdminEntity(fake.port, "clubs", dataset.clubs[0], "x", NOW, "admin", {
+                expectedVersion: null,
+                enforceVersion: true,
+            }),
+        ).rejects.toMatchObject({ status: 409 });
+        const ok = await upsertAdminEntity(
+            fake.port,
+            "clubs",
+            { ...dataset.clubs[0], name: "اسم جديد" },
+            "x",
+            NOW,
+            "admin",
+            { expectedVersion: 5, enforceVersion: true },
+        );
+        expect(ok.action).toBe("update");
+        expect(fake.tables.get("clubs")![0].version).toBe(6);
+    });
+
+    it("never resurrects a soft-deleted id from a stale tab", async () => {
+        const fake = fakePort();
+        fake.tables.get("clubs")![0].deletedAt = NOW;
+        fake.tables.get("clubs")![0].version = 2;
+        await expect(
+            upsertAdminEntity(fake.port, "clubs", dataset.clubs[0], "x", NOW, "admin", {
+                expectedVersion: 2,
+                enforceVersion: true,
+            }),
+        ).rejects.toMatchObject({ status: 409 });
+        expect(fake.tables.get("clubs")![0].deletedAt).toBe(NOW);
+    });
+
+    it("refuses writing under a soft-deleted or missing parent", async () => {
+        const fake = fakePort();
+        fake.tables.get("clubs")![0].deletedAt = NOW;
+        await expect(
+            upsertAdminEntity(
+                fake.port,
+                "teams",
+                { ...dataset.teams[0], name: "فريق" },
+                "x",
+                NOW,
+                "admin",
+                { expectedVersion: 1, enforceVersion: true },
+            ),
+        ).rejects.toMatchObject({ status: 422 });
+
+        const fake2 = fakePort();
+        await expect(
+            upsertAdminEntity(
+                fake2.port,
+                "teams",
+                { ...dataset.teams[0], clubId: "club-ghost" },
+                "x",
+                NOW,
+                "admin",
+                { expectedVersion: 1, enforceVersion: true },
+            ),
+        ).rejects.toMatchObject({ status: 422 });
+    });
+
+    it("delete is version-locked too", async () => {
+        const fake = fakePort();
+        fake.tables.get("news")![0].version = 7;
+        await expect(
+            deleteAdminEntity(fake.port, "news", "news-1", "x", NOW, "admin", {
+                expectedVersion: 1,
+                enforceVersion: true,
+            }),
+        ).rejects.toMatchObject({ status: 409 });
+        await deleteAdminEntity(fake.port, "news", "news-1", "x", NOW, "admin", {
+            expectedVersion: 7,
+            enforceVersion: true,
+        });
+        expect(fake.tables.get("news")![0].deletedAt).toBe(NOW);
+        expect(fake.tables.get("news")![0].version).toBe(8);
+    });
+
+    it("delete guard counts roster/coaches/stats/featured/polls/venues/media", async () => {
+        const { deleteGuardFromCounts } = await import("./db-repository");
+        const zero: DeleteReferenceCounts = {
+            competitions: 0,
+            clubs: 0,
+            seasons: 0,
+            stages: 0,
+            linkedStages: 0,
+            groups: 0,
+            participations: 0,
+            teams: 0,
+            matches: 0,
+            news: 0,
+            venues: 0,
+            roster: 0,
+            coaches: 0,
+            matchStats: 0,
+            featured: 0,
+            polls: 0,
+            registrations: 0,
+            media: 0,
+        };
+        expect(deleteGuardFromCounts("teams", { ...zero, roster: 3 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("teams", { ...zero, coaches: 1 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("teams", { ...zero, matchStats: 9 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("seasons", { ...zero, roster: 2 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("matches", { ...zero, matchStats: 12 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("matches", { ...zero, featured: 1 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("matches", { ...zero, polls: 1 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("governorates", { ...zero, venues: 4 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("governorates", { ...zero, registrations: 2 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("news", { ...zero, media: 1 }).ok).toBe(false);
+        expect(deleteGuardFromCounts("matches", zero).ok).toBe(true);
     });
 });

@@ -7,9 +7,12 @@ import { siteConfig } from "@/config/site";
 import { OG_IMAGE_PATH } from "@/lib/seo";
 import "./globals.css";
 
-// Body text and UI font (Arabic + Latin)
+// Body text and UI font (Arabic + Latin). Only the weights the UI
+// actually uses (400/500/700, one 800 in stats) — Stage 4 font review:
+// the default variable range shipped every weight to every visitor.
 const cairo = Cairo({
     subsets: ["arabic", "latin"],
+    weight: ["400", "500", "700", "800"],
     variable: "--font-cairo",
     display: "swap",
 });
@@ -25,6 +28,7 @@ const lalezar = Lalezar({
 // Condensed Latin font for scores and the wordmark
 const oswald = Oswald({
     subsets: ["latin"],
+    weight: ["500", "600", "700"],
     variable: "--font-oswald",
     display: "swap",
 });

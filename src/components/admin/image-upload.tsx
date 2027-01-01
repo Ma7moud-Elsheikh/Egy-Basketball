@@ -8,8 +8,10 @@ import { ConfirmDeleteButton, Field, inputClasses } from "./ui";
 // the client's account via /api/admin/upload (Vercel Blob when
 // BLOB_READ_WRITE_TOKEN is configured) and the returned https URL is
 // saved in the entity field, publishing to all visitors. Without the
-// token the endpoint answers 503 and we fall back to a device-local
-// data URL, saying so honestly in the UI.
+// token the endpoint answers 503 and NOTHING is saved — there is no
+// data-URL fallback (it wrote the image into Postgres and published
+// it while claiming device-only). The admin pastes an https URL or
+// connects cloud storage on the client's account.
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_DIMENSION = 1600;
@@ -90,10 +92,16 @@ export function ImageUploadField({
                 onChange(url);
                 return;
             }
-            // Cloud storage not configured / failed: device-local fallback.
-            onChange(dataUrl);
+            // Cloud storage not configured / failed: save NOTHING and
+            // say so. The previous value (if any) stays untouched.
+            const serverError =
+                typeof payload === "object" && payload !== null
+                    ? (payload as { error?: unknown }).error
+                    : null;
             setLocalError(
-                "تخزين الملفات السحابي غير مربوط أو تعذّر الرفع، فالصورة اتحفظت على الجهاز ده بس ومش هتظهر لباقي الزوار لحد ما يتربط.",
+                typeof serverError === "string"
+                    ? serverError
+                    : "تعذّر رفع الصورة لتخزين الملفات السحابي، فلم تُحفظ الصورة أصلًا. حاول مرة أخرى أو الصق رابط صورة https جاهز.",
             );
         } catch {
             setLocalError("تعذّرت قراءة الصورة. جرّب صورة أخرى.");
@@ -106,7 +114,7 @@ export function ImageUploadField({
             error={localError ?? error}
             hint={
                 hint ??
-                "ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. الصورة المرفوعة بتترفع لتخزين الملفات السحابي وبتتنشر لكل الزوار، وقاعدة البيانات بتحفظ رابطها فقط. لو التخزين السحابي مش مربوط هتتحفظ على الجهاز ده بس وهيظهر تنبيه بكده."
+                "ارفع صورة من جهازك أو الصق رابطًا. ممنوع صور فيها بنات أو نساء نهائيًا، ومسؤولية المحتوى على الرافع. الصورة المرفوعة بتترفع لتخزين الملفات السحابي وبتتنشر لكل الزوار، وقاعدة البيانات بتحفظ رابطها فقط. لو التخزين السحابي مش مربوط الرفع هيترفض ومش هيتحفظ أي حاجة — الصق رابط https جاهز وقتها."
             }
         >
             <div className="flex flex-col gap-3">
