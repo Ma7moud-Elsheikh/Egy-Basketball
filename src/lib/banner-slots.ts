@@ -167,3 +167,19 @@ export function bannerPlacementSummary(slot: BannerSlot): string {
 export const BANNER_REVALIDATE_PATHS: readonly string[] = [
     ...new Set(ALL_BANNER_SLOTS.flatMap((slot) => slot.placements.map((p) => p.path))),
 ];
+
+/**
+ * Local-only banners that never reached the database (saved while
+ * the dashboard was still resolving database mode, round 4). They
+ * are not live; the dashboard surfaces them as unpublished with an
+ * explicit publish action. A local value identical to the database
+ * value is already published and excluded.
+ */
+export function unpublishedLocalBanners(
+    local: Record<string, string>,
+    database: Record<string, string>,
+): Record<string, string> {
+    return Object.fromEntries(
+        Object.entries(local).filter(([key, value]) => value && database[key] !== value),
+    );
+}

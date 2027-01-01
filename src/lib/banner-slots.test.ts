@@ -18,6 +18,7 @@ import {
     isBannerSlotKey,
     serviceBannerKey,
     unknownBannerKeys,
+    unpublishedLocalBanners,
     zoneBannerKey,
 } from "./banner-slots";
 
@@ -112,5 +113,32 @@ describe("banner slot registry", () => {
             }),
         ).toEqual(["service:خدمة قديمة", "zone:gov-unknown"]);
         expect(unknownBannerKeys({})).toEqual([]);
+    });
+});
+
+describe("unpublishedLocalBanners (round 4)", () => {
+    it("surfaces local banners missing from the database", () => {
+        expect(
+            unpublishedLocalBanners(
+                { "zone:giza": "https://example.com/g.webp", "service:الفرص": "https://example.com/o.webp" },
+                {},
+            ),
+        ).toEqual({
+            "zone:giza": "https://example.com/g.webp",
+            "service:الفرص": "https://example.com/o.webp",
+        });
+    });
+
+    it("excludes values already published identically", () => {
+        expect(
+            unpublishedLocalBanners(
+                { "zone:giza": "https://example.com/g.webp" },
+                { "zone:giza": "https://example.com/g.webp" },
+            ),
+        ).toEqual({});
+    });
+
+    it("excludes empty local values", () => {
+        expect(unpublishedLocalBanners({ "zone:giza": "" }, {})).toEqual({});
     });
 });

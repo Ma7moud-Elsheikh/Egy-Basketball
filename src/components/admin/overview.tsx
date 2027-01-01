@@ -245,7 +245,7 @@ export function OverviewScreen() {
                                         key={index}
                                         className="flex flex-wrap items-center justify-between gap-2 px-4 py-3"
                                     >
-                                        <span className="min-w-0 break-words">
+                                        <span className="min-w-0 wrap-break-word">
                                             {title}
                                         </span>
                                         {when ? (

@@ -7,6 +7,7 @@ import {
     ZONE_BANNER_SLOTS,
     bannerPlacementSummary,
     unknownBannerKeys,
+    unpublishedLocalBanners,
     type BannerSlot,
 } from "@/lib/banner-slots";
 import { fetchAdminContent, saveAdminContent } from "./content-client";
@@ -18,25 +19,40 @@ const REMOVE_EFFECT =
 
 // Zone + service banner uploads, saved to Neon (banner_overrides) and
 // published to all visitors. LocalStorage is only the honest fallback
-// when the database/tables are unavailable. The slots come from the
-// shared registry (lib/banner-slots.ts): every slot here has a real
-// display site, and each field states where its banner appears.
+// when the database/tables are unavailable.
+//
+// Round 4 root cause (2027-01-01): this screen used to seed its state
+// from localStorage and treat "database mode not resolved yet"
+// (dbMode === null, while the slow dashboard seed/content fetch was
+// still in flight) as local mode. A banner saved in that window went
+// to localStorage only, the dashboard kept showing it as saved
+// (delete button and all), and the public API honestly returned {}
+// from an empty table. Editing is now gated until the database state
+// is known, database state is the only thing presented as saved, and
+// pre-existing local-only banners are surfaced as unpublished with an
+// explicit publish action instead of masquerading as live.
 export function AdminBanners() {
-    const [overrides, setOverrides] = useState<Record<string, string>>(() =>
-        typeof window === "undefined" ? {} : readBannerOverrides(),
-    );
+    const [overrides, setOverrides] = useState<Record<string, string>>({});
     const [dbMode, setDbMode] = useState<boolean | null>(null);
     const [saveError, setSaveError] = useState<string | null>(null);
+    const [localOnly, setLocalOnly] = useState<Record<string, string>>({});
+    const [publishingLocal, setPublishingLocal] = useState(false);
 
     useEffect(() => {
         let cancelled = false;
-        fetchAdminContent().then((content) => {
+        fetchAdminContent("banners").then((content) => {
             if (cancelled) return;
+            const local = readBannerOverrides();
             if (content?.configured && content.banners !== null) {
                 setDbMode(true);
                 setOverrides(content.banners);
+                // Local banners that are not in the database are NOT
+                // live. Surface them instead of silently dropping or
+                // presenting them as saved.
+                setLocalOnly(unpublishedLocalBanners(local, content.banners));
             } else {
                 setDbMode(false);
+                setOverrides(local);
             }
         });
         return () => {
@@ -45,13 +61,24 @@ export function AdminBanners() {
     }, []);
 
     function set(key: string, value: string) {
+        if (dbMode === null) {
+            setSaveError("لسه بنتحقق من حالة قاعدة البيانات، استنى لحظة وحاول تاني.");
+            return;
+        }
+        const previous = overrides;
         const next = { ...overrides };
         if (value) next[key] = value;
         else delete next[key];
         setOverrides(next);
         if (dbMode) {
             saveAdminContent("banners", next).then((result) => {
-                setSaveError(result.ok ? null : (result.error ?? "تعذّر الحفظ."));
+                if (result.ok) {
+                    setSaveError(null);
+                } else {
+                    // Never present a refused save as saved.
+                    setOverrides(previous);
+                    setSaveError(result.error ?? "تعذّر الحفظ.");
+                }
             });
         } else {
             try {
@@ -62,7 +89,28 @@ export function AdminBanners() {
         }
     }
 
+    async function publishLocalOnly() {
+        if (!dbMode || publishingLocal) return;
+        setPublishingLocal(true);
+        const merged = { ...overrides, ...localOnly };
+        const result = await saveAdminContent("banners", merged);
+        setPublishingLocal(false);
+        if (result.ok) {
+            setOverrides(merged);
+            setLocalOnly({});
+            setSaveError(null);
+            try {
+                window.localStorage.removeItem(BANNER_OVERRIDES_KEY);
+            } catch {
+                // Best effort: database state wins on next load anyway.
+            }
+        } else {
+            setSaveError(result.error ?? "تعذّر نشر البانرات المحلية.");
+        }
+    }
+
     const orphanKeys = unknownBannerKeys(overrides);
+    const localOnlyCount = Object.keys(localOnly).length;
 
     function slotField(slot: BannerSlot) {
         return (
@@ -84,11 +132,39 @@ export function AdminBanners() {
                 title="بانرات المناطق والخدمات"
                 description="ارفع بانر من جهازك لكل منطقة وخدمة. البانر بيتحفظ في قاعدة البيانات وبيظهر لكل الزوار فورًا."
             />
+            {dbMode === null ? (
+                <p
+                    role="status"
+                    className="rounded-card border border-white/10 bg-white/5 px-4 py-3 text-sm leading-7 text-ink"
+                >
+                    جارٍ التحقق من حالة قاعدة البيانات قبل تفعيل تعديل البانرات، عشان أي حفظ يروح
+                    لقاعدة البيانات فعلًا ومش لجهازك بس.
+                </p>
+            ) : null}
             {dbMode === false ? (
                 <p className="rounded-card border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-7 text-ink">
                     قاعدة البيانات أو جداول البانرات غير متاحة حاليًا، فالحفظ على هذا الجهاز فقط ومش
                     هيظهر لباقي الزوار. شغّل npm run db:migrate ثم حدّث الصفحة.
                 </p>
+            ) : null}
+            {dbMode && localOnlyCount > 0 ? (
+                <div className="rounded-card border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-7 text-ink">
+                    <p>
+                        فيه {localOnlyCount} بانر محفوظ على الجهاز ده بس ومش منشور للزوار (اتحفظ
+                        قبل كده من غير ما يوصل قاعدة البيانات). البانرات المعروضة تحت هي المنشورة
+                        فعلًا.
+                    </p>
+                    <button
+                        type="button"
+                        onClick={publishLocalOnly}
+                        disabled={publishingLocal}
+                        className="mt-2 inline-flex min-h-11 items-center rounded-chip bg-white/10 px-4 text-sm font-medium text-ink hover:bg-white/20 disabled:opacity-50"
+                    >
+                        {publishingLocal
+                            ? "جارٍ النشر..."
+                            : "نشر البانرات المحلية في قاعدة البيانات"}
+                    </button>
+                </div>
             ) : null}
             {saveError ? (
                 <p
@@ -103,40 +179,42 @@ export function AdminBanners() {
                 المحتوى على الرافع. كل خانة بتعرض معاينة البانر الحالي، وحذف البانر المرفوع بيرجّع
                 الافتراضي بعد تأكيد.
             </p>
-            <section className="flex flex-col gap-4">
-                <h2 className="font-display text-xl">بانرات المناطق</h2>
-                <div className="grid gap-4 md:grid-cols-2">
-                    {ZONE_BANNER_SLOTS.map(slotField)}
-                </div>
-            </section>
-            <section className="flex flex-col gap-4">
-                <h2 className="font-display text-xl">بانرات الخدمات</h2>
-                <div className="grid gap-4 md:grid-cols-2">
-                    {SERVICE_BANNER_SLOTS.map(slotField)}
-                </div>
-            </section>
-            {orphanKeys.length > 0 ? (
+            <fieldset disabled={dbMode === null} className="contents">
                 <section className="flex flex-col gap-4">
-                    <h2 className="font-display text-xl">خانات محفوظة بلا موضع عرض</h2>
-                    <p className="rounded-card border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-7 text-ink">
-                        الخانات دي محفوظة من قبل لكن مفيش أي صفحة بتعرضها، فهي مش ظاهرة لأي
-                        زائر. مش هنمسحها لوحدنا: احذفها بنفسك لو مش محتاجها، أو سيبها محفوظة
-                        زي ما هي.
-                    </p>
+                    <h2 className="font-display text-xl">بانرات المناطق</h2>
                     <div className="grid gap-4 md:grid-cols-2">
-                        {orphanKeys.map((key) => (
-                            <ImageUploadField
-                                key={key}
-                                label={`خانة قديمة: ${key}`}
-                                value={overrides[key] ?? ""}
-                                onChange={(value) => set(key, value)}
-                                confirmRemoveEffect={REMOVE_EFFECT}
-                                hint="مواضع الظهور: لا يوجد — هذه الخانة لا تظهر في أي صفحة."
-                            />
-                        ))}
+                        {ZONE_BANNER_SLOTS.map(slotField)}
                     </div>
                 </section>
-            ) : null}
+                <section className="flex flex-col gap-4">
+                    <h2 className="font-display text-xl">بانرات الخدمات</h2>
+                    <div className="grid gap-4 md:grid-cols-2">
+                        {SERVICE_BANNER_SLOTS.map(slotField)}
+                    </div>
+                </section>
+                {orphanKeys.length > 0 ? (
+                    <section className="flex flex-col gap-4">
+                        <h2 className="font-display text-xl">خانات محفوظة بلا موضع عرض</h2>
+                        <p className="rounded-card border border-amber-400/40 bg-amber-400/10 px-4 py-3 text-sm leading-7 text-ink">
+                            الخانات دي محفوظة من قبل لكن مفيش أي صفحة بتعرضها، فهي مش ظاهرة لأي
+                            زائر. مش هنمسحها لوحدنا: احذفها بنفسك لو مش محتاجها، أو سيبها محفوظة
+                            زي ما هي.
+                        </p>
+                        <div className="grid gap-4 md:grid-cols-2">
+                            {orphanKeys.map((key) => (
+                                <ImageUploadField
+                                    key={key}
+                                    label={`خانة قديمة: ${key}`}
+                                    value={overrides[key] ?? ""}
+                                    onChange={(value) => set(key, value)}
+                                    confirmRemoveEffect={REMOVE_EFFECT}
+                                    hint="مواضع الظهور: لا يوجد — هذه الخانة لا تظهر في أي صفحة."
+                                />
+                            ))}
+                        </div>
+                    </section>
+                ) : null}
+            </fieldset>
         </div>
     );
 }

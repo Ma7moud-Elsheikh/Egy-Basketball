@@ -61,10 +61,15 @@ export async function GET(request: Request) {
             revisions: null,
         });
     }
+    // ?kind= narrows the read to what the calling screen renders:
+    // banners/stats/attendance screens each used to pay for all
+    // three kinds plus revisions on every open.
+    const kind = new URL(request.url).searchParams.get("kind");
+    const wanted = (name: ContentKind) => kind === null || kind === name;
     const [statsPages, banners, attendance, revisions] = await Promise.all([
-        loadStatsPagesFromDb(),
-        loadBannerOverridesFromDb(),
-        loadAttendanceFromDb(),
+        wanted("stats") ? loadStatsPagesFromDb() : Promise.resolve(null),
+        wanted("banners") ? loadBannerOverridesFromDb() : Promise.resolve(null),
+        wanted("attendance") ? loadAttendanceFromDb() : Promise.resolve(null),
         loadContentRevisions(),
     ]);
     return json({ configured: true, statsPages, banners, attendance, revisions });

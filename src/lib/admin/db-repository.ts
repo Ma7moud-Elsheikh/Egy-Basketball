@@ -191,7 +191,8 @@ export interface AdminDbPort {
 }
 
 export type DashboardCounts = {
-    counts: Record<AdminCollection, number>;
+    /** Heavy collections only; reference counts derive from loaded rows. */
+    counts: Partial<Record<AdminCollection, number>>;
     /** Overview buckets: live/upcoming/finished/awaitingResult/total. */
     matchStatusCounts: Record<string, number>;
     newsCategoryCounts: Record<string, number>;
@@ -2158,8 +2159,15 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                 return Number(rows[0]?.value ?? 0);
             };
             const m = schema.matches;
+            // Only heavy collections need COUNT(*): reference rows are
+            // already loaded by the lite seed, so counting them again
+            // was 8 extra Neon round trips on every cold dashboard
+            // open (round 4 slowness). loadAdminLiteFromDb derives
+            // reference counts from the loaded rows.
             const [countsList, bucketRows, categoryRows, monthRows] = await Promise.all([
-                Promise.all(ADMIN_COLLECTIONS.map((collection) => countLive(collection))),
+                Promise.all(
+                    ADMIN_HEAVY_COLLECTIONS.map((collection) => countLive(collection)),
+                ),
                 // Overview buckets exactly as countMatchStatuses defines
                 // them, computed in SQL so the lite seed stays lite.
                 db
@@ -2188,8 +2196,8 @@ export function createDrizzleAdminPort(db: Db): AdminDbPort {
                     .groupBy(sql`1`)
                     .orderBy(sql`1`),
             ]);
-            const counts = {} as Record<AdminCollection, number>;
-            ADMIN_COLLECTIONS.forEach((collection, index) => {
+            const counts: Partial<Record<AdminCollection, number>> = {};
+            ADMIN_HEAVY_COLLECTIONS.forEach((collection, index) => {
                 counts[collection] = countsList[index];
             });
             const bucket = bucketRows[0] ?? { live: 0, finished: 0, upcoming: 0, total: 0 };

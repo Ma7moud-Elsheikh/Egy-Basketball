@@ -8,6 +8,7 @@ import { EmptyState } from "@/components/ui/states";
 import { Tabs } from "@/components/ui/tabs";
 import { TeamLogo } from "@/components/ui/team-logo";
 import { clubFormSchema, teamFormSchema } from "@/lib/admin/schemas";
+import { tabCount } from "@/lib/admin/counts-sync";
 import { formatNumber } from "@/lib/format";
 import type { Club, Team } from "@/types";
 import { savedWhere, useAdmin } from "./admin-provider";
@@ -121,7 +122,7 @@ export function ClubsScreen() {
     const tabs = [
         {
             id: "clubs",
-            label: `الأندية (${formatNumber(counts?.clubs ?? dataset.clubs.length)})`,
+            label: `الأندية (${formatNumber(tabCount(counts?.clubs, dataset.clubs.length))})`,
             content: (
                 <div className="flex flex-col gap-4">
                     <div className="flex flex-wrap items-center gap-3">
@@ -204,7 +205,7 @@ export function ClubsScreen() {
         },
         {
             id: "teams",
-            label: `الفرق (${formatNumber(counts?.teams ?? dataset.teams.length)})`,
+            label: `الفرق (${formatNumber(tabCount(counts?.teams, dataset.teams.length))})`,
             content: (
                 <div className="flex flex-col gap-4">
                     <div className="grid gap-3 lg:grid-cols-[1fr_20rem_auto] lg:items-end">

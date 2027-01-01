@@ -56,3 +56,15 @@ export function adjustNewsCategoryCounts(
     }
     return next;
 }
+
+/**
+ * Tab label count for a fully-loaded reference collection: never lag
+ * the rows already in hand. The server COUNT(*) and the loaded list
+ * can disagree transiently (a save in another tab, a stale lite
+ * seed); the label must at least cover every row the admin can see
+ * and search in this tab (2027-01-01 round 4: teams tab stayed at
+ * 2,214 after an addition the tab search already found).
+ */
+export function tabCount(serverCount: number | undefined, loadedRows: number): number {
+    return Math.max(serverCount ?? 0, loadedRows);
+}

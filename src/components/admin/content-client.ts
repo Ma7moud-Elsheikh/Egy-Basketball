@@ -35,9 +35,13 @@ export type AdminContent = {
 const knownRevisions: Partial<Record<ContentKind, number>> = {};
 const saveChains: Partial<Record<ContentKind, Promise<unknown>>> = {};
 
-export async function fetchAdminContent(): Promise<AdminContent | null> {
+export async function fetchAdminContent(kind?: ContentKind): Promise<AdminContent | null> {
     try {
-        const response = await fetch("/api/admin/content", {
+        // Ask for one kind only: the banners screen used to wait on
+        // stats + attendance + revisions queries it never reads,
+        // which is part of why dashboard screens sat on the loading
+        // label for 10-16 seconds (2027-01-01 round 4).
+        const response = await fetch(`/api/admin/content${kind ? `?kind=${kind}` : ""}`, {
             headers: { accept: "application/json" },
         });
         if (!response.ok) return null;

@@ -61,7 +61,7 @@ export function AdminStats() {
 
     useEffect(() => {
         let cancelled = false;
-        fetchAdminContent().then((content) => {
+        fetchAdminContent("stats").then((content) => {
             if (cancelled) return;
             if (content?.configured && content.statsPages !== null) {
                 setDbMode(true);

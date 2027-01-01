@@ -136,7 +136,7 @@ export function RegistrationsScreen() {
                 // Weekly attendance from Neon; pending edits / edit log
                 // have no tables yet, so they start empty instead of
                 // showing demo rows next to real database records.
-                const content = await fetchAdminContent();
+                const content = await fetchAdminContent("attendance");
                 if (data.pagination) {
                     setTotals(
                         Object.fromEntries(

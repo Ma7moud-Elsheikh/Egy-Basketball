@@ -34,7 +34,13 @@ export function CardSkeleton({ lines = 3, className = "" }: { lines?: number; cl
 }
 
 /** Centered spinner for page-level loading. */
-export function LoadingState({ label = "جارٍ التحميل..." }: { label?: string }) {
+export function LoadingState({
+    label = "جارٍ التحميل...",
+    hint,
+}: {
+    label?: string;
+    hint?: string;
+}) {
     return (
         <div role="status" className="flex flex-col items-center gap-3 p-8 text-ink-muted">
             <span
@@ -42,6 +48,7 @@ export function LoadingState({ label = "جارٍ التحميل..." }: { label?:
                 className="size-8 animate-spin rounded-full border-2 border-white/20 border-t-brand"
             />
             <span>{label}</span>
+            {hint ? <span className="text-sm">{hint}</span> : null}
         </div>
     );
 }
